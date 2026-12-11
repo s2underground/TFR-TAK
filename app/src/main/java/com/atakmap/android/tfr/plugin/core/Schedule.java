@@ -78,11 +78,11 @@ public final class Schedule {
         boolean startsOn(long dayStartMs) {
             if (days.isEmpty())
                 return true;
-            if (days.contains(Day.ofEpochDay(Math.floorDiv(dayStartMs, DAY))))
+            if (days.contains(Day.ofEpochDay(Num.floorDiv(dayStartMs, DAY))))
                 return true;
             long localStart = dayStartMs + dailyStartMin * MIN
                     + zoneOffsetMin * MIN;
-            return days.contains(Day.ofEpochDay(Math.floorDiv(localStart, DAY)));
+            return days.contains(Day.ofEpochDay(Num.floorDiv(localStart, DAY)));
         }
 
         /** Is the period in effect at t? */
@@ -91,7 +91,7 @@ public final class Schedule {
                 return false;
             if (!daily)
                 return true;
-            long day0 = Math.floorDiv(t, DAY) * DAY;
+            long day0 = Num.floorDiv(t, DAY) * DAY;
             // The window may have started today or (crossing midnight) yesterday.
             for (long d = day0 - DAY; d <= day0; d += DAY) {
                 if (!startsOn(d))
@@ -111,7 +111,7 @@ public final class Schedule {
             if (!daily)
                 return t < startMs ? startMs : t;
             long from = Math.max(t, startMs);
-            long day0 = Math.floorDiv(from, DAY) * DAY;
+            long day0 = Num.floorDiv(from, DAY) * DAY;
             for (int i = -1; i < 9; i++) {
                 long d = day0 + i * DAY;
                 if (!startsOn(d))
@@ -133,7 +133,7 @@ public final class Schedule {
         long currentEnd(long t) {
             if (!daily)
                 return endMs;
-            long day0 = Math.floorDiv(t, DAY) * DAY;
+            long day0 = Num.floorDiv(t, DAY) * DAY;
             for (long d = day0 - DAY; d <= day0; d += DAY) {
                 if (!startsOn(d))
                     continue;
@@ -152,7 +152,7 @@ public final class Schedule {
 
         static Day ofEpochDay(long epochDay) {
             // 1970-01-01 was a Thursday.
-            int i = (int) Math.floorMod(epochDay + 3, 7L);
+            int i = (int) Num.floorMod(epochDay + 3, 7L);
             return values()[i];
         }
 

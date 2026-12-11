@@ -7,8 +7,8 @@ import static org.junit.Assert.fail;
 
 import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
+import com.atakmap.android.tfr.plugin.core.json.JSONObject;
 
-import org.json.JSONObject;
 import org.junit.Test;
 
 import java.nio.charset.StandardCharsets;

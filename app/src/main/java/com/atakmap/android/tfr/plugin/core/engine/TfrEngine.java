@@ -4,10 +4,9 @@ import com.atakmap.android.tfr.plugin.core.NotamId;
 import com.atakmap.android.tfr.plugin.core.Tfr;
 import com.atakmap.android.tfr.plugin.core.TfrListParser;
 import com.atakmap.android.tfr.plugin.core.TfrXmlParser;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.tfr.plugin.core.json.JSONArray;
+import com.atakmap.android.tfr.plugin.core.json.JSONException;
+import com.atakmap.android.tfr.plugin.core.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;

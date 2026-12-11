@@ -29,7 +29,7 @@ public final class LatLon {
 
     @Override
     public int hashCode() {
-        return Double.hashCode(lat) * 31 + Double.hashCode(lon);
+        return Num.hash(lat) * 31 + Num.hash(lon);
     }
 
     @Override

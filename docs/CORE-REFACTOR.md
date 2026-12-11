@@ -18,7 +18,7 @@ so users update once.
 |---|---|---|
 | 0 | Inventory | done (below) |
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
-| 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | 2a done, 2b next |
+| 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | |
 | 4 | Screen model for the pane | needs before-screenshots of every 1.2 page |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
@@ -89,7 +89,7 @@ gradle -PatakVersion=5.5.0 :app:testCivDebugUnitTest -Ptfrtak.golden.update=true
 
 then review the diff of `app/src/test/resources/golden/` before committing.
 
-Found while writing the goldens (left as in 1.2, to look at in step 2b):
+Found while writing the goldens (left as in 1.2; see step 2b for where each went):
 
 - The GPS monitor dates its saved copy by the file's modification time, so
   a restart reads the device clock through the file system. The session
@@ -111,3 +111,53 @@ No logic changed; the goldens are unchanged.
   connections and threads).
 - `ui/` keeps only the Android pane; `atak/` and `TfrPlugin` are unchanged
   apart from imports. Tests moved with their classes.
+
+## Step 2b: core/json, core/Num, boundary test
+
+The core no longer uses anything outside plain Java. Goldens unchanged.
+
+- `core/json` (`JSONObject`, `JSONArray`, `JSONException`, `Reader`,
+  `Values`): Android's org.json behaviour for the parts the core uses, so
+  the core reads and writes JSON the same on a device, a desktop and in
+  tests. That includes the lenient parts (comments, single quotes, `=` and
+  `;` separators, bare words, octal and hex numbers, a missing array value
+  is null, text after the value is ignored, a byte order mark is skipped),
+  the opt coercions (optString of a JSON null is "null", "12.7" reads as
+  int 12) and the writer (no spaces, `/` written as `\/`, whole doubles
+  without ".0", negative zero as "-0", toString null when a number cannot
+  be written). It follows current Android where Android has changed:
+  members keep insertion order, and a malformed unicode escape is a
+  JSONException. Two additions: nesting deeper than 512 is an error (Android
+  would run out of stack) and null input is a JSONException (Android:
+  NullPointerException). TfrEngine, TfrListParser, AirFeature,
+  AirportEvent and DailyGrid use it.
+- Tests now read JSON with Google's JVM build of Android's own org.json
+  (`com.vaadin.external.google:android-json:0.0.20131108.vaadin1`) instead
+  of json-java (`org.json:json:20240303`), which differs from Android in
+  places (decimals as BigDecimal, optString of null, duplicate names).
+  `core/json/AndroidJsonParityTest` checks `core/json` against it: about
+  120 awkward inputs, every JSON fixture (both TFR lists, the NAS event
+  files, the real Nov 12 GPS file, the synthetic airspace pages), every opt
+  method with and without a fallback, and writing. That build is from
+  2013; the two changes Android made since (above) were checked against
+  the current AOSP source (`libcore/json`), and the test treats them as
+  current Android does.
+- `core/Num`: `floorDiv`, `floorMod` and `hash`, in place of
+  `Math.floorDiv`/`floorMod` (Schedule, DailyGrid.near) and
+  `Double.hashCode` (LatLon), which Android only has from 7. 1.2 was
+  already safe on older devices because the Android build backports them
+  (the 1.2 APK carries `ExternalSyntheticBackport` classes for LatLon,
+  Schedule and DailyGrid); `Num` keeps the core from depending on that.
+- `core/CoreBoundaryTest`, copied from Blast with TFR's package: no
+  Android, ATAK, TAK-X, desktop UI, org.json or plugin platform layer in
+  `core/`; no formatting, case change or calendar without a Locale or zone,
+  no default locale or zone, no clock reads; no Java library calls newer
+  than Android 5.
+- 175 tests (13 new), 0 failures, 1 skipped (live FAA test); lint 0 errors,
+  the same 3 warnings.
+
+From the step 1 findings: the GPS monitor dating its saved copy by the
+file's modification time moves to step 5, where file access goes behind
+the store port and the save time can travel with the copy.
+`GpsRows.headline` and `sentence` stay as they are: the pane only calls
+them with an area.

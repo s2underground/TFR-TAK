@@ -2,10 +2,9 @@ package com.atakmap.android.tfr.plugin.core.airspace;
 
 import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.tfr.plugin.core.json.JSONArray;
+import com.atakmap.android.tfr.plugin.core.json.JSONException;
+import com.atakmap.android.tfr.plugin.core.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;

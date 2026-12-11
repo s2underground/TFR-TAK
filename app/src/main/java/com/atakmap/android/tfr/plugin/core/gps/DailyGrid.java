@@ -2,10 +2,10 @@ package com.atakmap.android.tfr.plugin.core.gps;
 
 import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.tfr.plugin.core.Num;
+import com.atakmap.android.tfr.plugin.core.json.JSONArray;
+import com.atakmap.android.tfr.plugin.core.json.JSONException;
+import com.atakmap.android.tfr.plugin.core.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -172,7 +172,7 @@ public final class DailyGrid {
         List<Near> out = new ArrayList<>();
         for (int i = i0; i <= i1; i++) {
             for (int j = j0; j <= j1; j++) {
-                int jj = Math.floorMod(j + half, cols) - half;
+                int jj = Num.floorMod(j + half, cols) - half;
                 Square s = all.get(key(i, jj));
                 if (s == null) {
                     continue;

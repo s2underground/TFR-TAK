@@ -1,8 +1,8 @@
 package com.atakmap.android.tfr.plugin.core.nas;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.tfr.plugin.core.json.JSONArray;
+import com.atakmap.android.tfr.plugin.core.json.JSONException;
+import com.atakmap.android.tfr.plugin.core.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -16,7 +16,7 @@ import java.util.TimeZone;
  * (nasstatus.faa.gov/api/airport-events, the data behind the NAS Status
  * page): ground stop, ground delay program, closure, departure or arrival
  * delays. One airport can have several; each becomes its own event.
- * Pure Java (org.json).
+ * Pure Java (core/json).
  */
 public final class AirportEvent {
 

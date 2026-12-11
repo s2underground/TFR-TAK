@@ -859,7 +859,7 @@ public class GoldenSnapshotTest {
     }
 
     /** SYNTHETIC pages with the FAA ADDS field names, one per layer source. */
-    static Map<String, byte[]> airPages() {
+    public static Map<String, byte[]> airPages() {
         Map<String, byte[]> m = new java.util.LinkedHashMap<>();
         m.put("PROHIBITED-0-0", page(false,
                 polygon("{\"NAME\":\"P-56A\",\"TYPE_CODE\":\"P\",\"LOWER_VAL\":\"0\","

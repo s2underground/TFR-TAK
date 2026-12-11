@@ -301,7 +301,9 @@ def getCommandFlavor() {
 dependencies {
     implementation fileTree(dir: 'libs', include: '*.jar')
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.json:json:20240303'
+    // Google's JVM build of Android's own org.json, so tests read JSON as a
+    // device does (core/json is checked against it).
+    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1'
 }
 
 configurations.all {
