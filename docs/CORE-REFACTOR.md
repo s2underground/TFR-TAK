@@ -20,7 +20,7 @@ so users update once.
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
-| 4 | Screen model for the pane | needs before-screenshots of every 1.2 page |
+| 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | prep done |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
 | 6 | Desktop host, then TAK-X | |
 
@@ -78,8 +78,8 @@ Test-only. `app/src/test/java/.../golden/`:
 - `VirtualScheduler`: virtual time for the engine sessions.
 
 Not covered (needs ATAK or a device): the pane's layout (`TfrPane`), the
-plugin's wiring (`TfrPlugin`), and real ATAK rendering. Step 4 covers the
-pane once there are screenshots.
+plugin's wiring (`TfrPlugin`), and real ATAK rendering. Step 4 adds a
+golden of the pane itself (below).
 
 To regenerate after an intended change:
 
@@ -195,3 +195,40 @@ renders it. Goldens unchanged.
   form (all points hashed for airspace and GPS too, where 1.2 sampled
   two), which only decides what is redrawn.
 - 184 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+## Step 4 prep: golden of 1.2's own pane
+
+Test-only, taken from the unchanged 1.2 `TfrPane` before the screen model,
+so 4a and 4b can prove they build exactly the same pane.
+
+- `golden/PaneSnapshotTest` runs the real pane with Android's own views on
+  the JVM (Robolectric 4.18.1, Android 14, 400 dp wide at 2 px per dp) in
+  35 states: every page, the three detail pages, nothing loaded, failing,
+  stale and saved-copy data, the FAA listing no TFRs, each TFR filter, a
+  collapsed section, map switches off, New York time, an area or TFR that
+  has gone, back from a detail page, and a display error.
+- `golden/pane.txt` records, for each state, every view with every property
+  the pane sets (`ViewDump`: layout and weights, margins, padding, minimum
+  sizes, gravity, backgrounds down to corner radius, stroke and dash, text,
+  size, colour, typeface, letter spacing, line limits, selectable, enabled,
+  alpha, clickable, content description, visibility), then each tappable
+  view (up to four rows of one list) tapped on a fresh pane: the calls the
+  pane makes to the plugin, the page it opens and a fingerprint of every
+  view afterwards. Nothing in it depends on fonts.
+- `sameUnderGermanLocale`: the same views with the default locale German.
+- Screenshots of every state go to `app/build/pane-shots/` (real Android
+  drawing, Robolectric's native graphics). They are for looking at, not
+  compared, because fonts can differ between machines.
+- With neither TFR nor NAS data the header shows the device clock; the
+  golden masks it.
+- Test helpers: `com.atakmap.coremap.log.Log` (a stand-in for ATAK's logger,
+  which is not on the unit-test classpath; the pane's error path logs) and
+  `core/engine/PaneFixtures` (airspace layer states).
+- 186 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+Building in a cloud session: Maven Central (repo.maven.apache.org and
+repo1) answers HTTP 429 for Robolectric's large jars there. A local Gradle
+init script (`~/.gradle/init.d/`) reading Central through Google's mirror
+(`https://maven-central.storage-download.googleapis.com/maven2/`) and the
+Android 14 runtime jar placed in `~/.m2/repository` beforehand get around
+it; nothing in the repository depends on that.

@@ -304,6 +304,9 @@ dependencies {
     // Google's JVM build of Android's own org.json, so tests read JSON as a
     // device does (core/json is checked against it).
     testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1'
+    // Runs the pane's Android views on the JVM, so the pane goldens can
+    // record exactly what it builds (golden/PaneSnapshotTest).
+    testImplementation 'org.robolectric:robolectric:4.18.1'
 }
 
 configurations.all {
