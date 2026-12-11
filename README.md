@@ -168,5 +168,5 @@ DEVELOPER NOTES
 
 Data source: https://tfr.faa.gov/tfrapi/exportTfrList (JSON list) and
 https://tfr.faa.gov/download/detail_<n>_<nnnn>.xml (per TFR). These are
-the FAA's public website endpoints; if they change, only net/ and
+the FAA's public website endpoints; if they change, only jvm/ and
 core/TfrListParser / core/TfrXmlParser need updating.

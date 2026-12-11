@@ -8,7 +8,7 @@ import com.atakmap.android.maps.Polyline;
 import com.atakmap.android.maps.Shape;
 import com.atakmap.android.overlay.DefaultMapGroupOverlay;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.ui.MapPlan;
+import com.atakmap.android.tfr.plugin.core.present.MapPlan;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.coremap.maps.coords.GeoPoint;
 import com.atakmap.map.AtakMapView;

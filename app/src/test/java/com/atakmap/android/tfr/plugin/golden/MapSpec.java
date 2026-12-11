@@ -1,8 +1,8 @@
 package com.atakmap.android.tfr.plugin.golden;
 
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.ui.MapPlan;
-import com.atakmap.android.tfr.plugin.ui.OverlayPlan;
+import com.atakmap.android.tfr.plugin.core.present.MapPlan;
+import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
 
 import java.util.List;
 import java.util.Locale;

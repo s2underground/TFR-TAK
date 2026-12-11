@@ -7,7 +7,7 @@ import android.graphics.Typeface;
 import com.atakmap.android.maps.MapTextFormat;
 import com.atakmap.android.maps.MapView;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.ui.MapPlan;
+import com.atakmap.android.tfr.plugin.core.present.MapPlan;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.map.layer.feature.Feature;
 import com.atakmap.map.layer.feature.geometry.Point;

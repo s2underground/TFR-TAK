@@ -1,6 +1,6 @@
 package com.atakmap.android.tfr.plugin.golden;
 
-import com.atakmap.android.tfr.plugin.engine.Scheduler;
+import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 
 import java.util.PriorityQueue;
 

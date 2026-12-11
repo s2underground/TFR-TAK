@@ -5,9 +5,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import com.atakmap.android.tfr.plugin.engine.Snapshot;
-import com.atakmap.android.tfr.plugin.ui.Format;
-import com.atakmap.android.tfr.plugin.ui.Rows;
+import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
+import com.atakmap.android.tfr.plugin.core.present.Format;
+import com.atakmap.android.tfr.plugin.core.present.Rows;
 
 import org.junit.Test;
 

@@ -18,7 +18,7 @@ so users update once.
 |---|---|---|
 | 0 | Inventory | done (below) |
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
-| 2 | Wall off the core: moves, core/json, core/Num, boundary test | next |
+| 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | 2a done, 2b next |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | |
 | 4 | Screen model for the pane | needs before-screenshots of every 1.2 page |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
@@ -89,10 +89,25 @@ gradle -PatakVersion=5.5.0 :app:testCivDebugUnitTest -Ptfrtak.golden.update=true
 
 then review the diff of `app/src/test/resources/golden/` before committing.
 
-Found while writing the goldens (left as in 1.2, to look at in step 2):
+Found while writing the goldens (left as in 1.2, to look at in step 2b):
 
 - The GPS monitor dates its saved copy by the file's modification time, so
   a restart reads the device clock through the file system. The session
   test sets that time explicitly.
 - `GpsRows.headline` and `sentence` assume an area; the pane only calls them
   when there is one.
+
+## Step 2a: moves only
+
+No logic changed; the goldens are unchanged.
+
+- `engine/*` → `core/engine/` (the FAA client interface `FaaClient` with
+  them; `ExecutorScheduler` excepted).
+- The pure presenters `ui/Format`, `Rows`, `NasRows`, `GpsRows`, `MapPlan`,
+  `OverlayPlan` → `core/present/`.
+- `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`, `NasClient`,
+  `ArcGisClient`, `DailyClient`, `SafeGet`) → `jvm/`: plain Java a desktop
+  or TAK-X host can reuse, but not part of the core (they open network
+  connections and threads).
+- `ui/` keeps only the Android pane; `atak/` and `TfrPlugin` are unchanged
+  apart from imports. Tests moved with their classes.

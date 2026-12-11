@@ -2,21 +2,32 @@
 
 ## Layers
 
-- `core/` pure Java: coordinates, altitudes, schedules, WGS84 geodesics,
-  outline building, the FAA list and XML parsers. Unit-tested against real
-  FAA files.
-- `net/` `HttpFaaClient`: HTTPS to tfr.faa.gov only. URLs are fixed parts
-  plus a validated NOTAM id (`^\d/\d{1,5}$`); host allowlist checked before
-  connecting and on the response URL; redirects refused; size caps;
-  HTTP 200 required; identifying User-Agent.
-- `engine/` `TfrEngine`: all state on one thread (`Scheduler`), publishes
-  immutable `Snapshot`s. Tested with a virtual-time scheduler and a fake
-  FAA serving the fixtures.
-- `ui/` `Rows` and `MapPlan`: pure Java, snapshot to pane rows / map
-  shapes (tested). `TfrPane` only renders.
-- `atak/` `MapLayer`: applies a `MapPlan` as ATAK `Polyline`s in group
-  "TFR-TAK", registered with Overlay Manager (`DefaultMapGroupOverlay`,
-  base64:// icon); only changed shapes are touched.
+Since core refactor step 2 (see `CORE-REFACTOR.md`):
+
+- `core/` plain Java, no Android or ATAK: coordinates, altitudes,
+  schedules, WGS84 geodesics, outline building, the FAA list and XML
+  parsers (`core/`), national airspace status (`core/nas`), airspace layers
+  (`core/airspace`), the daily GPS file (`core/gps`). Unit-tested against
+  real FAA files.
+- `core/engine/` `TfrEngine`, `NasMonitor`, `AirspaceStore`, `GpsMonitor`:
+  all state on one thread (`Scheduler`), publishing immutable snapshots.
+  Their network sources are interfaces (`FaaClient`, `NasMonitor.Source`,
+  `AirspaceStore.Source`, `GpsMonitor.Source`). Tested with a virtual-time
+  scheduler and fakes serving the fixtures.
+- `core/present/` `Rows`, `NasRows`, `GpsRows`, `MapPlan`, `OverlayPlan`,
+  `Format`: snapshot to pane text and map shapes (tested, and locked by the
+  golden snapshots).
+- `jvm/` plain-Java host code, shared by ATAK and any later desktop or
+  TAK-X host: `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
+  `NasClient`, `ArcGisClient`, `DailyClient`, all through `SafeGet`: fixed
+  hosts, allowlist checked before connecting and on the response URL,
+  redirects refused, size caps, HTTP 200 required, identifying
+  User-Agent).
+- `ui/` `TfrPane`: the Android pane; it only renders.
+- `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: apply the map plans as
+  ATAK `Polyline`s and labels in their groups, registered with Overlay
+  Manager; only changed shapes are touched.
+- `TfrPlugin`: wiring (lifecycle, pane, map, alerts, preferences).
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
 
@@ -127,7 +138,7 @@ the polylines' `centerPointLabel`:
 ## National airspace status (1.1)
 
 Sources (public, no key), polled every 5 min on their own thread
-(`engine/NasMonitor`, retry 2 min on failure):
+(`core/engine/NasMonitor`, retry 2 min on failure):
 
 - `https://nasstatus.faa.gov/api/airport-events` (JSON; the data behind
   the NAS Status page): per airport `groundStop`, `groundDelay`,
@@ -175,7 +186,7 @@ is shown in the pane, never thrown into ATAK). The open tab is remembered
 (`services6.arcgis.com/ssFJjBXIUyZDrSYZ`), query, fields, colours and line
 style. `AirFeature` parses one GeoJSON page (outer rings only; stadium
 points become 3 NM circles; limits shown as published: SFC, FL, ft
-AGL/MSL, -9998 = unlimited). `engine/AirspaceStore` downloads whole layers
+AGL/MSL, -9998 = unlimited). `core/engine/AirspaceStore` downloads whole layers
 in pages of 2,000 when switched on, all-or-nothing, saves the raw pages
 plus `ok.txt` (written last) under `tools/tfrtak/airspace/<layer>/`, and
 refreshes weekly (checked every 6 h, 30 min back-off after a failure). The
@@ -184,7 +195,7 @@ drone grid is too big to fetch whole: it is fetched per view in 0.25° tiles
 device and 48 in memory; a tile is saved only if it fit in one page.
 `ui/OverlayPlan` plans the outlines in and around the view (skip under
 4 px, at most 700) and `atak/ShapeGroup` draws them in the
-"FAA airspace (TFR-TAK)" group. Requests go through `net/SafeGet`: https
+"FAA airspace (TFR-TAK)" group. Requests go through `jvm/SafeGet`: https
 only, port 443, no redirects, host allowlist, size caps.
 
 ## GPS quality (1.2)
@@ -195,7 +206,7 @@ only, port 443, no redirects, host allowlist, size caps.
 degraded, over 10 % bad. Stoplight for 150 NM: red if a high square is
 within 50 NM; amber if a medium one is within 50 NM or a high one within
 150 NM; green if any square with data is within 50 NM; otherwise no data.
-`engine/GpsMonitor` downloads the file when the copy held is older than
+`core/engine/GpsMonitor` downloads the file when the copy held is older than
 yesterday (UTC), checks hourly, never replaces a newer file with an older
 one, and keeps the last file in `tools/tfrtak/gps/`. The worldwide layer
 draws high squares first, at most 1,500 ("GPS quality (TFR-TAK)" group).
