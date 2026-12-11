@@ -105,7 +105,8 @@ final class Golden {
 
     /** src/test/resources, from the project or the app folder. */
     static File resources() {
-        for (String base : new String[] { ".", "app" }) {
+        // "../app": the desktop harness's build (../desktop) runs these too.
+        for (String base : new String[] { ".", "app", "../app" }) {
             File f = new File(base, "src/test/resources");
             if (f.isDirectory())
                 return f;

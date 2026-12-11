@@ -22,7 +22,7 @@ so users update once.
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
 | 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | done (prep, 4a, 4b) |
 | 5 | Ports: clock, settings, position, notifications, alerts in the core, GPS save time (5a); map, UI thread, pane, log, the plugin's session in the core (5b) | done (5a, 5b) |
-| 6 | Desktop host, then TAK-X | |
+| 6 | Hosts away from ATAK: desktop test harness (6a), TAK-X plugin (6b) | 6a done |
 
 Every step after 1 must leave the golden files unchanged, unless a change is
 intended and its diff is reviewed.
@@ -385,3 +385,54 @@ earlier golden unchanged.
   order. `ModelPane` (step 4b) plus this session are what a desktop or
   TAK-X host needs to match.
 - 191 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+## Step 6a: desktop host (test harness)
+
+The core runs away from ATAK, unchanged: `desktop/` is a separate Gradle
+build (left out of the plugin build and, by `.gitattributes`, out of
+`git archive`) that compiles `core/` and `jvm/` straight from the
+plugin's sources and adds a Swing host. Nothing in `app/` changed but one
+line of test code (`golden/Golden` also finds the fixtures from
+`../app`, for the desktop build). See `desktop/README.md`.
+
+- `swing/`: `SwingPane` + `SwingRenderer` + `SwingTheme`, the pane drawn
+  from `TfrApp`'s frames in Swing, item for item as `ui/PaneRenderer`
+  draws it on Android; `EdtThread`, the `UiThread` port on the event
+  dispatch thread. TAK-X (step 6b) reuses them.
+- `host/`: `EngineSet` (the four engines on their own threads as
+  `TfrPlugin` builds them, live on the `jvm/` clients or on the recorded
+  data), `DemoSources` (the golden fixtures served as the FAA's answers,
+  replaying the Nov 13 evening: the 23:00Z list and the YUL airport file
+  from the second look on), `DemoTime` (the clock moved back to the
+  recording, able to skip ahead past the engines' 30 s refresh limit; no
+  pauses between requests, which only spare the FAA), `JavaPrefsSettings`
+  (Java preferences under 1.2's keys), `FixedPosition`, `StderrLog`.
+- `desktop/`: `MapPanel` (offline latitude/longitude grid on Web
+  Mercator; the three groups from the overlay model, GPS under airspace
+  under TFRs; TFR labels by the same 160-pixel box rule as
+  `atak/LabelLayer`; click picks the innermost shape; it is the
+  `MapLayers` port and its `control()` the `MapControl` port),
+  `DockPaneHost` (`PaneHost`: the pane docked on the right, its hide
+  reported to the session as ATAK's pane close is), `BannerNotifier`
+  (`Notifier`: banners over the map, replaced by id, click to open the
+  pane), `Desktop` (the session wired to them as `TfrPlugin` does) and
+  `TfrDesktop` (window, menus, `--demo` / `--data` / `--at`, a Demo menu
+  to skip ahead).
+- Found while doing it: a wrapped Swing text's caret scrolled the pane
+  down to the footer whenever a page grew; the pane's texts now use a
+  caret that never scrolls (`SwingRenderer.StillCaret`).
+- Proof: `golden/SwingPaneStatesTest` runs the 35 states of the ATAK
+  pane's Robolectric golden (`golden/pane.txt`, step 4 prep) through
+  `SwingPane` and requires the same visible texts in the same order, with
+  the same size, colour and font kind (Android px / 2), and no display
+  error; pictures of all 35 states were compared by eye with the ATAK
+  pane's (project files `tfr-tak/pane-1.2/`): same layout, the Swing
+  fonts a little wider. `desktop/DesktopWorkflowTest` runs the whole host
+  on the recorded data with the real engines and threads: 31 TFR shapes
+  and 25 labels (as `session.txt`), Home with the national bar, a click
+  on the DC rings opens FDC 4/9383, the toolbar toggle, switches saved
+  under 1.2's keys, GPS squares, zoom-to, and the nationwide ground stop
+  posted after skipping ahead, as `session.txt` posts it. Plus
+  `MapPanelTest` (8), `DemoSourcesTest` (4), `JavaPrefsSettingsTest`.
+- Desktop build: 20 tests, 0 failures. Plugin build unchanged: 191 tests,
+  0 failures, 1 skipped; lint 0 errors, the same 3 warnings.

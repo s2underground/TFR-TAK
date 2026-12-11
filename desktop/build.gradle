@@ -1,0 +1,87 @@
+// TFR-TAK Desktop: a test harness, not a product. TFR-TAK's core and its
+// plain-Java network clients (from the ATAK plugin's sources, unchanged)
+// with the Swing pane meant for TAK-X and an offline map. No ATAK.
+//   gradle run                    start it, live FAA data
+//   gradle run -Pdemo             start it on the recorded test data, offline
+//   gradle test                   the harness's own tests
+plugins {
+    id 'application'
+}
+
+// Java 17 bytecode, as TAK-X runs; builds with any JDK 17 or later.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all', '-Xlint:-serial', '-Xlint:-options']
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+def plugin = 'com/atakmap/android/tfr/plugin'
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../app/src/main/java']
+            include "$plugin/core/**"
+            include "$plugin/jvm/**"
+            include "$plugin/host/**"
+            include "$plugin/swing/**"
+            include "$plugin/desktop/**"
+        }
+    }
+    test {
+        java {
+            // The plugin's pane states and fixtures, so the Swing pane is
+            // checked on exactly the states the ATAK pane's goldens use.
+            srcDirs = ['src/test/java', '../app/src/test/java']
+            include "$plugin/core/Fixtures.java"
+            include "$plugin/core/engine/PaneFixtures.java"
+            include "$plugin/golden/Golden.java"
+            include "$plugin/golden/Dump.java"
+            include "$plugin/golden/VirtualScheduler.java"
+            include "$plugin/golden/GoldenSnapshotTest.java"
+            include "$plugin/golden/MapSpec.java"
+            include "$plugin/golden/PaneStates.java"
+            include "$plugin/golden/Swing*.java"
+            include "$plugin/swing/**"
+            include "$plugin/host/**"
+            include "$plugin/desktop/**"
+        }
+        resources {
+            srcDirs = ['src/test/resources', '../app/src/test/resources']
+        }
+    }
+}
+
+application {
+    mainClass = 'com.atakmap.android.tfr.plugin.desktop.TfrDesktop'
+}
+
+run {
+    if (project.hasProperty('demo'))
+        args '--demo', file('../app/src/test/resources').absolutePath
+}
+
+test {
+    // the plugin's own goldens run in its build, not here
+    exclude '**/GoldenSnapshotTest*'
+    // the Swing pane's tests build components without a screen
+    systemProperty 'java.awt.headless', 'true'
+    // screenshots of the Swing pane for a look: -Pshots=<folder>
+    if (project.hasProperty('shots'))
+        systemProperty 'tfrtak.shots', project.property('shots')
+}
+
+jar {
+    archiveFileName = 'tfr-tak-desktop.jar'
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+}

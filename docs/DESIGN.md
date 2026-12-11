@@ -62,6 +62,11 @@ Since core refactor step 5b (see `CORE-REFACTOR.md`):
 - `TfrPlugin`: builds the ports and the engines (HTTPS clients,
   schedulers, cache folders), hands them to `TfrSession`, and forwards
   the toolbar button, map clicks and map moves.
+- `desktop/` (since step 6a, a separate build, not in the plugin): the
+  same core and `jvm/` clients in a Swing window, as a test harness:
+  `swing/` (the pane in Swing, for TAK-X too), `host/` (engines, recorded
+  data, Java preferences) and `desktop/` (offline grid map, docked pane,
+  banners). See `desktop/README.md`.
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
 

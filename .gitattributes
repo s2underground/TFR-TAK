@@ -1,0 +1,3 @@
+# Separate builds, kept out of `git archive` and so out of the plugin's
+# TAK.gov source zip: the desktop test harness (and later the TAK-X build).
+desktop/ export-ignore
