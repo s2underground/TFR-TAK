@@ -1814,34 +1814,34 @@ snapshot 0 now=2026-11-13T07:00:00Z grid=none ok=0 error=null old=false
 snapshot 1 now=2026-11-13T07:00:00Z grid=2026-11-12 (21633 squares) ok=2026-11-13T07:00:00Z error=null old=false
   status: AIRCRAFT · THU 12 NOV (UTC)
   DC: No degraded GPS reported near you | Aircraft within 150 NM of you reported good GPS all day yesterday.
-cache [latest.json.gz]
+cache [latest.json.gz, ok.txt]
 
 === an hour later (file still current)
-cache [latest.json.gz]
+cache [latest.json.gz, ok.txt]
 
 === next morning: yesterday's file is due
 request +61200s latest
 snapshot 2 now=2026-11-14T00:00:00Z grid=2026-11-13 (2 squares) ok=2026-11-14T00:00:00Z error=null old=false
   status: AIRCRAFT · FRI 13 NOV (UTC)
   DC: 1 high square | Nearest: at your position, 73% of 40 aircraft degraded, 00-02Z. Within 150 NM.
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === a mirror serves the older file (kept the newer one)
 request +88200s latest
 snapshot 3 now=2026-11-14T07:30:00Z grid=2026-11-13 (2 squares) ok=2026-11-14T00:00:00Z error=null old=false
   status: AIRCRAFT · FRI 13 NOV (UTC)
   DC: 1 high square | Nearest: at your position, 73% of 40 aircraft degraded, 00-02Z. Within 150 NM.
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === manual refresh again within a minute (ignored)
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === damaged download (manual refresh)
 request +88322s latest
 snapshot 4 now=2026-11-14T07:32:02Z grid=2026-11-13 (2 squares) ok=2026-11-14T00:00:00Z error="GPS file: ParseException: not JSON; using the copy on this device" old=false
   status: AIRCRAFT · FRI 13 NOV (UTC) · GPS file: ParseException: not JSON; using the copy on this device
   DC: 1 high square | Nearest: at your position, 73% of 40 aircraft degraded, 00-02Z. Within 150 NM.
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === server down after midnight UTC
 request +149522s latest (down)
@@ -1852,10 +1852,10 @@ snapshot 5 now=2026-11-15T00:32:02Z grid=2026-11-13 (2 squares) ok=2026-11-14T00
 snapshot 6 now=2026-11-15T01:32:02Z grid=2026-11-13 (2 squares) ok=2026-11-14T00:00:00Z error="GPS file: IOException: HTTP 503; using the copy on this device" old=false
   status: AIRCRAFT · FRI 13 NOV (UTC) · GPS file: IOException: HTTP 503; using the copy on this device
   DC: 1 high square | Nearest: at your position, 73% of 40 aircraft degraded, 00-02Z. Within 150 NM.
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === stopped
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]
 
 === restart offline 3 days later
 request +0s latest (down)
@@ -1865,4 +1865,4 @@ snapshot 0 now=2026-11-18T05:00:00Z grid=2026-11-13 (2 squares) ok=2026-11-14T00
 snapshot 1 now=2026-11-18T05:00:00Z grid=2026-11-13 (2 squares) ok=2026-11-14T00:00:00Z error="GPS file: IOException: HTTP 503; using the copy on this device" old=true
   status: AIRCRAFT · FRI 13 NOV (UTC) · OLD · GPS file: IOException: HTTP 503; using the copy on this device
   DC: 1 high square | Nearest: at your position, 73% of 40 aircraft degraded, 00-02Z. Within 150 NM.
-cache [latest.json.gz, latest.json.gz.bak]
+cache [latest.json.gz, latest.json.gz.bak, ok.txt, ok.txt.bak]

@@ -1,0 +1,1025 @@
+# TFR-TAK 1.2 golden: notifications (new TFRs, national events, airports)
+# inputs: the TFR session of sessions.txt and nas-session.txt
+on a new TFR = 33.225032,-83.791667
+at a new airport event = 45.465700,-73.745500
+near it = 45.765700,-73.745500
+
+=== no position (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== DC (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== LA, alert distance 500 NM
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+  notify base+599 red "New TFR: Air show / sports, 433 NM from you" | "Safford, ARIZONA · FDC 6/4390 · starts Nov 6 1930Z (19:30 UTC)"
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== on a new TFR (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+  notify base+287 red "New TFR: Hazard / disaster, inside your position" | "8NM SW MONTICELLO, GEORGIA · FDC 6/4857 · starts Nov 3 1500Z (15:00 UTC)"
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== on a new TFR, security TFRs only (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== on a new TFR, alerts off (0 NM)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== at a new airport event (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+  notify base+620 red "Ground stop: YUL, inside from you" | "Flights to YUL held at departure · other"
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== 18 NM from a new airport event (alert distance unset)
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+  notify base+620 red "Ground stop: YUL, 18 NM from you" | "Flights to YUL held at departure · other"
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+
+=== 18 NM from a new airport event, alert distance 5 NM
+-- start
+tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
+  ask position
+  ask tfrtak.alertNm
+nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:40:34Z airportsOk=2026-11-13T21:40:24Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:45:45Z airportsOk=2026-11-13T21:45:34Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:50:56Z airportsOk=2026-11-13T21:50:45Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T21:56:07Z airportsOk=2026-11-13T21:55:56Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:01:18Z airportsOk=2026-11-13T22:01:07Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:06:28Z airportsOk=2026-11-13T22:06:18Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:11:39Z airportsOk=2026-11-13T22:11:28Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:16:50Z airportsOk=2026-11-13T22:16:39Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:22:01Z airportsOk=2026-11-13T22:21:50Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:27:12Z airportsOk=2026-11-13T22:27:01Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:32:22Z airportsOk=2026-11-13T22:32:12Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:37:33Z airportsOk=2026-11-13T22:37:22Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:42:44Z airportsOk=2026-11-13T22:42:33Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:47:55Z airportsOk=2026-11-13T22:47:44Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:53:06Z airportsOk=2026-11-13T22:52:55Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
+  notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:13:16Z airportsOk=2026-11-13T23:13:06Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:18:27Z airportsOk=2026-11-13T23:18:16Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:23:38Z airportsOk=2026-11-13T23:23:27Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:28:49Z airportsOk=2026-11-13T23:28:38Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:34:00Z airportsOk=2026-11-13T23:33:49Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:39:10Z airportsOk=2026-11-13T23:39:00Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:44:21Z airportsOk=2026-11-13T23:44:10Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:49:32Z airportsOk=2026-11-13T23:49:21Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:54:43Z airportsOk=2026-11-13T23:54:32Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-13T23:59:54Z airportsOk=2026-11-13T23:59:43Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:05:03Z airportsOk=2026-11-14T00:04:54Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:07:13Z airportsOk=2026-11-14T00:07:03Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+nas 2026-11-14T00:09:22Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position
+-- restart offline
+nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
+  ask tfrtak.alertNm
+  ask position

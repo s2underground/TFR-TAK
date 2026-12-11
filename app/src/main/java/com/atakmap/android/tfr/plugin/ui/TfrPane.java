@@ -15,11 +15,10 @@ import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
+import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.screen.Act;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
 import com.atakmap.coremap.log.Log;
-
-import java.util.TimeZone;
 
 /**
  * The TFR-TAK pane (1.2): a home page (alert strip of four count tiles, big
@@ -43,6 +42,7 @@ public final class TfrPane {
             PAGE_NOTAMS = Pages.PAGE_NOTAMS, PAGE_LAYERS = Pages.PAGE_LAYERS;
 
     private final TfrApp app;
+    private final Clock clock;
     private final PaneRenderer r;
     private final ScrollView scroll;
     private final LinearLayout content;
@@ -50,9 +50,10 @@ public final class TfrPane {
     private final LinearLayout nationalBar, header;
 
 
-    public TfrPane(Context pluginContext, Actions actions, boolean onMap,
+    public TfrPane(Context pluginContext, Actions actions, Clock clock, boolean onMap,
             boolean labels, boolean secOnly, boolean ended, boolean gpsLayer) {
         Context ctx = pluginContext;
+        this.clock = clock;
         app = new TfrApp(actions, onMap, labels, secOnly, ended, gpsLayer);
         r = new PaneRenderer(ctx, new PaneRenderer.Taps() {
             @Override
@@ -197,7 +198,7 @@ public final class TfrPane {
     }
 
     private void renderImpl(boolean force) {
-        Frame f = app.frame(force, TimeZone.getDefault(), System.currentTimeMillis());
+        Frame f = app.frame(force, clock.zone(), clock.now());
         r.header(f.header, backButton, pageTitle, headerStatus);
         r.nationalBar(nationalBar, f.national);
         if (f.failure != null)

@@ -15,6 +15,7 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -148,6 +149,55 @@ public class GpsMonitorTest {
         last = out.get(out.size() - 1);
         assertNotNull(last.error);
         assertEquals("2026-11-12", last.grid.date);
+    }
+
+    /** Starts offline on what dir holds and returns the first snapshot. */
+    private GpsSnapshot restart(File dir, long now) {
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = now;
+        Src down = new Src();
+        down.down = true;
+        List<GpsSnapshot> out = new ArrayList<>();
+        monitor(s, down, dir, out).start();
+        s.advance(1000);
+        return out.get(0);
+    }
+
+    @Test
+    public void saveTimeIsKeptBesideTheFileNotInItsDate() throws Exception {
+        File dir = tmp.newFolder("gps");
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        long saved = Fixtures.utc("2026-11-13T12:00");
+        s.now = saved;
+        List<GpsSnapshot> out = new ArrayList<>();
+        monitor(s, new Src(), dir, out).start();
+        s.advance(1000);
+        assertEquals(Long.toString(saved), new String(Files.readAllBytes(
+                new File(dir, GpsMonitor.OK_FILE).toPath()), StandardCharsets.US_ASCII));
+
+        // A copy or restore of the folder changes the file dates; the save
+        // time still comes back right.
+        for (File f : dir.listFiles())
+            assertTrue(f.setLastModified(Fixtures.utc("2026-12-01T00:00")));
+        assertEquals(saved, restart(dir, saved + 3600_000L).okMs);
+    }
+
+    @Test
+    public void copySavedBy12IsDatedByItsFileTime() throws Exception {
+        // 1.2 wrote only the file: its date is the save time.
+        File dir = tmp.newFolder("gps");
+        File f = new File(dir, GpsMonitor.FILE);
+        AtomicFiles.write(f, REAL);
+        long saved = Fixtures.utc("2026-11-13T07:00");
+        assertTrue(f.setLastModified(saved));
+        GpsSnapshot g = restart(dir, saved + 3600_000L);
+        assertEquals("2026-11-12", g.grid.date);
+        assertEquals(saved, g.okMs);
+
+        // A damaged ok.txt is ignored the same way.
+        AtomicFiles.write(new File(dir, GpsMonitor.OK_FILE),
+                "not a time".getBytes(StandardCharsets.US_ASCII));
+        assertEquals(saved, restart(dir, saved + 3600_000L).okMs);
     }
 
     @Test

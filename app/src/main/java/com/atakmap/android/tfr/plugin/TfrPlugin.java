@@ -1,7 +1,6 @@
 package com.atakmap.android.tfr.plugin;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,15 +13,15 @@ import com.atakmap.android.maps.MapItem;
 import com.atakmap.android.maps.MapView;
 import com.atakmap.android.maps.Marker;
 import com.atakmap.android.preference.AtakPreferences;
+import com.atakmap.android.tfr.plugin.atak.AtakNotifier;
+import com.atakmap.android.tfr.plugin.atak.AtakSettings;
 import com.atakmap.android.tfr.plugin.atak.MapLayer;
 import com.atakmap.android.tfr.plugin.atak.ShapeGroup;
-import com.atakmap.android.tfr.plugin.core.Boundary;
-import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.core.Schedule;
-import com.atakmap.android.tfr.plugin.core.Tfr;
 import com.atakmap.android.tfr.plugin.core.TfrArea;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.app.Alerts;
+import com.atakmap.android.tfr.plugin.core.app.Prefs;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
@@ -31,10 +30,12 @@ import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
-import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
+import com.atakmap.android.tfr.plugin.core.port.Clock;
+import com.atakmap.android.tfr.plugin.core.port.PositionSource;
+import com.atakmap.android.tfr.plugin.core.port.Settings;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.jvm.ArcGisClient;
@@ -42,9 +43,9 @@ import com.atakmap.android.tfr.plugin.jvm.DailyClient;
 import com.atakmap.android.tfr.plugin.jvm.ExecutorScheduler;
 import com.atakmap.android.tfr.plugin.jvm.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.jvm.NasClient;
+import com.atakmap.android.tfr.plugin.jvm.SystemClock;
 import com.atakmap.android.tfr.plugin.ui.TfrPane;
 import com.atakmap.android.util.ATAKUtilities;
-import com.atakmap.android.util.NotificationUtil;
 import com.atakmap.coremap.filesystem.FileSystemUtils;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.coremap.maps.coords.GeoBounds;
@@ -64,10 +65,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.TimeZone;
 
 /**
  * TFR-TAK: FAA Temporary Flight Restrictions on the ATAK map, read directly
@@ -79,18 +78,6 @@ import java.util.TimeZone;
 public final class TfrPlugin implements IPlugin {
 
     private static final String TAG = "TfrPlugin";
-    static final String PREF_SECURITY_ONLY = "tfrtak.securityOnly";
-    static final String PREF_SHOW_ENDED = "tfrtak.showEnded";
-    static final String PREF_MAP_VISIBLE = "tfrtak.mapVisible";
-    static final String PREF_LABELS_VISIBLE = "tfrtak.labelsVisible";
-    static final String PREF_COLLAPSED = "tfrtak.collapsed.";
-    static final String PREF_ALERT_NM = "tfrtak.alertNm";
-    static final String PREF_GPS_LAYER = "tfrtak.gpsLayer";
-    /** + layer name: an airspace layer is on. */
-    static final String PREF_AIR = "tfrtak.air.";
-    static final int DEFAULT_ALERT_NM = 50;
-    private static final int NOTIFY_BASE = 0x7F70;
-
     private Context pluginContext;
     private final IHostUIService uiService;
     private final ToolbarItem toolbarItem;
@@ -104,9 +91,9 @@ public final class TfrPlugin implements IPlugin {
     private ExecutorScheduler nasSched;
     private NasSnapshot latestNas;
     /** Airport ground stops / closures already alerted (key). */
-    private final Set<String> alertedAirports = new HashSet<>();
-    private boolean nasFirst = true;
-    private SharedPreferences prefs;
+    private Settings prefs;
+    private Alerts alerts;
+    private final Clock clock = new SystemClock();
     private MapEventDispatcher.MapEventDispatchListener clickListener;
     private final Handler main = new Handler(Looper.getMainLooper());
     private Snapshot latest;
@@ -181,14 +168,21 @@ public final class TfrPlugin implements IPlugin {
     @Override
     public void onStart() {
         mapView = MapView.getMapView();
-        prefs = AtakPreferences.getInstance(mapView.getContext()).getSharedPrefs();
-        securityOnly = prefs.getBoolean(PREF_SECURITY_ONLY, false);
-        showEnded = prefs.getBoolean(PREF_SHOW_ENDED, false);
-        mapVisible = prefs.getBoolean(PREF_MAP_VISIBLE, true);
-        labelsVisible = prefs.getBoolean(PREF_LABELS_VISIBLE, true);
-        gpsLayer = prefs.getBoolean(PREF_GPS_LAYER, false);
+        prefs = new AtakSettings(
+                AtakPreferences.getInstance(mapView.getContext()).getSharedPrefs());
+        alerts = new Alerts(new PositionSource() {
+            @Override
+            public LatLon self() {
+                return TfrPlugin.this.self();
+            }
+        }, prefs, new AtakNotifier());
+        securityOnly = prefs.getBoolean(Prefs.SECURITY_ONLY, false);
+        showEnded = prefs.getBoolean(Prefs.SHOW_ENDED, false);
+        mapVisible = prefs.getBoolean(Prefs.MAP_VISIBLE, true);
+        labelsVisible = prefs.getBoolean(Prefs.LABELS_VISIBLE, true);
+        gpsLayer = prefs.getBoolean(Prefs.GPS_LAYER, false);
         for (AirLayer l : AirLayer.values())
-            if (prefs.getBoolean(PREF_AIR + l.name(), l.defaultOn))
+            if (prefs.getBoolean(Prefs.AIR + l.name(), l.defaultOn))
                 airOn.add(l);
         if (uiService != null)
             uiService.addToolbarItem(toolbarItem);
@@ -428,65 +422,9 @@ public final class TfrPlugin implements IPlugin {
         if (s.fromCache)
             return; // the saved copy at start-up never alerts
         try {
-            alertNas(s);
+            alerts.nas(s, new Format(clock.zone()));
         } catch (RuntimeException e) {
             Log.e(TAG, "airspace alert failed", e);
-        }
-    }
-
-    /**
-     * Notifies about national Command Center events first seen now (not on
-     * the first load), and airport ground stops / closures within the alert
-     * distance that weren't there before.
-     */
-    private void alertNas(NasSnapshot s) {
-        for (National.Event e : s.newNational) {
-            String title = (e.kind.severe ? "NATIONAL: " : "National: ")
-                    + e.advisory.title;
-            String msg = "FAA Command Center advisory " + e.advisory.number
-                    + (e.text != null && e.text.eventEndMs > 0
-                            ? " · planned to " + new Format(TimeZone.getDefault())
-                                    .zulu(e.text.eventEndMs)
-                            : "");
-            notify(NOTIFY_BASE + 500 + e.kind.ordinal(), e.kind.severe, title,
-                    msg);
-        }
-        int nm = prefs.getInt(PREF_ALERT_NM, DEFAULT_ALERT_NM);
-        LatLon self = self();
-        if (s.airportsOkMs <= 0)
-            return; // no airport data yet: nothing to compare against
-        boolean first = nasFirst;
-        nasFirst = false;
-        Set<String> now = new HashSet<>();
-        for (AirportEvent e : s.airports) {
-            if (e.type != AirportEvent.Type.GROUND_STOP
-                    && !(e.type == AirportEvent.Type.CLOSED && !e.partial))
-                continue;
-            now.add(e.key());
-            if (first || alertedAirports.contains(e.key()) || self == null
-                    || nm <= 0 || Double.isNaN(e.lat))
-                continue;
-            double d = Geo.distance(self, new LatLon(e.lat, e.lon));
-            if (d > nm * Geo.METERS_PER_NM)
-                continue;
-            notify(NOTIFY_BASE + 600 + Math.abs(e.key().hashCode() % 300), true,
-                    e.type.label + ": " + e.airport + ", "
-                            + Format.distance(d) + " from you",
-                    e.what + (e.reason.isEmpty() ? "" : " · " + e.reason));
-        }
-        alertedAirports.retainAll(now);
-        alertedAirports.addAll(now);
-    }
-
-    private void notify(int id, boolean red, String title, String msg) {
-        try {
-            NotificationUtil.getInstance().postNotification(id,
-                    red ? NotificationUtil.GeneralIcon.STATUS_RED.getID()
-                            : NotificationUtil.GeneralIcon.STATUS_YELLOW.getID(),
-                    red ? NotificationUtil.RED : NotificationUtil.YELLOW, title,
-                    msg, msg);
-        } catch (RuntimeException e) {
-            Log.e(TAG, "notification failed", e);
         }
     }
 
@@ -598,7 +536,7 @@ public final class TfrPlugin implements IPlugin {
                 && uiService.isPaneVisible(pane))
             controller.update(s);
         if (!s.newIds.isEmpty())
-            alertNew(s);
+            alerts.newTfrs(s, securityOnly, new Format(clock.zone()));
     }
 
     /** Draw the latest snapshot, or nothing when TFRs are switched off. */
@@ -612,53 +550,6 @@ public final class TfrPlugin implements IPlugin {
                 layer.apply(Overlays.tfrs(null, securityOnly));
         } catch (RuntimeException e) {
             Log.e(TAG, "map update failed", e);
-        }
-    }
-
-    // ---- alerts -------------------------------------------------------
-
-    /** Notify about newly posted TFRs within the alert distance of self. */
-    private void alertNew(Snapshot s) {
-        LatLon self = self();
-        if (self == null)
-            return;
-        int nm = prefs.getInt(PREF_ALERT_NM, DEFAULT_ALERT_NM);
-        if (nm <= 0)
-            return;
-        Format f = new Format(TimeZone.getDefault());
-        for (String id : s.newIds) {
-            Snapshot.Item it = s.find(id);
-            if (it == null || it.tfr == null)
-                continue;
-            Tfr t = it.tfr;
-            if (securityOnly && !t.category.isSecurity())
-                continue;
-            if (t.stateAt(s.nowMs) == Schedule.State.EXPIRED)
-                continue;
-            double best = Double.NaN;
-            for (TfrArea a : t.areas)
-                if (a.hasOutline()) {
-                    double d = Boundary.distanceTo(a.outline, self);
-                    if (Double.isNaN(best) || d < best)
-                        best = d;
-                }
-            if (Double.isNaN(best) || best > nm * Geo.METERS_PER_NM)
-                continue;
-            Schedule.State st = t.stateAt(s.nowMs);
-            String when = st == Schedule.State.ACTIVE ? "active now"
-                    : "starts " + f.when(t.nextChange(s.nowMs));
-            String title = "New TFR: " + t.category.label + ", "
-                    + Format.distance(best)
-                    + (best <= 0 ? " your position" : " from you");
-            String msg = t.place() + " · FDC " + t.id + " · " + when;
-            try {
-                NotificationUtil.getInstance().postNotification(
-                        NOTIFY_BASE + Math.abs(id.hashCode() % 1000),
-                        NotificationUtil.GeneralIcon.STATUS_RED.getID(),
-                        NotificationUtil.RED, title, msg, msg);
-            } catch (RuntimeException e) {
-                Log.e(TAG, "notification failed", e);
-            }
         }
     }
 
@@ -721,7 +612,7 @@ public final class TfrPlugin implements IPlugin {
                 @Override
                 public void setGpsLayer(boolean on) {
                     gpsLayer = on;
-                    prefs.edit().putBoolean(PREF_GPS_LAYER, on).apply();
+                    prefs.putBoolean(Prefs.GPS_LAYER, on);
                     redrawGps();
                 }
 
@@ -731,7 +622,7 @@ public final class TfrPlugin implements IPlugin {
                         airOn.add(l);
                     else
                         airOn.remove(l);
-                    prefs.edit().putBoolean(PREF_AIR + l.name(), on).apply();
+                    prefs.putBoolean(Prefs.AIR + l.name(), on);
                     if (airStore != null) {
                         airStore.setEnabled(airOn);
                         onViewChanged();
@@ -747,21 +638,21 @@ public final class TfrPlugin implements IPlugin {
                 @Override
                 public void setSecurityOnly(boolean on) {
                     securityOnly = on;
-                    prefs.edit().putBoolean(PREF_SECURITY_ONLY, on).apply();
+                    prefs.putBoolean(Prefs.SECURITY_ONLY, on);
                     redraw();
                 }
 
                 @Override
                 public void setMapVisible(boolean on) {
                     mapVisible = on;
-                    prefs.edit().putBoolean(PREF_MAP_VISIBLE, on).apply();
+                    prefs.putBoolean(Prefs.MAP_VISIBLE, on);
                     redraw();
                 }
 
                 @Override
                 public void setLabelsVisible(boolean on) {
                     labelsVisible = on;
-                    prefs.edit().putBoolean(PREF_LABELS_VISIBLE, on).apply();
+                    prefs.putBoolean(Prefs.LABELS_VISIBLE, on);
                     if (layer != null)
                         layer.setLabelsVisible(on);
                     redraw();
@@ -769,20 +660,20 @@ public final class TfrPlugin implements IPlugin {
 
                 @Override
                 public boolean isCollapsed(Rows.Box box) {
-                    return prefs.getBoolean(PREF_COLLAPSED + box.name(),
+                    return prefs.getBoolean(Prefs.COLLAPSED + box.name(),
                             box.collapsedByDefault);
                 }
 
                 @Override
                 public void setCollapsed(Rows.Box box, boolean collapsed) {
-                    prefs.edit().putBoolean(PREF_COLLAPSED + box.name(),
-                            collapsed).apply();
+                    prefs.putBoolean(Prefs.COLLAPSED + box.name(),
+                            collapsed);
                 }
 
                 @Override
                 public void setShowEnded(boolean on) {
                     showEnded = on;
-                    prefs.edit().putBoolean(PREF_SHOW_ENDED, on).apply();
+                    prefs.putBoolean(Prefs.SHOW_ENDED, on);
                 }
 
                 @Override
@@ -794,7 +685,7 @@ public final class TfrPlugin implements IPlugin {
                 public LatLon self() {
                     return TfrPlugin.this.self();
                 }
-            }, mapVisible, labelsVisible, securityOnly, showEnded, gpsLayer);
+            }, clock, mapVisible, labelsVisible, securityOnly, showEnded, gpsLayer);
             pane = new PaneBuilder(controller.getView())
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
                     .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.45D)

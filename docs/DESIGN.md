@@ -2,7 +2,7 @@
 
 ## Layers
 
-Since core refactor step 4b (see `CORE-REFACTOR.md`):
+Since core refactor step 5a (see `CORE-REFACTOR.md`):
 
 - `core/` plain Java, no Android or ATAK: coordinates, altitudes,
   schedules, WGS84 geodesics, outline building, the FAA list and XML
@@ -29,12 +29,16 @@ Since core refactor step 4b (see `CORE-REFACTOR.md`):
   tap, and `Pages`, which builds the header, the national-alert bar and
   every page from the snapshots, the switches and a `PaneQuery` (position,
   collapsed sections), and decides when a page needs rebuilding.
-- `core/app/` `TfrApp`, the pane's controller: open page, switches,
+- `core/port/` what the core asks of its host: `Clock` (time and the
+  zone shown), `Settings`, `PositionSource`, `Notifier`.
+- `core/app/` `Alerts` (new TFRs, national events and airport closures
+  near you, as notifications), `Prefs` (1.2's setting keys), and
+  `TfrApp`, the pane's controller: open page, switches,
   filters, detail pages, what each tap does (through its `Host`: map,
   engines, settings), and `Frame`s (header, national bar, the page when it
   changed) with an `Outcome` (redraw, scroll to top) after each change.
 - `jvm/` plain-Java host code, shared by ATAK and any later desktop or
-  TAK-X host: `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
+  TAK-X host: `SystemClock`, `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
   `NasClient`, `ArcGisClient`, `DailyClient`, all through `SafeGet`: fixed
   hosts, allowlist checked before connecting and on the response URL,
   redirects refused, size caps, HTTP 200 required, identifying
@@ -45,8 +49,10 @@ Since core refactor step 4b (see `CORE-REFACTOR.md`):
 - `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: render the overlay model
   as ATAK `Polyline`s and labels in their groups, registered with Overlay
   Manager; only changed shapes are touched. They use nothing of the
-  plugin's but `core/overlay` and `LatLon` (`AtakLayerBoundaryTest`).
-- `TfrPlugin`: wiring (lifecycle, pane, map, alerts, preferences).
+  plugin's but `core/overlay`, `core/port` and `LatLon`
+  (`AtakLayerBoundaryTest`). `AtakSettings` and `AtakNotifier`: the
+  shared preferences and the notification tray behind the ports.
+- `TfrPlugin`: wiring (lifecycle, pane, map, engines, ports).
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
 

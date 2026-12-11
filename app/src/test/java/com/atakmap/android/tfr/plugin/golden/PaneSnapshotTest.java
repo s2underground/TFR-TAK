@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.golden.PaneStates.State;
+import com.atakmap.android.tfr.plugin.jvm.SystemClock;
 import com.atakmap.android.tfr.plugin.ui.TfrPane;
 
 import org.junit.After;
@@ -82,8 +83,8 @@ public class PaneSnapshotTest {
         r.self = s.self;
         r.where = s.where;
         r.collapsed.addAll(s.collapsed);
-        TfrPane p = new TfrPane(RuntimeEnvironment.getApplication(), r, s.onMap, s.labels,
-                s.secOnly, s.ended, s.gpsLayer);
+        TfrPane p = new TfrPane(RuntimeEnvironment.getApplication(), r, new SystemClock(),
+                s.onMap, s.labels, s.secOnly, s.ended, s.gpsLayer);
         if (s.tfr != null)
             p.update(s.tfr);
         if (s.nas != null)

@@ -21,7 +21,7 @@ so users update once.
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
 | 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | done (prep, 4a, 4b) |
-| 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
+| 5 | Ports: clock, settings, position, notifications, alerts in the core, GPS save time (5a); map control, UI thread, log, the plugin's session in the core (5b) | 5a done |
 | 6 | Desktop host, then TAK-X | |
 
 Every step after 1 must leave the golden files unchanged, unless a change is
@@ -299,3 +299,41 @@ The pane's behaviour now lives in the core; `TfrPane` is an Android host.
   6 differ only in the header clock); the taps in `pane.txt` and
   `pane-model.txt` lead to the same calls and pages.
 - 187 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+## Step 5a: first ports, alerts in the core
+
+Every golden unchanged except two reviewed ones (below).
+
+- `core/port/`: `Clock` (now + the zone times are shown in), `Settings`
+  (Blast-TAK's string/boolean port plus integers), `PositionSource`
+  (own position), `Notifier` (post a red or yellow notification). The
+  core never reads the clock or the device zone itself; the host passes a
+  `Clock` (`jvm/SystemClock` for ATAK and later desktop).
+- `core/app/Prefs`: 1.2's preference keys and defaults, so an update
+  keeps every saved choice.
+- `core/app/Alerts`: 1.2's notifications, moved out of `TfrPlugin`
+  unchanged: newly posted TFRs within the alert distance, national
+  Command Center events first seen now, airport ground stops and full
+  closures near you that weren't there before. It asks the position and
+  the alert distance at the same points 1.2 did. 1.2's wording is kept,
+  quirks included (an airport event at your position reads "inside from
+  you").
+- `atak/AtakSettings` (ATAK's shared preferences) and `atak/AtakNotifier`
+  (the notification tray, failures logged): the ATAK side of the ports.
+  `AtakLayerBoundaryTest` now also lets `atak/` name `core/port`.
+- `TfrPlugin` builds the ports and hands them on; it no longer posts
+  notifications or edits preferences directly. `TfrPane` takes the
+  `Clock` for its header.
+- GPS save time: `GpsMonitor` writes `ok.txt` (the download time) beside
+  `latest.json.gz`, as `AirspaceStore` already did per layer, and reads it
+  back on start. A copy saved by 1.2 has no `ok.txt`, so it is still
+  dated by its file time; a copy or restore of the folder no longer
+  changes it. Two new `GpsMonitorTest` cases.
+- New golden `alerts.txt`: the TFR and NAS engine sessions fed through
+  `Alerts` the way the plugin feeds them, for 9 places and settings (no
+  position, DC, LA at 500 NM, on a new TFR, security only, alerts off,
+  at and 18 NM from a new ground stop, 5 NM limit), logging every
+  question to the host and every notification.
+- `sessions.txt` changed only in the GPS cache listings, which now show
+  `ok.txt`; every snapshot, save time included, is the same.
+- 190 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.

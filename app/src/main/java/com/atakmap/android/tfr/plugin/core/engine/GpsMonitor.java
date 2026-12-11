@@ -4,6 +4,7 @@ import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -31,6 +32,8 @@ public final class GpsMonitor {
     /** Radius of the area stoplight on the GPS page. */
     public static final int RADIUS_NM = 150;
     static final String FILE = "latest.json.gz";
+    /** When {@link #FILE} was downloaded, in ms (decimal text). */
+    static final String OK_FILE = "ok.txt";
 
     private final Scheduler sched;
     private final Source src;
@@ -143,10 +146,31 @@ public final class GpsMonitor {
                 return;
             }
             grid = DailyGrid.parse(b);
-            okMs = f.lastModified();
+            okMs = savedAt(f);
         } catch (DailyGrid.ParseException | IOException | RuntimeException e) {
             AtomicFiles.quarantine(f, sched.now());
         }
+    }
+
+    /**
+     * When the file held was downloaded: {@code ok.txt} (written with it since
+     * core refactor step 5), else the file's own date, which is all a copy
+     * saved by 1.2 has. The date is a fallback only, as a copy or restore of
+     * the folder changes it.
+     */
+    private long savedAt(File f) {
+        try {
+            byte[] b = AtomicFiles.read(new File(dir, OK_FILE), 64);
+            if (b != null) {
+                long t = Long.parseLong(new String(b, StandardCharsets.US_ASCII).trim());
+                if (t > 0) {
+                    return t;
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            // fall through to the file's date
+        }
+        return f.lastModified();
     }
 
     private void save(byte[] b) {
@@ -155,6 +179,8 @@ public final class GpsMonitor {
         }
         try {
             AtomicFiles.write(new File(dir, FILE), b);
+            AtomicFiles.write(new File(dir, OK_FILE),
+                    Long.toString(okMs).getBytes(StandardCharsets.US_ASCII));
         } catch (IOException e) {
             error = "Could not save the GPS file for offline use.";
         }

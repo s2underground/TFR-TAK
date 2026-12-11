@@ -17,7 +17,8 @@ import java.util.regex.Pattern;
  * Refactor step 3: the ATAK map layers (atak/) render only the overlay model
  * (core/overlay), so every drawing rule lives in the core where the goldens
  * and other hosts see it. They may use the model and core.LatLon, nothing
- * else of the plugin's.
+ * else of the plugin's. Since step 5 atak/ also holds the ATAK side of the
+ * core's ports (core/port), so it may name those interfaces too.
  */
 public class AtakLayerBoundaryTest {
 
@@ -38,7 +39,7 @@ public class AtakLayerBoundaryTest {
 
     static boolean allowed(String ref) {
         return ref.startsWith("core.overlay.") || ref.equals("core.LatLon")
-                || ref.startsWith("atak.");
+                || ref.startsWith("core.port.") || ref.startsWith("atak.");
     }
 
     @Test
@@ -63,13 +64,15 @@ public class AtakLayerBoundaryTest {
             }
         }
         if (!bad.isEmpty())
-            fail("atak/ must draw only core/overlay:\n  " + String.join("\n  ", bad));
+            fail("atak/ may use only core/overlay and core/port:\n  " + String.join("\n  ", bad));
     }
 
     @Test
     public void checkerWorks() {
         assertTrue(allowed("core.overlay.OverlayShape"));
         assertTrue(allowed("core.LatLon"));
+        assertTrue(allowed("core.port.Settings"));
+        assertTrue(!allowed("core.app.Alerts"));
         assertTrue(!allowed("core.present.MapPlan"));
         assertTrue(!allowed("ui.TfrPane"));
         Matcher m = REF.matcher("import com.atakmap.android.tfr.plugin.core.present.MapPlan;");

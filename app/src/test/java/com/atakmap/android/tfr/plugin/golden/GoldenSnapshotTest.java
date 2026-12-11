@@ -6,10 +6,13 @@ import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.NotamId;
 import com.atakmap.android.tfr.plugin.core.Schedule;
+import com.atakmap.android.tfr.plugin.core.TfrArea;
 import com.atakmap.android.tfr.plugin.core.TfrListParser;
 import com.atakmap.android.tfr.plugin.core.TfrXmlParser;
 import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.app.Alerts;
+import com.atakmap.android.tfr.plugin.core.app.Prefs;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
@@ -26,6 +29,9 @@ import com.atakmap.android.tfr.plugin.core.nas.National;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayLabel;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
+import com.atakmap.android.tfr.plugin.core.port.Notifier;
+import com.atakmap.android.tfr.plugin.core.port.PositionSource;
+import com.atakmap.android.tfr.plugin.core.port.Settings;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.GpsRows;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
@@ -46,10 +52,12 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TimeZone;
 
 /**
@@ -86,7 +94,7 @@ public class GoldenSnapshotTest {
     static final String NAS = "/fixtures/nas/2026-11-13/";
     static final int NAS_DATE = 20261113;
     static final String[] NAMES = { "tfr-parse.txt", "tfr-present.txt", "nas.txt",
-            "nas-session.txt", "airspace.txt", "gps.txt", "sessions.txt" };
+            "nas-session.txt", "airspace.txt", "gps.txt", "sessions.txt", "alerts.txt" };
 
     // ------------------------------------------------------------------ tests
 
@@ -125,6 +133,11 @@ public class GoldenSnapshotTest {
         Golden.check(NAMES[6], sessionsText());
     }
 
+    @Test
+    public void alerts() throws Exception {
+        Golden.check(NAMES[7], alertsText());
+    }
+
     /**
      * Nothing may follow the device's language or zone: a German phone in
      * Tokyo must produce exactly the same text and map.
@@ -149,7 +162,7 @@ public class GoldenSnapshotTest {
 
     private String[] all() throws Exception {
         return new String[] { tfrParseText(), tfrPresentText(), nasText(), nasSessionText(),
-                airspaceText(), gpsText(), sessionsText() };
+                airspaceText(), gpsText(), sessionsText(), alertsText() };
     }
 
     // ------------------------------------------------------------ TFR parsing
@@ -787,6 +800,12 @@ public class GoldenSnapshotTest {
     String nasSessionText() throws Exception {
         StringBuilder b = new StringBuilder();
         b.append("# TFR-TAK 1.2 golden: national airspace monitor session (virtual time)\n");
+        nasSession(b);
+        return b.toString();
+    }
+
+    /** Writes the NAS session to b; returns its snapshots, one list per start. */
+    private List<List<NasSnapshot>> nasSession(StringBuilder b) throws Exception {
         File dir = tmp.newFolder();
         VirtualScheduler s = new VirtualScheduler(Fixtures.utc("2026-11-13T21:30"));
         NasSrc src = new NasSrc(s);
@@ -831,7 +850,7 @@ public class GoldenSnapshotTest {
         s2.advance(SEC);
         nasStep(b, "restart offline", down, out2, 0, dir);
         m2.stop();
-        return b.toString();
+        return Arrays.asList(out.all, out2.all);
     }
 
     private static int nasStep(StringBuilder b, String what, NasSrc src, NasSnaps out,
@@ -1158,7 +1177,8 @@ public class GoldenSnapshotTest {
         return b.toString();
     }
 
-    private void tfrSession(StringBuilder b) throws Exception {
+    /** Writes the TFR engine session to b; returns its snapshots, one list per start. */
+    private List<List<Snapshot>> tfrSession(StringBuilder b) throws Exception {
         b.append("\n##### TFR engine\n");
         File dir = tmp.newFolder();
         VirtualScheduler s = new VirtualScheduler(Fixtures.utc("2026-11-02T12:30"));
@@ -1199,6 +1219,7 @@ public class GoldenSnapshotTest {
         s2.advance(60 * SEC);
         tfrStep(b, "restart offline from the saved copy", down, snaps2, 0, dir);
         e2.stop();
+        return Arrays.asList(snaps.all, snaps2.all);
     }
 
     private static int tfrStep(StringBuilder b, String what, SetFaa faa, Snaps snaps, int seen,
@@ -1226,6 +1247,155 @@ public class GoldenSnapshotTest {
         }
         b.append("cache ").append(files(dir)).append('\n');
         return snaps.all.size();
+    }
+
+    // ---------------------------------------------------------------- alerts
+
+    /**
+     * 1.2's notifications (core/app/Alerts since refactor step 5) on the TFR
+     * and NAS sessions above, fed the way TfrPlugin feeds them: TFR snapshots
+     * with new ids, NAS snapshots not read from the saved copy, one Alerts
+     * per plugin start. Every question to the host is logged, so the order
+     * 1.2 asked for the position and the alert distance stays pinned.
+     */
+    String alertsText() throws Exception {
+        StringBuilder b = new StringBuilder();
+        b.append("# TFR-TAK 1.2 golden: notifications (new TFRs, national events, airports)\n");
+        b.append("# inputs: the TFR session of sessions.txt and nas-session.txt\n");
+        List<List<Snapshot>> tfr = tfrSession(new StringBuilder());
+        List<List<NasSnapshot>> nas = nasSession(new StringBuilder());
+        LatLon onTfr = onNewTfr(tfr);
+        LatLon atAirport = atNewAirport(nas);
+        // 0.3 degrees north: 18 NM away.
+        LatLon nearAirport = new LatLon(atAirport.lat + 0.3, atAirport.lon);
+        b.append("on a new TFR = ").append(onTfr).append('\n');
+        b.append("at a new airport event = ").append(atAirport).append('\n');
+        b.append("near it = ").append(nearAirport).append('\n');
+        Object[][] who = {
+                { "no position", null, null, false },
+                { "DC", DC, null, false },
+                { "LA, alert distance 500 NM", LA, 500, false },
+                { "on a new TFR", onTfr, null, false },
+                { "on a new TFR, security TFRs only", onTfr, null, true },
+                { "on a new TFR, alerts off (0 NM)", onTfr, 0, false },
+                { "at a new airport event", atAirport, null, false },
+                { "18 NM from a new airport event", nearAirport, null, false },
+                { "18 NM from a new airport event, alert distance 5 NM", nearAirport, 5,
+                        false } };
+        Format f = new Format(TimeZone.getTimeZone("UTC"));
+        for (Object[] w : who) {
+            b.append("\n=== ").append(w[0]).append(w[2] == null ? " (alert distance unset)" : "")
+                    .append('\n');
+            HostLog host = new HostLog(b, (LatLon) w[1]);
+            if (w[2] != null)
+                host.ints.put(Prefs.ALERT_NM, (Integer) w[2]);
+            for (int run = 0; run < 2; run++) {
+                b.append("-- ").append(run == 0 ? "start" : "restart offline").append('\n');
+                Alerts a = new Alerts(host, host, host);
+                for (Snapshot s : tfr.get(run))
+                    if (!s.newIds.isEmpty()) {
+                        b.append("tfr ").append(Golden.iso(s.nowMs)).append(" new=")
+                                .append(s.newIds).append('\n');
+                        a.newTfrs(s, (Boolean) w[3], f);
+                    }
+                for (NasSnapshot s : nas.get(run))
+                    if (!s.fromCache) {
+                        b.append("nas ").append(Golden.iso(s.nowMs)).append(" airportsOk=")
+                                .append(Golden.iso(s.airportsOkMs)).append(" newNational=")
+                                .append(s.newNational.size()).append('\n');
+                        a.nas(s, f);
+                    }
+            }
+        }
+        return b.toString();
+    }
+
+    /** First outline point of the first live TFR among the session's new ids. */
+    private static LatLon onNewTfr(List<List<Snapshot>> runs) {
+        for (List<Snapshot> run : runs)
+            for (Snapshot s : run)
+                for (String id : s.newIds) {
+                    Snapshot.Item it = s.find(id);
+                    if (it == null || it.tfr == null
+                            || it.tfr.stateAt(s.nowMs) == Schedule.State.EXPIRED)
+                        continue;
+                    for (TfrArea a : it.tfr.areas)
+                        if (a.hasOutline())
+                            return a.outline.get(0);
+                }
+        return null;
+    }
+
+    /** First ground stop or closure that appears after the first airport load. */
+    private static LatLon atNewAirport(List<List<NasSnapshot>> runs) {
+        Set<String> before = null;
+        for (NasSnapshot s : runs.get(0)) {
+            if (s.airportsOkMs <= 0)
+                continue;
+            Set<String> now = new HashSet<>();
+            for (AirportEvent e : s.airports) {
+                if (e.type != AirportEvent.Type.GROUND_STOP
+                        && !(e.type == AirportEvent.Type.CLOSED && !e.partial))
+                    continue;
+                now.add(e.key());
+                if (before != null && !before.contains(e.key()) && !Double.isNaN(e.lat))
+                    return new LatLon(e.lat, e.lon);
+            }
+            before = now;
+        }
+        return null;
+    }
+
+    /** The host's side of Alerts: logs every question and notification. */
+    static final class HostLog implements PositionSource, Settings, Notifier {
+        final StringBuilder b;
+        final LatLon self;
+        final Map<String, Integer> ints = new HashMap<>();
+
+        HostLog(StringBuilder b, LatLon self) {
+            this.b = b;
+            this.self = self;
+        }
+
+        @Override
+        public LatLon self() {
+            b.append("  ask position\n");
+            return self;
+        }
+
+        @Override
+        public int getInt(String key, int def) {
+            b.append("  ask ").append(key).append('\n');
+            Integer v = ints.get(key);
+            return v == null ? def : v;
+        }
+
+        @Override
+        public void post(int id, boolean red, String title, String message) {
+            b.append("  notify base+").append(id - Alerts.NOTIFY_BASE)
+                    .append(red ? " red " : " yellow ").append(Dump.of(title)).append(" | ")
+                    .append(Dump.of(message)).append('\n');
+        }
+
+        @Override
+        public String getString(String key, String def) {
+            throw new AssertionError("Alerts reads only the alert distance");
+        }
+
+        @Override
+        public void putString(String key, String value) {
+            throw new AssertionError("Alerts saves nothing");
+        }
+
+        @Override
+        public boolean getBoolean(String key, boolean def) {
+            throw new AssertionError("Alerts reads only the alert distance");
+        }
+
+        @Override
+        public void putBoolean(String key, boolean value) {
+            throw new AssertionError("Alerts saves nothing");
+        }
     }
 
     /** Deterministic airspace source: n features per page, logs requests. */
@@ -1461,8 +1631,10 @@ public class GoldenSnapshotTest {
         s.advance(3 * GpsMonitor.CHECK_MS);
         gpsStep(b, "stopped", src, out, seen, dir);
 
-        // The saved copy is dated by its file time (as in 1.2): set it to the
-        // virtual time it was saved at, as a real device clock would have.
+        // 1.2 dated the saved copy by its file time; since core refactor step
+        // 5 ok.txt beside it holds the time. Set the file times to the virtual
+        // save time as well, as a real device clock would have, so the
+        // snapshot reads the same either way.
         for (File f : dir.listFiles())
             f.setLastModified(savedAt);
         VirtualScheduler s2 = new VirtualScheduler(s.now + 3 * DAY);
