@@ -1,3 +1,4 @@
 # Separate builds, kept out of `git archive` and so out of the plugin's
-# TAK.gov source zip: the desktop test harness (and later the TAK-X build).
+# TAK.gov source zip: the desktop test harness and the TAK-X plugin.
 desktop/ export-ignore
+takx/ export-ignore

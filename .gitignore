@@ -7,3 +7,7 @@ local.properties
 app/proguard-gradle-repackage.txt
 *.apk
 .takdev/
+# TAK-X's jars are licensed: never commit them (the TAK-X build reads
+# them from outside the repository), nor built plugin jars.
+takx/**/*.jar
+desktop/**/*.jar

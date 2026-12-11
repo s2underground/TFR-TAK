@@ -22,7 +22,7 @@ so users update once.
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
 | 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | done (prep, 4a, 4b) |
 | 5 | Ports: clock, settings, position, notifications, alerts in the core, GPS save time (5a); map, UI thread, pane, log, the plugin's session in the core (5b) | done (5a, 5b) |
-| 6 | Hosts away from ATAK: desktop test harness (6a), TAK-X plugin (6b) | 6a done |
+| 6 | Hosts away from ATAK: desktop test harness (6a), TAK-X plugin (6b) | done (6a, 6b) |
 
 Every step after 1 must leave the golden files unchanged, unless a change is
 intended and its diff is reviewed.
@@ -436,3 +436,63 @@ line of test code (`golden/Golden` also finds the fixtures from
   `MapPanelTest` (8), `DemoSourcesTest` (4), `JavaPrefsSettingsTest`.
 - Desktop build: 20 tests, 0 failures. Plugin build unchanged: 191 tests,
   0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+## Step 6b: TAK-X plugin
+
+TFR-TAK on TAK-X 5.8: `takx/` is a separate Gradle build, like
+`desktop/` (left out of the plugin build and of `git archive`), that
+compiles `core/` and `jvm/` from the plugin's sources and `swing/` and
+`host/` from `desktop/`, and adds one TAK-X class per port, in
+`com.s2underground.tfrtak.takx` (out of `com.atakmap.*`, TAK-X's own
+kernel packages). Nothing in `app/` or `desktop/` changed. The pattern is
+QuickSearch-TAK's `takx/`: compile against four jars from a TAK-X install
+(licensed: never committed; `.gitignore` refuses jars under `takx/` and
+`desktop/`), a JDK 17 compiler, and `checkIndex`, which indexes the jar
+as TAK-X does (Jandex 2.4.3) and now also requires exactly one app plugin
+class in the index. See `takx/README.md`.
+
+- `TakxMap` (`MapLayers` + `MapControl`): GPS squares, FAA airspace and
+  TFRs as WorldWind surface shapes in three layers in that order, plus a
+  label layer, added to the TAK-X globe as unlisted overlays once the
+  globe exists (and taken off again if adding fails halfway). Overlay
+  styles become WorldWind attributes (colour and opacity from the ARGB,
+  ATAK weights as pixels, fill only on closed shapes, dashed and dotted
+  stipples); unchanged shapes are kept by signature, as `atak/ShapeGroup`
+  does. TFRs are drawn largest box first, so the inner DC rings are on top
+  and picked first. Labels are annotations shown by the same 160-pixel
+  box rule as `atak/LabelLayer`, measured with WorldWind's projection. A
+  left click on one of TFR-TAK's shapes hands its map id to
+  `TfrSession.mapTapped`. The view (bounds from WorldWind's last visible
+  sector, metres per pixel at the centre, centre from TAK-X) and pan /
+  zoom-to (centred when the box crosses 180°) go through TAK-X's globe.
+  A 250 ms timer watches the eye and tells the session when it moved.
+- `TakxPaneHost` (`PaneHost`): `SwingPane` in a panel docked on the right
+  with a TAK-X toolbar button (the panel has its own class: TAK-X names a
+  panel by class and title); TAK-X's own close and toolbar buttons reach
+  the session as ATAK's pane close and toolbar button do. A status line
+  under the pane says what failed.
+- `TakxNotifier` (`Notifier`): red alerts as TAK-X error notifications,
+  yellow ones as warnings, kept in TAK-X's list, one line
+  "title - message"; without the service they go to the status line.
+- `TakxPosition` (`PositionSource`): TAK-X's current location, none
+  before TAK-X has one (it reports 0, 0).
+- `TakxHost` wires them to `TfrSession` as `TfrPlugin` does; the plugin
+  class `TfrTakxPlugin` builds it on the event dispatch thread with the
+  live engines (`EngineSet.live`, downloads in `~/.tfr-tak/takx`) and
+  Java preferences under 1.2's keys.
+- Proof: `TakxWorkflowTest` runs the whole plugin on the recorded data
+  with the real engines and threads, against TAK-X's own interfaces with
+  stand-ins for the globe (`FakeGlobe`), the UI space and the
+  notification service: the four layers, 31 TFR shapes and 25 labels (as
+  `session.txt`), the pane docked once and opened on Home with the
+  national bar, a WorldWind click on the DC rings opening FDC 4/9383's
+  details, the nationwide ground stop as one TAK-X error notification
+  after skipping ahead (as `session.txt` posts it), zoom-to as
+  `goTo(Sector)`, GPS squares over the Baltic after the timer sees the
+  view move, labels off, and stop taking layers, click listener and panel
+  off TAK-X. Plus `TakxMapTest` (12), `TakxPaneHostTest` (5),
+  `TakxServicesTest` (4).
+- TAK-X build: 26 tests, 0 failures, no compiler warnings, index check
+  OK; the jar holds only TFR-TAK's classes and icon (no TAK-X classes).
+  Not yet run inside TAK-X itself: S2's test of the jar is the check.
+

@@ -67,6 +67,11 @@ Since core refactor step 5b (see `CORE-REFACTOR.md`):
   `swing/` (the pane in Swing, for TAK-X too), `host/` (engines, recorded
   data, Java preferences) and `desktop/` (offline grid map, docked pane,
   banners). See `desktop/README.md`.
+- `takx/` (since step 6b, a separate build, not in the plugin): TFR-TAK
+  as a TAK-X 5.8 app plugin: the same core, `jvm/` clients, `swing/`
+  pane and `host/` engines, with the TAK-X globe, docked panel,
+  notifications and position behind the core's ports. See
+  `takx/README.md`.
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
 
