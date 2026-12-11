@@ -20,7 +20,7 @@ so users update once.
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
-| 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | prep done |
+| 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | prep, 4a done |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
 | 6 | Desktop host, then TAK-X | |
 
@@ -232,3 +232,42 @@ init script (`~/.gradle/init.d/`) reading Central through Google's mirror
 (`https://maven-central.storage-download.googleapis.com/maven2/`) and the
 Android 14 runtime jar placed in `~/.m2/repository` beforehand get around
 it; nothing in the repository depends on that.
+
+## Step 4a: screen model
+
+What the pane shows is now built in the core; the Android pane only draws
+it. `pane.txt` and every other golden unchanged.
+
+- `core/screen`:
+  - Blast-TAK's vocabulary: `Item`, `Screen`, `Text` (size, tone, face,
+    letter spacing, padding, selectable, optional tap), `Button`, `Tone`
+    (colour roles; the host picks the colours), `Font`.
+  - The pane's own items, one per kind of view 1.2 builds: `Header`,
+    `NationalBar`, `Tiles`, `BigButtons`, `Toggle`, `Link`, `NationalCard`,
+    `AirportRow`, `Buttons`, `Choices`, `TfrRow`, `Stoplight`, `HourBars`,
+    `Ticks`, `Legend`, `SquareRow`, `Panel`, `LayerRow`, `NotamCard`.
+  - `Act`: what a tap does (back, refresh, open a page, the switches and
+    filters, collapse a section, open a TFR or airport, pan or zoom the
+    map, switch an airspace layer, update the layers), carried by the item
+    and handed back by the host unchanged.
+  - `Pages`: 1.2's page content moved out of `TfrPane`: the header line,
+    the national bar, all six pages and three detail pages, the footer,
+    the display-error line, and the signature that decides when a page is
+    rebuilt. It takes the state, a `Format` in the host's zone and the
+    host's clock time (used only before any data has a time), and asks the
+    host (`PaneQuery`: position, map-centre position, collapsed sections)
+    at the same points 1.2 did, so a failing position source still shows
+    the same display error.
+- `ui/PaneRenderer` draws each item with the same views, sizes, colours
+  and spacing as 1.2 (the helpers moved from `TfrPane`); `ui/Theme` maps
+  tones to the palette. `TfrPane` keeps the page state and turns each `Act`
+  into what 1.2's click handlers did; `TfrPane.Actions` now extends
+  `PaneQuery` (`TfrPlugin` unchanged).
+- Proof: `pane.txt` (every view property and every tap of 35 states) is
+  unchanged, and of the 35 screenshots, 29 are byte-identical to 1.2's;
+  the other 6 (no TFR or NAS data yet) differ only in the clock digits of
+  the header (checked pixel by pixel).
+- 186 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+Next, 4b: the page state and the taps move from `TfrPane` into a core
+controller, so a desktop or TAK-X host gets the same behaviour.
