@@ -1,0 +1,640 @@
+# TFR-TAK 1.2 golden: national airspace monitor session (virtual time)
+
+=== start
+request +0s airports
+request +0s list 20261113 (empty answer)
+request +1s list 20261113
+request +1s list 20261112 (empty answer)
+request +2s list 20261112 (empty answer)
+request +3s list 20261112 (empty answer)
+request +4s list 20261112 (empty answer)
+request +6s list 20261112 (empty answer)
+request +7s list 20261112 (empty answer)
+request +8s list 20261112 (empty answer)
+request +9s list 20261112 (empty answer)
+request +10s text 20261113 116 (no advisory)
+request +12s text 20261113 116
+request +12s text 20261113 111
+request +12s text 20261113 108 (no advisory)
+request +13s text 20261113 108
+snapshot 0 now=2026-11-13T21:30:13Z airports=20 ok=2026-11-13T21:30:00Z err=null national=3 ok=2026-11-13T21:30:10Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+cache [airports.json, list-20261113.html, state.txt, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html]
+
+=== first poll
+request +313s airports
+request +313s list 20261113 (empty answer)
+request +314s list 20261113
+request +314s list 20261112 (empty answer)
+request +315s list 20261112 (empty answer)
+request +316s list 20261112 (empty answer)
+request +318s list 20261112 (empty answer)
+request +319s list 20261112 (empty answer)
+request +320s list 20261112 (empty answer)
+request +321s list 20261112 (empty answer)
+request +322s list 20261112 (empty answer)
+snapshot 1 now=2026-11-13T21:35:24Z airports=20 ok=2026-11-13T21:35:13Z err=null national=3 ok=2026-11-13T21:35:24Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html]
+
+=== second poll
+request +624s airports
+request +624s list 20261113 (empty answer)
+request +625s list 20261113
+request +625s list 20261112 (empty answer)
+request +626s list 20261112 (empty answer)
+request +627s list 20261112 (empty answer)
+request +628s list 20261112 (empty answer)
+request +630s list 20261112 (empty answer)
+request +631s list 20261112 (empty answer)
+request +632s list 20261112 (empty answer)
+request +633s list 20261112 (empty answer)
+snapshot 2 now=2026-11-13T21:40:34Z airports=20 ok=2026-11-13T21:40:24Z err=null national=3 ok=2026-11-13T21:40:34Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html]
+
+=== manual refresh (too soon)
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html]
+
+=== 23:00Z new list
+request +934s airports
+request +934s list 20261113 (empty answer)
+request +936s list 20261113
+request +936s list 20261112 (empty answer)
+request +937s list 20261112 (empty answer)
+request +938s list 20261112 (empty answer)
+request +939s list 20261112 (empty answer)
+request +940s list 20261112 (empty answer)
+request +942s list 20261112 (empty answer)
+request +943s list 20261112 (empty answer)
+request +944s list 20261112 (empty answer)
+request +1245s airports
+request +1245s list 20261113 (empty answer)
+request +1246s list 20261113
+request +1246s list 20261112 (empty answer)
+request +1248s list 20261112 (empty answer)
+request +1249s list 20261112 (empty answer)
+request +1250s list 20261112 (empty answer)
+request +1251s list 20261112 (empty answer)
+request +1252s list 20261112 (empty answer)
+request +1254s list 20261112 (empty answer)
+request +1255s list 20261112 (empty answer)
+request +1556s airports
+request +1556s list 20261113 (empty answer)
+request +1557s list 20261113
+request +1557s list 20261112 (empty answer)
+request +1558s list 20261112 (empty answer)
+request +1560s list 20261112 (empty answer)
+request +1561s list 20261112 (empty answer)
+request +1562s list 20261112 (empty answer)
+request +1563s list 20261112 (empty answer)
+request +1564s list 20261112 (empty answer)
+request +1566s list 20261112 (empty answer)
+request +1867s airports
+request +1867s list 20261113 (empty answer)
+request +1868s list 20261113
+request +1868s list 20261112 (empty answer)
+request +1869s list 20261112 (empty answer)
+request +1870s list 20261112 (empty answer)
+request +1872s list 20261112 (empty answer)
+request +1873s list 20261112 (empty answer)
+request +1874s list 20261112 (empty answer)
+request +1875s list 20261112 (empty answer)
+request +1876s list 20261112 (empty answer)
+request +2178s airports
+request +2178s list 20261113 (empty answer)
+request +2179s list 20261113
+request +2179s list 20261112 (empty answer)
+request +2180s list 20261112 (empty answer)
+request +2181s list 20261112 (empty answer)
+request +2182s list 20261112 (empty answer)
+request +2184s list 20261112 (empty answer)
+request +2185s list 20261112 (empty answer)
+request +2186s list 20261112 (empty answer)
+request +2187s list 20261112 (empty answer)
+request +2488s airports
+request +2488s list 20261113 (empty answer)
+request +2490s list 20261113
+request +2490s list 20261112 (empty answer)
+request +2491s list 20261112 (empty answer)
+request +2492s list 20261112 (empty answer)
+request +2493s list 20261112 (empty answer)
+request +2494s list 20261112 (empty answer)
+request +2496s list 20261112 (empty answer)
+request +2497s list 20261112 (empty answer)
+request +2498s list 20261112 (empty answer)
+request +2799s airports
+request +2799s list 20261113 (empty answer)
+request +2800s list 20261113
+request +2800s list 20261112 (empty answer)
+request +2802s list 20261112 (empty answer)
+request +2803s list 20261112 (empty answer)
+request +2804s list 20261112 (empty answer)
+request +2805s list 20261112 (empty answer)
+request +2806s list 20261112 (empty answer)
+request +2808s list 20261112 (empty answer)
+request +2809s list 20261112 (empty answer)
+request +3110s airports
+request +3110s list 20261113 (empty answer)
+request +3111s list 20261113
+request +3111s list 20261112 (empty answer)
+request +3112s list 20261112 (empty answer)
+request +3114s list 20261112 (empty answer)
+request +3115s list 20261112 (empty answer)
+request +3116s list 20261112 (empty answer)
+request +3117s list 20261112 (empty answer)
+request +3118s list 20261112 (empty answer)
+request +3120s list 20261112 (empty answer)
+request +3421s airports
+request +3421s list 20261113 (empty answer)
+request +3422s list 20261113
+request +3422s list 20261112 (empty answer)
+request +3423s list 20261112 (empty answer)
+request +3424s list 20261112 (empty answer)
+request +3426s list 20261112 (empty answer)
+request +3427s list 20261112 (empty answer)
+request +3428s list 20261112 (empty answer)
+request +3429s list 20261112 (empty answer)
+request +3430s list 20261112 (empty answer)
+request +3732s airports
+request +3732s list 20261113 (empty answer)
+request +3733s list 20261113
+request +3733s list 20261112 (empty answer)
+request +3734s list 20261112 (empty answer)
+request +3735s list 20261112 (empty answer)
+request +3736s list 20261112 (empty answer)
+request +3738s list 20261112 (empty answer)
+request +3739s list 20261112 (empty answer)
+request +3740s list 20261112 (empty answer)
+request +3741s list 20261112 (empty answer)
+request +4042s airports
+request +4042s list 20261113 (empty answer)
+request +4044s list 20261113
+request +4044s list 20261112 (empty answer)
+request +4045s list 20261112 (empty answer)
+request +4046s list 20261112 (empty answer)
+request +4047s list 20261112 (empty answer)
+request +4048s list 20261112 (empty answer)
+request +4050s list 20261112 (empty answer)
+request +4051s list 20261112 (empty answer)
+request +4052s list 20261112 (empty answer)
+request +4353s airports
+request +4353s list 20261113 (empty answer)
+request +4354s list 20261113
+request +4354s list 20261112 (empty answer)
+request +4356s list 20261112 (empty answer)
+request +4357s list 20261112 (empty answer)
+request +4358s list 20261112 (empty answer)
+request +4359s list 20261112 (empty answer)
+request +4360s list 20261112 (empty answer)
+request +4362s list 20261112 (empty answer)
+request +4363s list 20261112 (empty answer)
+request +4664s airports
+request +4664s list 20261113 (empty answer)
+request +4665s list 20261113
+request +4665s list 20261112 (empty answer)
+request +4666s list 20261112 (empty answer)
+request +4668s list 20261112 (empty answer)
+request +4669s list 20261112 (empty answer)
+request +4670s list 20261112 (empty answer)
+request +4671s list 20261112 (empty answer)
+request +4672s list 20261112 (empty answer)
+request +4674s list 20261112 (empty answer)
+request +4975s airports
+request +4975s list 20261113 (empty answer)
+request +4976s list 20261113
+request +4976s list 20261112 (empty answer)
+request +4977s list 20261112 (empty answer)
+request +4978s list 20261112 (empty answer)
+request +4980s list 20261112 (empty answer)
+request +4981s list 20261112 (empty answer)
+request +4982s list 20261112 (empty answer)
+request +4983s list 20261112 (empty answer)
+request +4984s list 20261112 (empty answer)
+request +5286s airports
+request +5286s list 20261113 (empty answer)
+request +5287s list 20261113
+request +5287s list 20261112 (empty answer)
+request +5288s list 20261112 (empty answer)
+request +5289s list 20261112 (empty answer)
+request +5290s list 20261112 (empty answer)
+request +5292s list 20261112 (empty answer)
+request +5293s list 20261112 (empty answer)
+request +5294s list 20261112 (empty answer)
+request +5295s list 20261112 (empty answer)
+request +5596s airports
+request +5596s list 20261113 (empty answer)
+request +5598s list 20261113
+request +5598s list 20261112 (empty answer)
+request +5599s list 20261112 (empty answer)
+request +5600s list 20261112 (empty answer)
+request +5601s list 20261112 (empty answer)
+request +5602s list 20261112 (empty answer)
+request +5604s list 20261112 (empty answer)
+request +5605s list 20261112 (empty answer)
+request +5606s list 20261112 (empty answer)
+request +5607s text 20261113 120
+snapshot 3 now=2026-11-13T21:45:45Z airports=20 ok=2026-11-13T21:45:34Z err=null national=3 ok=2026-11-13T21:45:45Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 4 now=2026-11-13T21:50:56Z airports=20 ok=2026-11-13T21:50:45Z err=null national=3 ok=2026-11-13T21:50:56Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 5 now=2026-11-13T21:56:07Z airports=20 ok=2026-11-13T21:55:56Z err=null national=3 ok=2026-11-13T21:56:07Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 6 now=2026-11-13T22:01:18Z airports=20 ok=2026-11-13T22:01:07Z err=null national=3 ok=2026-11-13T22:01:18Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 7 now=2026-11-13T22:06:28Z airports=20 ok=2026-11-13T22:06:18Z err=null national=3 ok=2026-11-13T22:06:28Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 8 now=2026-11-13T22:11:39Z airports=20 ok=2026-11-13T22:11:28Z err=null national=3 ok=2026-11-13T22:11:39Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 9 now=2026-11-13T22:16:50Z airports=20 ok=2026-11-13T22:16:39Z err=null national=3 ok=2026-11-13T22:16:50Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 10 now=2026-11-13T22:22:01Z airports=20 ok=2026-11-13T22:21:50Z err=null national=3 ok=2026-11-13T22:22:01Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 11 now=2026-11-13T22:27:12Z airports=20 ok=2026-11-13T22:27:01Z err=null national=3 ok=2026-11-13T22:27:12Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 12 now=2026-11-13T22:32:22Z airports=20 ok=2026-11-13T22:32:12Z err=null national=3 ok=2026-11-13T22:32:22Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 13 now=2026-11-13T22:37:33Z airports=20 ok=2026-11-13T22:37:22Z err=null national=3 ok=2026-11-13T22:37:33Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 14 now=2026-11-13T22:42:44Z airports=20 ok=2026-11-13T22:42:33Z err=null national=3 ok=2026-11-13T22:42:44Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 15 now=2026-11-13T22:47:55Z airports=20 ok=2026-11-13T22:47:44Z err=null national=3 ok=2026-11-13T22:47:55Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 16 now=2026-11-13T22:53:06Z airports=20 ok=2026-11-13T22:52:55Z err=null national=3 ok=2026-11-13T22:53:06Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 17 now=2026-11-13T22:58:16Z airports=20 ok=2026-11-13T22:58:06Z err=null national=3 ok=2026-11-13T22:58:16Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONAL GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: ATL/DEP/1794604500000 BDL/CLSD/1794605940000 BOS/GDP/1794592800000 EWR/DEP/1794606600000 FLL/DEP/1794605700000 IAH/DEP/1794606000000 LAS/CLSD/1793215560000 LAS/DEP/1794602760000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 MIA/DEP/1794605340000 ORD/DEP/1794605400000 PHX/DEP/1794606300000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SAN/DEP/1794601800000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 TEB/DEP/1794605220000
+snapshot 18 now=2026-11-13T23:03:27Z airports=13 ok=2026-11-13T23:03:16Z err=null national=3 ok=2026-11-13T23:03:27Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  NEW NATIONWIDE GROUND STOP
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html, text-20261113-120.html]
+
+=== FAA down
+request +5907s airports (down)
+request +5907s list 20261113 (down)
+request +5908s list 20261113 (down)
+request +5910s list 20261113 (down)
+request +5911s list 20261113 (down)
+request +5912s list 20261113 (down)
+request +5913s list 20261113 (down)
+request +5914s list 20261113 (down)
+request +5916s list 20261113 (down)
+request +5917s list 20261112 (down)
+request +5918s list 20261112 (down)
+request +5919s list 20261112 (down)
+request +5920s list 20261112 (down)
+request +5922s list 20261112 (down)
+request +5923s list 20261112 (down)
+request +5924s list 20261112 (down)
+request +5925s list 20261112 (down)
+request +6046s airports (down)
+request +6046s list 20261113 (down)
+request +6048s list 20261113 (down)
+request +6049s list 20261113 (down)
+request +6050s list 20261113 (down)
+request +6051s list 20261113 (down)
+request +6052s list 20261113 (down)
+request +6054s list 20261113 (down)
+request +6055s list 20261113 (down)
+request +6056s list 20261112 (down)
+request +6057s list 20261112 (down)
+request +6058s list 20261112 (down)
+request +6060s list 20261112 (down)
+request +6061s list 20261112 (down)
+request +6062s list 20261112 (down)
+request +6063s list 20261112 (down)
+request +6064s list 20261112 (down)
+snapshot 19 now=2026-11-13T23:08:46Z airports=13 ok=2026-11-13T23:03:16Z err="Airport status: IOException: HTTP 503" national=3 ok=2026-11-13T23:03:27Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: FAA status 5 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 20 now=2026-11-13T23:11:06Z airports=13 ok=2026-11-13T23:03:16Z err="Airport status: IOException: HTTP 503" national=3 ok=2026-11-13T23:03:27Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: FAA status 7 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html, text-20261113-120.html]
+
+=== after midnight UTC
+request +6186s airports
+request +6186s list 20261113 (empty answer)
+request +6187s list 20261113
+request +6187s list 20261112 (empty answer)
+request +6188s list 20261112 (empty answer)
+request +6189s list 20261112 (empty answer)
+request +6190s list 20261112 (empty answer)
+request +6192s list 20261112 (empty answer)
+request +6193s list 20261112 (empty answer)
+request +6194s list 20261112 (empty answer)
+request +6195s list 20261112 (empty answer)
+request +6496s airports
+request +6496s list 20261113 (empty answer)
+request +6498s list 20261113
+request +6498s list 20261112 (empty answer)
+request +6499s list 20261112 (empty answer)
+request +6500s list 20261112 (empty answer)
+request +6501s list 20261112 (empty answer)
+request +6502s list 20261112 (empty answer)
+request +6504s list 20261112 (empty answer)
+request +6505s list 20261112 (empty answer)
+request +6506s list 20261112 (empty answer)
+request +6807s airports
+request +6807s list 20261113 (empty answer)
+request +6808s list 20261113
+request +6808s list 20261112 (empty answer)
+request +6810s list 20261112 (empty answer)
+request +6811s list 20261112 (empty answer)
+request +6812s list 20261112 (empty answer)
+request +6813s list 20261112 (empty answer)
+request +6814s list 20261112 (empty answer)
+request +6816s list 20261112 (empty answer)
+request +6817s list 20261112 (empty answer)
+request +7118s airports
+request +7118s list 20261113 (empty answer)
+request +7119s list 20261113
+request +7119s list 20261112 (empty answer)
+request +7120s list 20261112 (empty answer)
+request +7122s list 20261112 (empty answer)
+request +7123s list 20261112 (empty answer)
+request +7124s list 20261112 (empty answer)
+request +7125s list 20261112 (empty answer)
+request +7126s list 20261112 (empty answer)
+request +7128s list 20261112 (empty answer)
+request +7429s airports
+request +7429s list 20261113 (empty answer)
+request +7430s list 20261113
+request +7430s list 20261112 (empty answer)
+request +7431s list 20261112 (empty answer)
+request +7432s list 20261112 (empty answer)
+request +7434s list 20261112 (empty answer)
+request +7435s list 20261112 (empty answer)
+request +7436s list 20261112 (empty answer)
+request +7437s list 20261112 (empty answer)
+request +7438s list 20261112 (empty answer)
+request +7740s airports
+request +7740s list 20261113 (empty answer)
+request +7741s list 20261113
+request +7741s list 20261112 (empty answer)
+request +7742s list 20261112 (empty answer)
+request +7743s list 20261112 (empty answer)
+request +7744s list 20261112 (empty answer)
+request +7746s list 20261112 (empty answer)
+request +7747s list 20261112 (empty answer)
+request +7748s list 20261112 (empty answer)
+request +7749s list 20261112 (empty answer)
+request +8050s airports
+request +8050s list 20261113 (empty answer)
+request +8052s list 20261113
+request +8052s list 20261112 (empty answer)
+request +8053s list 20261112 (empty answer)
+request +8054s list 20261112 (empty answer)
+request +8055s list 20261112 (empty answer)
+request +8056s list 20261112 (empty answer)
+request +8058s list 20261112 (empty answer)
+request +8059s list 20261112 (empty answer)
+request +8060s list 20261112 (empty answer)
+request +8361s airports
+request +8361s list 20261113 (empty answer)
+request +8362s list 20261113
+request +8362s list 20261112 (empty answer)
+request +8364s list 20261112 (empty answer)
+request +8365s list 20261112 (empty answer)
+request +8366s list 20261112 (empty answer)
+request +8367s list 20261112 (empty answer)
+request +8368s list 20261112 (empty answer)
+request +8370s list 20261112 (empty answer)
+request +8371s list 20261112 (empty answer)
+request +8672s airports
+request +8672s list 20261113 (empty answer)
+request +8673s list 20261113
+request +8673s list 20261112 (empty answer)
+request +8674s list 20261112 (empty answer)
+request +8676s list 20261112 (empty answer)
+request +8677s list 20261112 (empty answer)
+request +8678s list 20261112 (empty answer)
+request +8679s list 20261112 (empty answer)
+request +8680s list 20261112 (empty answer)
+request +8682s list 20261112 (empty answer)
+request +8983s airports
+request +8983s list 20261113 (empty answer)
+request +8984s list 20261113
+request +8984s list 20261112 (empty answer)
+request +8985s list 20261112 (empty answer)
+request +8986s list 20261112 (empty answer)
+request +8988s list 20261112 (empty answer)
+request +8989s list 20261112 (empty answer)
+request +8990s list 20261112 (empty answer)
+request +8991s list 20261112 (empty answer)
+request +8992s list 20261112 (empty answer)
+request +9294s airports
+request +9294s list 20261114 (empty answer)
+request +9295s list 20261114 (empty answer)
+request +9296s list 20261114 (empty answer)
+request +9297s list 20261114 (empty answer)
+request +9298s list 20261114 (empty answer)
+request +9300s list 20261114 (empty answer)
+request +9301s list 20261114 (empty answer)
+request +9302s list 20261114 (empty answer)
+request +9423s airports
+request +9423s list 20261114 (empty answer)
+request +9424s list 20261114 (empty answer)
+request +9426s list 20261114 (empty answer)
+request +9427s list 20261114 (empty answer)
+request +9428s list 20261114 (empty answer)
+request +9429s list 20261114 (empty answer)
+request +9430s list 20261114 (empty answer)
+request +9432s list 20261114 (empty answer)
+request +9553s airports
+request +9553s list 20261114 (empty answer)
+request +9554s list 20261114 (empty answer)
+request +9555s list 20261114 (empty answer)
+request +9556s list 20261114 (empty answer)
+request +9558s list 20261114 (empty answer)
+request +9559s list 20261114 (empty answer)
+request +9560s list 20261114 (empty answer)
+request +9561s list 20261114 (empty answer)
+snapshot 21 now=2026-11-13T23:13:16Z airports=13 ok=2026-11-13T23:13:06Z err=null national=3 ok=2026-11-13T23:13:16Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 22 now=2026-11-13T23:18:27Z airports=13 ok=2026-11-13T23:18:16Z err=null national=3 ok=2026-11-13T23:18:27Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 23 now=2026-11-13T23:23:38Z airports=13 ok=2026-11-13T23:23:27Z err=null national=3 ok=2026-11-13T23:23:38Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 24 now=2026-11-13T23:28:49Z airports=13 ok=2026-11-13T23:28:38Z err=null national=3 ok=2026-11-13T23:28:49Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 25 now=2026-11-13T23:34:00Z airports=13 ok=2026-11-13T23:33:49Z err=null national=3 ok=2026-11-13T23:34:00Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 26 now=2026-11-13T23:39:10Z airports=13 ok=2026-11-13T23:39:00Z err=null national=3 ok=2026-11-13T23:39:10Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 27 now=2026-11-13T23:44:21Z airports=13 ok=2026-11-13T23:44:10Z err=null national=3 ok=2026-11-13T23:44:21Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 28 now=2026-11-13T23:49:32Z airports=13 ok=2026-11-13T23:49:21Z err=null national=3 ok=2026-11-13T23:49:32Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 29 now=2026-11-13T23:54:43Z airports=13 ok=2026-11-13T23:54:32Z err=null national=3 ok=2026-11-13T23:54:43Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 30 now=2026-11-13T23:59:54Z airports=13 ok=2026-11-13T23:59:43Z err=null national=3 ok=2026-11-13T23:59:54Z err=null fromCache=false severe=true
+  status: FAA status just now
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 31 now=2026-11-14T00:05:03Z airports=13 ok=2026-11-14T00:04:54Z err=null national=3 ok=2026-11-13T23:59:54Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: FAA status 5 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 32 now=2026-11-14T00:07:13Z airports=13 ok=2026-11-14T00:07:03Z err=null national=3 ok=2026-11-13T23:59:54Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: FAA status 7 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 33 now=2026-11-14T00:09:22Z airports=13 ok=2026-11-14T00:09:13Z err=null national=3 ok=2026-11-13T23:59:54Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: FAA status 9 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html, text-20261113-120.html]
+
+=== stopped (nothing more)
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html, text-20261113-120.html]
+
+=== restart offline
+request +0s airports (down)
+request +0s list 20261114 (down)
+request +1s list 20261114 (down)
+request +2s list 20261114 (down)
+request +3s list 20261114 (down)
+request +4s list 20261114 (down)
+request +6s list 20261114 (down)
+request +7s list 20261114 (down)
+request +8s list 20261114 (down)
+snapshot 0 now=2026-11-14T01:20:00Z airports=13 ok=2026-11-14T00:09:13Z err=null national=3 ok=2026-11-13T23:59:54Z err=null fromCache=true severe=true
+  status: SAVED COPY · FAA status 1 h 20 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+snapshot 1 now=2026-11-14T01:20:09Z airports=13 ok=2026-11-14T00:09:13Z err="Airport status: IOException: HTTP 503" national=3 ok=2026-11-13T23:59:54Z err="Command Center advisories: no answer from the FAA server (it often answers empty; retrying)" fromCache=false severe=true
+  status: STALE · FAA status 1 h 20 min ago
+  national NATIONWIDE GROUND STOP | IN EFFECT | text=true
+  national NATION WIDE AIRBORNE HOLDING | IN EFFECT | text=true
+  national ALL AIRPORTS DIVERSION RECOVERY ACTIVATED | IN EFFECT | text=true
+  airport keys: BDL/CLSD/1794605940000 BOS/GDP/1794592800000 IAH/DEP/1794609600000 LAS/CLSD/1793215560000 LAX/CLSD/1779906360000 LGA/GDP/1794588240000 SAN/GDP/1794590100000 SAN/CLSD/1790872380000 SFO/GDP/1794595500000 SNA/CLSD/1794295800000 SUA/CLSD/1794585600000 YUL/GS/1794608100000 YYZ/GS/1794607680000
+cache [airports.json, airports.json.bak, list-20261113.html, list-20261113.html.bak, state.txt, state.txt.bak, text-20261113-108.html, text-20261113-111.html, text-20261113-116.html, text-20261113-120.html]

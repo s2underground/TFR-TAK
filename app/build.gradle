@@ -249,6 +249,11 @@ android {
         unitTests.all {
             // Live FAA test only on request: gradle ... -Ptfr.live=true
             systemProperty 'tfr.live', project.findProperty('tfr.live') ?: 'false'
+            // Rewrite the golden snapshots: gradle ... -Ptfrtak.golden.update=true
+            systemProperty 'tfrtak.golden.update',
+                    project.findProperty('tfrtak.golden.update') ?: 'false'
+            // Golden files are inputs: a change to them must rerun the tests.
+            inputs.dir 'src/test/resources/golden'
             testLogging { showStandardStreams = true }
         }
     }

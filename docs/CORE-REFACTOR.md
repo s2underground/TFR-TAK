@@ -1,0 +1,98 @@
+# TFR-TAK core refactor
+
+Goal: an app core in plain Java that does everything TFR-TAK works out, with
+ATAK as a thin layer on top, so the same core can later run in a desktop
+host and in TAK-X. Follows Blast-TAK's reference (branch `core-refactor`,
+`docs/CORE.md`).
+
+This is a rebuild. The first pass (Nov 16, 2026) was lost with the old chat
+sandbox before it was pushed; it is being redone from scratch on branch
+`rebuild-1.2`, after the 1.2 rebuild (see `REBUILD-1.2.md`), using the
+decompiled 1.2-r3 test build and the old notes as the blueprint. The
+refactor is done on top of 1.2, and 1.2 is released once it is converted,
+so users update once.
+
+## Steps
+
+| Step | What | State |
+|---|---|---|
+| 0 | Inventory | done (below) |
+| 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
+| 2 | Wall off the core: moves, core/json, core/Num, boundary test | next |
+| 3 | Overlay model (core/overlay); ATAK layers draw only the model | |
+| 4 | Screen model for the pane | needs before-screenshots of every 1.2 page |
+| 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
+| 6 | Desktop host, then TAK-X | |
+
+Every step after 1 must leave the golden files unchanged, unless a change is
+intended and its diff is reviewed.
+
+## Step 0: inventory (1.2, e6208fb)
+
+- Plain Java already (about 7,700 lines): `core/` (parsers, geometry,
+  schedules; `core/nas`, `core/airspace`, `core/gps`), `engine/` (TFR
+  engine, NAS, airspace and GPS monitors on a `Scheduler`, immutable
+  snapshots), `net/` (java.net clients), and the pure presenters
+  `ui/Format`, `Rows`, `NasRows`, `GpsRows`, `MapPlan`, `OverlayPlan`.
+- Android/ATAK (about 2,800 lines): `ui/TfrPane` (1,485), `atak/MapLayer`,
+  `LabelLayer`, `ShapeGroup` (655), `TfrPlugin` (854).
+- The core still uses `org.json` (Android's copy on the device, json-java
+  in tests: TfrEngine, TfrListParser, AirFeature, AirportEvent, DailyGrid)
+  and Java 8 helpers that Android only has from 7.0 on, relying on the
+  build's backports (`Math.floorDiv`/`floorMod` in Schedule and DailyGrid,
+  `Double.hashCode` in LatLon); step 2 replaces both.
+- Local files the core writes (formats to keep): engine `state.json` and
+  `details/`, NAS cache `state.txt` + raw pages, airspace layer pages +
+  `ok.txt` and grid tiles, GPS `latest.json.gz`.
+- TFR-TAK sends nothing over the network to other TAK users (no CoT).
+
+## Step 1: golden snapshots
+
+Test-only. `app/src/test/java/.../golden/`:
+
+- `GoldenSnapshotTest`: builds seven text files from real inputs and
+  compares them with `app/src/test/resources/golden/`:
+  - `tfr-parse.txt`: the FAA list and every detail XML of the Nov 2 and
+    Nov 3 captures, plus damaged input.
+  - `tfr-present.txt`: the engine's first load of each set, then the items
+    at +0 h, +3 h and +26 h: status and warning lines, each TFR's state and
+    next change, list rows and sections (UTC and New York, no position / DC
+    / LA, three filters), detail pages, the map plan (shapes, labels, label
+    levels) and `Format` outputs.
+  - `nas.txt`: airport events, advisory lists and texts, national events at
+    seven times with and without texts, status lines, airport rows.
+  - `nas-session.txt`: the NAS monitor in virtual time (requests, snapshots,
+    cache files, date rollover, offline restart from the saved copy).
+  - `airspace.txt`: every airspace layer from SYNTHETIC pages (the real
+    captures were lost), damaged pages, overlay views and what is drawn.
+  - `gps.txt`: the real Nov 12 daily file: flagged squares, areas and pane
+    text at twelve places, overlay views, damaged files.
+  - `sessions.txt`: TFR engine, airspace store and GPS monitor sessions.
+  - The same seven texts must come out identically with the default locale
+    set to German and the default zone to Asia/Tokyo.
+- `Dump`: writes any value from its public fields (sorted, fixed number
+  format, hash sets sorted, never an identity hash).
+- `MapSpec`: what `atak/MapLayer`, `LabelLayer` and `ShapeGroup` put on the
+  map, transcribed by hand because those classes need ATAK to run. Change
+  it together with the ATAK layer.
+- `VirtualScheduler`: virtual time for the engine sessions.
+
+Not covered (needs ATAK or a device): the pane's layout (`TfrPane`), the
+plugin's wiring (`TfrPlugin`), and real ATAK rendering. Step 4 covers the
+pane once there are screenshots.
+
+To regenerate after an intended change:
+
+```
+gradle -PatakVersion=5.5.0 :app:testCivDebugUnitTest -Ptfrtak.golden.update=true
+```
+
+then review the diff of `app/src/test/resources/golden/` before committing.
+
+Found while writing the goldens (left as in 1.2, to look at in step 2):
+
+- The GPS monitor dates its saved copy by the file's modification time, so
+  a restart reads the device clock through the file system. The session
+  test sets that time explicitly.
+- `GpsRows.headline` and `sentence` assume an area; the pane only calls them
+  when there is one.

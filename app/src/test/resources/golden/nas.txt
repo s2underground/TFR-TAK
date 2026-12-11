@@ -1,0 +1,2995 @@
+# TFR-TAK 1.2 golden: FAA national airspace status (Nov 13, 2026 captures)
+
+=== airport events airport-events.json
+[20]
+  0: AirportEvent
+    advisoryUrl = ""
+    airport = "ATL"
+    endMs = 0
+    lat = 33.6407
+    lon = -84.4277
+    name = "Hartsfield-Jackson Atlanta International"
+    notam = ""
+    partial = false
+    reason = "OTHER: NATIONAL STOP"
+    startMs = 1794604500000
+    type = DEPARTURE_DELAY
+    what = "Departures 46 minutes to 1 hour, increasing"
+  1: AirportEvent
+    advisoryUrl = ""
+    airport = "BDL"
+    endMs = 1794632400000
+    lat = 41.939
+    lon = -72.6869
+    name = "Bradley International"
+    notam = "!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500"
+    partial = true
+    reason = ""
+    startMs = 1794605940000
+    type = CLOSED
+    what = "Closed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001."
+  2: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "BOS"
+    endMs = 1794625140000
+    lat = 42.3656
+    lon = -71.0096
+    name = "General Edward Lawrence Logan International"
+    notam = ""
+    partial = false
+    reason = "airport volume"
+    startMs = 1794592800000
+    type = DELAY_PROGRAM
+    what = "Avg 26 min, max 1 h 43"
+  3: AirportEvent
+    advisoryUrl = ""
+    airport = "EWR"
+    endMs = 0
+    lat = 40.6895
+    lon = -74.1745
+    name = "Newark International"
+    notam = ""
+    partial = false
+    reason = "EQ:FAA"
+    startMs = 1794606600000
+    type = DEPARTURE_DELAY
+    what = "Departures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing"
+  4: AirportEvent
+    advisoryUrl = ""
+    airport = "FLL"
+    endMs = 0
+    lat = 26.0742
+    lon = -80.1506
+    name = "Fort Lauderdale/Hollywood International"
+    notam = ""
+    partial = false
+    reason = "TM INITIATIVES:STOP:NAS GS"
+    startMs = 1794605700000
+    type = DEPARTURE_DELAY
+    what = "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing"
+  5: AirportEvent
+    advisoryUrl = ""
+    airport = "IAH"
+    endMs = 0
+    lat = 29.9902
+    lon = -95.3368
+    name = "George Bush Intercontinental/Houston"
+    notam = ""
+    partial = false
+    reason = "TM Initiatives:STOP:EQ"
+    startMs = 1794606000000
+    type = DEPARTURE_DELAY
+    what = "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing"
+  6: AirportEvent
+    advisoryUrl = ""
+    airport = "LAS"
+    endMs = 1801090800000
+    lat = 36.084
+    lon = -115.1537
+    name = "Harry Reid International"
+    notam = "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300"
+    partial = true
+    reason = ""
+    startMs = 1793215560000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775"
+  7: AirportEvent
+    advisoryUrl = ""
+    airport = "LAS"
+    endMs = 0
+    lat = 36.084
+    lon = -115.1537
+    name = "Harry Reid International"
+    notam = ""
+    partial = false
+    reason = "EQ:FAA"
+    startMs = 1794602760000
+    type = DEPARTURE_DELAY
+    what = "Departures 16 minutes to 30 minutes, increasing"
+  8: AirportEvent
+    advisoryUrl = ""
+    airport = "LAX"
+    endMs = 1811520000000
+    lat = 33.9416
+    lon = -118.4085
+    name = "Los Angeles International"
+    notam = "!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600"
+    partial = true
+    reason = ""
+    startMs = 1779906360000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605"
+  9: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "LGA"
+    endMs = 1794628740000
+    lat = 40.7769
+    lon = -73.874
+    name = "La Guardia"
+    notam = ""
+    partial = false
+    reason = "wind"
+    startMs = 1794588240000
+    type = DELAY_PROGRAM
+    what = "Avg 45 min, max 2 h 46"
+  10: AirportEvent
+    advisoryUrl = ""
+    airport = "MIA"
+    endMs = 0
+    lat = 25.7959
+    lon = -80.2871
+    name = "Miami International"
+    notam = ""
+    partial = false
+    reason = "TM Initiatives:STOP:NAS GS"
+    startMs = 1794605340000
+    type = DEPARTURE_DELAY
+    what = "Departures 46 minutes to 1 hour, increasing"
+  11: AirportEvent
+    advisoryUrl = ""
+    airport = "ORD"
+    endMs = 0
+    lat = 41.9742
+    lon = -87.9073
+    name = "Chicago OHare International"
+    notam = ""
+    partial = false
+    reason = "EQ:FAA"
+    startMs = 1794605400000
+    type = DEPARTURE_DELAY
+    what = "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing"
+  12: AirportEvent
+    advisoryUrl = ""
+    airport = "PHX"
+    endMs = 0
+    lat = 33.4373
+    lon = -112.0078
+    name = "Phoenix Sky Harbor International"
+    notam = ""
+    partial = false
+    reason = "TM Initiatives:Other:EQ"
+    startMs = 1794606300000
+    type = DEPARTURE_DELAY
+    what = "Departures 30 minutes to 44 minutes, decreasing"
+  13: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "SAN"
+    endMs = 1794635940000
+    lat = 32.7338
+    lon = -117.1933
+    name = "San Diego-Lindbergh Field"
+    notam = ""
+    partial = false
+    reason = "airport volume"
+    startMs = 1794590100000
+    type = DELAY_PROGRAM
+    what = "Avg 34 min, max 1 h 21"
+  14: AirportEvent
+    advisoryUrl = ""
+    airport = "SAN"
+    endMs = 1798790400000
+    lat = 32.7338
+    lon = -117.1933
+    name = "San Diego-Lindbergh Field"
+    notam = "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800"
+    partial = true
+    reason = ""
+    startMs = 1790872380000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704"
+  15: AirportEvent
+    advisoryUrl = ""
+    airport = "SAN"
+    endMs = 0
+    lat = 32.7338
+    lon = -117.1933
+    name = "San Diego-Lindbergh Field"
+    notam = ""
+    partial = false
+    reason = "VOL:Volume"
+    startMs = 1794601800000
+    type = DEPARTURE_DELAY
+    what = "Departures 16 minutes to 30 minutes, increasing"
+  16: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "SFO"
+    endMs = 1794643140000
+    lat = 37.6213
+    lon = -122.379
+    name = "San Francisco International"
+    notam = ""
+    partial = false
+    reason = "wind"
+    startMs = 1794595500000
+    type = DELAY_PROGRAM
+    what = "Avg 2 h 18, max 11 h 30"
+  17: AirportEvent
+    advisoryUrl = ""
+    airport = "SNA"
+    endMs = 1795270500000
+    lat = 33.6763
+    lon = -117.8674
+    name = "John Wayne Airport-Orange County"
+    notam = "!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415"
+    partial = false
+    reason = ""
+    startMs = 1794295800000
+    type = CLOSED
+    what = "Closed DLY 0730-1415"
+  18: AirportEvent
+    advisoryUrl = ""
+    airport = "SUA"
+    endMs = 1794618000000
+    lat = 27.1781
+    lon = -80.2246
+    name = "Witham Field"
+    notam = "!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100"
+    partial = true
+    reason = ""
+    startMs = 1794585600000
+    type = CLOSED
+    what = "Closed except AIRSHOW ACFT"
+  19: AirportEvent
+    advisoryUrl = ""
+    airport = "TEB"
+    endMs = 0
+    lat = 40.8583
+    lon = -74.0615
+    name = "Teterboro"
+    notam = ""
+    partial = false
+    reason = "EQ:FAA"
+    startMs = 1794605220000
+    type = DEPARTURE_DELAY
+    what = "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing"
+key ATL/DEP/1794604500000 reason "OTHER: NATIONAL STOP (national ground stop)"
+key BDL/CLSD/1794605940000 reason "See NOTAM"
+key BOS/GDP/1794592800000 reason "airport volume"
+key EWR/DEP/1794606600000 reason "EQ:FAA (equipment)"
+key FLL/DEP/1794605700000 reason "TM INITIATIVES:STOP:NAS GS (national ground stop)"
+key IAH/DEP/1794606000000 reason "TM Initiatives:STOP:EQ (equipment)"
+key LAS/CLSD/1793215560000 reason "See NOTAM"
+key LAS/DEP/1794602760000 reason "EQ:FAA (equipment)"
+key LAX/CLSD/1779906360000 reason "See NOTAM"
+key LGA/GDP/1794588240000 reason "wind"
+key MIA/DEP/1794605340000 reason "TM Initiatives:STOP:NAS GS (national ground stop)"
+key ORD/DEP/1794605400000 reason "EQ:FAA (equipment)"
+key PHX/DEP/1794606300000 reason "TM Initiatives:Other:EQ (equipment)"
+key SAN/GDP/1794590100000 reason "airport volume"
+key SAN/CLSD/1790872380000 reason "See NOTAM"
+key SAN/DEP/1794601800000 reason "VOL:Volume"
+key SFO/GDP/1794595500000 reason "wind"
+key SNA/CLSD/1794295800000 reason "See NOTAM"
+key SUA/CLSD/1794585600000 reason "See NOTAM"
+key TEB/DEP/1794605220000 reason "EQ:FAA (equipment)"
+
+=== airport events airport-events_2249Z.json
+[13]
+  0: AirportEvent
+    advisoryUrl = ""
+    airport = "BDL"
+    endMs = 1794632400000
+    lat = 41.939
+    lon = -72.6869
+    name = "Bradley International"
+    notam = "!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500"
+    partial = true
+    reason = ""
+    startMs = 1794605940000
+    type = CLOSED
+    what = "Closed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001."
+  1: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "BOS"
+    endMs = 1794625140000
+    lat = 42.3656
+    lon = -71.0096
+    name = "General Edward Lawrence Logan International"
+    notam = ""
+    partial = false
+    reason = "airport volume"
+    startMs = 1794592800000
+    type = DELAY_PROGRAM
+    what = "Avg 26 min, max 1 h 43"
+  2: AirportEvent
+    advisoryUrl = ""
+    airport = "IAH"
+    endMs = 0
+    lat = 29.9902
+    lon = -95.3368
+    name = "George Bush Intercontinental/Houston"
+    notam = ""
+    partial = false
+    reason = "TM Initiatives:STOP:EQ"
+    startMs = 1794609600000
+    type = DEPARTURE_DELAY
+    what = "Departures 2 hours and 1 minute to 2 hours and 15 minutes, increasing"
+  3: AirportEvent
+    advisoryUrl = ""
+    airport = "LAS"
+    endMs = 1801090800000
+    lat = 36.084
+    lon = -115.1537
+    name = "Harry Reid International"
+    notam = "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300"
+    partial = true
+    reason = ""
+    startMs = 1793215560000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775"
+  4: AirportEvent
+    advisoryUrl = ""
+    airport = "LAX"
+    endMs = 1811520000000
+    lat = 33.9416
+    lon = -118.4085
+    name = "Los Angeles International"
+    notam = "!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600"
+    partial = true
+    reason = ""
+    startMs = 1779906360000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605"
+  5: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "LGA"
+    endMs = 1794628740000
+    lat = 40.7769
+    lon = -73.874
+    name = "La Guardia"
+    notam = ""
+    partial = false
+    reason = "wind"
+    startMs = 1794588240000
+    type = DELAY_PROGRAM
+    what = "Avg 45 min, max 2 h 46"
+  6: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "SAN"
+    endMs = 1794635940000
+    lat = 32.7338
+    lon = -117.1933
+    name = "San Diego-Lindbergh Field"
+    notam = ""
+    partial = false
+    reason = "airport volume"
+    startMs = 1794590100000
+    type = DELAY_PROGRAM
+    what = "Avg 34 min, max 1 h 21"
+  7: AirportEvent
+    advisoryUrl = ""
+    airport = "SAN"
+    endMs = 1798790400000
+    lat = 32.7338
+    lon = -117.1933
+    name = "San Diego-Lindbergh Field"
+    notam = "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800"
+    partial = true
+    reason = ""
+    startMs = 1790872380000
+    type = CLOSED
+    what = "Closed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704"
+  8: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026"
+    airport = "SFO"
+    endMs = 1794643140000
+    lat = 37.6213
+    lon = -122.379
+    name = "San Francisco International"
+    notam = ""
+    partial = false
+    reason = "wind"
+    startMs = 1794595500000
+    type = DELAY_PROGRAM
+    what = "Avg 2 h 18, max 11 h 30"
+  9: AirportEvent
+    advisoryUrl = ""
+    airport = "SNA"
+    endMs = 1795270500000
+    lat = 33.6763
+    lon = -117.8674
+    name = "John Wayne Airport-Orange County"
+    notam = "!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415"
+    partial = false
+    reason = ""
+    startMs = 1794295800000
+    type = CLOSED
+    what = "Closed DLY 0730-1415"
+  10: AirportEvent
+    advisoryUrl = ""
+    airport = "SUA"
+    endMs = 1794618000000
+    lat = 27.1781
+    lon = -80.2246
+    name = "Witham Field"
+    notam = "!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100"
+    partial = true
+    reason = ""
+    startMs = 1794585600000
+    type = CLOSED
+    what = "Closed except AIRSHOW ACFT"
+  11: AirportEvent
+    advisoryUrl = ""
+    airport = "YUL"
+    endMs = 1794612600000
+    lat = 45.4657
+    lon = -73.7455
+    name = "Montréal-Pierre Elliott Trudeau International Airport"
+    notam = ""
+    partial = false
+    reason = "other"
+    startMs = 1794608100000
+    type = GROUND_STOP
+    what = "Flights to YUL held at departure"
+  12: AirportEvent
+    advisoryUrl = "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6011&adv_date=11132026&facId=YYZ&title=ATCSCC ADVZY 011 CYYZ/CZY 11/13/2026 CDM GROUND STOP&titleDate=11/13/2026"
+    airport = "YYZ"
+    endMs = 1794611700000
+    lat = 43.6780921
+    lon = -79.6253352
+    name = "Toronto Pearson International Airport"
+    notam = ""
+    partial = false
+    reason = "other"
+    startMs = 1794607680000
+    type = GROUND_STOP
+    what = "Flights to YYZ held at departure"
+key BDL/CLSD/1794605940000 reason "See NOTAM"
+key BOS/GDP/1794592800000 reason "airport volume"
+key IAH/DEP/1794609600000 reason "TM Initiatives:STOP:EQ (equipment)"
+key LAS/CLSD/1793215560000 reason "See NOTAM"
+key LAX/CLSD/1779906360000 reason "See NOTAM"
+key LGA/GDP/1794588240000 reason "wind"
+key SAN/GDP/1794590100000 reason "airport volume"
+key SAN/CLSD/1790872380000 reason "See NOTAM"
+key SFO/GDP/1794595500000 reason "wind"
+key SNA/CLSD/1794295800000 reason "See NOTAM"
+key SUA/CLSD/1794585600000 reason "See NOTAM"
+key YUL/GS/1794608100000 reason "other"
+key YYZ/GS/1794607680000 reason "other"
+airports "": airports "": not a JSON list
+airports "{}": airports "{}": not a JSON list
+airports "[]": 0 events
+airports "not json": airports "not json": not a JSON list
+airports "{\"x\":[1,2]}": airports "{\"x\":[1,2]}": not a JSON list
+
+=== advisory list adv_list.html
+[117]
+  0: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 117
+    sentMs = 1794604860000
+    title = "ALL CENTERS EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  1: Advisory
+    date = 20261113
+    facility = "ALL/DCC"
+    number = 116
+    sentMs = 1794604800000
+    title = "NATION WIDE AIRBORNE HOLDING"
+  2: Advisory
+    date = 20261113
+    facility = "ZLA"
+    number = 115
+    sentMs = 1794604380000
+    title = "EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  3: Advisory
+    date = 20261113
+    facility = "ZAU"
+    number = 114
+    sentMs = 1794604260000
+    title = "EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  4: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 113
+    sentMs = 1794603720000
+    title = "REROUTE CANCELLATION"
+  5: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 112
+    sentMs = 1794603720000
+    title = "OPERATIONS PLAN"
+  6: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 111
+    sentMs = 1794603240000
+    title = "NATIONAL GROUND STOP"
+  7: Advisory
+    date = 20261113
+    facility = "DCC/ZNY/ZMA"
+    number = 110
+    sentMs = 1794602580000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  8: Advisory
+    date = 20261113
+    facility = "MDW/ZAU"
+    number = 109
+    sentMs = 1794601860000
+    title = "CDM GROUND STOP"
+  9: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 108
+    sentMs = 1794601800000
+    title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+  10: Advisory
+    date = 20261113
+    facility = "ORD/ZAU"
+    number = 107
+    sentMs = 1794601680000
+    title = "CDM GROUND STOP"
+  11: Advisory
+    date = 20261113
+    facility = "ORD/ZAU"
+    number = 106
+    sentMs = 1794601260000
+    title = "ORD AIRPORT ARRIVAL DELAYS"
+  12: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 105
+    sentMs = 1794600780000
+    title = "CDM GROUND DELAY PROGRAM"
+  13: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 104
+    sentMs = 1794600420000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  14: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 103
+    sentMs = 1794600000000
+    title = "CDM GROUND STOP"
+  15: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 102
+    sentMs = 1794599700000
+    title = "CDM GS CNX"
+  16: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 101
+    sentMs = 1794599640000
+    title = "FCA RQD | NAME: FCA020:NE_TO_JAX_MCO_VIA_Q97_2 | CONSTRAINED AREA: ZDC | VALID: FCA ENTRY TIME FROM 132100 TO 132300"
+  17: Advisory
+    date = 20261113
+    facility = "IAD/ZDC"
+    number = 100
+    sentMs = 1794599580000
+    title = "IAD AIRPORT ARRIVAL DELAYS"
+  18: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 99
+    sentMs = 1794599280000
+    title = "CDM GROUND DELAY PROGRAM"
+  19: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 98
+    sentMs = 1794598800000
+    title = "LAS AIRPORT SCHEDULING DELAYS"
+  20: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 97
+    sentMs = 1794598680000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  21: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 96
+    sentMs = 1794597540000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  22: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 95
+    sentMs = 1794597060000
+    title = "EWR AIRPORT ARRIVAL DELAYS"
+  23: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 94
+    sentMs = 1794596700000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  24: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 93
+    sentMs = 1794596700000
+    title = "CDM GROUND STOP"
+  25: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 92
+    sentMs = 1794596640000
+    title = "LGA GROUND STOP CANCELLATION"
+  26: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 91
+    sentMs = 1794596580000
+    title = "CDM GROUND STOP"
+  27: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 90
+    sentMs = 1794596400000
+    title = "CDM GROUND STOP"
+  28: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 89
+    sentMs = 1794595020000
+    title = "OPERATIONS PLAN"
+  29: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 88
+    sentMs = 1794592740000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  30: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 87
+    sentMs = 1794591720000
+    title = "CDM GS CNX"
+  31: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 86
+    sentMs = 1794590280000
+    title = "CDM GROUND STOP"
+  32: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 85
+    sentMs = 1794589860000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  33: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 84
+    sentMs = 1794589320000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  34: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 83
+    sentMs = 1794588960000
+    title = "REROUTE CANCELLATION"
+  35: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 82
+    sentMs = 1794588540000
+    title = "CDM GROUND DELAY PROGRAM"
+  36: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 81
+    sentMs = 1794588180000
+    title = "OPERATIONS PLAN"
+  37: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 80
+    sentMs = 1794587760000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  38: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 79
+    sentMs = 1794587460000
+    title = "CDM GROUND DELAY PROGRAM"
+  39: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 78
+    sentMs = 1794585900000
+    title = "CDM GROUND DELAY PROGRAM"
+  40: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 77
+    sentMs = 1794585600000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  41: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 76
+    sentMs = 1794585240000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  42: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 75
+    sentMs = 1794584280000
+    title = "ROUTE RQD /FL | NAME: FLORIDA_TO_NE_2_PARTIAL | CONSTRAINED AREA: EAST COAST | VALID: ETD 131500 TO 131800"
+  43: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 74
+    sentMs = 1794583920000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  44: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 73
+    sentMs = 1794582540000
+    title = "CDM GROUND DELAY PROGRAM"
+  45: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 72
+    sentMs = 1794581760000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  46: Advisory
+    date = 20261113
+    facility = "DCC/ZBW"
+    number = 71
+    sentMs = 1794581460000
+    title = "NATOTS_RQD"
+  47: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 70
+    sentMs = 1794581340000
+    title = "CDM GROUND STOP"
+  48: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 69
+    sentMs = 1794581100000
+    title = "ROUTE RQD /FL | NAME: FLORIDA_TO_NE_2_PARTIAL | CONSTRAINED AREA: EAST COAST | VALID: ETD 131500 TO 131800"
+  49: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 68
+    sentMs = 1794580860000
+    title = "US/MEXICO OUTLOOK_FYI"
+  50: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 67
+    sentMs = 1794580560000
+    title = "OPERATIONS PLAN"
+  51: Advisory
+    date = 20261113
+    facility = "DCC/ZMA"
+    number = 66
+    sentMs = 1794580440000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  52: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 65
+    sentMs = 1794579480000
+    title = "REROUTE CANCELLATION"
+  53: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 64
+    sentMs = 1794579420000
+    title = "REROUTE CANCELLATION"
+  54: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 63
+    sentMs = 1794579420000
+    title = "REROUTE CANCELLATION"
+  55: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 62
+    sentMs = 1794579360000
+    title = "REROUTE CANCELLATION"
+  56: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 61
+    sentMs = 1794579360000
+    title = "REROUTE CANCELLATION"
+  57: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 60
+    sentMs = 1794579300000
+    title = "REROUTE CANCELLATION"
+  58: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 59
+    sentMs = 1794579300000
+    title = "CDM GROUND DELAY PROGRAM"
+  59: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 58
+    sentMs = 1794578640000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  60: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 57
+    sentMs = 1794578580000
+    title = "TTCA/HOTLINE ISSUE REQUEST PAGE ACTIVATION"
+  61: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 56
+    sentMs = 1794577500000
+    title = "FCA RQD | NAME: FCA003:CAPE_LAUNCH_1A | CONSTRAINED AREA: ZJX ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  62: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 55
+    sentMs = 1794577440000
+    title = "FCA RQD | NAME: FCA009:MIDWEST_TO_FLORIDA_PARTIAL | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131700 TO 132000"
+  63: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 54
+    sentMs = 1794577260000
+    title = "CDM GROUND STOP"
+  64: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 53
+    sentMs = 1794577080000
+    title = "SFO AIRPORT ARRIVAL DELAYS"
+  65: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 52
+    sentMs = 1794576840000
+    title = "CDM GROUND DELAY PROGRAM"
+  66: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 51
+    sentMs = 1794576420000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  67: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 50
+    sentMs = 1794575400000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  68: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 49
+    sentMs = 1794573900000
+    title = "OPERATIONS PLAN"
+  69: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 48
+    sentMs = 1794572100000
+    title = "EN ROUTE TCA/HOTLINE ISSUE REQUEST PAGE ACTIVATION"
+  70: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 47
+    sentMs = 1794571260000
+    title = "FCA RQD | NAME: FCA007:ZMA_CARIBBEAN_NORTHBOUND_NO_ARS | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  71: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 46
+    sentMs = 1794571200000
+    title = "FCA RQD | NAME: FCA005:CAPE_LAUNCH_WEST_COAST_1 | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  72: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 45
+    sentMs = 1794571140000
+    title = "FCA RQD | NAME: FCA004:CAPE_LAUNCH_1B | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  73: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 44
+    sentMs = 1794571080000
+    title = "FCA RQD | NAME: FCA003:CAPE_LAUNCH_1A | CONSTRAINED AREA: ZJX ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  74: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 43
+    sentMs = 1794571020000
+    title = "FCA RQD | NAME: FCA002:NO_AR_ATLANTIC_Y-RTES_TO_MCO_TPA_RSW_AREAS | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131709 TO 131932"
+  75: Advisory
+    date = 20261113
+    facility = "DCC/ZNY"
+    number = 42
+    sentMs = 1794569940000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  76: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 41
+    sentMs = 1794568800000
+    title = "FCA RQD | NAME: FCA008:LAKE_ERIE_WEST_PARTIAL | CONSTRAINED AREA: CZY | VALID: FCA ENTRY TIME FROM 131130 TO 140300"
+  77: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 40
+    sentMs = 1794567660000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  78: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 39
+    sentMs = 1794566400000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  79: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 38
+    sentMs = 1794564660000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  80: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 37
+    sentMs = 1794562860000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  81: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 36
+    sentMs = 1794562740000
+    title = "FCA RQD | NAME: FCA001:STARSHIP_WEST | CONSTRAINED AREA: ZHU | VALID: FCA ENTRY TIME FROM 132230 TO 140040"
+  82: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 35
+    sentMs = 1794562680000
+    title = "OPERATIONS PLAN"
+  83: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 34
+    sentMs = 1794553980000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  84: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 33
+    sentMs = 1794547980000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  85: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 32
+    sentMs = 1794546360000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  86: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 31
+    sentMs = 1794546060000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  87: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 30
+    sentMs = 1794544560000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  88: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 29
+    sentMs = 1794544260000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  89: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 28
+    sentMs = 1794543900000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  90: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 27
+    sentMs = 1794541980000
+    title = "EWR GROUND STOP CANCELLATION"
+  91: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 26
+    sentMs = 1794541320000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  92: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 25
+    sentMs = 1794541200000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  93: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 24
+    sentMs = 1794539460000
+    title = "CDM GROUND STOP"
+  94: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 23
+    sentMs = 1794538980000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  95: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 22
+    sentMs = 1794537180000
+    title = "OPERATIONS PLAN"
+  96: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 21
+    sentMs = 1794535680000
+    title = "EN ROUTE TCA/HOTLINE WEB PAGE TERMINATION"
+  97: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 20
+    sentMs = 1794535260000
+    title = "TTCA/HOTLINE WEB PAGE TERMINATION"
+  98: Advisory
+    date = 20261113
+    facility = "ZNY"
+    number = 19
+    sentMs = 1794535020000
+    title = "NY METRO HOTLINE DEACTIVATED"
+  99: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 18
+    sentMs = 1794534660000
+    title = "NY METRO HOTLINE_FYI"
+  100: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 17
+    sentMs = 1794534420000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  101: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 16
+    sentMs = 1794534240000
+    title = "CDM GROUND DELAY PROGRAM"
+  102: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 15
+    sentMs = 1794533820000
+    title = "CDM GROUND DELAY PROGRAM"
+  103: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 14
+    sentMs = 1794533400000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  104: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 13
+    sentMs = 1794533340000
+    title = "CDM GS CNX"
+  105: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 12
+    sentMs = 1794533220000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  106: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 11
+    sentMs = 1794533220000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  107: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 10
+    sentMs = 1794533100000
+    title = "CDM GROUND STOP"
+  108: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 9
+    sentMs = 1794531420000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  109: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 8
+    sentMs = 1794531180000
+    title = "CDM GROUND STOP"
+  110: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 7
+    sentMs = 1794530880000
+    title = "CDM GROUND DELAY PROGRAM"
+  111: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 6
+    sentMs = 1794530580000
+    title = "CDM GROUND STOP"
+  112: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 5
+    sentMs = 1794530520000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  113: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 4
+    sentMs = 1794530280000
+    title = "OPERATIONS PLAN"
+  114: Advisory
+    date = 20261113
+    facility = "BFI/ZSE"
+    number = 3
+    sentMs = 1794530040000
+    title = "CDM GS CNX"
+  115: Advisory
+    date = 20261113
+    facility = "DCC/ZDC"
+    number = 2
+    sentMs = 1794528840000
+    title = "ZDC NRP SUSPENSION_RQD"
+  116: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 1
+    sentMs = 1794528660000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+advzy 117 key 20261113-117 cancel=false national=null
+advzy 116 key 20261113-116 cancel=false national=HOLDING
+advzy 115 key 20261113-115 cancel=false national=null
+advzy 114 key 20261113-114 cancel=false national=null
+advzy 113 key 20261113-113 cancel=true national=null
+advzy 112 key 20261113-112 cancel=false national=null
+advzy 111 key 20261113-111 cancel=false national=GROUND_STOP
+advzy 110 key 20261113-110 cancel=false national=null
+advzy 109 key 20261113-109 cancel=false national=null
+advzy 108 key 20261113-108 cancel=false national=DIVERSION
+advzy 107 key 20261113-107 cancel=false national=null
+advzy 106 key 20261113-106 cancel=false national=null
+advzy 105 key 20261113-105 cancel=false national=null
+advzy 104 key 20261113-104 cancel=false national=null
+advzy 103 key 20261113-103 cancel=false national=null
+advzy 102 key 20261113-102 cancel=true national=null
+advzy 101 key 20261113-101 cancel=false national=null
+advzy 100 key 20261113-100 cancel=false national=null
+advzy 99 key 20261113-99 cancel=false national=null
+advzy 98 key 20261113-98 cancel=false national=null
+advzy 97 key 20261113-97 cancel=false national=null
+advzy 96 key 20261113-96 cancel=false national=null
+advzy 95 key 20261113-95 cancel=false national=null
+advzy 94 key 20261113-94 cancel=false national=null
+advzy 93 key 20261113-93 cancel=false national=null
+advzy 92 key 20261113-92 cancel=true national=null
+advzy 91 key 20261113-91 cancel=false national=null
+advzy 90 key 20261113-90 cancel=false national=null
+advzy 89 key 20261113-89 cancel=false national=null
+advzy 88 key 20261113-88 cancel=false national=null
+advzy 87 key 20261113-87 cancel=true national=null
+advzy 86 key 20261113-86 cancel=false national=null
+advzy 85 key 20261113-85 cancel=false national=null
+advzy 84 key 20261113-84 cancel=false national=null
+advzy 83 key 20261113-83 cancel=true national=null
+advzy 82 key 20261113-82 cancel=false national=null
+advzy 81 key 20261113-81 cancel=false national=null
+advzy 80 key 20261113-80 cancel=false national=null
+advzy 79 key 20261113-79 cancel=false national=null
+advzy 78 key 20261113-78 cancel=false national=null
+advzy 77 key 20261113-77 cancel=false national=null
+advzy 76 key 20261113-76 cancel=false national=null
+advzy 75 key 20261113-75 cancel=false national=null
+advzy 74 key 20261113-74 cancel=false national=null
+advzy 73 key 20261113-73 cancel=false national=null
+advzy 72 key 20261113-72 cancel=false national=null
+advzy 71 key 20261113-71 cancel=false national=null
+advzy 70 key 20261113-70 cancel=false national=null
+advzy 69 key 20261113-69 cancel=false national=null
+advzy 68 key 20261113-68 cancel=false national=null
+advzy 67 key 20261113-67 cancel=false national=null
+advzy 66 key 20261113-66 cancel=false national=null
+advzy 65 key 20261113-65 cancel=true national=null
+advzy 64 key 20261113-64 cancel=true national=null
+advzy 63 key 20261113-63 cancel=true national=null
+advzy 62 key 20261113-62 cancel=true national=null
+advzy 61 key 20261113-61 cancel=true national=null
+advzy 60 key 20261113-60 cancel=true national=null
+advzy 59 key 20261113-59 cancel=false national=null
+advzy 58 key 20261113-58 cancel=false national=null
+advzy 57 key 20261113-57 cancel=false national=null
+advzy 56 key 20261113-56 cancel=false national=null
+advzy 55 key 20261113-55 cancel=false national=null
+advzy 54 key 20261113-54 cancel=false national=null
+advzy 53 key 20261113-53 cancel=false national=null
+advzy 52 key 20261113-52 cancel=false national=null
+advzy 51 key 20261113-51 cancel=false national=null
+advzy 50 key 20261113-50 cancel=false national=null
+advzy 49 key 20261113-49 cancel=false national=null
+advzy 48 key 20261113-48 cancel=false national=null
+advzy 47 key 20261113-47 cancel=false national=null
+advzy 46 key 20261113-46 cancel=false national=null
+advzy 45 key 20261113-45 cancel=false national=null
+advzy 44 key 20261113-44 cancel=false national=null
+advzy 43 key 20261113-43 cancel=false national=null
+advzy 42 key 20261113-42 cancel=false national=null
+advzy 41 key 20261113-41 cancel=false national=null
+advzy 40 key 20261113-40 cancel=false national=null
+advzy 39 key 20261113-39 cancel=false national=null
+advzy 38 key 20261113-38 cancel=false national=null
+advzy 37 key 20261113-37 cancel=false national=null
+advzy 36 key 20261113-36 cancel=false national=null
+advzy 35 key 20261113-35 cancel=false national=null
+advzy 34 key 20261113-34 cancel=false national=null
+advzy 33 key 20261113-33 cancel=false national=null
+advzy 32 key 20261113-32 cancel=false national=null
+advzy 31 key 20261113-31 cancel=true national=null
+advzy 30 key 20261113-30 cancel=true national=null
+advzy 29 key 20261113-29 cancel=true national=null
+advzy 28 key 20261113-28 cancel=false national=null
+advzy 27 key 20261113-27 cancel=true national=null
+advzy 26 key 20261113-26 cancel=false national=null
+advzy 25 key 20261113-25 cancel=true national=null
+advzy 24 key 20261113-24 cancel=false national=null
+advzy 23 key 20261113-23 cancel=false national=null
+advzy 22 key 20261113-22 cancel=false national=null
+advzy 21 key 20261113-21 cancel=false national=null
+advzy 20 key 20261113-20 cancel=false national=null
+advzy 19 key 20261113-19 cancel=false national=null
+advzy 18 key 20261113-18 cancel=false national=null
+advzy 17 key 20261113-17 cancel=true national=null
+advzy 16 key 20261113-16 cancel=false national=null
+advzy 15 key 20261113-15 cancel=false national=null
+advzy 14 key 20261113-14 cancel=false national=null
+advzy 13 key 20261113-13 cancel=true national=null
+advzy 12 key 20261113-12 cancel=false national=null
+advzy 11 key 20261113-11 cancel=false national=null
+advzy 10 key 20261113-10 cancel=false national=null
+advzy 9 key 20261113-9 cancel=false national=null
+advzy 8 key 20261113-8 cancel=false national=null
+advzy 7 key 20261113-7 cancel=false national=null
+advzy 6 key 20261113-6 cancel=false national=null
+advzy 5 key 20261113-5 cancel=false national=null
+advzy 4 key 20261113-4 cancel=false national=null
+advzy 3 key 20261113-3 cancel=true national=null
+advzy 2 key 20261113-2 cancel=false national=null
+advzy 1 key 20261113-1 cancel=true national=null
+
+=== advisory list adv_list_2300Z.html
+[120]
+  0: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 120
+    sentMs = 1794609960000
+    title = "NATIONWIDE GROUND STOP"
+  1: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 119
+    sentMs = 1794609960000
+    title = "OPERATIONS PLAN"
+  2: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 118
+    sentMs = 1794607140000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  3: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 117
+    sentMs = 1794604860000
+    title = "ALL CENTERS EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  4: Advisory
+    date = 20261113
+    facility = "ALL/DCC"
+    number = 116
+    sentMs = 1794604800000
+    title = "NATION WIDE AIRBORNE HOLDING"
+  5: Advisory
+    date = 20261113
+    facility = "ZLA"
+    number = 115
+    sentMs = 1794604380000
+    title = "EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  6: Advisory
+    date = 20261113
+    facility = "ZAU"
+    number = 114
+    sentMs = 1794604260000
+    title = "EXTENDED FLIGHT PLAN DROP TIMES IMPLEMENTED"
+  7: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 113
+    sentMs = 1794603720000
+    title = "REROUTE CANCELLATION"
+  8: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 112
+    sentMs = 1794603720000
+    title = "OPERATIONS PLAN"
+  9: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 111
+    sentMs = 1794603240000
+    title = "NATIONAL GROUND STOP"
+  10: Advisory
+    date = 20261113
+    facility = "DCC/ZNY/ZMA"
+    number = 110
+    sentMs = 1794602580000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  11: Advisory
+    date = 20261113
+    facility = "MDW/ZAU"
+    number = 109
+    sentMs = 1794601860000
+    title = "CDM GROUND STOP"
+  12: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 108
+    sentMs = 1794601800000
+    title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+  13: Advisory
+    date = 20261113
+    facility = "ORD/ZAU"
+    number = 107
+    sentMs = 1794601680000
+    title = "CDM GROUND STOP"
+  14: Advisory
+    date = 20261113
+    facility = "ORD/ZAU"
+    number = 106
+    sentMs = 1794601260000
+    title = "ORD AIRPORT ARRIVAL DELAYS"
+  15: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 105
+    sentMs = 1794600780000
+    title = "CDM GROUND DELAY PROGRAM"
+  16: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 104
+    sentMs = 1794600420000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  17: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 103
+    sentMs = 1794600000000
+    title = "CDM GROUND STOP"
+  18: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 102
+    sentMs = 1794599700000
+    title = "CDM GS CNX"
+  19: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 101
+    sentMs = 1794599640000
+    title = "FCA RQD | NAME: FCA020:NE_TO_JAX_MCO_VIA_Q97_2 | CONSTRAINED AREA: ZDC | VALID: FCA ENTRY TIME FROM 132100 TO 132300"
+  20: Advisory
+    date = 20261113
+    facility = "IAD/ZDC"
+    number = 100
+    sentMs = 1794599580000
+    title = "IAD AIRPORT ARRIVAL DELAYS"
+  21: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 99
+    sentMs = 1794599280000
+    title = "CDM GROUND DELAY PROGRAM"
+  22: Advisory
+    date = 20261113
+    facility = "LAS/ZLA"
+    number = 98
+    sentMs = 1794598800000
+    title = "LAS AIRPORT SCHEDULING DELAYS"
+  23: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 97
+    sentMs = 1794598680000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  24: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 96
+    sentMs = 1794597540000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  25: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 95
+    sentMs = 1794597060000
+    title = "EWR AIRPORT ARRIVAL DELAYS"
+  26: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 94
+    sentMs = 1794596700000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  27: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 93
+    sentMs = 1794596700000
+    title = "CDM GROUND STOP"
+  28: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 92
+    sentMs = 1794596640000
+    title = "LGA GROUND STOP CANCELLATION"
+  29: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 91
+    sentMs = 1794596580000
+    title = "CDM GROUND STOP"
+  30: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 90
+    sentMs = 1794596400000
+    title = "CDM GROUND STOP"
+  31: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 89
+    sentMs = 1794595020000
+    title = "OPERATIONS PLAN"
+  32: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 88
+    sentMs = 1794592740000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  33: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 87
+    sentMs = 1794591720000
+    title = "CDM GS CNX"
+  34: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 86
+    sentMs = 1794590280000
+    title = "CDM GROUND STOP"
+  35: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 85
+    sentMs = 1794589860000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  36: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 84
+    sentMs = 1794589320000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  37: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 83
+    sentMs = 1794588960000
+    title = "REROUTE CANCELLATION"
+  38: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 82
+    sentMs = 1794588540000
+    title = "CDM GROUND DELAY PROGRAM"
+  39: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 81
+    sentMs = 1794588180000
+    title = "OPERATIONS PLAN"
+  40: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 80
+    sentMs = 1794587760000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  41: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 79
+    sentMs = 1794587460000
+    title = "CDM GROUND DELAY PROGRAM"
+  42: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 78
+    sentMs = 1794585900000
+    title = "CDM GROUND DELAY PROGRAM"
+  43: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 77
+    sentMs = 1794585600000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  44: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 76
+    sentMs = 1794585240000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  45: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 75
+    sentMs = 1794584280000
+    title = "ROUTE RQD /FL | NAME: FLORIDA_TO_NE_2_PARTIAL | CONSTRAINED AREA: EAST COAST | VALID: ETD 131500 TO 131800"
+  46: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 74
+    sentMs = 1794583920000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  47: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 73
+    sentMs = 1794582540000
+    title = "CDM GROUND DELAY PROGRAM"
+  48: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 72
+    sentMs = 1794581760000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  49: Advisory
+    date = 20261113
+    facility = "DCC/ZBW"
+    number = 71
+    sentMs = 1794581460000
+    title = "NATOTS_RQD"
+  50: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 70
+    sentMs = 1794581340000
+    title = "CDM GROUND STOP"
+  51: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 69
+    sentMs = 1794581100000
+    title = "ROUTE RQD /FL | NAME: FLORIDA_TO_NE_2_PARTIAL | CONSTRAINED AREA: EAST COAST | VALID: ETD 131500 TO 131800"
+  52: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 68
+    sentMs = 1794580860000
+    title = "US/MEXICO OUTLOOK_FYI"
+  53: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 67
+    sentMs = 1794580560000
+    title = "OPERATIONS PLAN"
+  54: Advisory
+    date = 20261113
+    facility = "DCC/ZMA"
+    number = 66
+    sentMs = 1794580440000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  55: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 65
+    sentMs = 1794579480000
+    title = "REROUTE CANCELLATION"
+  56: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 64
+    sentMs = 1794579420000
+    title = "REROUTE CANCELLATION"
+  57: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 63
+    sentMs = 1794579420000
+    title = "REROUTE CANCELLATION"
+  58: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 62
+    sentMs = 1794579360000
+    title = "REROUTE CANCELLATION"
+  59: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 61
+    sentMs = 1794579360000
+    title = "REROUTE CANCELLATION"
+  60: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 60
+    sentMs = 1794579300000
+    title = "REROUTE CANCELLATION"
+  61: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 59
+    sentMs = 1794579300000
+    title = "CDM GROUND DELAY PROGRAM"
+  62: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 58
+    sentMs = 1794578640000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  63: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 57
+    sentMs = 1794578580000
+    title = "TTCA/HOTLINE ISSUE REQUEST PAGE ACTIVATION"
+  64: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 56
+    sentMs = 1794577500000
+    title = "FCA RQD | NAME: FCA003:CAPE_LAUNCH_1A | CONSTRAINED AREA: ZJX ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  65: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 55
+    sentMs = 1794577440000
+    title = "FCA RQD | NAME: FCA009:MIDWEST_TO_FLORIDA_PARTIAL | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131700 TO 132000"
+  66: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 54
+    sentMs = 1794577260000
+    title = "CDM GROUND STOP"
+  67: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 53
+    sentMs = 1794577080000
+    title = "SFO AIRPORT ARRIVAL DELAYS"
+  68: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 52
+    sentMs = 1794576840000
+    title = "CDM GROUND DELAY PROGRAM"
+  69: Advisory
+    date = 20261113
+    facility = "SFO/ZOA"
+    number = 51
+    sentMs = 1794576420000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  70: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 50
+    sentMs = 1794575400000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  71: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 49
+    sentMs = 1794573900000
+    title = "OPERATIONS PLAN"
+  72: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 48
+    sentMs = 1794572100000
+    title = "EN ROUTE TCA/HOTLINE ISSUE REQUEST PAGE ACTIVATION"
+  73: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 47
+    sentMs = 1794571260000
+    title = "FCA RQD | NAME: FCA007:ZMA_CARIBBEAN_NORTHBOUND_NO_ARS | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  74: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 46
+    sentMs = 1794571200000
+    title = "FCA RQD | NAME: FCA005:CAPE_LAUNCH_WEST_COAST_1 | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  75: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 45
+    sentMs = 1794571140000
+    title = "FCA RQD | NAME: FCA004:CAPE_LAUNCH_1B | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  76: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 44
+    sentMs = 1794571080000
+    title = "FCA RQD | NAME: FCA003:CAPE_LAUNCH_1A | CONSTRAINED AREA: ZJX ZMA | VALID: FCA ENTRY TIME FROM 131754 TO 131932"
+  77: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 43
+    sentMs = 1794571020000
+    title = "FCA RQD | NAME: FCA002:NO_AR_ATLANTIC_Y-RTES_TO_MCO_TPA_RSW_AREAS | CONSTRAINED AREA: ZJX/ZMA | VALID: FCA ENTRY TIME FROM 131709 TO 131932"
+  78: Advisory
+    date = 20261113
+    facility = "DCC/ZNY"
+    number = 42
+    sentMs = 1794569940000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  79: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 41
+    sentMs = 1794568800000
+    title = "FCA RQD | NAME: FCA008:LAKE_ERIE_WEST_PARTIAL | CONSTRAINED AREA: CZY | VALID: FCA ENTRY TIME FROM 131130 TO 140300"
+  80: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 40
+    sentMs = 1794567660000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  81: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 39
+    sentMs = 1794566400000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  82: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 38
+    sentMs = 1794564660000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  83: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 37
+    sentMs = 1794562860000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  84: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 36
+    sentMs = 1794562740000
+    title = "FCA RQD | NAME: FCA001:STARSHIP_WEST | CONSTRAINED AREA: ZHU | VALID: FCA ENTRY TIME FROM 132230 TO 140040"
+  85: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 35
+    sentMs = 1794562680000
+    title = "OPERATIONS PLAN"
+  86: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 34
+    sentMs = 1794553980000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  87: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 33
+    sentMs = 1794547980000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  88: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 32
+    sentMs = 1794546360000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANTA"
+  89: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 31
+    sentMs = 1794546060000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  90: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 30
+    sentMs = 1794544560000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  91: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 29
+    sentMs = 1794544260000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  92: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 28
+    sentMs = 1794543900000
+    title = "VOLCANIC ACTIVITY BULLETIN - REVENTADOR"
+  93: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 27
+    sentMs = 1794541980000
+    title = "EWR GROUND STOP CANCELLATION"
+  94: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 26
+    sentMs = 1794541320000
+    title = "VOLCANIC ACTIVITY BULLETIN - SANGAY"
+  95: Advisory
+    date = 20261113
+    facility = "SAN/ZLA"
+    number = 25
+    sentMs = 1794541200000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  96: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 24
+    sentMs = 1794539460000
+    title = "CDM GROUND STOP"
+  97: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 23
+    sentMs = 1794538980000
+    title = "VOLCANIC ACTIVITY BULLETIN - PURACE"
+  98: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 22
+    sentMs = 1794537180000
+    title = "OPERATIONS PLAN"
+  99: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 21
+    sentMs = 1794535680000
+    title = "EN ROUTE TCA/HOTLINE WEB PAGE TERMINATION"
+  100: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 20
+    sentMs = 1794535260000
+    title = "TTCA/HOTLINE WEB PAGE TERMINATION"
+  101: Advisory
+    date = 20261113
+    facility = "ZNY"
+    number = 19
+    sentMs = 1794535020000
+    title = "NY METRO HOTLINE DEACTIVATED"
+  102: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 18
+    sentMs = 1794534660000
+    title = "NY METRO HOTLINE_FYI"
+  103: Advisory
+    date = 20261113
+    facility = "BOS/ZBW"
+    number = 17
+    sentMs = 1794534420000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+  104: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 16
+    sentMs = 1794534240000
+    title = "CDM GROUND DELAY PROGRAM"
+  105: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 15
+    sentMs = 1794533820000
+    title = "CDM GROUND DELAY PROGRAM"
+  106: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 14
+    sentMs = 1794533400000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  107: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 13
+    sentMs = 1794533340000
+    title = "CDM GS CNX"
+  108: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 12
+    sentMs = 1794533220000
+    title = "OCEANIC ROUTE CLOSURE_RQD"
+  109: Advisory
+    date = 20261113
+    facility = "EWR/ZNY"
+    number = 11
+    sentMs = 1794533220000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  110: Advisory
+    date = 20261113
+    facility = "SEA/ZSE"
+    number = 10
+    sentMs = 1794533100000
+    title = "CDM GROUND STOP"
+  111: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 9
+    sentMs = 1794531420000
+    title = "VOLCANIC ACTIVITY BULLETIN - FUEGO"
+  112: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 8
+    sentMs = 1794531180000
+    title = "CDM GROUND STOP"
+  113: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 7
+    sentMs = 1794530880000
+    title = "CDM GROUND DELAY PROGRAM"
+  114: Advisory
+    date = 20261113
+    facility = "TEB/ZNY"
+    number = 6
+    sentMs = 1794530580000
+    title = "CDM GROUND STOP"
+  115: Advisory
+    date = 20261113
+    facility = "JFK/ZNY"
+    number = 5
+    sentMs = 1794530520000
+    title = "CDM PROPOSED GROUND DELAY PROGRAM"
+  116: Advisory
+    date = 20261113
+    facility = "DCC"
+    number = 4
+    sentMs = 1794530280000
+    title = "OPERATIONS PLAN"
+  117: Advisory
+    date = 20261113
+    facility = "BFI/ZSE"
+    number = 3
+    sentMs = 1794530040000
+    title = "CDM GS CNX"
+  118: Advisory
+    date = 20261113
+    facility = "DCC/ZDC"
+    number = 2
+    sentMs = 1794528840000
+    title = "ZDC NRP SUSPENSION_RQD"
+  119: Advisory
+    date = 20261113
+    facility = "LGA/ZNY"
+    number = 1
+    sentMs = 1794528660000
+    title = "CDM GROUND DELAY PROGRAM CNX"
+advzy 120 key 20261113-120 cancel=false national=GROUND_STOP
+advzy 119 key 20261113-119 cancel=false national=null
+advzy 118 key 20261113-118 cancel=false national=null
+advzy 117 key 20261113-117 cancel=false national=null
+advzy 116 key 20261113-116 cancel=false national=HOLDING
+advzy 115 key 20261113-115 cancel=false national=null
+advzy 114 key 20261113-114 cancel=false national=null
+advzy 113 key 20261113-113 cancel=true national=null
+advzy 112 key 20261113-112 cancel=false national=null
+advzy 111 key 20261113-111 cancel=false national=GROUND_STOP
+advzy 110 key 20261113-110 cancel=false national=null
+advzy 109 key 20261113-109 cancel=false national=null
+advzy 108 key 20261113-108 cancel=false national=DIVERSION
+advzy 107 key 20261113-107 cancel=false national=null
+advzy 106 key 20261113-106 cancel=false national=null
+advzy 105 key 20261113-105 cancel=false national=null
+advzy 104 key 20261113-104 cancel=false national=null
+advzy 103 key 20261113-103 cancel=false national=null
+advzy 102 key 20261113-102 cancel=true national=null
+advzy 101 key 20261113-101 cancel=false national=null
+advzy 100 key 20261113-100 cancel=false national=null
+advzy 99 key 20261113-99 cancel=false national=null
+advzy 98 key 20261113-98 cancel=false national=null
+advzy 97 key 20261113-97 cancel=false national=null
+advzy 96 key 20261113-96 cancel=false national=null
+advzy 95 key 20261113-95 cancel=false national=null
+advzy 94 key 20261113-94 cancel=false national=null
+advzy 93 key 20261113-93 cancel=false national=null
+advzy 92 key 20261113-92 cancel=true national=null
+advzy 91 key 20261113-91 cancel=false national=null
+advzy 90 key 20261113-90 cancel=false national=null
+advzy 89 key 20261113-89 cancel=false national=null
+advzy 88 key 20261113-88 cancel=false national=null
+advzy 87 key 20261113-87 cancel=true national=null
+advzy 86 key 20261113-86 cancel=false national=null
+advzy 85 key 20261113-85 cancel=false national=null
+advzy 84 key 20261113-84 cancel=false national=null
+advzy 83 key 20261113-83 cancel=true national=null
+advzy 82 key 20261113-82 cancel=false national=null
+advzy 81 key 20261113-81 cancel=false national=null
+advzy 80 key 20261113-80 cancel=false national=null
+advzy 79 key 20261113-79 cancel=false national=null
+advzy 78 key 20261113-78 cancel=false national=null
+advzy 77 key 20261113-77 cancel=false national=null
+advzy 76 key 20261113-76 cancel=false national=null
+advzy 75 key 20261113-75 cancel=false national=null
+advzy 74 key 20261113-74 cancel=false national=null
+advzy 73 key 20261113-73 cancel=false national=null
+advzy 72 key 20261113-72 cancel=false national=null
+advzy 71 key 20261113-71 cancel=false national=null
+advzy 70 key 20261113-70 cancel=false national=null
+advzy 69 key 20261113-69 cancel=false national=null
+advzy 68 key 20261113-68 cancel=false national=null
+advzy 67 key 20261113-67 cancel=false national=null
+advzy 66 key 20261113-66 cancel=false national=null
+advzy 65 key 20261113-65 cancel=true national=null
+advzy 64 key 20261113-64 cancel=true national=null
+advzy 63 key 20261113-63 cancel=true national=null
+advzy 62 key 20261113-62 cancel=true national=null
+advzy 61 key 20261113-61 cancel=true national=null
+advzy 60 key 20261113-60 cancel=true national=null
+advzy 59 key 20261113-59 cancel=false national=null
+advzy 58 key 20261113-58 cancel=false national=null
+advzy 57 key 20261113-57 cancel=false national=null
+advzy 56 key 20261113-56 cancel=false national=null
+advzy 55 key 20261113-55 cancel=false national=null
+advzy 54 key 20261113-54 cancel=false national=null
+advzy 53 key 20261113-53 cancel=false national=null
+advzy 52 key 20261113-52 cancel=false national=null
+advzy 51 key 20261113-51 cancel=false national=null
+advzy 50 key 20261113-50 cancel=false national=null
+advzy 49 key 20261113-49 cancel=false national=null
+advzy 48 key 20261113-48 cancel=false national=null
+advzy 47 key 20261113-47 cancel=false national=null
+advzy 46 key 20261113-46 cancel=false national=null
+advzy 45 key 20261113-45 cancel=false national=null
+advzy 44 key 20261113-44 cancel=false national=null
+advzy 43 key 20261113-43 cancel=false national=null
+advzy 42 key 20261113-42 cancel=false national=null
+advzy 41 key 20261113-41 cancel=false national=null
+advzy 40 key 20261113-40 cancel=false national=null
+advzy 39 key 20261113-39 cancel=false national=null
+advzy 38 key 20261113-38 cancel=false national=null
+advzy 37 key 20261113-37 cancel=false national=null
+advzy 36 key 20261113-36 cancel=false national=null
+advzy 35 key 20261113-35 cancel=false national=null
+advzy 34 key 20261113-34 cancel=false national=null
+advzy 33 key 20261113-33 cancel=false national=null
+advzy 32 key 20261113-32 cancel=false national=null
+advzy 31 key 20261113-31 cancel=true national=null
+advzy 30 key 20261113-30 cancel=true national=null
+advzy 29 key 20261113-29 cancel=true national=null
+advzy 28 key 20261113-28 cancel=false national=null
+advzy 27 key 20261113-27 cancel=true national=null
+advzy 26 key 20261113-26 cancel=false national=null
+advzy 25 key 20261113-25 cancel=true national=null
+advzy 24 key 20261113-24 cancel=false national=null
+advzy 23 key 20261113-23 cancel=false national=null
+advzy 22 key 20261113-22 cancel=false national=null
+advzy 21 key 20261113-21 cancel=false national=null
+advzy 20 key 20261113-20 cancel=false national=null
+advzy 19 key 20261113-19 cancel=false national=null
+advzy 18 key 20261113-18 cancel=false national=null
+advzy 17 key 20261113-17 cancel=true national=null
+advzy 16 key 20261113-16 cancel=false national=null
+advzy 15 key 20261113-15 cancel=false national=null
+advzy 14 key 20261113-14 cancel=false national=null
+advzy 13 key 20261113-13 cancel=true national=null
+advzy 12 key 20261113-12 cancel=false national=null
+advzy 11 key 20261113-11 cancel=false national=null
+advzy 10 key 20261113-10 cancel=false national=null
+advzy 9 key 20261113-9 cancel=false national=null
+advzy 8 key 20261113-8 cancel=false national=null
+advzy 7 key 20261113-7 cancel=false national=null
+advzy 6 key 20261113-6 cancel=false national=null
+advzy 5 key 20261113-5 cancel=false national=null
+advzy 4 key 20261113-4 cancel=false national=null
+advzy 3 key 20261113-3 cancel=true national=null
+advzy 2 key 20261113-2 cancel=false national=null
+advzy 1 key 20261113-1 cancel=true national=null
+
+=== advisory list adv_list_empty_answer.html
+null
+
+=== advisory list no_advisory.html
+null
+
+=== advisory texts
+adv_10.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: SEA\nELEMENT TYPE: APT\nADL TIME: 0121Z\nGROUND STOP PERIOD: 13/0106Z - 13/0200Z\nDEP FACILITIES INCLUDED: (Manual) ZLC ZOA ZSE  CYEG CYVR CYYC CYYJ\nCYLW\nPREVIOUS TOTAL, MAXIMUM, AVERAGE DELAYS: 0 / 0 / 0\nNEW TOTAL, MAXIMUM, AVERAGE DELAYS: 213 / 37 / 18\nPROBABILITY OF EXTENSION: MEDIUM\nIMPACTING CONDITION: OTHER / OTHER\nCOMMENTS: CONSTRUCTION AT SEA AND BFI. GDP TO FOLLOW.\nEFFECTIVE TIME:\n130124-130300\nSIGNATURE:\n26/11/13 01:25"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 010 SEA/ZSE 11/13/2026 CDM GROUND STOP"
+adv_103.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: LAS\nELEMENT TYPE: APT\nADL TIME: 1957Z\nGROUND STOP PERIOD: 13/1942Z - 13/2100Z\nDEP FACILITIES INCLUDED: (1stTier) ZLA ZLC ZDV ZOA ZAB\nPREVIOUS TOTAL, MAXIMUM, AVERAGE DELAYS: 0 / 0 / 0\nNEW TOTAL, MAXIMUM, AVERAGE DELAYS: 939 / 61 / 30\nPROBABILITY OF EXTENSION: MEDIUM\nIMPACTING CONDITION: WEATHER / WIND\nCOMMENTS: EXPECT GDP TO EXIT STOP\nEFFECTIVE TIME:\n131959-132200\nSIGNATURE:\n26/11/13 20:00"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 103 LAS/ZLA 11/13/2026 CDM GROUND STOP"
+adv_106.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/2020 - 14/0000\nCONSTRAINED FACILITIES: ZAU\nUSERS CAN EXPECT ARRIVAL DELAYS / AIRBORNE HOLDING INTO THE O'HARE\nAIRPORT OF UP TO 30 MINUTES DUE TO EQUIPMENT ISSUES. UPDATES WILL\nFOLLOW IF NECESSARY.\nEFFECTIVE TIME:\n132021-140030\nSIGNATURE:\n26/11/13 20:21"
+  eventEndMs = 1794614400000
+  eventStartMs = 1794601200000
+  header = "ATCSCC ADVZY 106 ORD/ZAU 11/13/2026 ORD AIRPORT ARRIVAL DELAYS"
+adv_107.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: ORD\nELEMENT TYPE: APT\nADL TIME: 2025Z\nGROUND STOP PERIOD: 13/2010Z - 13/2130Z\nDEP FACILITIES INCLUDED: (ALL+CZY_AP) ZLA ZAU ZLC ZTL ZDC ZNY ZHU ZJX\nZFW ZOB ZDV ZOA ZSE ZBW ZMA ZKC ZME ZID ZAB ZMP  CYHZ CYOW CYUL CYYZ\nPREVIOUS TOTAL, MAXIMUM, AVERAGE DELAYS: 0 / 0 / 0\nNEW TOTAL, MAXIMUM, AVERAGE DELAYS: 2950 / 71 / 33\nPROBABILITY OF EXTENSION: MEDIUM\nIMPACTING CONDITION: EQUIPMENT / OUTAGE\nCOMMENTS: COMMS ISSUES\nEFFECTIVE TIME:\n132027-132230\nSIGNATURE:\n26/11/13 20:28"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 107 ORD/ZAU 11/13/2026 CDM GROUND STOP"
+adv_108.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+  eventEndMs = 1794632400000
+  eventStartMs = 1794601800000
+  header = "ATCSCC ADVZY 108 DCC 11/13/2026 ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+adv_110.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/1140 - 14/0300\nCONSTRAINED FACILITIES: ZMA ZNY\n***REPLACES ADVZY 084***\n*END TIME EXTENDED*\nZMA/ZNY ADVISE THAT L451 / L452 / L453 / L454 ARE CLOSED DUE TO THUNDERSTORMS. USERS SHOULD FILE\nALTERNATE ROUTING.\nEFFECTIVE TIME:\n132043-140330\nSIGNATURE:\n26/11/13 20:43"
+  eventEndMs = 1794625200000
+  eventStartMs = 1794570000000
+  header = "ATCSCC ADVZY 110 DCC/ZNY/ZMA 11/13/2026 OCEANIC ROUTE CLOSURE_RQD"
+adv_111.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+  eventEndMs = 1794628800000
+  eventStartMs = 1794603180000
+  header = "ATCSCC ADVZY 111 DCC 11/13/2026 NATIONAL GROUND STOP"
+adv_116.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+  eventEndMs = 1794625200000
+  eventStartMs = 1794603600000
+  header = "ATCSCC ADVZY 116 ALL/DCC 11/13/2026 NATION WIDE AIRBORNE HOLDING"
+adv_120.html: Text
+  body = "MESSAGE:\nEVENT TIME: 13/2245 - 14/0400\nDESTINATION AIRPORT:ALL\nFACILITIES INCLUDED: ALL\nEXPECT UPDATE:0400Z\nREASON: COMMUNICATIONS FAILURE\nREMARKS: THE FAA COMMAND CENTER GROUND STOP REMAINS IN EFFECT. AS\nENROUTE FACILITIES RECOVER, FLIGHTS WILL BE ALLOWED TO DEPART\nTHROUGH COORDINATION WITH THE AIR TRAFFIC CONTROL SYSTEM COMMAND\nCENTER.\nEFFECTIVE TIME:\n132246-140430\nSIGNATURE:\n26/11/13 22:46"
+  eventEndMs = 1794628800000
+  eventStartMs = 1794609900000
+  header = "ATCSCC ADVZY 120 DCC 11/13/2026 NATIONWIDE GROUND STOP"
+adv_14.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: SEA\nELEMENT TYPE: APT\nADL TIME: 0125Z\nDELAY ASSIGNMENT MODE: UDP\nARRIVALS ESTIMATED FOR: 13/0115Z - 13/0629Z\nANTICIPATED CUMULATIVE PROGRAM PERIOD: 13/0115Z - 13/0629Z\nANTICIPATED PROGRAM RATE: 36\nFLT INCL: ALL CONTIGUOUS US DEP\nDEP SCOPE: 1400\nCANADIAN DEP ARPTS INCLUDED: CYEG CYVR CYYC CYYJ CYLW\nDELAY ASSIGNMENT TABLE APPLIES TO: ZSE\nANTICIPATED MAXIMUM DELAY: 105\nANTICIPATED AVERAGE DELAY: 49\nIMPACTING CONDITION: OTHER / OTHER\nCOMMENTS: CONFERENCE AT 0140Z. MOD LOW POP. OUT OF STATUS.\nUSER UPDATES MUST BE RECEIVED BY: 13/0140Z\nEFFECTIVE TIME:\n130129-130259\nSIGNATURE:\n26/11/13 01:30"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 014 SEA/ZSE 11/13/2026 CDM PROPOSED GROUND DELAY PROGRAM"
+adv_21.html: Text
+  body = "MESSAGE:\nTHE EN ROUTE TCA/HOTLINE WEB PAGE IS NOW CLOSED. PLEASE UTILIZE NORMAL ATCSCC PHONE LINES FOR\nFURTHER ASSISTANCE.\nEFFECTIVE TIME:\n130208-130210\nSIGNATURE:\n26/11/13 02:08"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 021 DCC 11/13/2026 EN ROUTE TCA/HOTLINE WEB PAGE TERMINATION"
+adv_26.html: Text
+  body = "MESSAGE:\nFVXX24 KNES 130340  WSI DDS:130342\nVA ADVISORY\nDTG: 20261113/0340Z\nVAAC: WASHINGTON\nVOLCANO: SANGAY 352090\nPSN: S0200 W07820\nAREA: ECUADOR\nSOURCE ELEV: 17342 FT AMSL\nADVISORY NR: 2026/788\nINFO SOURCE: GOES-19. VONA. WEBCAM. NWP MODELS.\nVOLCAT.\nERUPTION DETAILS: VA EMS OBS\nOBS VA DTG: 13/0310Z\nOBS VA CLD: SFC/FL200 S0159 W07820 - S0201 W07820\n- S0204 W07834 - S0201 W07835 - S0159 W07820 MOV\nW 10KT\nFCST VA CLD +6HR: 13/0900Z SFC/FL200 S0158 W07845\n- S0159 W07820 - S0202 W07819 - S0203 W07846 -\nS0158 W07845\nFCST VA CLD +12HR: 13/1500Z SFC/FL200 S0155\nW07844 - S0159 W07819 - S0202 W07819 - S0159\nW07845 - S0155 W07844\nFCST VA CLD +18HR: 13/2100Z SFC/FL200 S0157\nW07846 - S0159 W07820 - S0202 W07820 - S0201\nW07846 - S0157 W07846\nRMK: VA EMS OBS IN STLT IMG UP TO APPRX 15NM FM\nSUMMIT. VA EMS SEEN IN WEBCAM. NWP MDL GUIDANCE\nFCSTS GEN W MOVMT THRU T+18. HGT BASED ON VONA,\nWEBCAM, MOVMT, AND NWP MDLS. ...MONAGHAN\nEFFECTIVE TIME:\n130000-130000\nSIGNATURE:\n26/11/13 03:42"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 026 DCC 11/13/2026 VOLCANIC ACTIVITY BULLETIN - SANGAY"
+adv_3.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: BFI\nELEMENT TYPE: APT\nADL TIME: 0032Z\nGS CNX PERIOD: 13/0032Z - 13/0300Z\nCOMMENTS:\nEFFECTIVE TIME:\n130034-130400\nSIGNATURE:\n26/11/13 00:34"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 003 BFI/ZSE 11/13/2026 CDM GS CNX"
+adv_30.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: EWR\nELEMENT TYPE: APT\nADL TIME: 0431Z\nGDP CNX PERIOD: 13/0431Z - 13/1538Z\nDISREGARD EDCTS FOR DEST EWR\nCOMMENTS: NO CHANGE IN ARRIVAL DEMAND\nEFFECTIVE TIME:\n130436-131638\nSIGNATURE:\n26/11/13 04:36"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 030 EWR/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM CNX"
+adv_33.html: Text
+  body = "MESSAGE:\nFVXX22 KNES 130532  WSI DDS:130533\nVA ADVISORY\nDTG: 20261113/0532Z\nVAAC: WASHINGTON\nVOLCANO: FUEGO 342090\nPSN: N1428 W09052\nAREA: GUATEMALA\nSOURCE ELEV: 12346 FT AMSL\nADVISORY NR: 2026/1317\nINFO SOURCE: GOES-19. WEBCAM. NWP MODELS.\nERUPTION DETAILS: VA EMS OBS\nOBS VA DTG: 13/0500Z\nOBS VA CLD: SFC/FL140 N1442 W09035 - N1440 W09034\n- N1426 W09052 - N1428 W09054 - N1442 W09035 MOV\nNE 10KT\nFCST VA CLD +6HR: 13/1100Z SFC/FL140 N1446 W09024\n- N1441 W09021 - N1426 W09052 - N1429 W09054 -\nN1446 W09024\nFCST VA CLD +12HR: 13/1700Z SFC/FL140 N1443\nW09021 - N1437 W09019 - N1426 W09052 - N1429\nW09054 - N1443 W09021\nFCST VA CLD +18HR: 13/2300Z SFC/FL140 N1439\nW09034 - N1435 W09031 - N1426 W09052 - N1429\nW09054 - N1439 W09034\nRMK: VA EMS OBS IN STLT IMG UP TO APPRX 23NM FM\nSUMMIT. VA EMS SEEN IN WEBCAM. NWP MDL GUIDANCE\nFCSTS GEN NE MOVMT THRU T+18. ...MONAGHAN\nEFFECTIVE TIME:\n130000-130000\nSIGNATURE:\n26/11/13 05:33"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 033 DCC 11/13/2026 VOLCANIC ACTIVITY BULLETIN - FUEGO"
+adv_45.html: Text
+  body = "MESSAGE:\nNAME: FCA004:CAPE_LAUNCH_1B\nCONSTRAINED AREA: ZJX/ZMA\nREASON: OTHER\nINCLUDE TRAFFIC: UNKN DEPARTURES TO UNKN\nFACILITIES INCLUDED: ZJX/ZMA/ZTL/ZID/ZOB/ZDC/ZNY/ZBW\nFLIGHT STATUS: ALL_FLIGHTS\nVALID: FCA ENTRY TIME FROM 131754 TO 131932\nPROBABILITY OF EXTENSION: LOW\nREMARKS: SEE DYNAMIC LIST FOR UPDATES. IMPLEMENTED DUE TO ROCKET\nLAUNCH.\nASSOCIATED RESTRICTIONS:\nMODIFICATIONS:\nROUTES:\nFROM:\nORIG                                 ROUTE - ORIGIN SEGMENTS\n----                                 -----------------------\nUNKN                                 >SLOJO EFFAY Q83 JEVED\nUNKN                                 >ELLDE Q97 JEVED\nTO:\nDEST                                 ROUTE - DESTINATION SEGMENTS\n----                                 ----------------------------\nUNKN                                 JEVED Q97 EBAYY\nEFFECTIVE TIME:\n131754-131932\nSIGNATURE:\n26/11/13 11:59"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 045 DCC 11/13/2026 FCA RQD"
+adv_47.html: Text
+  body = "RAW TEXT:\nNAME: FCA007:ZMA_CARIBBEAN_NORTHBOUND_NO_ARS\nCONSTRAINED AREA: ZJX/ZMA\nREASON: OTHER\nINCLUDE TRAFFIC: MDCY/MDLR/MDPC/MDPP/MDSD/MDST/UNKN DEPARTURES TO\nUNKN\nFACILITIES INCLUDED: ZCA/ZJX/ZMA/ZSA/ZSU\nFLIGHT STATUS: ALL_FLIGHTS\nVALID: FCA ENTRY TIME FROM 131754 TO 131932\nPROBABILITY OF EXTENSION: LOW\nREMARKS: SEE DYNAMIC LIST FOR UPDATES. IMPLEMENTED DUE TO ROCKET\nLAUNCH\nASSOCIATED RESTRICTIONS:\nMODIFICATIONS:\nROUTES:\nORIG                DEST                 ROUTE\n----                ----                 -----\nUNKN(THROUGH: ZSU   UNKN                 DONQU Y185 RENAH EXTER\nAT_OR_ABOVE:                             FLINY MATLK Q87 JROSS\nFL370)\nUNKN(THROUGH: ZSU)  UNKN                 SAPPO SUMAC OCTAL MATLK Q87\nJROSS\nMDPP MDPC MDLR      UNKN                 LERED PRRDO RENAH EXTER\nMDCY MDSD                                FLINY MATLK Q87 JROSS\nMDST(AT_OR_ABOVE:\nFL370)\nMDPP MDPC MDLR      UNKN                 MALVN GMONI EXTER FLINY\nMDCY MDSD                                MATLK Q87 JROSS\nMDST(AT_OR_ABOVE:\nFL370)\nMDPP MDPC MDLR      UNKN                 MALVN RUMFO SUMAC OCTAL\nMDCY MDSD MDST                           MATLK Q87 JROSS\nTMI ID: RRDCC508\n131201-131932\n26/11/13 12:01  DCCOPS.lxstn19"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 047 DCC 11/13/2026 FCA RQD"
+adv_55.html: Text
+  body = "RAW TEXT:\nNo message."
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 055 DCC 11/13/2026 FCA RQD"
+adv_61.html: Text
+  body = "MESSAGE:\nFCA003:CAPE_LAUNCH_1A HAS BEEN CANCELLED.\nREMARKS: CANCELS ADVZY 056.\nASSOCIATED RESTRICTIONS:\nEFFECTIVE TIME:\n131416-131932\nSIGNATURE:\n26/11/13 14:16"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 061 DCC 11/13/2026 REROUTE CANCELLATION"
+adv_62.html: Text
+  body = "MESSAGE:\nFCA002:NO_AR_ATLANTIC_Y-RTES_TO_MCO_TPA_RSW_AREAS HAS BEEN CANCELLED.\nREMARKS: CANCELS ADVZY 043.\nASSOCIATED RESTRICTIONS:\nEFFECTIVE TIME:\n131416-131932\nSIGNATURE:\n26/11/13 14:16"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 062 DCC 11/13/2026 REROUTE CANCELLATION"
+adv_64.html: Text
+  body = "MESSAGE:\nFCA004:CAPE_LAUNCH_1B HAS BEEN CANCELLED.\nREMARKS: CANCELS ADVZY 045.\nASSOCIATED RESTRICTIONS:\nEFFECTIVE TIME:\n131417-131932\nSIGNATURE:\n26/11/13 14:17"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 064 DCC 11/13/2026 REROUTE CANCELLATION"
+adv_65.html: Text
+  body = "MESSAGE:\nFCA009:MIDWEST_TO_FLORIDA_PARTIAL HAS BEEN CANCELLED.\nREMARKS: CANCELS ADVZY 055.\nASSOCIATED RESTRICTIONS:\nEFFECTIVE TIME:\n131418-132000\nSIGNATURE:\n26/11/13 14:18"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 065 DCC 11/13/2026 REROUTE CANCELLATION"
+adv_7.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: JFK\nELEMENT TYPE: APT\nADL TIME: 0042Z\nDELAY ASSIGNMENT MODE: UDP\nARRIVALS ESTIMATED FOR: 12/2300Z - 13/0459Z\nCUMULATIVE PROGRAM PERIOD: 12/2038Z - 13/0459Z\nPROGRAM RATE: 32/32/40/48/48/48\nFLT INCL: ALL CONTIGUOUS US DEP\nDEP SCOPE: (ALL+CZY_AP) ZLA ZAU ZLC ZTL ZDC ZNY ZHU ZJX ZFW ZOB ZDV\nZOA ZSE ZBW ZMA ZKC ZME ZID ZAB ZMP\nCANADIAN DEP ARPTS INCLUDED: CYHZ CYOW CYUL CYYZ CYTZ CYQB\nDELAY ASSIGNMENT TABLE APPLIES TO: ZNY\nMAXIMUM DELAY: 1083\nAVERAGE DELAY: 287\nIMPACTING CONDITION: WEATHER / THUNDERSTORMS\nCOMMENTS: GROUND STOP CANCELED, GDP REVISED COMPLY WITH NEW EDCT.\nEFFECTIVE TIME:\n130047-130559\nSIGNATURE:\n26/11/13 00:48"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 007 JFK/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM"
+adv_72.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: SAN\nELEMENT TYPE: APT\nADL TIME: 1453Z\nDELAY ASSIGNMENT MODE: UDP\nARRIVALS ESTIMATED FOR: 13/1715Z - 14/0559Z\nANTICIPATED CUMULATIVE PROGRAM PERIOD: 13/1715Z - 14/0559Z\nANTICIPATED PROGRAM RATE: 24\nFLT INCL: ALL CONTIGUOUS US DEP\nDEP SCOPE: (ALL) ZLA ZAU ZLC ZTL ZDC ZNY ZHU ZJX ZFW ZOB ZDV ZOA ZSE\nZBW ZMA ZKC ZME ZID ZAB ZMP\nCANADIAN DEP ARPTS INCLUDED: NONE\nDELAY ASSIGNMENT TABLE APPLIES TO: ZLA\nANTICIPATED MAXIMUM DELAY: 85\nANTICIPATED AVERAGE DELAY: 36\nIMPACTING CONDITION: VOLUME / VOLUME\nCOMMENTS: EXPECT CONF. 1505Z\nUSER UPDATES MUST BE RECEIVED BY: 13/1505Z\nEFFECTIVE TIME:\n131456-131559\nSIGNATURE:\n26/11/13 14:56"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 072 SAN/ZLA 11/13/2026 CDM PROPOSED GROUND DELAY PROGRAM"
+adv_83.html: Text
+  body = "MESSAGE:\nFCA008:LAKE_ERIE_WEST_PARTIAL HAS BEEN CANCELLED.\nREMARKS:\nASSOCIATED RESTRICTIONS:\nEFFECTIVE TIME:\n131656-140300\nSIGNATURE:\n26/11/13 16:56"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 083 DCC 11/13/2026 REROUTE CANCELLATION"
+adv_89.html: Text
+  body = "RAW TEXT:\nNo message."
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 089 DCC 11/13/2026 OPERATIONS PLAN"
+adv_91.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: EWR\nELEMENT TYPE: APT\nADL TIME: 1858Z\nGROUND STOP PERIOD: 13/1848Z - 13/2000Z\nDEP FACILITIES INCLUDED: (Manual) ZDC\nPREVIOUS TOTAL, MAXIMUM, AVERAGE DELAYS: 0 / 0 / 0\nNEW TOTAL, MAXIMUM, AVERAGE DELAYS: 20 / 20 / 20\nPROBABILITY OF EXTENSION: MEDIUM\nIMPACTING CONDITION: VOLUME / COMPACTED DEMAND\nCOMMENTS:\nEFFECTIVE TIME:\n131903-132100\nSIGNATURE:\n26/11/13 19:03"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 091 EWR/ZNY 11/13/2026 CDM GROUND STOP"
+adv_93.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: SFO\nELEMENT TYPE: APT\nADL TIME: 1900Z\nGROUND STOP PERIOD: 13/1850Z - 13/2015Z\nCUMULATIVE PROGRAM PERIOD: 13/1600Z - 14/0759Z\nDEP FACILITIES INCLUDED: (1stTier) ZLA ZLC ZOA ZSE\nPREVIOUS TOTAL, MAXIMUM, AVERAGE DELAYS: 2502 / 223 / 114\nNEW TOTAL, MAXIMUM, AVERAGE DELAYS: 3236 / 270 / 147\nPROBABILITY OF EXTENSION: MEDIUM\nIMPACTING CONDITION: WEATHER / WIND\nCOMMENTS:\nEFFECTIVE TIME:\n131904-132115\nSIGNATURE:\n26/11/13 19:05"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 093 SFO/ZOA 11/13/2026 CDM GROUND STOP"
+adv_97.html: Text
+  body = "MESSAGE:\nCTL ELEMENT: SFO\nELEMENT TYPE: APT\nADL TIME: 1935Z\nDELAY ASSIGNMENT MODE: UDP\nARRIVALS ESTIMATED FOR: 13/1935Z - 14/0759Z\nANTICIPATED CUMULATIVE PROGRAM PERIOD: 13/1600Z - 14/0759Z\nANTICIPATED PROGRAM RATE: 28/28/36/36/36/36/36/36/36/36/36/45/45\nFLT INCL: ALL CONTIGUOUS US DEP\nDEP SCOPE: (ALL+CZV_AP) ZLA ZAU ZLC ZTL ZDC ZNY ZHU ZJX ZFW ZOB ZDV\nZOA ZSE ZBW ZMA ZKC ZME ZID ZAB ZMP\nCANADIAN DEP ARPTS INCLUDED: CYEG CYVR CYYC\nDELAY ASSIGNMENT TABLE APPLIES TO: ZOA\nANTICIPATED MAXIMUM DELAY: 690\nANTICIPATED AVERAGE DELAY: 139\nIMPACTING CONDITION: WEATHER / WIND\nCOMMENTS: CONFERENCE AT 1945Z\nUSER UPDATES MUST BE RECEIVED BY: 13/1945Z\nEFFECTIVE TIME:\n131938-132059\nSIGNATURE:\n26/11/13 19:38"
+  eventEndMs = 0
+  eventStartMs = 0
+  header = "ATCSCC ADVZY 097 SFO/ZOA 11/13/2026 CDM PROPOSED GROUND DELAY PROGRAM"
+no_advisory.html: null
+dateOf 2026-11-13T00:00: 20261113
+dateOf 2026-11-13T23:59: 20261113
+dateOf 2026-11-14T00:00: 20261114
+dateOf 2026-12-31T23:59: 20261231
+
+=== national at 2026-11-13T20:00Z, with texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 111
+      sentMs = 1794603240000
+      title = "NATIONAL GROUND STOP"
+    cancelled = false
+    earlier = 0
+    endMs = 1794628800000
+    kind = GROUND_STOP
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+      eventEndMs = 1794628800000
+      eventStartMs = 1794603180000
+      header = "ATCSCC ADVZY 111 DCC 11/13/2026 NATIONAL GROUND STOP"
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794625200000
+    kind = HOLDING
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+      eventEndMs = 1794625200000
+      eventStartMs = 1794603600000
+      header = "ATCSCC ADVZY 116 ALL/DCC 11/13/2026 NATION WIDE AIRBORNE HOLDING"
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794632400000
+    kind = DIVERSION
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+      eventEndMs = 1794632400000
+      eventStartMs = 1794601800000
+      header = "ATCSCC ADVZY 108 DCC 11/13/2026 ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+[UTC] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2053Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+body "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+[America/New_York] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2053Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-13T20:00Z, no texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 111
+      sentMs = 1794603240000
+      title = "NATIONAL GROUND STOP"
+    cancelled = false
+    earlier = 0
+    endMs = 1794646440000
+    kind = GROUND_STOP
+    text = null
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794648000000
+    kind = HOLDING
+    text = null
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794645000000
+    kind = DIVERSION
+    text = null
+[UTC] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2054Z · end not published yet" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2054Z · end not published yet" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-13T21:30Z, with texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 111
+      sentMs = 1794603240000
+      title = "NATIONAL GROUND STOP"
+    cancelled = false
+    earlier = 0
+    endMs = 1794628800000
+    kind = GROUND_STOP
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+      eventEndMs = 1794628800000
+      eventStartMs = 1794603180000
+      header = "ATCSCC ADVZY 111 DCC 11/13/2026 NATIONAL GROUND STOP"
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794625200000
+    kind = HOLDING
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+      eventEndMs = 1794625200000
+      eventStartMs = 1794603600000
+      header = "ATCSCC ADVZY 116 ALL/DCC 11/13/2026 NATION WIDE AIRBORNE HOLDING"
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794632400000
+    kind = DIVERSION
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+      eventEndMs = 1794632400000
+      eventStartMs = 1794601800000
+      header = "ATCSCC ADVZY 108 DCC 11/13/2026 ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+[UTC] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2053Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+body "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+[America/New_York] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2053Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-13T21:30Z, no texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 111
+      sentMs = 1794603240000
+      title = "NATIONAL GROUND STOP"
+    cancelled = false
+    earlier = 0
+    endMs = 1794646440000
+    kind = GROUND_STOP
+    text = null
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794648000000
+    kind = HOLDING
+    text = null
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794645000000
+    kind = DIVERSION
+    text = null
+[UTC] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2054Z · end not published yet" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATIONAL GROUND STOP" state "IN EFFECT" window "Since 2054Z · end not published yet" source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-13T23:00Z, with texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 120
+      sentMs = 1794609960000
+      title = "NATIONWIDE GROUND STOP"
+    cancelled = false
+    earlier = 1
+    endMs = 1794628800000
+    kind = GROUND_STOP
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2245 - 14/0400\nDESTINATION AIRPORT:ALL\nFACILITIES INCLUDED: ALL\nEXPECT UPDATE:0400Z\nREASON: COMMUNICATIONS FAILURE\nREMARKS: THE FAA COMMAND CENTER GROUND STOP REMAINS IN EFFECT. AS\nENROUTE FACILITIES RECOVER, FLIGHTS WILL BE ALLOWED TO DEPART\nTHROUGH COORDINATION WITH THE AIR TRAFFIC CONTROL SYSTEM COMMAND\nCENTER.\nEFFECTIVE TIME:\n132246-140430\nSIGNATURE:\n26/11/13 22:46"
+      eventEndMs = 1794628800000
+      eventStartMs = 1794609900000
+      header = "ATCSCC ADVZY 120 DCC 11/13/2026 NATIONWIDE GROUND STOP"
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794625200000
+    kind = HOLDING
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+      eventEndMs = 1794625200000
+      eventStartMs = 1794603600000
+      header = "ATCSCC ADVZY 116 ALL/DCC 11/13/2026 NATION WIDE AIRBORNE HOLDING"
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794632400000
+    kind = DIVERSION
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+      eventEndMs = 1794632400000
+      eventStartMs = 1794601800000
+      header = "ATCSCC ADVZY 108 DCC 11/13/2026 ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+[UTC] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2245Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+body "MESSAGE:\nEVENT TIME: 13/2245 - 14/0400\nDESTINATION AIRPORT:ALL\nFACILITIES INCLUDED: ALL\nEXPECT UPDATE:0400Z\nREASON: COMMUNICATIONS FAILURE\nREMARKS: THE FAA COMMAND CENTER GROUND STOP REMAINS IN EFFECT. AS\nENROUTE FACILITIES RECOVER, FLIGHTS WILL BE ALLOWED TO DEPART\nTHROUGH COORDINATION WITH THE AIR TRAFFIC CONTROL SYSTEM COMMAND\nCENTER.\nEFFECTIVE TIME:\n132246-140430\nSIGNATURE:\n26/11/13 22:46"
+[America/New_York] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2245Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-13T23:00Z, no texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 120
+      sentMs = 1794609960000
+      title = "NATIONWIDE GROUND STOP"
+    cancelled = false
+    earlier = 1
+    endMs = 1794653160000
+    kind = GROUND_STOP
+    text = null
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794648000000
+    kind = HOLDING
+    text = null
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794645000000
+    kind = DIVERSION
+    text = null
+[UTC] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-14T02:00Z, with texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 120
+      sentMs = 1794609960000
+      title = "NATIONWIDE GROUND STOP"
+    cancelled = false
+    earlier = 1
+    endMs = 1794628800000
+    kind = GROUND_STOP
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2245 - 14/0400\nDESTINATION AIRPORT:ALL\nFACILITIES INCLUDED: ALL\nEXPECT UPDATE:0400Z\nREASON: COMMUNICATIONS FAILURE\nREMARKS: THE FAA COMMAND CENTER GROUND STOP REMAINS IN EFFECT. AS\nENROUTE FACILITIES RECOVER, FLIGHTS WILL BE ALLOWED TO DEPART\nTHROUGH COORDINATION WITH THE AIR TRAFFIC CONTROL SYSTEM COMMAND\nCENTER.\nEFFECTIVE TIME:\n132246-140430\nSIGNATURE:\n26/11/13 22:46"
+      eventEndMs = 1794628800000
+      eventStartMs = 1794609900000
+      header = "ATCSCC ADVZY 120 DCC 11/13/2026 NATIONWIDE GROUND STOP"
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794625200000
+    kind = HOLDING
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+      eventEndMs = 1794625200000
+      eventStartMs = 1794603600000
+      header = "ATCSCC ADVZY 116 ALL/DCC 11/13/2026 NATION WIDE AIRBORNE HOLDING"
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794632400000
+    kind = DIVERSION
+    text = Text
+      body = "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+      eventEndMs = 1794632400000
+      eventStartMs = 1794601800000
+      header = "ATCSCC ADVZY 108 DCC 11/13/2026 ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+[UTC] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2245Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+body "MESSAGE:\nEVENT TIME: 13/2245 - 14/0400\nDESTINATION AIRPORT:ALL\nFACILITIES INCLUDED: ALL\nEXPECT UPDATE:0400Z\nREASON: COMMUNICATIONS FAILURE\nREMARKS: THE FAA COMMAND CENTER GROUND STOP REMAINS IN EFFECT. AS\nENROUTE FACILITIES RECOVER, FLIGHTS WILL BE ALLOWED TO DEPART\nTHROUGH COORDINATION WITH THE AIR TRAFFIC CONTROL SYSTEM COMMAND\nCENTER.\nEFFECTIVE TIME:\n132246-140430\nSIGNATURE:\n26/11/13 22:46"
+[America/New_York] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2245Z · planned to 0400Z (may be extended)" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2100Z · planned to 0300Z (may be extended)" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · planned to 0500Z (may be extended)" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-14T02:00Z, no texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 120
+      sentMs = 1794609960000
+      title = "NATIONWIDE GROUND STOP"
+    cancelled = false
+    earlier = 1
+    endMs = 1794653160000
+    kind = GROUND_STOP
+    text = null
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794648000000
+    kind = HOLDING
+    text = null
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794645000000
+    kind = DIVERSION
+    text = null
+[UTC] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-14T05:31Z, with texts: 0 events
+[0]
+
+=== national at 2026-11-14T05:31Z, no texts: 3 events
+[3]
+  0: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 120
+      sentMs = 1794609960000
+      title = "NATIONWIDE GROUND STOP"
+    cancelled = false
+    earlier = 1
+    endMs = 1794653160000
+    kind = GROUND_STOP
+    text = null
+  1: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "ALL/DCC"
+      number = 116
+      sentMs = 1794604800000
+      title = "NATION WIDE AIRBORNE HOLDING"
+    cancelled = false
+    earlier = 0
+    endMs = 1794648000000
+    kind = HOLDING
+    text = null
+  2: Event
+    advisory = Advisory
+      date = 20261113
+      facility = "DCC"
+      number = 108
+      sentMs = 1794601800000
+      title = "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+    cancelled = false
+    earlier = 0
+    endMs = 1794645000000
+    kind = DIVERSION
+    text = null
+[UTC] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATIONWIDE GROUND STOP" state "IN EFFECT" window "Since 2246Z · end not published yet" source "ATCSCC ADVZY 120 · DCC · sent 2246Z · 1 earlier"
+[UTC] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "NATION WIDE AIRBORNE HOLDING" state "IN EFFECT" window "Since 2120Z · end not published yet" source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+[UTC] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+body "Full text not received yet (the FAA advisories server often answers empty; TFR-TAK keeps trying)."
+[America/New_York] title "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" state "IN EFFECT" window "Since 2030Z · end not published yet" source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+
+=== national at 2026-11-14T12:00Z, with texts: 0 events
+[0]
+
+=== national at 2026-11-14T12:00Z, no texts: 0 events
+[0]
+
+=== national at 2026-11-15T06:00Z, with texts: 0 events
+[0]
+
+=== national at 2026-11-15T06:00Z, no texts: 0 events
+[0]
+
+status fresh [UTC]: FAA status 1 min ago | severeNational=true
+status fresh [America/New_York]: FAA status 1 min ago | severeNational=true
+status 2 h later, both failing [UTC]: STALE · FAA status 2 h 1 min ago | severeNational=true
+status 2 h later, both failing [America/New_York]: STALE · FAA status 2 h 1 min ago | severeNational=true
+status saved copy [UTC]: SAVED COPY · FAA status 1 min ago | severeNational=true
+status saved copy [America/New_York]: SAVED COPY · FAA status 1 min ago | severeNational=true
+status never loaded [UTC]: No answer from the FAA yet | severeNational=false
+status never loaded [America/New_York]: No answer from the FAA yet | severeNational=false
+status advisories not read yet [UTC]: STALE · FAA status 1 min ago | severeNational=false
+status advisories not read yet [America/New_York]: STALE · FAA status 1 min ago | severeNational=false
+
+=== airports from no position: 20
+BDL/CLSD/1794605940000 at NaN m ""
+[UTC] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (21:39 UTC)\nUntil: Nov 14 0500Z (05:00 UTC)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (16:39 EST)\nUntil: Nov 14 0500Z (00:00 EST)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/CLSD/1793215560000 at NaN m ""
+[UTC] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (19:26 UTC)\nUntil: Jan 27 2300Z (23:00 UTC)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (15:26 EDT)\nUntil: Jan 27 2300Z (18:00 EST)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAX/CLSD/1779906360000 at NaN m ""
+[UTC] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (18:26 UTC)\nUntil: May 28 1600Z (16:00 UTC)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (14:26 EDT)\nUntil: May 28 1600Z (12:00 EDT)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/CLSD/1790872380000 at NaN m ""
+[UTC] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (16:33 UTC)\nUntil: Jan 1 0800Z (08:00 UTC)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (12:33 EDT)\nUntil: Jan 1 0800Z (03:00 EST)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SNA/CLSD/1794295800000 at NaN m ""
+[UTC] "SNA · John Wayne Airport-Orange County\nClosed\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (07:30 UTC)\nUntil: Nov 21 1415Z (14:15 UTC)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SNA · John Wayne Airport-Orange County\nClosed\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (02:30 EST)\nUntil: Nov 21 1415Z (09:15 EST)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SUA/CLSD/1794585600000 at NaN m ""
+[UTC] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (16:00 UTC)\nUntil: Nov 14 0100Z (01:00 UTC)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (11:00 EST)\nUntil: Nov 14 0100Z (20:00 EST)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+BOS/GDP/1794592800000 at NaN m ""
+[UTC] "BOS · General Edward Lawrence Logan International\nGround delay program\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (18:00 UTC)\nUntil: Nov 14 0259Z (02:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BOS · General Edward Lawrence Logan International\nGround delay program\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (13:00 EST)\nUntil: Nov 14 0259Z (21:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LGA/GDP/1794588240000 at NaN m ""
+[UTC] "LGA · La Guardia\nGround delay program\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (16:44 UTC)\nUntil: Nov 14 0359Z (03:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LGA · La Guardia\nGround delay program\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (11:44 EST)\nUntil: Nov 14 0359Z (22:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/GDP/1794590100000 at NaN m ""
+[UTC] "SAN · San Diego-Lindbergh Field\nGround delay program\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (17:15 UTC)\nUntil: Nov 14 0559Z (05:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nGround delay program\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (12:15 EST)\nUntil: Nov 14 0559Z (00:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SFO/GDP/1794595500000 at NaN m ""
+[UTC] "SFO · San Francisco International\nGround delay program\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (18:45 UTC)\nUntil: Nov 14 0759Z (07:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SFO · San Francisco International\nGround delay program\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (13:45 EST)\nUntil: Nov 14 0759Z (02:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ATL/DEP/1794604500000 at NaN m ""
+[UTC] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (21:15 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (16:15 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+EWR/DEP/1794606600000 at NaN m ""
+[UTC] "EWR · Newark International\nDeparture delays\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (21:50 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "EWR · Newark International\nDeparture delays\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (16:50 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+FLL/DEP/1794605700000 at NaN m ""
+[UTC] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (21:35 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (16:35 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+IAH/DEP/1794606000000 at NaN m ""
+[UTC] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (21:40 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (16:40 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/DEP/1794602760000 at NaN m ""
+[UTC] "LAS · Harry Reid International\nDeparture delays\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (20:46 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nDeparture delays\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (15:46 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+MIA/DEP/1794605340000 at NaN m ""
+[UTC] "MIA · Miami International\nDeparture delays\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (21:29 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "MIA · Miami International\nDeparture delays\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (16:29 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ORD/DEP/1794605400000 at NaN m ""
+[UTC] "ORD · Chicago OHare International\nDeparture delays\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (21:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ORD · Chicago OHare International\nDeparture delays\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (16:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+PHX/DEP/1794606300000 at NaN m ""
+[UTC] "PHX · Phoenix Sky Harbor International\nDeparture delays\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (21:45 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "PHX · Phoenix Sky Harbor International\nDeparture delays\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (16:45 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/DEP/1794601800000 at NaN m ""
+[UTC] "SAN · San Diego-Lindbergh Field\nDeparture delays\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (20:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nDeparture delays\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (15:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+TEB/DEP/1794605220000 at NaN m ""
+[UTC] "TEB · Teterboro\nDeparture delays\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (21:27 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "TEB · Teterboro\nDeparture delays\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (16:27 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+
+=== airports from DC: 20
+EWR/DEP/1794606600000 at 315671.1 m "170 NM"
+[UTC] "EWR · Newark International\nDeparture delays\n170 NM from you\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (21:50 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "EWR · Newark International\nDeparture delays\n170 NM from you\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (16:50 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+TEB/DEP/1794605220000 at 334862.2 m "181 NM"
+[UTC] "TEB · Teterboro\nDeparture delays\n181 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (21:27 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "TEB · Teterboro\nDeparture delays\n181 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (16:27 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LGA/GDP/1794588240000 at 341737.4 m "185 NM"
+[UTC] "LGA · La Guardia\nGround delay program\n185 NM from you\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (16:44 UTC)\nUntil: Nov 14 0359Z (03:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LGA · La Guardia\nGround delay program\n185 NM from you\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (11:44 EST)\nUntil: Nov 14 0359Z (22:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+BDL/CLSD/1794605940000 at 500195.1 m "270 NM"
+[UTC] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n270 NM from you\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (21:39 UTC)\nUntil: Nov 14 0500Z (05:00 UTC)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n270 NM from you\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (16:39 EST)\nUntil: Nov 14 0500Z (00:00 EST)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+BOS/GDP/1794592800000 at 638693.4 m "345 NM"
+[UTC] "BOS · General Edward Lawrence Logan International\nGround delay program\n345 NM from you\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (18:00 UTC)\nUntil: Nov 14 0259Z (02:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BOS · General Edward Lawrence Logan International\nGround delay program\n345 NM from you\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (13:00 EST)\nUntil: Nov 14 0259Z (21:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ATL/DEP/1794604500000 at 883373.6 m "477 NM"
+[UTC] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n477 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (21:15 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n477 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (16:15 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ORD/DEP/1794605400000 at 982723.7 m "531 NM"
+[UTC] "ORD · Chicago OHare International\nDeparture delays\n531 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (21:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ORD · Chicago OHare International\nDeparture delays\n531 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (16:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SUA/CLSD/1794585600000 at 1333197.5 m "720 NM"
+[UTC] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n720 NM from you\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (16:00 UTC)\nUntil: Nov 14 0100Z (01:00 UTC)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n720 NM from you\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (11:00 EST)\nUntil: Nov 14 0100Z (20:00 EST)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+FLL/DEP/1794605700000 at 1451625.7 m "784 NM"
+[UTC] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n784 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (21:35 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n784 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (16:35 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+MIA/DEP/1794605340000 at 1484491.2 m "802 NM"
+[UTC] "MIA · Miami International\nDeparture delays\n802 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (21:29 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "MIA · Miami International\nDeparture delays\n802 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (16:29 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+IAH/DEP/1794606000000 at 1945094.4 m "1,050 NM"
+[UTC] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n1,050 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (21:40 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n1,050 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (16:40 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+PHX/DEP/1794606300000 at 3184102.6 m "1,719 NM"
+[UTC] "PHX · Phoenix Sky Harbor International\nDeparture delays\n1,719 NM from you\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (21:45 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "PHX · Phoenix Sky Harbor International\nDeparture delays\n1,719 NM from you\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (16:45 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/CLSD/1793215560000 at 3360898 m "1,815 NM"
+[UTC] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n1,815 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (19:26 UTC)\nUntil: Jan 27 2300Z (23:00 UTC)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n1,815 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (15:26 EDT)\nUntil: Jan 27 2300Z (18:00 EST)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/DEP/1794602760000 at 3360898 m "1,815 NM"
+[UTC] "LAS · Harry Reid International\nDeparture delays\n1,815 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (20:46 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nDeparture delays\n1,815 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (15:46 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/CLSD/1790872380000 at 3662736.3 m "1,978 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n1,978 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (16:33 UTC)\nUntil: Jan 1 0800Z (08:00 UTC)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n1,978 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (12:33 EDT)\nUntil: Jan 1 0800Z (03:00 EST)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/GDP/1794590100000 at 3662736.3 m "1,978 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nGround delay program\n1,978 NM from you\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (17:15 UTC)\nUntil: Nov 14 0559Z (05:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nGround delay program\n1,978 NM from you\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (12:15 EST)\nUntil: Nov 14 0559Z (00:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/DEP/1794601800000 at 3662736.3 m "1,978 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nDeparture delays\n1,978 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (20:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nDeparture delays\n1,978 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (15:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SNA/CLSD/1794295800000 at 3682529.7 m "1,988 NM"
+[UTC] "SNA · John Wayne Airport-Orange County\nClosed\n1,988 NM from you\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (07:30 UTC)\nUntil: Nov 21 1415Z (14:15 UTC)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SNA · John Wayne Airport-Orange County\nClosed\n1,988 NM from you\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (02:30 EST)\nUntil: Nov 21 1415Z (09:15 EST)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAX/CLSD/1779906360000 at 3718859.9 m "2,008 NM"
+[UTC] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n2,008 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (18:26 UTC)\nUntil: May 28 1600Z (16:00 UTC)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n2,008 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (14:26 EDT)\nUntil: May 28 1600Z (12:00 EDT)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SFO/GDP/1794595500000 at 3929620.9 m "2,122 NM"
+[UTC] "SFO · San Francisco International\nGround delay program\n2,122 NM from you\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (18:45 UTC)\nUntil: Nov 14 0759Z (07:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SFO · San Francisco International\nGround delay program\n2,122 NM from you\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (13:45 EST)\nUntil: Nov 14 0759Z (02:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+
+=== airports from LA: 20
+LAX/CLSD/1779906360000 at 19670.4 m "11 NM"
+[UTC] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n11 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (18:26 UTC)\nUntil: May 28 1600Z (16:00 UTC)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAX · Los Angeles International\nClosed (with exceptions: see NOTAM)\n11 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605\nReason: See NOTAM\nFrom: May 27 1826Z (14:26 EDT)\nUntil: May 28 1600Z (12:00 EDT)\n\nNOTAM:\n!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SNA/CLSD/1794295800000 at 53915.4 m "29 NM"
+[UTC] "SNA · John Wayne Airport-Orange County\nClosed\n29 NM from you\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (07:30 UTC)\nUntil: Nov 21 1415Z (14:15 UTC)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SNA · John Wayne Airport-Orange County\nClosed\n29 NM from you\n\nClosed DLY 0730-1415\nReason: See NOTAM\nFrom: Nov 10 0730Z (02:30 EST)\nUntil: Nov 21 1415Z (09:15 EST)\n\nNOTAM:\n!SNA 11/008 SNA AD AP CLSD DLY 0730-1415 2611100730-2611211415\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/CLSD/1790872380000 at 175479.4 m "95 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n95 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (16:33 UTC)\nUntil: Jan 1 0800Z (08:00 UTC)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nClosed (with exceptions: see NOTAM)\n95 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704\nReason: See NOTAM\nFrom: Oct 1 1633Z (12:33 EDT)\nUntil: Jan 1 0800Z (03:00 EST)\n\nNOTAM:\n!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/GDP/1794590100000 at 175479.4 m "95 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nGround delay program\n95 NM from you\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (17:15 UTC)\nUntil: Nov 14 0559Z (05:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nGround delay program\n95 NM from you\n\nAvg 34 min, max 1 h 21\nReason: airport volume\nFrom: Nov 13 1715Z (12:15 EST)\nUntil: Nov 14 0559Z (00:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=73&adv_date=11132026&facId=SAN&title=ATCSCC ADVZY 073 SAN/ZLA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SAN/DEP/1794601800000 at 175479.4 m "95 NM"
+[UTC] "SAN · San Diego-Lindbergh Field\nDeparture delays\n95 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (20:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SAN · San Diego-Lindbergh Field\nDeparture delays\n95 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: VOL:Volume\nReported: Nov 13 2030Z (15:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/CLSD/1793215560000 at 360753.4 m "195 NM"
+[UTC] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n195 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (19:26 UTC)\nUntil: Jan 27 2300Z (23:00 UTC)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nClosed (with exceptions: see NOTAM)\n195 NM from you\n\nClosed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775\nReason: See NOTAM\nFrom: Oct 28 1926Z (15:26 EDT)\nUntil: Jan 27 2300Z (18:00 EST)\n\nNOTAM:\n!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LAS/DEP/1794602760000 at 360753.4 m "195 NM"
+[UTC] "LAS · Harry Reid International\nDeparture delays\n195 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (20:46 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LAS · Harry Reid International\nDeparture delays\n195 NM from you\n\nDepartures 16 minutes to 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2046Z (15:46 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SFO/GDP/1794595500000 at 544728.5 m "294 NM"
+[UTC] "SFO · San Francisco International\nGround delay program\n294 NM from you\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (18:45 UTC)\nUntil: Nov 14 0759Z (07:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SFO · San Francisco International\nGround delay program\n294 NM from you\n\nAvg 2 h 18, max 11 h 30\nReason: wind\nFrom: Nov 13 1845Z (13:45 EST)\nUntil: Nov 14 0759Z (02:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=11132026&facId=SFO&title=ATCSCC ADVZY 099 SFO/ZOA 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+PHX/DEP/1794606300000 at 581375.6 m "314 NM"
+[UTC] "PHX · Phoenix Sky Harbor International\nDeparture delays\n314 NM from you\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (21:45 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "PHX · Phoenix Sky Harbor International\nDeparture delays\n314 NM from you\n\nDepartures 30 minutes to 44 minutes, decreasing\nReason: TM Initiatives:Other:EQ (equipment)\nReported: Nov 13 2145Z (16:45 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+IAH/DEP/1794606000000 at 2205082.2 m "1,191 NM"
+[UTC] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n1,191 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (21:40 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "IAH · George Bush Intercontinental/Houston\nDeparture delays\n1,191 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM Initiatives:STOP:EQ (equipment)\nReported: Nov 13 2140Z (16:40 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ORD/DEP/1794605400000 at 2788072 m "1,505 NM"
+[UTC] "ORD · Chicago OHare International\nDeparture delays\n1,505 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (21:30 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ORD · Chicago OHare International\nDeparture delays\n1,505 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2130Z (16:30 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+ATL/DEP/1794604500000 at 3115293.6 m "1,682 NM"
+[UTC] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n1,682 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (21:15 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "ATL · Hartsfield-Jackson Atlanta International\nDeparture delays\n1,682 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: OTHER: NATIONAL STOP (national ground stop)\nReported: Nov 13 2115Z (16:15 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+SUA/CLSD/1794585600000 at 3701973.7 m "1,999 NM"
+[UTC] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n1,999 NM from you\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (16:00 UTC)\nUntil: Nov 14 0100Z (01:00 UTC)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "SUA · Witham Field\nClosed (with exceptions: see NOTAM)\n1,999 NM from you\n\nClosed except AIRSHOW ACFT\nReason: See NOTAM\nFrom: Nov 13 1600Z (11:00 EST)\nUntil: Nov 14 0100Z (20:00 EST)\n\nNOTAM:\n!MIA 11/158 SUA AD AP CLSD EXC AIRSHOW ACFT 2611131600-2611140100\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+MIA/DEP/1794605340000 at 3754340.4 m "2,027 NM"
+[UTC] "MIA · Miami International\nDeparture delays\n2,027 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (21:29 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "MIA · Miami International\nDeparture delays\n2,027 NM from you\n\nDepartures 46 minutes to 1 hour, increasing\nReason: TM Initiatives:STOP:NAS GS (national ground stop)\nReported: Nov 13 2129Z (16:29 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+FLL/DEP/1794605700000 at 3754838 m "2,027 NM"
+[UTC] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n2,027 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (21:35 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "FLL · Fort Lauderdale/Hollywood International\nDeparture delays\n2,027 NM from you\n\nDepartures 1 hour and 1 minute to 1 hour and 15 minutes, increasing\nReason: TM INITIATIVES:STOP:NAS GS (national ground stop)\nReported: Nov 13 2135Z (16:35 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+EWR/DEP/1794606600000 at 3930165.3 m "2,122 NM"
+[UTC] "EWR · Newark International\nDeparture delays\n2,122 NM from you\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (21:50 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "EWR · Newark International\nDeparture delays\n2,122 NM from you\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (16:50 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+TEB/DEP/1794605220000 at 3938517.3 m "2,127 NM"
+[UTC] "TEB · Teterboro\nDeparture delays\n2,127 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (21:27 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "TEB · Teterboro\nDeparture delays\n2,127 NM from you\n\nDepartures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2127Z (16:27 EST)\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+LGA/GDP/1794588240000 at 3954872.8 m "2,135 NM"
+[UTC] "LGA · La Guardia\nGround delay program\n2,135 NM from you\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (16:44 UTC)\nUntil: Nov 14 0359Z (03:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "LGA · La Guardia\nGround delay program\n2,135 NM from you\n\nAvg 45 min, max 2 h 46\nReason: wind\nFrom: Nov 13 1644Z (11:44 EST)\nUntil: Nov 14 0359Z (22:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=11132026&facId=LGA&title=ATCSCC ADVZY 082 LGA/ZNY 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+BDL/CLSD/1794605940000 at 4046690.4 m "2,185 NM"
+[UTC] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n2,185 NM from you\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (21:39 UTC)\nUntil: Nov 14 0500Z (05:00 UTC)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n2,185 NM from you\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (16:39 EST)\nUntil: Nov 14 0500Z (00:00 EST)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+BOS/GDP/1794592800000 at 4182590.5 m "2,258 NM"
+[UTC] "BOS · General Edward Lawrence Logan International\nGround delay program\n2,258 NM from you\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (18:00 UTC)\nUntil: Nov 14 0259Z (02:59 UTC)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+[America/New_York] "BOS · General Edward Lawrence Logan International\nGround delay program\n2,258 NM from you\n\nAvg 26 min, max 1 h 43\nReason: airport volume\nFrom: Nov 13 1800Z (13:00 EST)\nUntil: Nov 14 0259Z (21:59 EST)\n\nAdvisory: https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=11132026&facId=BOS&title=ATCSCC ADVZY 079 BOS/ZBW 11/13/2026 CDM GROUND DELAY PROGRAM&titleDate=11/13/2026\n\nSource: FAA NAS Status (nasstatus.faa.gov)."
+distance NaN: ""
+distance 0: "inside"
+distance 1852: "1.0 NM"
+distance 92600: "50 NM"
+distance 92601: "50 NM"
+distance 10000000: "5,400 NM"

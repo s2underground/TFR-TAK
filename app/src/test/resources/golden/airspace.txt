@@ -1,0 +1,1060 @@
+# TFR-TAK 1.2 golden: FAA airspace layers (SYNTHETIC pages) and their map shapes
+
+=== layers
+[10]
+  0: PROHIBITED
+  1: SPECIAL_RULES
+  2: DEFENSE
+  3: RESTRICTED
+  4: MOA_W_A
+  5: UAS_GRID
+  6: UAS_NATSEC
+  7: STADIUMS
+  8: CLASS_BCD
+  9: ARTCC
+PROHIBITED tiled=false
+SPECIAL_RULES tiled=false
+DEFENSE tiled=false
+RESTRICTED tiled=false
+MOA_W_A tiled=false
+UAS_GRID tiled=true
+UAS_NATSEC tiled=false
+STADIUMS tiled=false
+CLASS_BCD tiled=false
+ARTCC tiled=false
+
+=== page PROHIBITED-0-0
+Page
+  features = [2]
+    0: AirFeature
+      details = [3]
+        0: "When: CONTINUOUS"
+        1: "Controlled by: POTOMAC TRACON"
+        2: "Near: WASHINGTON, DC"
+      east = -77.03
+      fill = 1087988058
+      kind = "Prohibited area: no flight without permission"
+      layer = PROHIBITED
+      name = "P-56A"
+      north = 38.9
+      rings = [1]
+        0: [4]
+          0: 38.88,-77.05
+          1: 38.88,-77.03
+          2: 38.9,-77.03
+          3: 38.9,-77.05
+      south = 38.88
+      stroke = -2530982
+      uid = "tfrtak-air-PROHIBITED-0-0-0"
+      vertical = "SFC up to but not including 18,000 ft MSL"
+      west = -77.05
+    1: AirFeature
+      details = [1]
+        0: "Remarks: NAVAL OBSERVATORY"
+      east = -77.065
+      fill = 1087988058
+      kind = "Prohibited area: no flight without permission"
+      layer = PROHIBITED
+      name = "P-56B"
+      north = 38.925
+      rings = [1]
+        0: [4]
+          0: 38.92,-77.07
+          1: 38.92,-77.065
+          2: 38.925,-77.065
+          3: 38.925,-77.07
+      south = 38.92
+      stroke = -2530982
+      uid = "tfrtak-air-PROHIBITED-0-0-1"
+      vertical = "SFC to 1,500 ft"
+      west = -77.07
+  more = false
+
+=== page SPECIAL_RULES-0-0
+Page
+  features = [2]
+    0: AirFeature
+      details = [0]
+      east = -76.8
+      fill = 450453850
+      kind = "Special flight rules area"
+      layer = SPECIAL_RULES
+      name = "WASHINGTON DC SFRA"
+      north = 40.1
+      rings = [2]
+        0: [4]
+          0: 38.6,-77.4
+          1: 38.6,-76.8
+          2: 39.2,-76.8
+          3: 39.2,-77.4
+        1: [4]
+          0: 39.8,-77.4
+          1: 39.8,-77.1
+          2: 40.1,-77.1
+          3: 40.1,-77.4
+      south = 38.6
+      stroke = -2530982
+      uid = "tfrtak-air-SPECIAL_RULES-0-0-0"
+      vertical = "SFC up to but not including FL180"
+      west = -77.4
+    1: AirFeature
+      details = [1]
+        0: "When: BY NOTAM"
+      east = -111.9
+      fill = 450453850
+      kind = "Special air traffic rules"
+      layer = SPECIAL_RULES
+      name = "GRAND CANYON SFAR"
+      north = 36.5
+      rings = [1]
+        0: [4]
+          0: 36,-112.4
+          1: 36,-111.9
+          2: 36.5,-111.9
+          3: 36.5,-112.4
+      south = 36
+      stroke = -2530982
+      uid = "tfrtak-air-SPECIAL_RULES-0-0-1"
+      vertical = ""
+      west = -112.4
+  more = false
+
+=== page DEFENSE-0-0
+Page
+  features = [1]
+    0: AirFeature
+      details = [2]
+        0: "When: BY NOTAM"
+        1: "Near: FORT MEADE, MD"
+      east = -76.72
+      fill = 350245695
+      kind = "National defense airspace (active by NOTAM)"
+      layer = DEFENSE
+      name = "NDA TFR 1"
+      north = 39.13
+      rings = [1]
+        0: [4]
+          0: 39.1,-76.75
+          1: 39.1,-76.72
+          2: 39.13,-76.72
+          3: 39.13,-76.75
+      south = 39.1
+      stroke = -2075841
+      uid = "tfrtak-air-DEFENSE-0-0-0"
+      vertical = ""
+      west = -76.75
+  more = false
+
+=== page DEFENSE-1-0
+Page
+  features = [1]
+    0: AirFeature
+      details = [0]
+      east = -77.14
+      fill = 350245695
+      kind = "National security area: avoid flight below the ceiling"
+      layer = DEFENSE
+      name = "NAT SEC AREA 1"
+      north = 38.96
+      rings = [1]
+        0: [4]
+          0: 38.95,-77.15
+          1: 38.95,-77.14
+          2: 38.96,-77.14
+          3: 38.96,-77.15
+      south = 38.95
+      stroke = -2075841
+      uid = "tfrtak-air-DEFENSE-1-0-0"
+      vertical = "? to 1,500 ft AGL"
+      west = -77.15
+  more = false
+
+=== page RESTRICTED-0-0
+Page
+  features = [2]
+    0: AirFeature
+      details = [1]
+        0: "When: 0700-2400 LOCAL MON-FRI"
+      east = -76.1
+      fill = 652249660
+      kind = "Restricted area"
+      layer = RESTRICTED
+      name = "R-4001A"
+      north = 39.6
+      rings = [1]
+        0: [4]
+          0: 39.4,-76.3
+          1: 39.4,-76.1
+          2: 39.6,-76.1
+          3: 39.6,-76.3
+      south = 39.4
+      stroke = -2061764
+      uid = "tfrtak-air-RESTRICTED-0-0-0"
+      vertical = "FL180 to unlimited"
+      west = -76.3
+    1: AirFeature
+      details = [0]
+      east = -76.3
+      fill = 652249660
+      kind = "Danger area"
+      layer = RESTRICTED
+      name = "D-1"
+      north = 38.3
+      rings = [1]
+        0: [4]
+          0: 38.2,-76.4
+          1: 38.2,-76.3
+          2: 38.3,-76.3
+          3: 38.3,-76.4
+      south = 38.2
+      stroke = -2061764
+      uid = "tfrtak-air-RESTRICTED-0-0-1"
+      vertical = ""
+      west = -76.4
+  more = false
+
+=== page MOA_W_A-0-0
+Page
+  features = [3]
+    0: AirFeature
+      details = [0]
+      east = -77.1
+      fill = 278686681
+      kind = "Military operations area"
+      layer = MOA_W_A
+      name = "CHOCOLATE MOA"
+      north = 37.9
+      rings = [1]
+        0: [4]
+          0: 37.5,-77.5
+          1: 37.5,-77.1
+          2: 37.9,-77.1
+          3: 37.9,-77.5
+      south = 37.5
+      stroke = -6525991
+      uid = "tfrtak-air-MOA_W_A-0-0-0"
+      vertical = "500 ft AGL up to but not including 18,000 ft"
+      west = -77.5
+    1: AirFeature
+      details = [0]
+      east = -74.5
+      fill = 278686681
+      kind = "Warning area"
+      layer = MOA_W_A
+      name = "W-386"
+      north = 38
+      rings = [1]
+        0: [4]
+          0: 37,-75.5
+          1: 37,-74.5
+          2: 38,-74.5
+          3: 38,-75.5
+      south = 37
+      stroke = -6525991
+      uid = "tfrtak-air-MOA_W_A-0-0-1"
+      vertical = ""
+      west = -75.5
+    2: AirFeature
+      details = [0]
+      east = -76.5
+      fill = 278686681
+      kind = "Alert area"
+      layer = MOA_W_A
+      name = "A-220"
+      north = 37.3
+      rings = [1]
+        0: [4]
+          0: 37.2,-76.6
+          1: 37.2,-76.5
+          2: 37.3,-76.5
+          3: 37.3,-76.6
+      south = 37.2
+      stroke = -6525991
+      uid = "tfrtak-air-MOA_W_A-0-0-2"
+      vertical = ""
+      west = -76.6
+  more = true
+
+=== page UAS_GRID-grid
+Page
+  features = [5]
+    0: AirFeature
+      details = [3]
+        0: "Airport: RONALD REAGAN (DCA)"
+        1: "Authorization: through FAA DroneZone (no LAANC here)"
+        2: "Part 107 pilots need authorization to fly here; the number is the most the FAA will normally approve."
+      east = -77.0417
+      fill = 1440309594
+      kind = "FAA UAS facility map"
+      layer = UAS_GRID
+      name = "Drone ceiling 0 ft AGL"
+      north = 38.8583
+      rings = [1]
+        0: [4]
+          0: 38.85,-77.05
+          1: 38.85,-77.0417
+          2: 38.8583,-77.0417
+          3: 38.8583,-77.05
+      south = 38.85
+      stroke = -2530982
+      uid = "tfrtak-air-UAS_GRID-grid-0"
+      vertical = "Up to 0 ft AGL with authorization"
+      west = -77.05
+    1: AirFeature
+      details = [3]
+        0: "Airport: COLLEGE PARK"
+        1: "Authorization: LAANC available (instant, through an approved app)"
+        2: "Part 107 pilots need authorization to fly here; the number is the most the FAA will normally approve."
+      east = -76.9217
+      fill = 719358524
+      kind = "FAA UAS facility map"
+      layer = UAS_GRID
+      name = "Drone ceiling 50 ft AGL"
+      north = 38.9883
+      rings = [1]
+        0: [4]
+          0: 38.98,-76.93
+          1: 38.98,-76.9217
+          2: 38.9883,-76.9217
+          3: 38.9883,-76.93
+      south = 38.98
+      stroke = -2061764
+      uid = "tfrtak-air-UAS_GRID-grid-1"
+      vertical = "Up to 50 ft AGL with authorization"
+      west = -76.93
+    2: AirFeature
+      details = [2]
+        0: "Authorization: LAANC available (instant, through an approved app)"
+        1: "Part 107 pilots need authorization to fly here; the number is the most the FAA will normally approve."
+      east = -76.9917
+      fill = 718914625
+      kind = "FAA UAS facility map"
+      layer = UAS_GRID
+      name = "Drone ceiling 200 ft AGL"
+      north = 38.8783
+      rings = [1]
+        0: [4]
+          0: 38.87,-77
+          1: 38.87,-76.9917
+          2: 38.8783,-76.9917
+          3: 38.8783,-77
+      south = 38.87
+      stroke = -2505663
+      uid = "tfrtak-air-UAS_GRID-grid-2"
+      vertical = "Up to 200 ft AGL with authorization"
+      west = -77
+    3: AirFeature
+      details = [2]
+        0: "Authorization: through FAA DroneZone (no LAANC here)"
+        1: "Part 107 pilots need authorization to fly here; the number is the most the FAA will normally approve."
+      east = -76.9417
+      fill = 709857241
+      kind = "FAA UAS facility map"
+      layer = UAS_GRID
+      name = "Drone ceiling 400 ft AGL"
+      north = 38.9083
+      rings = [1]
+        0: [4]
+          0: 38.9,-76.95
+          1: 38.9,-76.9417
+          2: 38.9083,-76.9417
+          3: 38.9083,-76.95
+      south = 38.9
+      stroke = -11563047
+      uid = "tfrtak-air-UAS_GRID-grid-3"
+      vertical = "Up to 400 ft AGL with authorization"
+      west = -76.95
+    4: AirFeature
+      details = [3]
+        0: "Airport: UNKNOWN"
+        1: "Authorization: through FAA DroneZone (no LAANC here)"
+        2: "Part 107 pilots need authorization to fly here; the number is the most the FAA will normally approve."
+      east = -76.9317
+      fill = 719358524
+      kind = "FAA UAS facility map"
+      layer = UAS_GRID
+      name = "Drone ceiling unknown"
+      north = 38.9183
+      rings = [1]
+        0: [4]
+          0: 38.91,-76.94
+          1: 38.91,-76.9317
+          2: 38.9183,-76.9317
+          3: 38.9183,-76.94
+      south = 38.91
+      stroke = -2061764
+      uid = "tfrtak-air-UAS_GRID-grid-4"
+      vertical = ""
+      west = -76.94
+  more = true
+
+=== page UAS_NATSEC-0-0
+Page
+  features = [3]
+    0: AirFeature
+      details = [4]
+        0: "Reason: National security"
+        1: "Active: Part time"
+        2: "Note: Check NOTAMs"
+        3: "Near: DC"
+      east = -77.02
+      fill = 1087988058
+      kind = "National security drone restriction (14 CFR 99.7)"
+      layer = UAS_NATSEC
+      name = "NAVAL RESEARCH LAB"
+      north = 38.83
+      rings = [1]
+        0: [4]
+          0: 38.82,-77.03
+          1: 38.82,-77.02
+          2: 38.83,-77.02
+          3: 38.83,-77.03
+      south = 38.82
+      stroke = -2530982
+      uid = "tfrtak-air-UAS_NATSEC-0-0-0"
+      vertical = "SFC to 400 ft AGL"
+      west = -77.03
+    1: AirFeature
+      details = [0]
+      east = -76.85
+      fill = 1087988058
+      kind = "National security drone restriction (14 CFR 99.7)"
+      layer = UAS_NATSEC
+      name = "JOINT BASE"
+      north = 38.82
+      rings = [1]
+        0: [4]
+          0: 38.8,-76.87
+          1: 38.8,-76.85
+          2: 38.82,-76.85
+          3: 38.82,-76.87
+      south = 38.8
+      stroke = -2530982
+      uid = "tfrtak-air-UAS_NATSEC-0-0-1"
+      vertical = ""
+      west = -76.87
+    2: AirFeature
+      details = [0]
+      east = -77.09
+      fill = 1087988058
+      kind = "National security drone restriction (14 CFR 99.7)"
+      layer = UAS_NATSEC
+      name = "Restricted site"
+      north = 38.71
+      rings = [1]
+        0: [4]
+          0: 38.7,-77.1
+          1: 38.7,-77.09
+          2: 38.71,-77.09
+          3: 38.71,-77.1
+      south = 38.7
+      stroke = -2530982
+      uid = "tfrtak-air-UAS_NATSEC-0-0-2"
+      vertical = ""
+      west = -77.1
+  more = false
+
+=== page STADIUMS-0-0
+Page
+  features = [2]
+    0: AirFeature
+      details = [3]
+        0: "No aircraft or drones within 3 NM, up to 3,000 ft AGL, from 1 hour before to 1 hour after MLB, NFL, NCAA Division I football and major motor speedway events (stadiums of 30,000+ seats; standing FDC NOTAM)."
+        1: "Status: OPERATIONAL"
+        2: "Near: WASHINGTON, DC"
+      east = -76.9433768
+      fill = 14271553
+      kind = "Stadium: 3 NM, SFC to 3,000 ft AGL during major events"
+      layer = STADIUMS
+      name = "NATIONALS PARK"
+      north = 38.923048
+      rings = [1]
+        0: [48]
+          0: 38.923048,-77.0074
+          1: 38.9226195,-76.9990375
+          2: 38.9213414,-76.9908183
+          3: 38.9192357,-76.9828835
+          4: 38.9163384,-76.9753689
+          5: 38.9126992,-76.9684034
+          6: 38.9083805,-76.9621063
+          7: 38.9034563,-76.9565853
+          8: 38.8980109,-76.9519348
+          9: 38.8921376,-76.9482344
+          10: 38.885937,-76.9455471
+          11: 38.8795153,-76.9439187
+          12: 38.8729825,-76.9433768
+          13: 38.8664502,-76.9439304
+          14: 38.8600302,-76.9455696
+          15: 38.8538324,-76.9482662
+          16: 38.8479627,-76.9519737
+          17: 38.8425215,-76.9566287
+          18: 38.8376017,-76.9621512
+          19: 38.8332875,-76.9684468
+          20: 38.8296525,-76.9754078
+          21: 38.8267588,-76.9829152
+          22: 38.8246558,-76.9908408
+          23: 38.8233795,-76.9990491
+          24: 38.8229516,-77.0074
+          25: 38.8233795,-77.0157509
+          26: 38.8246558,-77.0239592
+          27: 38.8267588,-77.0318848
+          28: 38.8296525,-77.0393922
+          29: 38.8332875,-77.0463532
+          30: 38.8376017,-77.0526488
+          31: 38.8425215,-77.0581713
+          32: 38.8479627,-77.0628263
+          33: 38.8538324,-77.0665338
+          34: 38.8600302,-77.0692304
+          35: 38.8664502,-77.0708696
+          36: 38.8729825,-77.0714232
+          37: 38.8795153,-77.0708813
+          38: 38.885937,-77.0692529
+          39: 38.8921376,-77.0665656
+          40: 38.8980109,-77.0628652
+          41: 38.9034563,-77.0582147
+          42: 38.9083805,-77.0526937
+          43: 38.9126992,-77.0463966
+          44: 38.9163384,-77.0394311
+          45: 38.9192357,-77.0319165
+          46: 38.9213414,-77.0239817
+          47: 38.9226195,-77.0157625
+      south = 38.8229516
+      stroke = -2505663
+      uid = "tfrtak-air-STADIUMS-0-0-0"
+      vertical = "SFC to 3,000 ft AGL (event days only)"
+      west = -77.0714232
+    1: AirFeature
+      details = [1]
+        0: "No aircraft or drones within 3 NM, up to 3,000 ft AGL, from 1 hour before to 1 hour after MLB, NFL, NCAA Division I football and major motor speedway events (stadiums of 30,000+ seats; standing FDC NOTAM)."
+      east = -76.8004456
+      fill = 14271553
+      kind = "Stadium: 3 NM, SFC to 3,000 ft AGL during major events"
+      layer = STADIUMS
+      name = "FEDEX FIELD"
+      north = 38.9578477
+      rings = [1]
+        0: [48]
+          0: 38.9578477,-76.8645
+          1: 38.9574192,-76.8561334
+          2: 38.9561411,-76.8479102
+          3: 38.9540354,-76.8399715
+          4: 38.9511382,-76.8324533
+          5: 38.947499,-76.8254844
+          6: 38.9431803,-76.8191842
+          7: 38.9382561,-76.8136605
+          8: 38.9328107,-76.8090077
+          9: 38.9269375,-76.8053055
+          10: 38.9207369,-76.8026169
+          11: 38.9143153,-76.8009877
+          12: 38.9077824,-76.8004456
+          13: 38.9012502,-76.8009994
+          14: 38.8948303,-76.8026394
+          15: 38.8886325,-76.8053373
+          16: 38.8827628,-76.8090467
+          17: 38.8773217,-76.8137039
+          18: 38.8724019,-76.8192291
+          19: 38.8680877,-76.8255278
+          20: 38.8644527,-76.8324922
+          21: 38.861559,-76.8400033
+          22: 38.8594561,-76.8479327
+          23: 38.8581798,-76.856145
+          24: 38.8577519,-76.8645
+          25: 38.8581798,-76.872855
+          26: 38.8594561,-76.8810673
+          27: 38.861559,-76.8889967
+          28: 38.8644527,-76.8965078
+          29: 38.8680877,-76.9034722
+          30: 38.8724019,-76.9097709
+          31: 38.8773217,-76.9152961
+          32: 38.8827628,-76.9199533
+          33: 38.8886325,-76.9236627
+          34: 38.8948303,-76.9263606
+          35: 38.9012502,-76.9280006
+          36: 38.9077824,-76.9285544
+          37: 38.9143153,-76.9280123
+          38: 38.9207369,-76.9263831
+          39: 38.9269375,-76.9236945
+          40: 38.9328107,-76.9199923
+          41: 38.9382561,-76.9153395
+          42: 38.9431803,-76.9098158
+          43: 38.947499,-76.9035156
+          44: 38.9511382,-76.8965467
+          45: 38.9540354,-76.8890285
+          46: 38.9561411,-76.8810898
+          47: 38.9574192,-76.8728666
+      south = 38.8577519
+      stroke = -2505663
+      uid = "tfrtak-air-STADIUMS-0-0-1"
+      vertical = "SFC to 3,000 ft AGL (event days only)"
+      west = -76.9285544
+  more = false
+
+=== page CLASS_BCD-0-0
+Page
+  features = [4]
+    0: AirFeature
+      details = [0]
+      east = -76.8
+      fill = 0
+      kind = "Class B airspace"
+      layer = CLASS_BCD
+      name = "WASHINGTON CLASS B"
+      north = 39.1
+      rings = [1]
+        0: [4]
+          0: 38.7,-77.2
+          1: 38.7,-76.8
+          2: 39.1,-76.8
+          3: 39.1,-77.2
+      south = 38.7
+      stroke = -11563047
+      uid = "tfrtak-air-CLASS_BCD-0-0-0"
+      vertical = "SFC to 10,000 ft MSL"
+      west = -77.2
+    1: AirFeature
+      details = [0]
+      east = -77.2
+      fill = 0
+      kind = "Class C airspace"
+      layer = CLASS_BCD
+      name = "RIC"
+      north = 37.65
+      rings = [1]
+        0: [4]
+          0: 37.45,-77.4
+          1: 37.45,-77.2
+          2: 37.65,-77.2
+          3: 37.65,-77.4
+      south = 37.45
+      stroke = -4039752
+      uid = "tfrtak-air-CLASS_BCD-0-0-1"
+      vertical = ""
+      west = -77.4
+    2: AirFeature
+      details = [1]
+        0: "When: 1100-0300Z"
+      east = -77.52
+      fill = 0
+      kind = "Class D airspace"
+      layer = CLASS_BCD
+      name = "MANASSAS CLASS D"
+      north = 38.74
+      rings = [1]
+        0: [4]
+          0: 38.68,-77.58
+          1: 38.68,-77.52
+          2: 38.74,-77.52
+          3: 38.74,-77.58
+      south = 38.68
+      stroke = -11563047
+      uid = "tfrtak-air-CLASS_BCD-0-0-2"
+      vertical = ""
+      west = -77.58
+    3: AirFeature
+      details = [0]
+      east = -77.25
+      fill = 0
+      kind = "Class ? airspace"
+      layer = CLASS_BCD
+      name = "Class ? airspace"
+      north = 38.55
+      rings = [1]
+        0: [4]
+          0: 38.5,-77.3
+          1: 38.5,-77.25
+          2: 38.55,-77.25
+          3: 38.55,-77.3
+      south = 38.5
+      stroke = -11563047
+      uid = "tfrtak-air-CLASS_BCD-0-0-3"
+      vertical = ""
+      west = -77.3
+  more = false
+
+=== page ARTCC-0-0
+Page
+  features = [1]
+    0: AirFeature
+      details = [1]
+        0: "Center: ZDC"
+      east = -76
+      fill = 0
+      kind = "Air route traffic control center (low altitude)"
+      layer = ARTCC
+      name = "WASHINGTON ARTCC"
+      north = 40
+      rings = [1]
+        0: [4]
+          0: 36,-80
+          1: 36,-76
+          2: 40,-76
+          3: 40,-80
+      south = 36
+      stroke = -7498079
+      uid = "tfrtak-air-ARTCC-0-0-0"
+      vertical = ""
+      west = -80
+  more = false
+
+=== damaged pages
+"": not JSON
+"not json": not JSON
+"{}": no features
+"{\"features\":{}}": no features
+"{\"features\":[{\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[0,0],[1,1],[0,0]]]}}]}": 0 features, more=false
+"{\"features\":[{\"properties\":{\"NAME\":\"X\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[0,0],[1,0],[1,\"x\"],[0,0]]]}}]}": 0 features, more=false
+"{\"features\":[{\"properties\":{\"NAME\":\"P\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-77,38.9]}}]}": 0 features, more=false
+"{\"error\":{\"code\":400,\"message\":\"Invalid query\"}}": FAA server error
+
+=== intersects
+tfrtak-air-PROHIBITED-0-0-0 true false true
+tfrtak-air-PROHIBITED-0-0-1 false false true
+tfrtak-air-SPECIAL_RULES-0-0-0 true true true
+tfrtak-air-SPECIAL_RULES-0-0-1 false false false
+tfrtak-air-DEFENSE-0-0-0 false false true
+tfrtak-air-DEFENSE-1-0-0 false false true
+tfrtak-air-RESTRICTED-0-0-0 false false true
+tfrtak-air-RESTRICTED-0-0-1 false false true
+tfrtak-air-MOA_W_A-0-0-0 false false false
+tfrtak-air-MOA_W_A-0-0-1 false false false
+tfrtak-air-MOA_W_A-0-0-2 false false false
+tfrtak-air-UAS_GRID-grid-0 false false true
+tfrtak-air-UAS_GRID-grid-1 false false true
+tfrtak-air-UAS_GRID-grid-2 false false true
+tfrtak-air-UAS_GRID-grid-3 false false true
+tfrtak-air-UAS_GRID-grid-4 false false true
+tfrtak-air-UAS_NATSEC-0-0-0 false false true
+tfrtak-air-UAS_NATSEC-0-0-1 false false true
+tfrtak-air-UAS_NATSEC-0-0-2 false false true
+tfrtak-air-STADIUMS-0-0-0 true false true
+tfrtak-air-STADIUMS-0-0-1 false false true
+tfrtak-air-CLASS_BCD-0-0-0 true true true
+tfrtak-air-CLASS_BCD-0-0-1 false false false
+tfrtak-air-CLASS_BCD-0-0-2 false false true
+tfrtak-air-CLASS_BCD-0-0-3 false false true
+tfrtak-air-ARTCC-0-0-0 true true true
+
+=== airspace view 38.85,-77.1 38.95,-76.95 at 5 m/px: 13 shapes
+polyline tfrtak-air-PROHIBITED-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-PROHIBITED-0-0-0
+  points 4: 38.88,-77.05 38.88,-77.03 38.9,-77.03 38.9,-77.05
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "P-56A"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-PROHIBITED-0-0-0
+polyline tfrtak-air-PROHIBITED-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-PROHIBITED-0-0-1
+  points 4: 38.92,-77.07 38.92,-77.065 38.925,-77.065 38.925,-77.07
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "P-56B"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-PROHIBITED-0-0-1
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 38.6,-77.4 38.6,-76.8 39.2,-76.8 39.2,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~1 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 39.8,-77.4 39.8,-77.1 40.1,-77.1 40.1,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-UAS_GRID-grid-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-0
+  points 4: 38.85,-77.05 38.85,-77.0417 38.8583,-77.0417 38.8583,-77.05
+  style 7 stroke #FFD9615A fill #55D9615A weight 1 line 0
+  title "Drone ceiling 0 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-0
+polyline tfrtak-air-UAS_GRID-grid-2~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-2
+  points 4: 38.87,-77 38.87,-76.9917 38.8783,-76.9917 38.8783,-77
+  style 7 stroke #FFD9C441 fill #2AD9C441 weight 1 line 0
+  title "Drone ceiling 200 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-2
+polyline tfrtak-air-UAS_GRID-grid-3~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-3
+  points 4: 38.9,-76.95 38.9,-76.9417 38.9083,-76.9417 38.9083,-76.95
+  style 7 stroke #FF4F8FD9 fill #2A4F8FD9 weight 1 line 0
+  title "Drone ceiling 400 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-3
+polyline tfrtak-air-UAS_GRID-grid-4~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-4
+  points 4: 38.91,-76.94 38.91,-76.9317 38.9183,-76.9317 38.9183,-76.94
+  style 7 stroke #FFE08A3C fill #2AE08A3C weight 1 line 0
+  title "Drone ceiling unknown"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-4
+polyline tfrtak-air-UAS_NATSEC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_NATSEC-0-0-0
+  points 4: 38.82,-77.03 38.82,-77.02 38.83,-77.02 38.83,-77.03
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "NAVAL RESEARCH LAB"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_NATSEC-0-0-0
+polyline tfrtak-air-STADIUMS-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-0
+  points 48: 38.923048,-77.0074 38.922619,-76.999037 38.921341,-76.990818 38.919236,-76.982883 38.916338,-76.975369 38.912699,-76.968403 38.908381,-76.962106 38.903456,-76.956585 38.898011,-76.951935 38.892138,-76.948234 38.885937,-76.945547 38.879515,-76.943919 38.872982,-76.943377 38.86645,-76.94393 38.86003,-76.94557 38.853832,-76.948266 38.847963,-76.951974 38.842521,-76.956629 38.837602,-76.962151 38.833287,-76.968447 38.829652,-76.975408 38.826759,-76.982915 38.824656,-76.990841 38.823379,-76.999049 38.822952,-77.0074 38.823379,-77.015751 38.824656,-77.023959 38.826759,-77.031885 38.829652,-77.039392 38.833287,-77.046353 38.837602,-77.052649 38.842521,-77.058171 38.847963,-77.062826 38.853832,-77.066534 38.86003,-77.06923 38.86645,-77.07087 38.872982,-77.071423 38.879515,-77.070881 38.885937,-77.069253 38.892138,-77.066566 38.898011,-77.062865 38.903456,-77.058215 38.908381,-77.052694 38.912699,-77.046397 38.916338,-77.039431 38.919236,-77.031917 38.921341,-77.023982 38.922619,-77.015763
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "NATIONALS PARK"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-0
+polyline tfrtak-air-STADIUMS-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-1
+  points 48: 38.957848,-76.8645 38.957419,-76.856133 38.956141,-76.84791 38.954035,-76.839972 38.951138,-76.832453 38.947499,-76.825484 38.94318,-76.819184 38.938256,-76.81366 38.932811,-76.809008 38.926937,-76.805306 38.920737,-76.802617 38.914315,-76.800988 38.907782,-76.800446 38.90125,-76.800999 38.89483,-76.802639 38.888632,-76.805337 38.882763,-76.809047 38.877322,-76.813704 38.872402,-76.819229 38.868088,-76.825528 38.864453,-76.832492 38.861559,-76.840003 38.859456,-76.847933 38.85818,-76.856145 38.857752,-76.8645 38.85818,-76.872855 38.859456,-76.881067 38.861559,-76.888997 38.864453,-76.896508 38.868088,-76.903472 38.872402,-76.909771 38.877322,-76.915296 38.882763,-76.919953 38.888632,-76.923663 38.89483,-76.926361 38.90125,-76.928001 38.907782,-76.928554 38.914315,-76.928012 38.920737,-76.926383 38.926937,-76.923694 38.932811,-76.919992 38.938256,-76.91534 38.94318,-76.909816 38.947499,-76.903516 38.951138,-76.896547 38.954035,-76.889028 38.956141,-76.88109 38.957419,-76.872867
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "FEDEX FIELD"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-1
+polyline tfrtak-air-CLASS_BCD-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-0
+  points 4: 38.7,-77.2 38.7,-76.8 39.1,-76.8 39.1,-77.2
+  style 6 stroke #FF4F8FD9 fill #00000000 weight 2.5 line 0
+  title "WASHINGTON CLASS B"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-0
+polyline tfrtak-air-ARTCC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-ARTCC-0-0-0
+  points 4: 36,-80 36,-76 40,-76 40,-80
+  style 6 stroke #FF8D96A1 fill #00000000 weight 1.5 line 1
+  title "WASHINGTON ARTCC"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-ARTCC-0-0-0
+
+=== airspace view 38.5,-77.6 39.3,-76.5 at 50 m/px: 22 shapes
+polyline tfrtak-air-PROHIBITED-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-PROHIBITED-0-0-0
+  points 4: 38.88,-77.05 38.88,-77.03 38.9,-77.03 38.9,-77.05
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "P-56A"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-PROHIBITED-0-0-0
+polyline tfrtak-air-PROHIBITED-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-PROHIBITED-0-0-1
+  points 4: 38.92,-77.07 38.92,-77.065 38.925,-77.065 38.925,-77.07
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "P-56B"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-PROHIBITED-0-0-1
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 38.6,-77.4 38.6,-76.8 39.2,-76.8 39.2,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~1 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 39.8,-77.4 39.8,-77.1 40.1,-77.1 40.1,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-DEFENSE-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-DEFENSE-0-0-0
+  points 4: 39.1,-76.75 39.1,-76.72 39.13,-76.72 39.13,-76.75
+  style 7 stroke #FFE0533F fill #14E0533F weight 2.5 line 2
+  title "NDA TFR 1"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-DEFENSE-0-0-0
+polyline tfrtak-air-DEFENSE-1-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-DEFENSE-1-0-0
+  points 4: 38.95,-77.15 38.95,-77.14 38.96,-77.14 38.96,-77.15
+  style 7 stroke #FFE0533F fill #14E0533F weight 2.5 line 2
+  title "NAT SEC AREA 1"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-DEFENSE-1-0-0
+polyline tfrtak-air-RESTRICTED-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-RESTRICTED-0-0-0
+  points 4: 39.4,-76.3 39.4,-76.1 39.6,-76.1 39.6,-76.3
+  style 7 stroke #FFE08A3C fill #26E08A3C weight 2.5 line 0
+  title "R-4001A"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-RESTRICTED-0-0-0
+polyline tfrtak-air-RESTRICTED-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-RESTRICTED-0-0-1
+  points 4: 38.2,-76.4 38.2,-76.3 38.3,-76.3 38.3,-76.4
+  style 7 stroke #FFE08A3C fill #26E08A3C weight 2.5 line 0
+  title "D-1"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-RESTRICTED-0-0-1
+polyline tfrtak-air-UAS_GRID-grid-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-0
+  points 4: 38.85,-77.05 38.85,-77.0417 38.8583,-77.0417 38.8583,-77.05
+  style 7 stroke #FFD9615A fill #55D9615A weight 1 line 0
+  title "Drone ceiling 0 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-0
+polyline tfrtak-air-UAS_GRID-grid-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-1
+  points 4: 38.98,-76.93 38.98,-76.9217 38.9883,-76.9217 38.9883,-76.93
+  style 7 stroke #FFE08A3C fill #2AE08A3C weight 1 line 0
+  title "Drone ceiling 50 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-1
+polyline tfrtak-air-UAS_GRID-grid-2~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-2
+  points 4: 38.87,-77 38.87,-76.9917 38.8783,-76.9917 38.8783,-77
+  style 7 stroke #FFD9C441 fill #2AD9C441 weight 1 line 0
+  title "Drone ceiling 200 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-2
+polyline tfrtak-air-UAS_GRID-grid-3~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-3
+  points 4: 38.9,-76.95 38.9,-76.9417 38.9083,-76.9417 38.9083,-76.95
+  style 7 stroke #FF4F8FD9 fill #2A4F8FD9 weight 1 line 0
+  title "Drone ceiling 400 ft AGL"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-3
+polyline tfrtak-air-UAS_GRID-grid-4~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_GRID-grid-4
+  points 4: 38.91,-76.94 38.91,-76.9317 38.9183,-76.9317 38.9183,-76.94
+  style 7 stroke #FFE08A3C fill #2AE08A3C weight 1 line 0
+  title "Drone ceiling unknown"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_GRID-grid-4
+polyline tfrtak-air-UAS_NATSEC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_NATSEC-0-0-0
+  points 4: 38.82,-77.03 38.82,-77.02 38.83,-77.02 38.83,-77.03
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "NAVAL RESEARCH LAB"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_NATSEC-0-0-0
+polyline tfrtak-air-UAS_NATSEC-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_NATSEC-0-0-1
+  points 4: 38.8,-76.87 38.8,-76.85 38.82,-76.85 38.82,-76.87
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "JOINT BASE"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_NATSEC-0-0-1
+polyline tfrtak-air-UAS_NATSEC-0-0-2~0 in FAA airspace (TFR-TAK) owner tfrtak-air-UAS_NATSEC-0-0-2
+  points 4: 38.7,-77.1 38.7,-77.09 38.71,-77.09 38.71,-77.1
+  style 7 stroke #FFD9615A fill #40D9615A weight 2.5 line 0
+  title "Restricted site"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-UAS_NATSEC-0-0-2
+polyline tfrtak-air-STADIUMS-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-0
+  points 48: 38.923048,-77.0074 38.922619,-76.999037 38.921341,-76.990818 38.919236,-76.982883 38.916338,-76.975369 38.912699,-76.968403 38.908381,-76.962106 38.903456,-76.956585 38.898011,-76.951935 38.892138,-76.948234 38.885937,-76.945547 38.879515,-76.943919 38.872982,-76.943377 38.86645,-76.94393 38.86003,-76.94557 38.853832,-76.948266 38.847963,-76.951974 38.842521,-76.956629 38.837602,-76.962151 38.833287,-76.968447 38.829652,-76.975408 38.826759,-76.982915 38.824656,-76.990841 38.823379,-76.999049 38.822952,-77.0074 38.823379,-77.015751 38.824656,-77.023959 38.826759,-77.031885 38.829652,-77.039392 38.833287,-77.046353 38.837602,-77.052649 38.842521,-77.058171 38.847963,-77.062826 38.853832,-77.066534 38.86003,-77.06923 38.86645,-77.07087 38.872982,-77.071423 38.879515,-77.070881 38.885937,-77.069253 38.892138,-77.066566 38.898011,-77.062865 38.903456,-77.058215 38.908381,-77.052694 38.912699,-77.046397 38.916338,-77.039431 38.919236,-77.031917 38.921341,-77.023982 38.922619,-77.015763
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "NATIONALS PARK"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-0
+polyline tfrtak-air-STADIUMS-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-1
+  points 48: 38.957848,-76.8645 38.957419,-76.856133 38.956141,-76.84791 38.954035,-76.839972 38.951138,-76.832453 38.947499,-76.825484 38.94318,-76.819184 38.938256,-76.81366 38.932811,-76.809008 38.926937,-76.805306 38.920737,-76.802617 38.914315,-76.800988 38.907782,-76.800446 38.90125,-76.800999 38.89483,-76.802639 38.888632,-76.805337 38.882763,-76.809047 38.877322,-76.813704 38.872402,-76.819229 38.868088,-76.825528 38.864453,-76.832492 38.861559,-76.840003 38.859456,-76.847933 38.85818,-76.856145 38.857752,-76.8645 38.85818,-76.872855 38.859456,-76.881067 38.861559,-76.888997 38.864453,-76.896508 38.868088,-76.903472 38.872402,-76.909771 38.877322,-76.915296 38.882763,-76.919953 38.888632,-76.923663 38.89483,-76.926361 38.90125,-76.928001 38.907782,-76.928554 38.914315,-76.928012 38.920737,-76.926383 38.926937,-76.923694 38.932811,-76.919992 38.938256,-76.91534 38.94318,-76.909816 38.947499,-76.903516 38.951138,-76.896547 38.954035,-76.889028 38.956141,-76.88109 38.957419,-76.872867
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "FEDEX FIELD"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-1
+polyline tfrtak-air-CLASS_BCD-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-0
+  points 4: 38.7,-77.2 38.7,-76.8 39.1,-76.8 39.1,-77.2
+  style 6 stroke #FF4F8FD9 fill #00000000 weight 2.5 line 0
+  title "WASHINGTON CLASS B"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-0
+polyline tfrtak-air-CLASS_BCD-0-0-2~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-2
+  points 4: 38.68,-77.58 38.68,-77.52 38.74,-77.52 38.74,-77.58
+  style 6 stroke #FF4F8FD9 fill #00000000 weight 2.5 line 0
+  title "MANASSAS CLASS D"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-2
+polyline tfrtak-air-CLASS_BCD-0-0-3~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-3
+  points 4: 38.5,-77.3 38.5,-77.25 38.55,-77.25 38.55,-77.3
+  style 6 stroke #FF4F8FD9 fill #00000000 weight 2.5 line 0
+  title "Class ? airspace"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-3
+polyline tfrtak-air-ARTCC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-ARTCC-0-0-0
+  points 4: 36,-80 36,-76 40,-76 40,-80
+  style 6 stroke #FF8D96A1 fill #00000000 weight 1.5 line 1
+  title "WASHINGTON ARTCC"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-ARTCC-0-0-0
+
+=== airspace view 35,-80 42,-74 at 2000 m/px: 12 shapes
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 38.6,-77.4 38.6,-76.8 39.2,-76.8 39.2,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~1 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 39.8,-77.4 39.8,-77.1 40.1,-77.1 40.1,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-RESTRICTED-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-RESTRICTED-0-0-0
+  points 4: 39.4,-76.3 39.4,-76.1 39.6,-76.1 39.6,-76.3
+  style 7 stroke #FFE08A3C fill #26E08A3C weight 2.5 line 0
+  title "R-4001A"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-RESTRICTED-0-0-0
+polyline tfrtak-air-RESTRICTED-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-RESTRICTED-0-0-1
+  points 4: 38.2,-76.4 38.2,-76.3 38.3,-76.3 38.3,-76.4
+  style 7 stroke #FFE08A3C fill #26E08A3C weight 2.5 line 0
+  title "D-1"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-RESTRICTED-0-0-1
+polyline tfrtak-air-MOA_W_A-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-MOA_W_A-0-0-0
+  points 4: 37.5,-77.5 37.5,-77.1 37.9,-77.1 37.9,-77.5
+  style 7 stroke #FF9C6BD9 fill #109C6BD9 weight 1.5 line 1
+  title "CHOCOLATE MOA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-MOA_W_A-0-0-0
+polyline tfrtak-air-MOA_W_A-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-MOA_W_A-0-0-1
+  points 4: 37,-75.5 37,-74.5 38,-74.5 38,-75.5
+  style 7 stroke #FF9C6BD9 fill #109C6BD9 weight 1.5 line 1
+  title "W-386"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-MOA_W_A-0-0-1
+polyline tfrtak-air-MOA_W_A-0-0-2~0 in FAA airspace (TFR-TAK) owner tfrtak-air-MOA_W_A-0-0-2
+  points 4: 37.2,-76.6 37.2,-76.5 37.3,-76.5 37.3,-76.6
+  style 7 stroke #FF9C6BD9 fill #109C6BD9 weight 1.5 line 1
+  title "A-220"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-MOA_W_A-0-0-2
+polyline tfrtak-air-STADIUMS-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-0
+  points 48: 38.923048,-77.0074 38.922619,-76.999037 38.921341,-76.990818 38.919236,-76.982883 38.916338,-76.975369 38.912699,-76.968403 38.908381,-76.962106 38.903456,-76.956585 38.898011,-76.951935 38.892138,-76.948234 38.885937,-76.945547 38.879515,-76.943919 38.872982,-76.943377 38.86645,-76.94393 38.86003,-76.94557 38.853832,-76.948266 38.847963,-76.951974 38.842521,-76.956629 38.837602,-76.962151 38.833287,-76.968447 38.829652,-76.975408 38.826759,-76.982915 38.824656,-76.990841 38.823379,-76.999049 38.822952,-77.0074 38.823379,-77.015751 38.824656,-77.023959 38.826759,-77.031885 38.829652,-77.039392 38.833287,-77.046353 38.837602,-77.052649 38.842521,-77.058171 38.847963,-77.062826 38.853832,-77.066534 38.86003,-77.06923 38.86645,-77.07087 38.872982,-77.071423 38.879515,-77.070881 38.885937,-77.069253 38.892138,-77.066566 38.898011,-77.062865 38.903456,-77.058215 38.908381,-77.052694 38.912699,-77.046397 38.916338,-77.039431 38.919236,-77.031917 38.921341,-77.023982 38.922619,-77.015763
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "NATIONALS PARK"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-0
+polyline tfrtak-air-STADIUMS-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-STADIUMS-0-0-1
+  points 48: 38.957848,-76.8645 38.957419,-76.856133 38.956141,-76.84791 38.954035,-76.839972 38.951138,-76.832453 38.947499,-76.825484 38.94318,-76.819184 38.938256,-76.81366 38.932811,-76.809008 38.926937,-76.805306 38.920737,-76.802617 38.914315,-76.800988 38.907782,-76.800446 38.90125,-76.800999 38.89483,-76.802639 38.888632,-76.805337 38.882763,-76.809047 38.877322,-76.813704 38.872402,-76.819229 38.868088,-76.825528 38.864453,-76.832492 38.861559,-76.840003 38.859456,-76.847933 38.85818,-76.856145 38.857752,-76.8645 38.85818,-76.872855 38.859456,-76.881067 38.861559,-76.888997 38.864453,-76.896508 38.868088,-76.903472 38.872402,-76.909771 38.877322,-76.915296 38.882763,-76.919953 38.888632,-76.923663 38.89483,-76.926361 38.90125,-76.928001 38.907782,-76.928554 38.914315,-76.928012 38.920737,-76.926383 38.926937,-76.923694 38.932811,-76.919992 38.938256,-76.91534 38.94318,-76.909816 38.947499,-76.903516 38.951138,-76.896547 38.954035,-76.889028 38.956141,-76.88109 38.957419,-76.872867
+  style 6 stroke #FFD9C441 fill #00D9C441 weight 2.5 line 1
+  title "FEDEX FIELD"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-STADIUMS-0-0-1
+polyline tfrtak-air-CLASS_BCD-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-0
+  points 4: 38.7,-77.2 38.7,-76.8 39.1,-76.8 39.1,-77.2
+  style 6 stroke #FF4F8FD9 fill #00000000 weight 2.5 line 0
+  title "WASHINGTON CLASS B"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-0
+polyline tfrtak-air-CLASS_BCD-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-CLASS_BCD-0-0-1
+  points 4: 37.45,-77.4 37.45,-77.2 37.65,-77.2 37.65,-77.4
+  style 6 stroke #FFC25BB8 fill #00000000 weight 2.5 line 0
+  title "RIC"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-CLASS_BCD-0-0-1
+polyline tfrtak-air-ARTCC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-ARTCC-0-0-0
+  points 4: 36,-80 36,-76 40,-76 40,-80
+  style 6 stroke #FF8D96A1 fill #00000000 weight 1.5 line 1
+  title "WASHINGTON ARTCC"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-ARTCC-0-0-0
+
+=== airspace view 35,-80 42,-74 at 20000 m/px: 4 shapes
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 38.6,-77.4 38.6,-76.8 39.2,-76.8 39.2,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-SPECIAL_RULES-0-0-0~1 in FAA airspace (TFR-TAK) owner tfrtak-air-SPECIAL_RULES-0-0-0
+  points 4: 39.8,-77.4 39.8,-77.1 40.1,-77.1 40.1,-77.4
+  style 7 stroke #FFD9615A fill #1AD9615A weight 2.5 line 1
+  title "WASHINGTON DC SFRA"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-SPECIAL_RULES-0-0-0
+polyline tfrtak-air-MOA_W_A-0-0-1~0 in FAA airspace (TFR-TAK) owner tfrtak-air-MOA_W_A-0-0-1
+  points 4: 37,-75.5 37,-74.5 38,-74.5 38,-75.5
+  style 7 stroke #FF9C6BD9 fill #109C6BD9 weight 1.5 line 1
+  title "W-386"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-MOA_W_A-0-0-1
+polyline tfrtak-air-ARTCC-0-0-0~0 in FAA airspace (TFR-TAK) owner tfrtak-air-ARTCC-0-0-0
+  points 4: 36,-80 36,-76 40,-76 40,-80
+  style 6 stroke #FF8D96A1 fill #00000000 weight 1.5 line 1
+  title "WASHINGTON ARTCC"
+  meta clickable editable=false movable=false ignoreMenu archive=false nevercot removable=false visible=group
+  airOwner tfrtak-air-ARTCC-0-0-0
+
+=== airspace view 10,10 11,11 at 10 m/px: 0 shapes
+
+=== airOwner of other uids
+"tfrtak-air-PROHIBITED-0-0-0" -> "tfrtak-air-PROHIBITED-0-0-0"
+"tfrtak-air-PROHIBITED-0-0-0-r1" -> "tfrtak-air-PROHIBITED-0-0-0-r1"
+"tfrtak-gps-1-2" -> null
+"tfrtak-6/3366-0" -> null
+"" -> null
+
+groups: "TFR-TAK" (TFRs, removes old "TFRs (TFR-TAK)"), "FAA airspace (TFR-TAK)", "GPS quality (TFR-TAK)"; each listed in Overlay Manager with the plugin icon
