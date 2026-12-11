@@ -311,8 +311,8 @@ public final class NasMonitor {
         for (String n : names) {
             if (!n.startsWith("list-") && !n.startsWith("text-"))
                 continue;
-            if (n.startsWith("list-" + today + ".")
-                    || n.startsWith("list-" + yesterday + ".")
+            if (n.startsWith("list-" + today)
+                    || n.startsWith("list-" + yesterday)
                     || n.startsWith("text-" + today + "-")
                     || n.startsWith("text-" + yesterday + "-"))
                 continue;
@@ -352,7 +352,6 @@ public final class NasMonitor {
             }
             int today = Advisory.dateOf(now);
             int yesterday = Advisory.dateOf(now - 24 * 3600_000L);
-            boolean gotList = false;
             for (int d : new int[] {today, yesterday}) {
                 byte[] lb = AtomicFiles.read(new File(dir, "list-" + d + ".html"),
                         Advisory.MAX_LIST_BYTES);
@@ -360,7 +359,6 @@ public final class NasMonitor {
                 if (l == null)
                     continue;
                 lists.put(d, l);
-                gotList = true;
                 any = true;
                 for (Advisory a : l) {
                     if (a.nationalKind() == null)
@@ -373,7 +371,7 @@ public final class NasMonitor {
                         texts.put(a.key(), t);
                 }
             }
-            if (gotList)
+            if (any && !lists.isEmpty())
                 advOkMs = vOk;
         } catch (AirportEvent.ParseException | IOException | RuntimeException e) {
             // Keep whatever loaded before the damaged file.

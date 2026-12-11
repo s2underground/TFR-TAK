@@ -21,21 +21,44 @@ This branch is a clean rebuild of 1.2 on top of the released 1.1 source.
   decompile (`NasMonitor.loadCache`, `AirspaceStore.tile`) were rebuilt
   from the bytecode.
 - The rebuilt APK was decompiled again and compared with the 1.2 APK file
-  by file; the remaining differences are the fixes below and decompiler
-  noise.
+  by file, then checked method by method at the bytecode level (see
+  "Bytecode check" below), which a decompiler diff can't replace.
 - Unchanged from 1.1 (checked): resources, strings, TFR parsing, the TFR
   engine, `HttpFaaClient`, `NasClient`.
 
 ## Fixes made while rebuilding (differences from the 1.2 test build)
 
-- `DailyGrid` square key: the 1.2 build shifted an int by 32 (a no-op in
-  Java), so squares could collide in the lookup map; now a long shift.
-- `DailyGrid.parse` rejects a NaN square size (1.2 accepted it).
 - `GpsMonitor`: a save error was wiped by the success path; now kept.
 - GPS sentence: 1.2 printed "at your position , 40%"; fixed.
 - GPS page "How this works" text: matched to the 1.2 user manual and the
   published file's method (the test build still had older wording and
   "about 200 KB"; the file is about 90 KB).
+
+An earlier version of this list also named two `DailyGrid` "fixes" (the
+square key shift and a NaN square size). Both came from decompiler
+errors: jadx dropped a `(long)` cast and inverted a floating-point test.
+The bytecode shows 1.2 was already right in both places, and the rebuild
+does the same as 1.2 there.
+
+## Bytecode check (Dec 11)
+
+Both APKs were converted with dex2jar 2.4 and every method of the plugin
+package was compared as a bag of instructions (`javap -c`, register and
+layout differences ignored; tools in the project's `tools/apk-verify/`),
+plus the caught exception types per method and the order of calls and
+field writes per method. The original was read in a Vineflower 1.11.1
+decompile, which keeps casts and control flow.
+
+- Resources, manifest, `res/` and `assets/`: identical except the
+  version string.
+- Fixed after the check: `NasMonitor.prune` matched kept files as
+  `list-<date>.` instead of 1.2's `list-<date>`, and `NasMonitor.loadCache`
+  restored the advisory time under a different (in practice equivalent)
+  condition. Both now do exactly what 1.2 does.
+- Remaining differences, all reviewed: the three fixes above, and
+  compiler-level noise with the same behaviour (hoisted expressions, a
+  lambda written as an anonymous class, ternaries split across appends,
+  constants declared as fields, anonymous class numbering).
 
 ## Tests
 

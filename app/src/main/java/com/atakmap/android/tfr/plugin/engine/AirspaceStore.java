@@ -121,7 +121,7 @@ public final class AirspaceStore {
 
     /** The layers that are switched on. Layers switched off are dropped from memory. */
     public void setEnabled(Set<AirLayer> on) {
-        final Set<AirLayer> copy = on.isEmpty() ? EnumSet.noneOf(AirLayer.class)
+        final EnumSet<AirLayer> copy = on.isEmpty() ? EnumSet.noneOf(AirLayer.class)
                 : EnumSet.copyOf(on);
         sched.execute(new Runnable() {
             @Override
