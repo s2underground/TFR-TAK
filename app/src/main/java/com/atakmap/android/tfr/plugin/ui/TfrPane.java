@@ -8,15 +8,14 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.app.Frame;
+import com.atakmap.android.tfr.plugin.core.app.Outcome;
+import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
-import com.atakmap.android.tfr.plugin.core.present.Format;
-import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.core.screen.Act;
-import com.atakmap.android.tfr.plugin.core.screen.PaneQuery;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
 import com.atakmap.coremap.log.Log;
 
@@ -26,83 +25,42 @@ import java.util.TimeZone;
  * The TFR-TAK pane (1.2): a home page (alert strip of four count tiles, big
  * buttons for Airspace, TFRs, GPS and NOTAMs, and the map switches) and one
  * page per data type, with an on-screen back button, a national-alert bar,
- * and detail pages. What each page shows comes from the core
- * ({@link Pages}); {@link PaneRenderer} draws it. Every entry point is
- * guarded: a display error is shown, never thrown into ATAK. Main thread
- * only.
+ * and detail pages. The core's {@link TfrApp} decides what is shown and
+ * what a tap does; {@link PaneRenderer} draws its frames with Android views.
+ * Every entry point is guarded: a display error is shown, never thrown into
+ * ATAK. Main thread only.
  */
 public final class TfrPane {
 
     private static final String TAG = "TfrPane";
 
-    /** What the pane asks of the plugin; the questions are in {@link PaneQuery}. */
-    public interface Actions extends PaneQuery {
-        void refresh();
-
-        void setSecurityOnly(boolean on);
-
-        void setShowEnded(boolean on);
-
-        /** Show or remove every TFR shape on the map. */
-        void setMapVisible(boolean on);
-
-        /** Show or hide the TFR labels (shapes stay). */
-        void setLabelsVisible(boolean on);
-
-        void setCollapsed(Rows.Box box, boolean collapsed);
-
-        /** Zoom the map to a TFR; false if it has nothing drawn. */
-        boolean goTo(String id);
-
-        /** Pan the map to a point. */
-        void panTo(double lat, double lon);
-
-        /** Zoom the map to a box. */
-        void zoomTo(double south, double west, double north, double east);
-
-        /** A page was opened. */
-        void onPage(int page);
-
-        /** Show or remove the worldwide GPS-quality squares. */
-        void setGpsLayer(boolean on);
-
-        /** Switch an airspace layer on or off. */
-        void setAirLayer(AirLayer layer, boolean on);
-
-        /** Download the airspace layers that are on again now. */
-        void refreshAirspace();
+    /** What the pane asks of the plugin: the controller's host. */
+    public interface Actions extends TfrApp.Host {
     }
 
     public static final int PAGE_HOME = Pages.PAGE_HOME, PAGE_AIRSPACE = Pages.PAGE_AIRSPACE,
             PAGE_TFRS = Pages.PAGE_TFRS, PAGE_GPS = Pages.PAGE_GPS,
             PAGE_NOTAMS = Pages.PAGE_NOTAMS, PAGE_LAYERS = Pages.PAGE_LAYERS;
 
-    private final Actions actions;
+    private final TfrApp app;
     private final PaneRenderer r;
     private final ScrollView scroll;
     private final LinearLayout content;
     private final TextView headerStatus, pageTitle, backButton;
     private final LinearLayout nationalBar, header;
 
-    private final Pages.State st = new Pages.State();
-    private String lastSig;
 
     public TfrPane(Context pluginContext, Actions actions, boolean onMap,
             boolean labels, boolean secOnly, boolean ended, boolean gpsLayer) {
         Context ctx = pluginContext;
-        this.actions = actions;
-        st.onMap = onMap;
-        st.labels = labels;
-        st.securityOnly = secOnly;
-        st.showEnded = ended;
-        st.gpsLayer = gpsLayer;
+        app = new TfrApp(actions, onMap, labels, secOnly, ended, gpsLayer);
         r = new PaneRenderer(ctx, new PaneRenderer.Taps() {
             @Override
             public void tap(String what, final Act a) {
                 guard(what, new Runnable() {
                     @Override
                     public void run() {
-                        act(a);
+                        apply(app.tap(a));
                     }
                 });
             }
@@ -154,7 +112,7 @@ public final class TfrPane {
                 guard("refresh", new Runnable() {
                     @Override
                     public void run() {
-                        TfrPane.this.actions.refresh();
+                        apply(app.tap(Act.of(Act.Kind.REFRESH)));
                     }
                 });
             }
@@ -177,141 +135,54 @@ public final class TfrPane {
     }
 
     public void update(Snapshot s) {
-        st.snap = s;
+        app.update(s);
         render(false);
     }
 
     public void updateNas(NasSnapshot s) {
-        st.nas = s;
+        app.updateNas(s);
         render(false);
     }
 
     public void updateGps(GpsSnapshot s) {
-        st.gps = s;
+        app.updateGps(s);
         render(false);
     }
 
     public void updateAirspace(AirspaceSnapshot s) {
-        st.air = s;
+        app.updateAirspace(s);
         render(false);
     }
 
     public int page() {
-        return st.page;
+        return app.page();
     }
 
     public void showPage(int p) {
-        st.page = p >= PAGE_HOME && p <= PAGE_LAYERS ? p : PAGE_HOME;
-        st.detailTfr = null;
-        st.detailAirport = null;
-        st.detailAir = null;
-        actions.onPage(st.page);
-        render(true);
-        scroll.scrollTo(0, 0);
+        apply(app.showPage(p));
     }
 
     public void showDetail(String id) {
-        showPage(PAGE_TFRS);
-        st.detailTfr = id;
-        render(true);
+        apply(app.showDetail(id));
     }
 
     /** Details of an airspace area tapped on the map. */
     public void showAirDetail(String uid) {
-        showPage(PAGE_LAYERS);
-        st.detailAir = uid;
-        render(true);
+        apply(app.showAirDetail(uid));
     }
 
     /** Back from a detail page, else to Home; false if already home. */
     public boolean back() {
-        if (st.inDetail()) {
-            st.detailTfr = null;
-            st.detailAirport = null;
-            st.detailAir = null;
-            render(true);
-            return true;
-        }
-        if (st.page == PAGE_HOME)
-            return false;
-        showPage(PAGE_HOME);
-        return true;
+        Outcome o = app.back();
+        apply(o);
+        return o.handled;
     }
 
-    /** Does what a tapped item asks. */
-    private void act(Act a) {
-        switch (a.kind) {
-            case BACK:
-                back();
-                break;
-            case REFRESH:
-                actions.refresh();
-                break;
-            case PAGE:
-                showPage(a.page);
-                break;
-            case TOGGLE_MAP:
-                st.onMap = !st.onMap;
-                actions.setMapVisible(st.onMap);
-                render(true);
-                break;
-            case TOGGLE_LABELS:
-                st.labels = !st.labels;
-                actions.setLabelsVisible(st.labels);
-                render(true);
-                break;
-            case TOGGLE_GPS:
-                st.gpsLayer = !st.gpsLayer;
-                actions.setGpsLayer(st.gpsLayer);
-                render(true);
-                break;
-            case FILTER_ALL:
-                st.securityOnly = false;
-                actions.setSecurityOnly(false);
-                render(true);
-                break;
-            case FILTER_SECURITY:
-                st.securityOnly = true;
-                actions.setSecurityOnly(true);
-                render(true);
-                break;
-            case FILTER_ENDED:
-                st.showEnded = !st.showEnded;
-                actions.setShowEnded(st.showEnded);
-                render(true);
-                break;
-            case SECTION:
-                actions.setCollapsed(a.box, a.on);
-                render(true);
-                break;
-            case DETAIL:
-                showDetail(a.id);
-                break;
-            case GO_TO:
-                actions.goTo(a.id);
-                break;
-            case AIRPORT:
-                st.detailAirport = a.airport;
-                st.detailAirportDist = a.distanceM;
-                st.detailTfr = null;
-                render(true);
-                scroll.scrollTo(0, 0);
-                break;
-            case PAN:
-                actions.panTo(a.lat, a.lon);
-                break;
-            case ZOOM:
-                actions.zoomTo(a.south, a.west, a.north, a.east);
-                break;
-            case LAYER:
-                actions.setAirLayer(a.layer, a.on);
-                break;
-            case UPDATE_AIRSPACE:
-                actions.refreshAirspace();
-                break;
-            default:
-                throw new IllegalStateException("unhandled " + a);
-        }
+    private void apply(Outcome o) {
+        if (o.redraw)
+            render(true);
+        if (o.top)
+            scroll.scrollTo(0, 0);
     }
 
     // ---- rendering -------------------------------------------------------
@@ -326,17 +197,14 @@ public final class TfrPane {
     }
 
     private void renderImpl(boolean force) {
-        Pages pages = new Pages(st, actions, new Format(TimeZone.getDefault()));
-        r.header(pages.header(System.currentTimeMillis()), backButton, pageTitle,
-                headerStatus);
-        r.nationalBar(nationalBar, pages.nationalBar());
-
-        // Rebuild the page only when what it shows changed.
-        String sig = pages.signature();
-        if (!force && sig.equals(lastSig))
-            return;
-        lastSig = sig;
-        r.content(content, pages.content());
+        Frame f = app.frame(force, TimeZone.getDefault(), System.currentTimeMillis());
+        r.header(f.header, backButton, pageTitle, headerStatus);
+        r.nationalBar(nationalBar, f.national);
+        if (f.failure != null)
+            throw f.failure;
+        // Null when what the page shows has not changed.
+        if (f.content != null)
+            r.content(content, f.content);
     }
 
     private void guard(String what, Runnable run) {
@@ -347,7 +215,7 @@ public final class TfrPane {
             try {
                 content.removeAllViews();
                 content.addView(r.text(Pages.displayError(what, e)));
-                lastSig = null;
+                app.invalidate();
             } catch (RuntimeException ignored) {
                 // nothing more we can do safely
             }

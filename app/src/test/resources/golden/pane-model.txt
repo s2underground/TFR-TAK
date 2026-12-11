@@ -1,0 +1,1443 @@
+# TFR-TAK 1.2 golden: the pane's controller (core frames and taps, no Android)
+# same states as pane.txt; host clock 2026-11-13T12:00:00Z (shown only before any data)
+
+##### 1. starting: nothing loaded yet
+header "TFR-TAK" "1200Z" DIM
+tiles
+  tile "TFR NEAR" "—" "…" TEXT
+  tile "GND STOP" "…" "AIRPORTS" TEXT
+  tile "DELAY PGM" "…" "AIRPORTS" TEXT
+  tile "GPS" "—" "…" DIM
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
+  big "TFRs" "LOADING…" "…" GO -> PAGE 2
+big-buttons pad=6
+  big "GPS" "LOADING…" "—" DIM -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace layers" "0 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 0577c672
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 0577c672
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model eb972951
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 5ae16e90
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model 87ae2af2
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model d25c1ef5
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model ae0e5721
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 84af6fa6
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 70394f8c
+
+##### 2. home, all loaded, at DC
+header "TFR-TAK" "1401Z · FAA 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+tiles
+  tile "TFR NEAR" "1" "IN 50 NM" STOP
+  tile "GND STOP" "ALL" "NATIONWIDE" STOP
+  tile "DELAY PGM" "4" "AIRPORTS" CAUTION
+  tile "GPS" "OK" "YESTERDAY" GO
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
+  big "TFRs" "1 NEAR · 55 US" "NEAR" STOP -> PAGE 2
+big-buttons pad=6
+  big "GPS" "NO DEGRADED GPS REPORTED NEAR YOU" "GOOD" GO -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace layers" "6 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 7237dbca
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 7237dbca
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model f009471d
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model f819da4c
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 380de10c
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model f3a12bc9
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model e84c79f3
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+
+##### 3. home, all loaded, no position
+header "TFR-TAK" "1401Z · FAA 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+tiles
+  tile "TFR NEAR" "—" "55 US" TEXT
+  tile "GND STOP" "ALL" "NATIONWIDE" STOP
+  tile "DELAY PGM" "4" "AIRPORTS" CAUTION
+  tile "GPS" "—" "…" DIM
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
+  big "TFRs" "55 US" "OK" GO -> PAGE 2
+big-buttons pad=6
+  big "GPS" "LOADING…" "—" DIM -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace layers" "6 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 27fd2f2d
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 27fd2f2d
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 4b2d0d69
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 65f5efbb
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model f819da4c
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 8d36f41a
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 37ec8456
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model a123eb14
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+
+##### 4. home, at Kaliningrad, TFR shapes off, GPS squares on
+header "TFR-TAK" "1401Z · FAA 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+tiles
+  tile "TFR NEAR" "0" "IN 50 NM" TEXT
+  tile "GND STOP" "ALL" "NATIONWIDE" STOP
+  tile "DELAY PGM" "4" "AIRPORTS" CAUTION
+  tile "GPS" "BAD" "YESTERDAY" STOP
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
+  big "TFRs" "0 NEAR · 55 US" "OK" GO -> PAGE 2
+big-buttons pad=6
+  big "GPS" "37 HIGH, 33 MEDIUM SQUARES" "BAD" STOP -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" off -> TOGGLE_MAP
+toggle "Labels" on disabled -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" on -> TOGGLE_GPS
+link "Airspace layers" "6 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 45432648
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 45432648
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 19233e86
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 1a43c9cc
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model f819da4c
+tap "TFR shapes" TOGGLE_MAP: setMapVisible true => page 0 TFR-TAK | tiles | model 6d4029f4
+tap "Labels" TOGGLE_LABELS: disabled
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer false => page 0 TFR-TAK | tiles | model cc22b0f0
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+
+##### 5. home, everything failing or stale
+header "TFR-TAK" "1601Z · FAA 26 h 1 min ago · STALE" CAUTION
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+tiles
+  tile "TFR NEAR" "1" "IN 50 NM" STOP
+  tile "GND STOP" "ALL" "NATIONWIDE" STOP
+  tile "DELAY PGM" "4" "AIRPORTS" CAUTION
+  tile "GPS" "—" "…" DIM
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
+  big "TFRs" "1 NEAR · 55 US" "NEAR" STOP -> PAGE 2
+big-buttons pad=6
+  big "GPS" "NO DATA" "—" DIM -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace layers" "0 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 28ba74ac
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 28ba74ac
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model c9d9b998
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model cff10002
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model a0f34a1b
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model bead168c
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 3c81013b
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 13c82353
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 8ea03c24
+
+##### 6. home, GPS only
+header "TFR-TAK" "1200Z" DIM
+tiles
+  tile "TFR NEAR" "—" "…" TEXT
+  tile "GND STOP" "…" "AIRPORTS" TEXT
+  tile "DELAY PGM" "…" "AIRPORTS" TEXT
+  tile "GPS" "OK" "YESTERDAY" GO
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
+  big "TFRs" "LOADING…" "…" GO -> PAGE 2
+big-buttons pad=6
+  big "GPS" "NO DEGRADED GPS REPORTED NEAR YOU" "GOOD" GO -> PAGE 3
+  big "NOTAMs" "COMING WITH FAA KEY" "SOON" DIM -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace layers" "0 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 983a8017
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 983a8017
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
+tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 834955f6
+tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model 87ae2af2
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 68b8a0c1
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 28a8e0ac
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model fb252549
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 70394f8c
+
+##### 7. airspace, at DC
+header back "AIRSPACE" "1401Z" DIM
+text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4
+text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
+national-card "IN EFFECT" STOP "NATIONAL GROUND STOP"
+  window "Since 2053Z · planned to 0400Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+  source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+national-card "IN EFFECT" CAUTION "NATION WIDE AIRBORNE HOLDING"
+  window "Since 2100Z · planned to 0300Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+  source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+national-card "IN EFFECT" CAUTION "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+  window "Since 2030Z · planned to 0500Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+  source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+text "AIRPORTS · NEAREST FIRST · 20" 11 DIM BOLD ls=0.15 pad=14,6
+airport "EWR" "DEP" CAUTION "Departures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing" "EQ:FAA (equipment)" "170 NM" -> AIRPORT EWR/DEP/1794606600000
+airport "TEB" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "181 NM" -> AIRPORT TEB/DEP/1794605220000
+airport "LGA" "GDP" CAUTION "Avg 45 min, max 2 h 46" "wind" "185 NM" -> AIRPORT LGA/GDP/1794588240000
+airport "BDL" "CLSD" CAUTION "Closed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001." "See NOTAM" "270 NM" -> AIRPORT BDL/CLSD/1794605940000
+airport "BOS" "GDP" CAUTION "Avg 26 min, max 1 h 43" "airport volume" "345 NM" -> AIRPORT BOS/GDP/1794592800000
+airport "ATL" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "OTHER: NATIONAL STOP (national ground stop)" "477 NM" -> AIRPORT ATL/DEP/1794604500000
+airport "ORD" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "531 NM" -> AIRPORT ORD/DEP/1794605400000
+airport "SUA" "CLSD" CAUTION "Closed except AIRSHOW ACFT" "See NOTAM" "720 NM" -> AIRPORT SUA/CLSD/1794585600000
+airport "FLL" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM INITIATIVES:STOP:NAS GS (national ground stop)" "784 NM" -> AIRPORT FLL/DEP/1794605700000
+airport "MIA" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "TM Initiatives:STOP:NAS GS (national ground stop)" "802 NM" -> AIRPORT MIA/DEP/1794605340000
+airport "IAH" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM Initiatives:STOP:EQ (equipment)" "1,050 NM" -> AIRPORT IAH/DEP/1794606000000
+airport "PHX" "DEP" CAUTION "Departures 30 minutes to 44 minutes, decreasing" "TM Initiatives:Other:EQ (equipment)" "1,719 NM" -> AIRPORT PHX/DEP/1794606300000
+airport "LAS" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775" "See NOTAM" "1,815 NM" -> AIRPORT LAS/CLSD/1793215560000
+airport "LAS" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "EQ:FAA (equipment)" "1,815 NM" -> AIRPORT LAS/DEP/1794602760000
+airport "SAN" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704" "See NOTAM" "1,978 NM" -> AIRPORT SAN/CLSD/1790872380000
+airport "SAN" "GDP" CAUTION "Avg 34 min, max 1 h 21" "airport volume" "1,978 NM" -> AIRPORT SAN/GDP/1794590100000
+airport "SAN" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "VOL:Volume" "1,978 NM" -> AIRPORT SAN/DEP/1794601800000
+airport "SNA" "CLSD" STOP "Closed DLY 0730-1415" "See NOTAM" "1,988 NM" -> AIRPORT SNA/CLSD/1794295800000
+airport "LAX" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605" "See NOTAM" "2,008 NM" -> AIRPORT LAX/CLSD/1779906360000
+airport "SFO" "GDP" CAUTION "Avg 2 h 18, max 11 h 30" "wind" "2,122 NM" -> AIRPORT SFO/GDP/1794595500000
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 7237dbca
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "EWR" AIRPORT EWR/DEP/1794606600000: - => page 1 AIRSPACE | buttons pad=0 | model 4899b5c2
+tap "TEB" AIRPORT TEB/DEP/1794605220000: - => page 1 AIRSPACE | buttons pad=0 | model fbd68e61
+tap "LGA" AIRPORT LGA/GDP/1794588240000: - => page 1 AIRSPACE | buttons pad=0 | model 5be3250c
+tap "BDL" AIRPORT BDL/CLSD/1794605940000: - => page 1 AIRSPACE | buttons pad=0 | model 2eaa8766
+
+##### 8. airspace, no position, saved copy
+header back "AIRSPACE" "1401Z" DIM
+text "SAVED COPY · FAA status 1 min ago" 13 DIM2 SANS pad=4,4
+text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
+national-card "IN EFFECT" STOP "NATIONAL GROUND STOP"
+  window "Since 2053Z · planned to 0400Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2053 - 14/0400\nDUE TO EXTRAORDINARY CIRCUMSTANCES AND FOR REASONS OF SAFETY.\nATTENTION ALL AIRCRAFT OPERATORS, BY ORDER OF THE FEDERAL AVIATION\nCOMMAND CENTER ALL AIRPORTS ARE GROUND STOPPED. ALL DEPARTING\nTRAFFIC SHOULD REMAIN GROUND STOPPED UNTIL FURTHER NOTICE. INBOUND\nINTERNATIONAL FLIGHTS WILL BE MANAGED ON A CASE BY CASE BASIS.\nEFFECTIVE TIME:\n132054-140430\nSIGNATURE:\n26/11/13 20:54"
+  source "ATCSCC ADVZY 111 · DCC · sent 2054Z"
+national-card "IN EFFECT" CAUTION "NATION WIDE AIRBORNE HOLDING"
+  window "Since 2100Z · planned to 0300Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2100 - 14/0300\nUSERS CAN EXPECT AIRBORNE HOLDING TO ANY AND ALL AIRPORTS WITHIN THE\nNAS DUE EQUIPTMENT OUTAGES. UPDATES WILL BE ISSUED AS ADITIONAL\nINFORMATION BECOMES AVAILABLE.\nEFFECTIVE TIME:\n132120-140330\nSIGNATURE:\n26/11/13 21:20"
+  source "ATCSCC ADVZY 116 · ALL/DCC · sent 2120Z"
+national-card "IN EFFECT" CAUTION "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED"
+  window "Since 2030Z · planned to 0500Z (may be extended)"
+  body "MESSAGE:\nEVENT TIME: 13/2030 - 14/0500\nTHE ATCSCC HAS ACTIVATED THE DIVERSION RECOVERY TOOL FOR ALL AIRPORTS. CUSTOMERS SHOULD ENSURE THAT\nDVRSN IS INCLUDED IN FLIGHT PLAN REMARKS OF DIVERTED AIRCRAFT.\nNOTE THAT IF THERE IS A GROUND DELAY PROGRAM OR GROUND STOP IN EFFECT FOR THE DESTINATION AIRPORT\nDIVERTED FLIGHTS ARE NOT AUTOMATICALLY EXEMPT AND WILL STILL RECEIVE AN EDCT.\nUNLESS OTHERWISE NOTIFIED, DIVERSION RECOVERY WILL CLOSE  AT THE END OF THE EVENT TIME SPECIFIED IN\nTHIS ADVISORY.\nEFFECTIVE TIME:\n132030-140530\nSIGNATURE:\n26/11/13 20:30"
+  source "ATCSCC ADVZY 108 · DCC · sent 2030Z"
+text "AIRPORTS · MOST SERIOUS FIRST · 20" 11 DIM BOLD ls=0.15 pad=14,6
+airport "BDL" "CLSD" CAUTION "Closed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001." "See NOTAM" "" -> AIRPORT BDL/CLSD/1794605940000
+airport "LAS" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775" "See NOTAM" "" -> AIRPORT LAS/CLSD/1793215560000
+airport "LAX" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605" "See NOTAM" "" -> AIRPORT LAX/CLSD/1779906360000
+airport "SAN" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704" "See NOTAM" "" -> AIRPORT SAN/CLSD/1790872380000
+airport "SNA" "CLSD" STOP "Closed DLY 0730-1415" "See NOTAM" "" -> AIRPORT SNA/CLSD/1794295800000
+airport "SUA" "CLSD" CAUTION "Closed except AIRSHOW ACFT" "See NOTAM" "" -> AIRPORT SUA/CLSD/1794585600000
+airport "BOS" "GDP" CAUTION "Avg 26 min, max 1 h 43" "airport volume" "" -> AIRPORT BOS/GDP/1794592800000
+airport "LGA" "GDP" CAUTION "Avg 45 min, max 2 h 46" "wind" "" -> AIRPORT LGA/GDP/1794588240000
+airport "SAN" "GDP" CAUTION "Avg 34 min, max 1 h 21" "airport volume" "" -> AIRPORT SAN/GDP/1794590100000
+airport "SFO" "GDP" CAUTION "Avg 2 h 18, max 11 h 30" "wind" "" -> AIRPORT SFO/GDP/1794595500000
+airport "ATL" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "OTHER: NATIONAL STOP (national ground stop)" "" -> AIRPORT ATL/DEP/1794604500000
+airport "EWR" "DEP" CAUTION "Departures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing" "EQ:FAA (equipment)" "" -> AIRPORT EWR/DEP/1794606600000
+airport "FLL" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM INITIATIVES:STOP:NAS GS (national ground stop)" "" -> AIRPORT FLL/DEP/1794605700000
+airport "IAH" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM Initiatives:STOP:EQ (equipment)" "" -> AIRPORT IAH/DEP/1794606000000
+airport "LAS" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "EQ:FAA (equipment)" "" -> AIRPORT LAS/DEP/1794602760000
+airport "MIA" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "TM Initiatives:STOP:NAS GS (national ground stop)" "" -> AIRPORT MIA/DEP/1794605340000
+airport "ORD" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "" -> AIRPORT ORD/DEP/1794605400000
+airport "PHX" "DEP" CAUTION "Departures 30 minutes to 44 minutes, decreasing" "TM Initiatives:Other:EQ (equipment)" "" -> AIRPORT PHX/DEP/1794606300000
+airport "SAN" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "VOL:Volume" "" -> AIRPORT SAN/DEP/1794601800000
+airport "TEB" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "" -> AIRPORT TEB/DEP/1794605220000
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model ab264ad8
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "SAVED COPY · FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a400251e
+tap "BDL" AIRPORT BDL/CLSD/1794605940000: - => page 1 AIRSPACE | buttons pad=0 | model 6496dd81
+tap "LAS" AIRPORT LAS/CLSD/1793215560000: - => page 1 AIRSPACE | buttons pad=0 | model fadb3ee5
+tap "LAX" AIRPORT LAX/CLSD/1779906360000: - => page 1 AIRSPACE | buttons pad=0 | model 94e6bd26
+tap "SAN" AIRPORT SAN/CLSD/1790872380000: - => page 1 AIRSPACE | buttons pad=0 | model 5ff1f7a0
+
+##### 9. airspace, never loaded
+header back "AIRSPACE" "2130Z · STALE" CAUTION
+text "No answer from the FAA yet" 13 DIM2 SANS pad=4,4
+text "no answer" 13 CAUTION SANS pad=2,2
+text "HTTP 503" 13 CAUTION SANS pad=2,2
+text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
+text "Command Center advisories not received yet." 13 DIM2 SANS pad=4,4
+text "AIRPORTS · NEAREST FIRST · 0" 11 DIM BOLD ls=0.15 pad=14,6
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model f852cdff
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "No answer from the FAA yet" 13 DIM2 SANS pad=4,4 | model 64dedb08
+
+##### 10. airspace, advisories not read yet
+header back "AIRSPACE" "2130Z · STALE" CAUTION
+text "STALE · FAA status 1 min ago" 13 DIM2 SANS pad=4,4
+text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
+text "Command Center advisories not received yet." 13 DIM2 SANS pad=4,4
+text "AIRPORTS · NEAREST FIRST · 20" 11 DIM BOLD ls=0.15 pad=14,6
+airport "EWR" "DEP" CAUTION "Departures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing" "EQ:FAA (equipment)" "170 NM" -> AIRPORT EWR/DEP/1794606600000
+airport "TEB" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "181 NM" -> AIRPORT TEB/DEP/1794605220000
+airport "LGA" "GDP" CAUTION "Avg 45 min, max 2 h 46" "wind" "185 NM" -> AIRPORT LGA/GDP/1794588240000
+airport "BDL" "CLSD" CAUTION "Closed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001." "See NOTAM" "270 NM" -> AIRPORT BDL/CLSD/1794605940000
+airport "BOS" "GDP" CAUTION "Avg 26 min, max 1 h 43" "airport volume" "345 NM" -> AIRPORT BOS/GDP/1794592800000
+airport "ATL" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "OTHER: NATIONAL STOP (national ground stop)" "477 NM" -> AIRPORT ATL/DEP/1794604500000
+airport "ORD" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "531 NM" -> AIRPORT ORD/DEP/1794605400000
+airport "SUA" "CLSD" CAUTION "Closed except AIRSHOW ACFT" "See NOTAM" "720 NM" -> AIRPORT SUA/CLSD/1794585600000
+airport "FLL" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM INITIATIVES:STOP:NAS GS (national ground stop)" "784 NM" -> AIRPORT FLL/DEP/1794605700000
+airport "MIA" "DEP" CAUTION "Departures 46 minutes to 1 hour, increasing" "TM Initiatives:STOP:NAS GS (national ground stop)" "802 NM" -> AIRPORT MIA/DEP/1794605340000
+airport "IAH" "DEP" CAUTION "Departures 1 hour and 1 minute to 1 hour and 15 minutes, increasing" "TM Initiatives:STOP:EQ (equipment)" "1,050 NM" -> AIRPORT IAH/DEP/1794606000000
+airport "PHX" "DEP" CAUTION "Departures 30 minutes to 44 minutes, decreasing" "TM Initiatives:Other:EQ (equipment)" "1,719 NM" -> AIRPORT PHX/DEP/1794606300000
+airport "LAS" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775" "See NOTAM" "1,815 NM" -> AIRPORT LAS/CLSD/1793215560000
+airport "LAS" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "EQ:FAA (equipment)" "1,815 NM" -> AIRPORT LAS/DEP/1794602760000
+airport "SAN" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704" "See NOTAM" "1,978 NM" -> AIRPORT SAN/CLSD/1790872380000
+airport "SAN" "GDP" CAUTION "Avg 34 min, max 1 h 21" "airport volume" "1,978 NM" -> AIRPORT SAN/GDP/1794590100000
+airport "SAN" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "VOL:Volume" "1,978 NM" -> AIRPORT SAN/DEP/1794601800000
+airport "SNA" "CLSD" STOP "Closed DLY 0730-1415" "See NOTAM" "1,988 NM" -> AIRPORT SNA/CLSD/1794295800000
+airport "LAX" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605" "See NOTAM" "2,008 NM" -> AIRPORT LAX/CLSD/1779906360000
+airport "SFO" "GDP" CAUTION "Avg 2 h 18, max 11 h 30" "wind" "2,122 NM" -> AIRPORT SFO/GDP/1794595500000
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model a33af65c
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "STALE · FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a32ba2bc
+tap "EWR" AIRPORT EWR/DEP/1794606600000: - => page 1 AIRSPACE | buttons pad=0 | model a9f35955
+tap "TEB" AIRPORT TEB/DEP/1794605220000: - => page 1 AIRSPACE | buttons pad=0 | model 61578a7c
+tap "LGA" AIRPORT LGA/GDP/1794588240000: - => page 1 AIRSPACE | buttons pad=0 | model 62800b3a
+tap "BDL" AIRPORT BDL/CLSD/1794605940000: - => page 1 AIRSPACE | buttons pad=0 | model 19aabc24
+
+##### 11. airspace, NAS not started
+header back "AIRSPACE" "1401Z" DIM
+text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4
+text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
+text "Checking…" 13 DIM2 SANS pad=4,4
+text "AIRPORTS · NEAREST FIRST · 0" 11 DIM BOLD ls=0.15 pad=14,6
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model d28a07d5
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 2acb3cba
+
+##### 12. airport detail, first airport from DC
+header back "AIRSPACE" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Airspace" -> BACK
+  button "Show on map" -> PAN 40.68950,-74.17450
+text "EWR · Newark International\nDeparture delays\n170 NM from you\n\nDepartures 1 hour and 16 minutes to 1 hour and 30 minutes, increasing\nReason: EQ:FAA (equipment)\nReported: Nov 13 2150Z (21:50 UTC)\n\nSource: FAA NAS Status (nasstatus.faa.gov)." 14 TEXT SANS pad=10,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | buttons pad=0 | model 4899b5c2
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "‹  Airspace" BACK: - => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Show on map" PAN 40.68950,-74.17450: panTo 40.6895,-74.1745 => page 1 AIRSPACE | buttons pad=0 | model 4899b5c2
+
+##### 13. airport detail, an airport with no position
+header back "AIRSPACE" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Airspace" -> BACK
+  button "Show on map" -> PAN 41.93900,-72.68690
+text "BDL · Bradley International\nClosed (with exceptions: see NOTAM)\n\nClosed TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001.\nReason: See NOTAM\nFrom: Nov 13 2139Z (21:39 UTC)\nUntil: Nov 14 0500Z (05:00 UTC)\n\nNOTAM:\n!BDL 11/082 BDL AD AP CLSD TO NON SKED INTL AIR CARRIERS EXC 6HR PPR 860-627-3001. 2611132139-2611140500\n\nSource: FAA NAS Status (nasstatus.faa.gov)." 14 TEXT SANS pad=10,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | buttons pad=0 | model 9770b349
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "‹  Airspace" BACK: - => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "Show on map" PAN 41.93900,-72.68690: panTo 41.939,-72.6869 => page 1 AIRSPACE | buttons pad=0 | model 9770b349
+
+##### 14. tfrs, all types, at DC
+header back "TFRS" "1401Z · 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2
+choices
+  button "ALL TYPES" selected -> FILTER_ALL
+  button "SECURITY & VIP" -> FILTER_SECURITY
+  button "+ ENDED" -> FILTER_ENDED
+text "▾  ACTIVE NOW · 29" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION ACTIVE collapse
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "inside" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+tfr "Security · Goodlettsville, TENNESSEE" "ACTIVE until Aug 1 2359Z (23:59 UTC)" STOP "SFC–400 ft AGL · FDC 6/0708" "484 NM" #FFE53935 solid -> DETAIL 6/0708
+  button "MAP" min=72 desc="Show Security · Goodlettsville, TENNESSEE on the map" -> GO_TO 6/0708
+tfr "Security · MAYPORT, FLORIDA" "ACTIVE until Nov 4 0600Z (06:00 UTC)" STOP "SFC–2,500 ft MSL (4 areas) · FDC 6/4313" "541 NM" #FFE53935 solid -> DETAIL 6/4313
+  button "MAP" min=72 desc="Show Security · MAYPORT, FLORIDA on the map" -> GO_TO 6/4313
+tfr "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3634" "665 NM" #FFE53935 solid -> DETAIL 4/3634
+  button "MAP" min=72 desc="Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" -> GO_TO 4/3634
+tfr "Security · Santa Rosa Island, FLORIDA" "ACTIVE until Nov 3 1800Z (18:00 UTC)" STOP "SFC–FL250 (2 areas) · FDC 6/4688" "694 NM" #FFE53935 solid -> DETAIL 6/4688
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4688
+tfr "Security · Palm Beach, FLORIDA" "ACTIVE until Oct 20 1200Z (12:00 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0100" "746 NM" #FFE53935 solid -> DETAIL 6/0100
+  button "MAP" min=72 desc="Show Security · Palm Beach, FLORIDA on the map" -> GO_TO 6/0100
+tfr "Hazard / disaster · BAYOU GAUCHE, LOUISIANA" "ACTIVE until Nov 7 0015Z (00:15 UTC)" STOP "SFC–2,500 ft AGL · FDC 6/3889" "857 NM" #FFFF8F00 solid -> DETAIL 6/3889
+  button "MAP" min=72 desc="Show Hazard / disaster · BAYOU GAUCHE, LOUISIANA on the map" -> GO_TO 6/3889
+tfr "Security · Key West, FLORIDA" "ACTIVE until Apr 1 0359Z (03:59 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/5945" "893 NM" #FFE53935 solid -> DETAIL 6/5945
+  button "MAP" min=72 desc="Show Security · Key West, FLORIDA on the map" -> GO_TO 6/5945
+tfr "VIP · DALLAS, TEXAS" "ACTIVE (no published end)" STOP "SFC–1,500 ft AGL · FDC 9/2934" "1,025 NM" #FFD50000 solid -> DETAIL 9/2934
+  button "MAP" min=72 desc="Show VIP · DALLAS, TEXAS on the map" -> GO_TO 9/2934
+tfr "Security · GRAND FORKS AFB, NORTH DAKOTA" "ACTIVE until Mar 14 0659Z (06:59 UTC)" STOP "SFC–2,400 ft MSL (2 areas) · FDC 6/4116" "1,033 NM" #FFE53935 solid -> DETAIL 6/4116
+  button "MAP" min=72 desc="Show Security · GRAND FORKS AFB, NORTH DAKOTA on the map" -> GO_TO 6/4116
+tfr "Security · MCGREGOR, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0543" "1,096 NM" #FFE53935 solid -> DETAIL 6/0543
+  button "MAP" min=72 desc="Show Security · MCGREGOR, TEXAS on the map" -> GO_TO 6/0543
+tfr "Security · SAN ANGELO, TEXAS" "ACTIVE until Mar 14 0800Z (08:00 UTC)" STOP "3,500 ft MSL–FL180 · FDC 6/2478" "1,227 NM" #FFE53935 solid -> DETAIL 6/2478
+  button "MAP" min=72 desc="Show Security · SAN ANGELO, TEXAS on the map" -> GO_TO 6/2478
+tfr "Security · South Padre Island, TEXAS" "ACTIVE (no published end)" STOP "SFC–6,000 ft AGL · FDC 5/6914" "1,272 NM" #FFE53935 solid -> DETAIL 5/6914
+  button "MAP" min=72 desc="Show Security · South Padre Island, TEXAS on the map" -> GO_TO 5/6914
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–5,000 ft AGL · FDC 5/3679" "1,273 NM" #FFE53935 solid -> DETAIL 5/3679
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3679
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–10,000 ft AGL · FDC 6/1666" "1,273 NM" #FFFF8F00 solid -> DETAIL 6/1666
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1666
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 5/3678" "1,277 NM" #FFE53935 solid -> DETAIL 5/3678
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3678
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–5,000 ft AGL · FDC 6/1671" "1,280 NM" #FFFF8F00 solid -> DETAIL 6/1671
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1671
+tfr "Security · CEIBA, PUERTO RICO" "ACTIVE until Mar 14 0359Z (03:59 UTC)" STOP "2,500 ft MSL–5,000 ft MSL · FDC 6/2670" "1,376 NM" #FFE53935 solid -> DETAIL 6/2670
+  button "MAP" min=72 desc="Show Security · CEIBA, PUERTO RICO on the map" -> GO_TO 6/2670
+tfr "Hazard / disaster · VIEQUES, PUERTO RICO" "ACTIVE until Dec 18 2100Z (21:00 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/2698" "1,381 NM" #FFFF8F00 solid -> DETAIL 6/2698
+  button "MAP" min=72 desc="Show Hazard / disaster · VIEQUES, PUERTO RICO on the map" -> GO_TO 6/2698
+tfr "Hazard / disaster · PAGOSA SPRINGS, COLORADO" "ACTIVE until Nov 3 2359Z (23:59 UTC)" STOP "SFC–1,000 ft AGL · FDC 6/4198" "1,415 NM" #FFFF8F00 solid -> DETAIL 6/4198
+  button "MAP" min=72 desc="Show Hazard / disaster · PAGOSA SPRINGS, COLORADO on the map" -> GO_TO 6/4198
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2656" "1,866 NM" #FFE53935 solid -> DETAIL 6/2656
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2656
+tfr "Security · Calexico, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2657" "1,866 NM" #FFE53935 solid -> DETAIL 6/2657
+  button "MAP" min=72 desc="Show Security · Calexico, CALIFORNIA on the map" -> GO_TO 6/2657
+tfr "Security · El Centro, CALIFORNIA" "ACTIVE until Jul 14 0659Z (06:59 UTC)" STOP "15,000 ft MSL–17,999 ft MSL · FDC 6/4812" "1,904 NM" #FFE53935 solid -> DETAIL 6/4812
+  button "MAP" min=72 desc="Show Security · El Centro, CALIFORNIA on the map" -> GO_TO 6/4812
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2652" "1,908 NM" #FFE53935 solid -> DETAIL 6/2652
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2652
+tfr "Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3635" "1,985 NM" #FFE53935 solid -> DETAIL 4/3635
+  button "MAP" min=72 desc="Show Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA on the map" -> GO_TO 4/3635
+tfr "Security · Beale AFB, CALIFORNIA" "ACTIVE until Mar 14 0959Z (09:59 UTC)" STOP "4,100 ft MSL–FL180 · FDC 6/2547" "2,045 NM" #FFE53935 solid -> DETAIL 6/2547
+  button "MAP" min=72 desc="Show Security · Beale AFB, CALIFORNIA on the map" -> GO_TO 6/2547
+tfr "Security · Clear, ALASKA" "ACTIVE until Mar 14 1300Z (13:00 UTC)" STOP "1,500 ft AGL–FL430 (5 areas) · FDC 6/2481" "2,883 NM" #FFE53935 solid -> DETAIL 6/2481
+  button "MAP" min=72 desc="Show Security · Clear, ALASKA on the map" -> GO_TO 6/2481
+tfr "Security · ANDERSEN AFB, GUAM" "ACTIVE until Mar 8 1559Z (15:59 UTC)" STOP "2,600 ft MSL–FL200 (3 areas) · FDC 6/4143" "6,872 NM" #FFE53935 solid -> DETAIL 6/4143
+  button "MAP" min=72 desc="Show Security · ANDERSEN AFB, GUAM on the map" -> GO_TO 6/4143
+tfr "Security · S. FINEGAYAN, GUAM" "ACTIVE until May 22 1859Z (18:59 UTC)" STOP "SFC–6,000 ft MSL · FDC 6/2520" "6,889 NM" #FFE53935 solid -> DETAIL 6/2520
+  button "MAP" min=72 desc="Show Security · S. FINEGAYAN, GUAM on the map" -> GO_TO 6/2520
+text "▾  UPCOMING · 11" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION UPCOMING collapse
+tfr "Hazard / disaster · 8NM SW MONTICELLO, GEORGIA" "Starts Nov 3 1500Z (15:00 UTC), in 59 min" CAUTION "SFC–2,000 ft MSL · FDC 6/4857" "472 NM" #FFFF8F00 dashed -> DETAIL 6/4857
+  button "MAP" min=72 desc="Show Hazard / disaster · 8NM SW MONTICELLO, GEORGIA on the map" -> GO_TO 6/4857
+tfr "Air show / sports · Pensacola, FLORIDA" "Starts Nov 5 1430Z (14:30 UTC), in 2 d" CAUTION "SFC–15,000 ft MSL · FDC 6/4028" "716 NM" #FFFDD835 dashed -> DETAIL 6/4028
+  button "MAP" min=72 desc="Show Air show / sports · Pensacola, FLORIDA on the map" -> GO_TO 6/4028
+tfr "Air show / sports · Titusville, FLORIDA" "Starts Nov 6 1500Z (15:00 UTC), in 3 d" CAUTION "SFC–16,000 ft MSL · FDC 6/4077" "637 NM" #FFFDD835 dashed -> DETAIL 6/4077
+  button "MAP" min=72 desc="Show Air show / sports · Titusville, FLORIDA on the map" -> GO_TO 6/4077
+tfr "Air show / sports · Punta Gorda, FLORIDA" "Starts Nov 6 1600Z (16:00 UTC), in 3 d 1 h" CAUTION "SFC–10,000 ft MSL · FDC 6/4140" "754 NM" #FFFDD835 dashed -> DETAIL 6/4140
+  button "MAP" min=72 desc="Show Air show / sports · Punta Gorda, FLORIDA on the map" -> GO_TO 6/4140
+tfr "UAS public gathering · Orlando, FLORIDA" "Starts Nov 6 1700Z (17:00 UTC), in 3 d 2 h" CAUTION "SFC–400 ft AGL · FDC 6/4332" "657 NM" #FF8E24AA dashed -> DETAIL 6/4332
+  button "MAP" min=72 desc="Show UAS public gathering · Orlando, FLORIDA on the map" -> GO_TO 6/4332
+tfr "Air show / sports · San Marcos, TEXAS" "Starts Nov 6 1730Z (17:30 UTC), in 3 d 3 h" CAUTION "SFC–12,000 ft MSL · FDC 6/4084" "1,157 NM" #FFFDD835 dashed -> DETAIL 6/4084
+  button "MAP" min=72 desc="Show Air show / sports · San Marcos, TEXAS on the map" -> GO_TO 6/4084
+tfr "Air show / sports · Somerset, KENTUCKY" "Starts Nov 6 1900Z (19:00 UTC), in 3 d 4 h" CAUTION "SFC–11,000 ft MSL · FDC 6/4099" "371 NM" #FFFDD835 dashed -> DETAIL 6/4099
+  button "MAP" min=72 desc="Show Air show / sports · Somerset, KENTUCKY on the map" -> GO_TO 6/4099
+tfr "Air show / sports · Safford, ARIZONA" "Starts Nov 6 1930Z (19:30 UTC), in 3 d 5 h" CAUTION "SFC–12,500 ft MSL · FDC 6/4390" "1,616 NM" #FFFDD835 dashed -> DETAIL 6/4390
+  button "MAP" min=72 desc="Show Air show / sports · Safford, ARIZONA on the map" -> GO_TO 6/4390
+tfr "UAS public gathering · Raleigh, NORTH CAROLINA" "Starts Nov 7 1230Z (12:30 UTC), in 3 d 22 h" CAUTION "SFC–400 ft AGL · FDC 6/4333" "202 NM" #FF8E24AA dashed -> DETAIL 6/4333
+  button "MAP" min=72 desc="Show UAS public gathering · Raleigh, NORTH CAROLINA on the map" -> GO_TO 6/4333
+tfr "UAS public gathering · Tampa, FLORIDA" "Starts Nov 7 2200Z (22:00 UTC), in 4 d 7 h" CAUTION "SFC–400 ft AGL · FDC 6/4331" "708 NM" #FF8E24AA dashed -> DETAIL 6/4331
+  button "MAP" min=72 desc="Show UAS public gathering · Tampa, FLORIDA on the map" -> GO_TO 6/4331
+tfr "Security · Santa Rosa Island, FLORIDA" "Starts Nov 8 1100Z (11:00 UTC), in 4 d 20 h" CAUTION "SFC–FL250 (2 areas) · FDC 6/4687" "694 NM" #FFE53935 dashed -> DETAIL 6/4687
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4687
+text "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION TEXT_ONLY collapse
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 0/0367" "" #FFE53935 solid -> DETAIL 0/0367
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 2/8783" "" #FFE53935 solid -> DETAIL 2/8783
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/1789" "" #FFE53935 solid -> DETAIL 4/1789
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/2565" "" #FFE53935 solid -> DETAIL 4/2565
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/9433" "" #FFE53935 solid -> DETAIL 4/9433
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/3402" "" #FFE53935 solid -> DETAIL 5/3402
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Oct 29 1430Z (14:30 UTC)" STOP "SFC–SFC · FDC 5/6379" "" #FFE53935 solid -> DETAIL 5/6379
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Mar 31 0500Z (05:00 UTC)" STOP "SFC–SFC · FDC 5/6874" "" #FFE53935 solid -> DETAIL 5/6874
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · WASHINGTON, DISTRICT OF COLUMBIA" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/7224" "" #FFE53935 solid -> DETAIL 5/7224
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Apr 16 1659Z (16:59 UTC)" STOP "SFC–SFC · FDC 6/3366" "" #FFE53935 solid -> DETAIL 6/3366
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 6/8818" "" #FFE53935 solid -> DETAIL 6/8818
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, ARIZONA" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9954" "" #FFE53935 solid -> DETAIL 6/9954
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9956" "" #FFE53935 solid -> DETAIL 6/9956
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
+  note "No map graphic in the FAA data. Read the NOTAM text."
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 7237dbca
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 6fb6d024
+tap "+ ENDED" FILTER_ENDED: setShowEnded true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model c4af6792
+tap "▾  ACTIVE NOW · 29" SECTION ACTIVE collapse: setCollapsed ACTIVE true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 7d1d7059
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: onPage 2 => page 2 TFRS | buttons pad=0 | model 0a695aaf
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · Goodlettsville, TENNESSEE" DETAIL 6/0708: onPage 2 => page 2 TFRS | buttons pad=0 | model cfa012ba
+tap "Show Security · Goodlettsville, TENNESSEE on the map" GO_TO 6/0708: goTo 6/0708 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · MAYPORT, FLORIDA" DETAIL 6/4313: onPage 2 => page 2 TFRS | buttons pad=0 | model 4f1e999d
+tap "Show Security · MAYPORT, FLORIDA on the map" GO_TO 6/4313: goTo 6/4313 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" DETAIL 4/3634: onPage 2 => page 2 TFRS | buttons pad=0 | model 5ac4fda7
+tap "Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" GO_TO 4/3634: goTo 4/3634 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "▾  UPCOMING · 11" SECTION UPCOMING collapse: setCollapsed UPCOMING true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 0d06974a
+tap "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" SECTION TEXT_ONLY collapse: setCollapsed TEXT_ONLY true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 0cfc2ef1
+
+##### 15. tfrs, security only, no position
+header back "TFRS" "1401Z · 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2
+choices
+  button "ALL TYPES" -> FILTER_ALL
+  button "SECURITY & VIP" selected -> FILTER_SECURITY
+  button "+ ENDED" -> FILTER_ENDED
+text "▾  ACTIVE NOW · 24" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION ACTIVE collapse
+tfr "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3634" "" #FFE53935 solid -> DETAIL 4/3634
+  button "MAP" min=72 desc="Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" -> GO_TO 4/3634
+tfr "Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3635" "" #FFE53935 solid -> DETAIL 4/3635
+  button "MAP" min=72 desc="Show Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA on the map" -> GO_TO 4/3635
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 5/3678" "" #FFE53935 solid -> DETAIL 5/3678
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3678
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–5,000 ft AGL · FDC 5/3679" "" #FFE53935 solid -> DETAIL 5/3679
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3679
+tfr "Security · South Padre Island, TEXAS" "ACTIVE (no published end)" STOP "SFC–6,000 ft AGL · FDC 5/6914" "" #FFE53935 solid -> DETAIL 5/6914
+  button "MAP" min=72 desc="Show Security · South Padre Island, TEXAS on the map" -> GO_TO 5/6914
+tfr "Security · Palm Beach, FLORIDA" "ACTIVE until Oct 20 1200Z (12:00 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0100" "" #FFE53935 solid -> DETAIL 6/0100
+  button "MAP" min=72 desc="Show Security · Palm Beach, FLORIDA on the map" -> GO_TO 6/0100
+tfr "Security · MCGREGOR, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0543" "" #FFE53935 solid -> DETAIL 6/0543
+  button "MAP" min=72 desc="Show Security · MCGREGOR, TEXAS on the map" -> GO_TO 6/0543
+tfr "Security · Goodlettsville, TENNESSEE" "ACTIVE until Aug 1 2359Z (23:59 UTC)" STOP "SFC–400 ft AGL · FDC 6/0708" "" #FFE53935 solid -> DETAIL 6/0708
+  button "MAP" min=72 desc="Show Security · Goodlettsville, TENNESSEE on the map" -> GO_TO 6/0708
+tfr "Security · SAN ANGELO, TEXAS" "ACTIVE until Mar 14 0800Z (08:00 UTC)" STOP "3,500 ft MSL–FL180 · FDC 6/2478" "" #FFE53935 solid -> DETAIL 6/2478
+  button "MAP" min=72 desc="Show Security · SAN ANGELO, TEXAS on the map" -> GO_TO 6/2478
+tfr "Security · Clear, ALASKA" "ACTIVE until Mar 14 1300Z (13:00 UTC)" STOP "1,500 ft AGL–FL430 (5 areas) · FDC 6/2481" "" #FFE53935 solid -> DETAIL 6/2481
+  button "MAP" min=72 desc="Show Security · Clear, ALASKA on the map" -> GO_TO 6/2481
+tfr "Security · S. FINEGAYAN, GUAM" "ACTIVE until May 22 1859Z (18:59 UTC)" STOP "SFC–6,000 ft MSL · FDC 6/2520" "" #FFE53935 solid -> DETAIL 6/2520
+  button "MAP" min=72 desc="Show Security · S. FINEGAYAN, GUAM on the map" -> GO_TO 6/2520
+tfr "Security · Beale AFB, CALIFORNIA" "ACTIVE until Mar 14 0959Z (09:59 UTC)" STOP "4,100 ft MSL–FL180 · FDC 6/2547" "" #FFE53935 solid -> DETAIL 6/2547
+  button "MAP" min=72 desc="Show Security · Beale AFB, CALIFORNIA on the map" -> GO_TO 6/2547
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2652" "" #FFE53935 solid -> DETAIL 6/2652
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2652
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2656" "" #FFE53935 solid -> DETAIL 6/2656
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2656
+tfr "Security · Calexico, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2657" "" #FFE53935 solid -> DETAIL 6/2657
+  button "MAP" min=72 desc="Show Security · Calexico, CALIFORNIA on the map" -> GO_TO 6/2657
+tfr "Security · CEIBA, PUERTO RICO" "ACTIVE until Mar 14 0359Z (03:59 UTC)" STOP "2,500 ft MSL–5,000 ft MSL · FDC 6/2670" "" #FFE53935 solid -> DETAIL 6/2670
+  button "MAP" min=72 desc="Show Security · CEIBA, PUERTO RICO on the map" -> GO_TO 6/2670
+tfr "Security · GRAND FORKS AFB, NORTH DAKOTA" "ACTIVE until Mar 14 0659Z (06:59 UTC)" STOP "SFC–2,400 ft MSL (2 areas) · FDC 6/4116" "" #FFE53935 solid -> DETAIL 6/4116
+  button "MAP" min=72 desc="Show Security · GRAND FORKS AFB, NORTH DAKOTA on the map" -> GO_TO 6/4116
+tfr "Security · ANDERSEN AFB, GUAM" "ACTIVE until Mar 8 1559Z (15:59 UTC)" STOP "2,600 ft MSL–FL200 (3 areas) · FDC 6/4143" "" #FFE53935 solid -> DETAIL 6/4143
+  button "MAP" min=72 desc="Show Security · ANDERSEN AFB, GUAM on the map" -> GO_TO 6/4143
+tfr "Security · MAYPORT, FLORIDA" "ACTIVE until Nov 4 0600Z (06:00 UTC)" STOP "SFC–2,500 ft MSL (4 areas) · FDC 6/4313" "" #FFE53935 solid -> DETAIL 6/4313
+  button "MAP" min=72 desc="Show Security · MAYPORT, FLORIDA on the map" -> GO_TO 6/4313
+tfr "Security · Santa Rosa Island, FLORIDA" "ACTIVE until Nov 3 1800Z (18:00 UTC)" STOP "SFC–FL250 (2 areas) · FDC 6/4688" "" #FFE53935 solid -> DETAIL 6/4688
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4688
+tfr "Security · El Centro, CALIFORNIA" "ACTIVE until Jul 14 0659Z (06:59 UTC)" STOP "15,000 ft MSL–17,999 ft MSL · FDC 6/4812" "" #FFE53935 solid -> DETAIL 6/4812
+  button "MAP" min=72 desc="Show Security · El Centro, CALIFORNIA on the map" -> GO_TO 6/4812
+tfr "Security · Key West, FLORIDA" "ACTIVE until Apr 1 0359Z (03:59 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/5945" "" #FFE53935 solid -> DETAIL 6/5945
+  button "MAP" min=72 desc="Show Security · Key West, FLORIDA on the map" -> GO_TO 6/5945
+tfr "VIP · DALLAS, TEXAS" "ACTIVE (no published end)" STOP "SFC–1,500 ft AGL · FDC 9/2934" "" #FFD50000 solid -> DETAIL 9/2934
+  button "MAP" min=72 desc="Show VIP · DALLAS, TEXAS on the map" -> GO_TO 9/2934
+text "▾  UPCOMING · 1" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION UPCOMING collapse
+tfr "Security · Santa Rosa Island, FLORIDA" "Starts Nov 8 1100Z (11:00 UTC), in 4 d 20 h" CAUTION "SFC–FL250 (2 areas) · FDC 6/4687" "" #FFE53935 dashed -> DETAIL 6/4687
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4687
+text "▾  TEXT-ONLY (NO MAP GRAPHIC) · 14" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION TEXT_ONLY collapse
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 0/0367" "" #FFE53935 solid -> DETAIL 0/0367
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 2/8783" "" #FFE53935 solid -> DETAIL 2/8783
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/1789" "" #FFE53935 solid -> DETAIL 4/1789
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/2565" "" #FFE53935 solid -> DETAIL 4/2565
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/9433" "" #FFE53935 solid -> DETAIL 4/9433
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/3402" "" #FFE53935 solid -> DETAIL 5/3402
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Oct 29 1430Z (14:30 UTC)" STOP "SFC–SFC · FDC 5/6379" "" #FFE53935 solid -> DETAIL 5/6379
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Mar 31 0500Z (05:00 UTC)" STOP "SFC–SFC · FDC 5/6874" "" #FFE53935 solid -> DETAIL 5/6874
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · WASHINGTON, DISTRICT OF COLUMBIA" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/7224" "" #FFE53935 solid -> DETAIL 5/7224
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Apr 16 1659Z (16:59 UTC)" STOP "SFC–SFC · FDC 6/3366" "" #FFE53935 solid -> DETAIL 6/3366
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 6/8818" "" #FFE53935 solid -> DETAIL 6/8818
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, ARIZONA" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9954" "" #FFE53935 solid -> DETAIL 6/9954
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9956" "" #FFE53935 solid -> DETAIL 6/9956
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
+  note "No map graphic in the FAA data. Read the NOTAM text."
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 8d4a9954
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 4b2d0d69
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "+ ENDED" FILTER_ENDED: setShowEnded true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model ea283177
+tap "▾  ACTIVE NOW · 24" SECTION ACTIVE collapse: setCollapsed ACTIVE true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 3e73d560
+tap "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" DETAIL 4/3634: onPage 2 => page 2 TFRS | buttons pad=0 | model 5ac4fda7
+tap "Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" GO_TO 4/3634: goTo 4/3634 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA" DETAIL 4/3635: onPage 2 => page 2 TFRS | buttons pad=0 | model 9bd3bb81
+tap "Show Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA on the map" GO_TO 4/3635: goTo 4/3635 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: onPage 2 => page 2 TFRS | buttons pad=0 | model 0a695aaf
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "Security · Brownsville, TEXAS" DETAIL 5/3678: onPage 2 => page 2 TFRS | buttons pad=0 | model 6df24cf8
+tap "Show Security · Brownsville, TEXAS on the map" GO_TO 5/3678: goTo 5/3678 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
+tap "▾  UPCOMING · 1" SECTION UPCOMING collapse: setCollapsed UPCOMING true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 05d90cd6
+tap "▾  TEXT-ONLY (NO MAP GRAPHIC) · 14" SECTION TEXT_ONLY collapse: setCollapsed TEXT_ONLY true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model c4c48b4d
+
+##### 16. tfrs, with ended, at LA, active collapsed
+header back "TFRS" "1401Z · 1 min ago" DIM
+text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2
+choices
+  button "ALL TYPES" selected -> FILTER_ALL
+  button "SECURITY & VIP" -> FILTER_SECURITY
+  button "+ ENDED" selected -> FILTER_ENDED
+text "▸  ACTIVE NOW · 29" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION ACTIVE open
+text "▾  UPCOMING · 11" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION UPCOMING collapse
+tfr "Hazard / disaster · 8NM SW MONTICELLO, GEORGIA" "Starts Nov 3 1500Z (15:00 UTC), in 59 min" CAUTION "SFC–2,000 ft MSL · FDC 6/4857" "1,717 NM" #FFFF8F00 dashed -> DETAIL 6/4857
+  button "MAP" min=72 desc="Show Hazard / disaster · 8NM SW MONTICELLO, GEORGIA on the map" -> GO_TO 6/4857
+tfr "Air show / sports · Pensacola, FLORIDA" "Starts Nov 5 1430Z (14:30 UTC), in 2 d" CAUTION "SFC–15,000 ft MSL · FDC 6/4028" "1,579 NM" #FFFDD835 dashed -> DETAIL 6/4028
+  button "MAP" min=72 desc="Show Air show / sports · Pensacola, FLORIDA on the map" -> GO_TO 6/4028
+tfr "Air show / sports · Titusville, FLORIDA" "Starts Nov 6 1500Z (15:00 UTC), in 3 d" CAUTION "SFC–16,000 ft MSL · FDC 6/4077" "1,940 NM" #FFFDD835 dashed -> DETAIL 6/4077
+  button "MAP" min=72 desc="Show Air show / sports · Titusville, FLORIDA on the map" -> GO_TO 6/4077
+tfr "Air show / sports · Punta Gorda, FLORIDA" "Starts Nov 6 1600Z (16:00 UTC), in 3 d 1 h" CAUTION "SFC–10,000 ft MSL · FDC 6/4140" "1,912 NM" #FFFDD835 dashed -> DETAIL 6/4140
+  button "MAP" min=72 desc="Show Air show / sports · Punta Gorda, FLORIDA on the map" -> GO_TO 6/4140
+tfr "UAS public gathering · Orlando, FLORIDA" "Starts Nov 6 1700Z (17:00 UTC), in 3 d 2 h" CAUTION "SFC–400 ft AGL · FDC 6/4332" "1,911 NM" #FF8E24AA dashed -> DETAIL 6/4332
+  button "MAP" min=72 desc="Show UAS public gathering · Orlando, FLORIDA on the map" -> GO_TO 6/4332
+tfr "Air show / sports · San Marcos, TEXAS" "Starts Nov 6 1730Z (17:30 UTC), in 3 d 3 h" CAUTION "SFC–12,000 ft MSL · FDC 6/4084" "1,062 NM" #FFFDD835 dashed -> DETAIL 6/4084
+  button "MAP" min=72 desc="Show Air show / sports · San Marcos, TEXAS on the map" -> GO_TO 6/4084
+tfr "Air show / sports · Somerset, KENTUCKY" "Starts Nov 6 1900Z (19:00 UTC), in 3 d 4 h" CAUTION "SFC–11,000 ft MSL · FDC 6/4099" "1,643 NM" #FFFDD835 dashed -> DETAIL 6/4099
+  button "MAP" min=72 desc="Show Air show / sports · Somerset, KENTUCKY on the map" -> GO_TO 6/4099
+tfr "Air show / sports · Safford, ARIZONA" "Starts Nov 6 1930Z (19:30 UTC), in 3 d 5 h" CAUTION "SFC–12,500 ft MSL · FDC 6/4390" "433 NM" #FFFDD835 dashed -> DETAIL 6/4390
+  button "MAP" min=72 desc="Show Air show / sports · Safford, ARIZONA on the map" -> GO_TO 6/4390
+tfr "UAS public gathering · Raleigh, NORTH CAROLINA" "Starts Nov 7 1230Z (12:30 UTC), in 3 d 22 h" CAUTION "SFC–400 ft AGL · FDC 6/4333" "1,939 NM" #FF8E24AA dashed -> DETAIL 6/4333
+  button "MAP" min=72 desc="Show UAS public gathering · Raleigh, NORTH CAROLINA on the map" -> GO_TO 6/4333
+tfr "UAS public gathering · Tampa, FLORIDA" "Starts Nov 7 2200Z (22:00 UTC), in 4 d 7 h" CAUTION "SFC–400 ft AGL · FDC 6/4331" "1,867 NM" #FF8E24AA dashed -> DETAIL 6/4331
+  button "MAP" min=72 desc="Show UAS public gathering · Tampa, FLORIDA on the map" -> GO_TO 6/4331
+tfr "Security · Santa Rosa Island, FLORIDA" "Starts Nov 8 1100Z (11:00 UTC), in 4 d 20 h" CAUTION "SFC–FL250 (2 areas) · FDC 6/4687" "1,602 NM" #FFE53935 dashed -> DETAIL 6/4687
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4687
+text "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION TEXT_ONLY collapse
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 0/0367" "" #FFE53935 solid -> DETAIL 0/0367
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 2/8783" "" #FFE53935 solid -> DETAIL 2/8783
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/1789" "" #FFE53935 solid -> DETAIL 4/1789
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/2565" "" #FFE53935 solid -> DETAIL 4/2565
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/9433" "" #FFE53935 solid -> DETAIL 4/9433
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/3402" "" #FFE53935 solid -> DETAIL 5/3402
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Oct 29 1430Z (14:30 UTC)" STOP "SFC–SFC · FDC 5/6379" "" #FFE53935 solid -> DETAIL 5/6379
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Mar 31 0500Z (05:00 UTC)" STOP "SFC–SFC · FDC 5/6874" "" #FFE53935 solid -> DETAIL 5/6874
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · WASHINGTON, DISTRICT OF COLUMBIA" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/7224" "" #FFE53935 solid -> DETAIL 5/7224
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Apr 16 1659Z (16:59 UTC)" STOP "SFC–SFC · FDC 6/3366" "" #FFE53935 solid -> DETAIL 6/3366
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 6/8818" "" #FFE53935 solid -> DETAIL 6/8818
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, ARIZONA" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9954" "" #FFE53935 solid -> DETAIL 6/9954
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9956" "" #FFE53935 solid -> DETAIL 6/9956
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
+  note "No map graphic in the FAA data. Read the NOTAM text."
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model d28a07d5
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model dad2b8e9
+tap "+ ENDED" FILTER_ENDED: setShowEnded false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 73f76dbd
+tap "▸  ACTIVE NOW · 29" SECTION ACTIVE open: setCollapsed ACTIVE false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model bec0d05a
+tap "▾  UPCOMING · 11" SECTION UPCOMING collapse: setCollapsed UPCOMING true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 2ff79e15
+tap "Hazard / disaster · 8NM SW MONTICELLO, GEORGIA" DETAIL 6/4857: onPage 2 => page 2 TFRS | buttons pad=0 | model b8acd25e
+tap "Show Hazard / disaster · 8NM SW MONTICELLO, GEORGIA on the map" GO_TO 6/4857: goTo 6/4857 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "Air show / sports · Pensacola, FLORIDA" DETAIL 6/4028: onPage 2 => page 2 TFRS | buttons pad=0 | model 134f579a
+tap "Show Air show / sports · Pensacola, FLORIDA on the map" GO_TO 6/4028: goTo 6/4028 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "Air show / sports · Titusville, FLORIDA" DETAIL 6/4077: onPage 2 => page 2 TFRS | buttons pad=0 | model 756781cc
+tap "Show Air show / sports · Titusville, FLORIDA on the map" GO_TO 6/4077: goTo 6/4077 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "Air show / sports · Punta Gorda, FLORIDA" DETAIL 6/4140: onPage 2 => page 2 TFRS | buttons pad=0 | model 5043c16d
+tap "Show Air show / sports · Punta Gorda, FLORIDA on the map" GO_TO 6/4140: goTo 6/4140 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
+tap "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" SECTION TEXT_ONLY collapse: setCollapsed TEXT_ONLY true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model b0bed350
+
+##### 17. tfrs, list 26 h old
+header back "TFRS" "1601Z · 26 h 1 min ago · STALE" CAUTION
+text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2
+text "STALE: not updated for over 30 min. New TFRs may be missing." 13 CAUTION SANS pad=2,2
+choices
+  button "ALL TYPES" selected -> FILTER_ALL
+  button "SECURITY & VIP" -> FILTER_SECURITY
+  button "+ ENDED" -> FILTER_ENDED
+text "▾  ACTIVE NOW · 29" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION ACTIVE collapse
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "inside" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+tfr "Security · Goodlettsville, TENNESSEE" "ACTIVE until Aug 1 2359Z (23:59 UTC)" STOP "SFC–400 ft AGL · FDC 6/0708" "484 NM" #FFE53935 solid -> DETAIL 6/0708
+  button "MAP" min=72 desc="Show Security · Goodlettsville, TENNESSEE on the map" -> GO_TO 6/0708
+tfr "Security · MAYPORT, FLORIDA" "ACTIVE until Nov 5 0600Z (06:00 UTC)" STOP "SFC–2,500 ft MSL (4 areas) · FDC 6/4313" "541 NM" #FFE53935 solid -> DETAIL 6/4313
+  button "MAP" min=72 desc="Show Security · MAYPORT, FLORIDA on the map" -> GO_TO 6/4313
+tfr "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3634" "665 NM" #FFE53935 solid -> DETAIL 4/3634
+  button "MAP" min=72 desc="Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" -> GO_TO 4/3634
+tfr "Security · Santa Rosa Island, FLORIDA" "ACTIVE until Nov 4 1800Z (18:00 UTC)" STOP "SFC–FL250 (2 areas) · FDC 6/4688" "694 NM" #FFE53935 solid -> DETAIL 6/4688
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4688
+tfr "Security · Palm Beach, FLORIDA" "ACTIVE until Oct 20 1200Z (12:00 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0100" "746 NM" #FFE53935 solid -> DETAIL 6/0100
+  button "MAP" min=72 desc="Show Security · Palm Beach, FLORIDA on the map" -> GO_TO 6/0100
+tfr "Hazard / disaster · BAYOU GAUCHE, LOUISIANA" "ACTIVE until Nov 7 0015Z (00:15 UTC)" STOP "SFC–2,500 ft AGL · FDC 6/3889" "857 NM" #FFFF8F00 solid -> DETAIL 6/3889
+  button "MAP" min=72 desc="Show Hazard / disaster · BAYOU GAUCHE, LOUISIANA on the map" -> GO_TO 6/3889
+tfr "Security · Key West, FLORIDA" "ACTIVE until Apr 1 0359Z (03:59 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/5945" "893 NM" #FFE53935 solid -> DETAIL 6/5945
+  button "MAP" min=72 desc="Show Security · Key West, FLORIDA on the map" -> GO_TO 6/5945
+tfr "VIP · DALLAS, TEXAS" "ACTIVE (no published end)" STOP "SFC–1,500 ft AGL · FDC 9/2934" "1,025 NM" #FFD50000 solid -> DETAIL 9/2934
+  button "MAP" min=72 desc="Show VIP · DALLAS, TEXAS on the map" -> GO_TO 9/2934
+tfr "Security · GRAND FORKS AFB, NORTH DAKOTA" "ACTIVE until Mar 14 0659Z (06:59 UTC)" STOP "SFC–2,400 ft MSL (2 areas) · FDC 6/4116" "1,033 NM" #FFE53935 solid -> DETAIL 6/4116
+  button "MAP" min=72 desc="Show Security · GRAND FORKS AFB, NORTH DAKOTA on the map" -> GO_TO 6/4116
+tfr "Security · MCGREGOR, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0543" "1,096 NM" #FFE53935 solid -> DETAIL 6/0543
+  button "MAP" min=72 desc="Show Security · MCGREGOR, TEXAS on the map" -> GO_TO 6/0543
+tfr "Security · SAN ANGELO, TEXAS" "ACTIVE until Mar 14 0800Z (08:00 UTC)" STOP "3,500 ft MSL–FL180 · FDC 6/2478" "1,227 NM" #FFE53935 solid -> DETAIL 6/2478
+  button "MAP" min=72 desc="Show Security · SAN ANGELO, TEXAS on the map" -> GO_TO 6/2478
+tfr "Security · South Padre Island, TEXAS" "ACTIVE (no published end)" STOP "SFC–6,000 ft AGL · FDC 5/6914" "1,272 NM" #FFE53935 solid -> DETAIL 5/6914
+  button "MAP" min=72 desc="Show Security · South Padre Island, TEXAS on the map" -> GO_TO 5/6914
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–5,000 ft AGL · FDC 5/3679" "1,273 NM" #FFE53935 solid -> DETAIL 5/3679
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3679
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–10,000 ft AGL · FDC 6/1666" "1,273 NM" #FFFF8F00 solid -> DETAIL 6/1666
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1666
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 5/3678" "1,277 NM" #FFE53935 solid -> DETAIL 5/3678
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3678
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–5,000 ft AGL · FDC 6/1671" "1,280 NM" #FFFF8F00 solid -> DETAIL 6/1671
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1671
+tfr "Security · CEIBA, PUERTO RICO" "ACTIVE until Mar 14 0359Z (03:59 UTC)" STOP "2,500 ft MSL–5,000 ft MSL · FDC 6/2670" "1,376 NM" #FFE53935 solid -> DETAIL 6/2670
+  button "MAP" min=72 desc="Show Security · CEIBA, PUERTO RICO on the map" -> GO_TO 6/2670
+tfr "Hazard / disaster · VIEQUES, PUERTO RICO" "ACTIVE until Dec 18 2100Z (21:00 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/2698" "1,381 NM" #FFFF8F00 solid -> DETAIL 6/2698
+  button "MAP" min=72 desc="Show Hazard / disaster · VIEQUES, PUERTO RICO on the map" -> GO_TO 6/2698
+tfr "Hazard / disaster · PAGOSA SPRINGS, COLORADO" "ACTIVE until Nov 4 2359Z (23:59 UTC)" STOP "SFC–1,000 ft AGL · FDC 6/4198" "1,415 NM" #FFFF8F00 solid -> DETAIL 6/4198
+  button "MAP" min=72 desc="Show Hazard / disaster · PAGOSA SPRINGS, COLORADO on the map" -> GO_TO 6/4198
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2656" "1,866 NM" #FFE53935 solid -> DETAIL 6/2656
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2656
+tfr "Security · Calexico, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2657" "1,866 NM" #FFE53935 solid -> DETAIL 6/2657
+  button "MAP" min=72 desc="Show Security · Calexico, CALIFORNIA on the map" -> GO_TO 6/2657
+tfr "Security · El Centro, CALIFORNIA" "ACTIVE until Jul 14 0659Z (06:59 UTC)" STOP "15,000 ft MSL–17,999 ft MSL · FDC 6/4812" "1,904 NM" #FFE53935 solid -> DETAIL 6/4812
+  button "MAP" min=72 desc="Show Security · El Centro, CALIFORNIA on the map" -> GO_TO 6/4812
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2652" "1,908 NM" #FFE53935 solid -> DETAIL 6/2652
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2652
+tfr "Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3635" "1,985 NM" #FFE53935 solid -> DETAIL 4/3635
+  button "MAP" min=72 desc="Show Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA on the map" -> GO_TO 4/3635
+tfr "Security · Beale AFB, CALIFORNIA" "ACTIVE until Mar 14 0959Z (09:59 UTC)" STOP "4,100 ft MSL–FL180 · FDC 6/2547" "2,045 NM" #FFE53935 solid -> DETAIL 6/2547
+  button "MAP" min=72 desc="Show Security · Beale AFB, CALIFORNIA on the map" -> GO_TO 6/2547
+tfr "Security · Clear, ALASKA" "ACTIVE until Mar 14 1300Z (13:00 UTC)" STOP "1,500 ft AGL–FL430 (5 areas) · FDC 6/2481" "2,883 NM" #FFE53935 solid -> DETAIL 6/2481
+  button "MAP" min=72 desc="Show Security · Clear, ALASKA on the map" -> GO_TO 6/2481
+tfr "Security · ANDERSEN AFB, GUAM" "ACTIVE until Mar 8 1559Z (15:59 UTC)" STOP "2,600 ft MSL–FL200 (3 areas) · FDC 6/4143" "6,872 NM" #FFE53935 solid -> DETAIL 6/4143
+  button "MAP" min=72 desc="Show Security · ANDERSEN AFB, GUAM on the map" -> GO_TO 6/4143
+tfr "Security · S. FINEGAYAN, GUAM" "ACTIVE until May 22 1859Z (18:59 UTC)" STOP "SFC–6,000 ft MSL · FDC 6/2520" "6,889 NM" #FFE53935 solid -> DETAIL 6/2520
+  button "MAP" min=72 desc="Show Security · S. FINEGAYAN, GUAM on the map" -> GO_TO 6/2520
+text "▾  UPCOMING · 10" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION UPCOMING collapse
+tfr "Air show / sports · Pensacola, FLORIDA" "Starts Nov 5 1430Z (14:30 UTC), in 22 h 29 min" CAUTION "SFC–15,000 ft MSL · FDC 6/4028" "716 NM" #FFFDD835 dashed -> DETAIL 6/4028
+  button "MAP" min=72 desc="Show Air show / sports · Pensacola, FLORIDA on the map" -> GO_TO 6/4028
+tfr "Air show / sports · Titusville, FLORIDA" "Starts Nov 6 1500Z (15:00 UTC), in 46 h 59 min" CAUTION "SFC–16,000 ft MSL · FDC 6/4077" "637 NM" #FFFDD835 dashed -> DETAIL 6/4077
+  button "MAP" min=72 desc="Show Air show / sports · Titusville, FLORIDA on the map" -> GO_TO 6/4077
+tfr "Air show / sports · Punta Gorda, FLORIDA" "Starts Nov 6 1600Z (16:00 UTC), in 47 h 59 min" CAUTION "SFC–10,000 ft MSL · FDC 6/4140" "754 NM" #FFFDD835 dashed -> DETAIL 6/4140
+  button "MAP" min=72 desc="Show Air show / sports · Punta Gorda, FLORIDA on the map" -> GO_TO 6/4140
+tfr "UAS public gathering · Orlando, FLORIDA" "Starts Nov 6 1700Z (17:00 UTC), in 2 d" CAUTION "SFC–400 ft AGL · FDC 6/4332" "657 NM" #FF8E24AA dashed -> DETAIL 6/4332
+  button "MAP" min=72 desc="Show UAS public gathering · Orlando, FLORIDA on the map" -> GO_TO 6/4332
+tfr "Air show / sports · San Marcos, TEXAS" "Starts Nov 6 1730Z (17:30 UTC), in 2 d 1 h" CAUTION "SFC–12,000 ft MSL · FDC 6/4084" "1,157 NM" #FFFDD835 dashed -> DETAIL 6/4084
+  button "MAP" min=72 desc="Show Air show / sports · San Marcos, TEXAS on the map" -> GO_TO 6/4084
+tfr "Air show / sports · Somerset, KENTUCKY" "Starts Nov 6 1900Z (19:00 UTC), in 2 d 2 h" CAUTION "SFC–11,000 ft MSL · FDC 6/4099" "371 NM" #FFFDD835 dashed -> DETAIL 6/4099
+  button "MAP" min=72 desc="Show Air show / sports · Somerset, KENTUCKY on the map" -> GO_TO 6/4099
+tfr "Air show / sports · Safford, ARIZONA" "Starts Nov 6 1930Z (19:30 UTC), in 2 d 3 h" CAUTION "SFC–12,500 ft MSL · FDC 6/4390" "1,616 NM" #FFFDD835 dashed -> DETAIL 6/4390
+  button "MAP" min=72 desc="Show Air show / sports · Safford, ARIZONA on the map" -> GO_TO 6/4390
+tfr "UAS public gathering · Raleigh, NORTH CAROLINA" "Starts Nov 7 1230Z (12:30 UTC), in 2 d 20 h" CAUTION "SFC–400 ft AGL · FDC 6/4333" "202 NM" #FF8E24AA dashed -> DETAIL 6/4333
+  button "MAP" min=72 desc="Show UAS public gathering · Raleigh, NORTH CAROLINA on the map" -> GO_TO 6/4333
+tfr "UAS public gathering · Tampa, FLORIDA" "Starts Nov 7 2200Z (22:00 UTC), in 3 d 5 h" CAUTION "SFC–400 ft AGL · FDC 6/4331" "708 NM" #FF8E24AA dashed -> DETAIL 6/4331
+  button "MAP" min=72 desc="Show UAS public gathering · Tampa, FLORIDA on the map" -> GO_TO 6/4331
+tfr "Security · Santa Rosa Island, FLORIDA" "Starts Nov 8 1100Z (11:00 UTC), in 3 d 18 h" CAUTION "SFC–FL250 (2 areas) · FDC 6/4687" "694 NM" #FFE53935 dashed -> DETAIL 6/4687
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4687
+text "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION TEXT_ONLY collapse
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 0/0367" "" #FFE53935 solid -> DETAIL 0/0367
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 2/8783" "" #FFE53935 solid -> DETAIL 2/8783
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/1789" "" #FFE53935 solid -> DETAIL 4/1789
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/2565" "" #FFE53935 solid -> DETAIL 4/2565
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/9433" "" #FFE53935 solid -> DETAIL 4/9433
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/3402" "" #FFE53935 solid -> DETAIL 5/3402
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Oct 29 1430Z (14:30 UTC)" STOP "SFC–SFC · FDC 5/6379" "" #FFE53935 solid -> DETAIL 5/6379
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Mar 31 0500Z (05:00 UTC)" STOP "SFC–SFC · FDC 5/6874" "" #FFE53935 solid -> DETAIL 5/6874
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · WASHINGTON, DISTRICT OF COLUMBIA" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/7224" "" #FFE53935 solid -> DETAIL 5/7224
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Apr 16 1659Z (16:59 UTC)" STOP "SFC–SFC · FDC 6/3366" "" #FFE53935 solid -> DETAIL 6/3366
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 6/8818" "" #FFE53935 solid -> DETAIL 6/8818
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, ARIZONA" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9954" "" #FFE53935 solid -> DETAIL 6/9954
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9956" "" #FFE53935 solid -> DETAIL 6/9956
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
+  note "No map graphic in the FAA data. Read the NOTAM text."
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model ba8934d3
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 85fc5a37
+tap "+ ENDED" FILTER_ENDED: setShowEnded true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 1a29a934
+tap "▾  ACTIVE NOW · 29" SECTION ACTIVE collapse: setCollapsed ACTIVE true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 68edbdcf
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: onPage 2 => page 2 TFRS | buttons pad=0 | model 120403bb
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "Security · Goodlettsville, TENNESSEE" DETAIL 6/0708: onPage 2 => page 2 TFRS | buttons pad=0 | model b8ce4c24
+tap "Show Security · Goodlettsville, TENNESSEE on the map" GO_TO 6/0708: goTo 6/0708 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "Security · MAYPORT, FLORIDA" DETAIL 6/4313: onPage 2 => page 2 TFRS | buttons pad=0 | model 47fad82c
+tap "Show Security · MAYPORT, FLORIDA on the map" GO_TO 6/4313: goTo 6/4313 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" DETAIL 4/3634: onPage 2 => page 2 TFRS | buttons pad=0 | model 4c039b28
+tap "Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" GO_TO 4/3634: goTo 4/3634 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
+tap "▾  UPCOMING · 10" SECTION UPCOMING collapse: setCollapsed UPCOMING true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 9731cb52
+tap "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" SECTION TEXT_ONLY collapse: setCollapsed TEXT_ONLY true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model fa6b6e90
+
+##### 18. tfrs, FAA lists none
+header back "TFRS" "1401Z · 1 min ago" DIM
+text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2
+choices
+  button "ALL TYPES" selected -> FILTER_ALL
+  button "SECURITY & VIP" -> FILTER_SECURITY
+  button "+ ENDED" -> FILTER_ENDED
+text "The FAA lists no TFRs." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 6441de9c
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model e9b2fea0
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model e9b2fea0
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 6ce02d26
+tap "+ ENDED" FILTER_ENDED: setShowEnded true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model fd14b851
+
+##### 19. tfrs, not loaded yet
+header back "TFRS" "2130Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "Starting…" 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e098ae54
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model cdc6a302
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model cca6b747
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model cca6b747
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model cca6b747
+
+##### 20. tfr detail, first TFR from DC
+header back "TFRS" "1401Z · 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  TFRs" -> BACK
+  button "Show on map" -> GO_TO 4/9383
+text "FDC 4/9383 · Security\n14 CFR 99.7 Special Security Instructions (cited: 99.7)\nWASHINGTON, DC., WASHINGTON, D.C. · ZDC ARTCC\nIssued: Sep 3 2112Z (21:12 UTC)\nEffective: in effect\nEnds: no published end\n\n Area: SFC–17,999 ft MSL\n  ACTIVE now (no published end)\n  Outline: built from the published definition, matches the FAA graphic\nArea B: SFC–17,999 ft MSL\n  ACTIVE now (no published end)\n  Outline: built from the published definition, matches the FAA graphic\n\nNOTAM TEXT (the authority; the map is only a depiction):\n\n!FDC 4/9383 ZDC PART 1 OF 2 SECURITY INSTRUCTIONS, WASHINGTON, DC. \n THIS NOTAM\nREFERENCES THE WASHINGTON DC SPECIAL FLIGHT RULES AREA (SFRA). IN\nADDITION TO SPECIAL SECURITY INSTRUCTIONS FOR AIRCRAFT OPERATIONS IN\nTHE DC SFRA THAT ARE IN EFFECT PURSUANT TO 14 CODE OF FEDERAL\nREGULATIONS (CFR) SECTIONS 93.335, 93.337, 93.339, 93.341, 93.343,\n93.345, AND 99.7, AND 49 UNITED STATES CODE (USC) SECTION\n40103(B)(3) THE FOLLOWING RESTRICTIONS APPLY:\n  A. ALL VFR AIRCRAFT OPERATIONS FROM THE SURFACE UP TO BUT NOT\nINCLUDING FL180, MUST COMPLY WITH THE FOLLOWING DC SFRA SPEED\nRESTRICTIONS, EXCLUDING FAA-APPROVED DOD, DHS, LAW ENFORCEMENT, AND\nWAIVERED MEDEVAC/AIR AMBULANCE FLIGHTS:\n  B. WITHIN 30NM OF 385134N0770211W OR THE WASHINGTON DCA VOR/DME\nAIRCRAFT MUST MAINTAIN AN INDICATED AIRSPEED OF 180 KNOTS OR LESS.\nIF UNABLE, THE PILOT MUST CONTACT THE APPROPRIATE ATC FACILITY AND\nADVISE THEM OF THE AIRCRAFTS OPERATIONAL LIMITATIONS;\n  C. BETWEEN 30NM RADIUS AND 60NM RADIUS OF 385134N0770211W OR THE\nWASHINGTON DCA VOR/DME, AIRCRAFT MUST MAINTAIN AN AIRSPEED OF 230\nKNOTS OR LESS. IF UNABLE, THE PILOT MUST CONTACT THE APPROPRIATE ATC\nFACILITY AND ADVISE THEM OF THE AIRCRAFTS OPERATIONAL LIMITATIONS\nPRIOR TO FLYING WITHIN 60NM RADIUS OF THE WASHINGTON DCA VOR/DME;\n2409032030-PERM\nEND PART 1 OF 2\n!FDC 4/9383 ZDC PART 2 OF 2 SECURITY INSTRUCTIONS, WASHINGTON, DC. \n THIS NOTAM\n  D. SPECIAL AWARENESS TRAINING FOR THE WASHINGTON DC METROPOLITAN\nAREA IS MANDATORY FOR ALL PILOTS THAT FLY UNDER VFR WITHIN 60NM OF\nTHE DCA VOR/DME (14 CFR PARTS 61 AND 91, EFFECTIVE FEBRUARY 9,\n2009).\nTHIS TRAINING IS AVAILABLE IN THE AVIATION LEARNING CENTER AT\nWWW.FAASAFETY.GOV. IT IS STRONGLY RECOMMENDED THAT ALL PILOTS FLYING\nUNDER VISUAL FLIGHT RULES (VFR) WITHIN 100NM OF THE DCA VOR/DME\nALSO COMPLETE THIS TRAINING.\n2409032030-PERM\nEND PART 2 OF 2" 14 TEXT SANS pad=10,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Refresh" REFRESH: refresh => page 2 TFRS | buttons pad=0 | model 0a695aaf
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "‹  TFRs" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Show on map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | buttons pad=0 | model 0a695aaf
+
+##### 21. tfr detail, New York time
+header back "TFRS" "1401Z · 1 min ago" DIM
+buttons pad=0
+  button "‹  TFRs" -> BACK
+  button "Show on map" -> GO_TO 4/9383
+text "FDC 4/9383 · Security\n14 CFR 99.7 Special Security Instructions (cited: 99.7)\nWASHINGTON, DC., WASHINGTON, D.C. · ZDC ARTCC\nIssued: Sep 3 2112Z (17:12 EDT)\nEffective: in effect\nEnds: no published end\n\n Area: SFC–17,999 ft MSL\n  ACTIVE now (no published end)\n  Outline: built from the published definition, matches the FAA graphic\nArea B: SFC–17,999 ft MSL\n  ACTIVE now (no published end)\n  Outline: built from the published definition, matches the FAA graphic\n\nNOTAM TEXT (the authority; the map is only a depiction):\n\n!FDC 4/9383 ZDC PART 1 OF 2 SECURITY INSTRUCTIONS, WASHINGTON, DC. \n THIS NOTAM\nREFERENCES THE WASHINGTON DC SPECIAL FLIGHT RULES AREA (SFRA). IN\nADDITION TO SPECIAL SECURITY INSTRUCTIONS FOR AIRCRAFT OPERATIONS IN\nTHE DC SFRA THAT ARE IN EFFECT PURSUANT TO 14 CODE OF FEDERAL\nREGULATIONS (CFR) SECTIONS 93.335, 93.337, 93.339, 93.341, 93.343,\n93.345, AND 99.7, AND 49 UNITED STATES CODE (USC) SECTION\n40103(B)(3) THE FOLLOWING RESTRICTIONS APPLY:\n  A. ALL VFR AIRCRAFT OPERATIONS FROM THE SURFACE UP TO BUT NOT\nINCLUDING FL180, MUST COMPLY WITH THE FOLLOWING DC SFRA SPEED\nRESTRICTIONS, EXCLUDING FAA-APPROVED DOD, DHS, LAW ENFORCEMENT, AND\nWAIVERED MEDEVAC/AIR AMBULANCE FLIGHTS:\n  B. WITHIN 30NM OF 385134N0770211W OR THE WASHINGTON DCA VOR/DME\nAIRCRAFT MUST MAINTAIN AN INDICATED AIRSPEED OF 180 KNOTS OR LESS.\nIF UNABLE, THE PILOT MUST CONTACT THE APPROPRIATE ATC FACILITY AND\nADVISE THEM OF THE AIRCRAFTS OPERATIONAL LIMITATIONS;\n  C. BETWEEN 30NM RADIUS AND 60NM RADIUS OF 385134N0770211W OR THE\nWASHINGTON DCA VOR/DME, AIRCRAFT MUST MAINTAIN AN AIRSPEED OF 230\nKNOTS OR LESS. IF UNABLE, THE PILOT MUST CONTACT THE APPROPRIATE ATC\nFACILITY AND ADVISE THEM OF THE AIRCRAFTS OPERATIONAL LIMITATIONS\nPRIOR TO FLYING WITHIN 60NM RADIUS OF THE WASHINGTON DCA VOR/DME;\n2409032030-PERM\nEND PART 1 OF 2\n!FDC 4/9383 ZDC PART 2 OF 2 SECURITY INSTRUCTIONS, WASHINGTON, DC. \n THIS NOTAM\n  D. SPECIAL AWARENESS TRAINING FOR THE WASHINGTON DC METROPOLITAN\nAREA IS MANDATORY FOR ALL PILOTS THAT FLY UNDER VFR WITHIN 60NM OF\nTHE DCA VOR/DME (14 CFR PARTS 61 AND 91, EFFECTIVE FEBRUARY 9,\n2009).\nTHIS TRAINING IS AVAILABLE IN THE AVIATION LEARNING CENTER AT\nWWW.FAASAFETY.GOV. IT IS STRONGLY RECOMMENDED THAT ALL PILOTS FLYING\nUNDER VISUAL FLIGHT RULES (VFR) WITHIN 100NM OF THE DCA VOR/DME\nALSO COMPLETE THIS TRAINING.\n2409032030-PERM\nEND PART 2 OF 2" 14 TEXT SANS pad=10,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 2a8a6491
+tap "Refresh" REFRESH: refresh => page 2 TFRS | buttons pad=0 | model 84225894
+tap "‹  TFRs" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 2a8a6491
+tap "Show on map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | buttons pad=0 | model 84225894
+
+##### 22. tfr detail, no longer listed
+header back "TFRS" "1401Z · 1 min ago" DIM
+buttons pad=0
+  button "‹  TFRs" -> BACK
+text "FDC 9/9999 is no longer in the FAA list." 14 TEXT SANS pad=10,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model d3ff08ec
+tap "Refresh" REFRESH: refresh => page 2 TFRS | buttons pad=0 | model 240ada22
+tap "‹  TFRs" BACK: - => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model d3ff08ec
+
+##### 23. gps, Kaliningrad
+header back "GPS" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=STOP,-,-, "BAD" STOP alert
+  headline "37 high, 33 medium squares"
+  sentence "Nearest: at your position, 50% of 8 aircraft degraded, 12-13Z. Within 150 NM."
+  status "AIRCRAFT · THU 12 NOV (UTC)" DIM2
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours STOP .#..####################
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "DEGRADED SQUARES WITHIN 150 NM · 70" 11 DIM BOLD ls=0.15 pad=14,6
+square "HIGH" STOP "here · 50% of 8 · 12-13Z" -> PAN 54.75000,20.75000
+square "HIGH" STOP "0.3 NM W · 53% of 19 · 05-06Z, 11-14Z" -> PAN 54.75000,20.25000
+square "HIGH" STOP "17 NM N · 67% of 3 · 12-13Z" -> PAN 55.25000,20.75000
+square "HIGH" STOP "18 NM W · 22% of 9 · 12-13Z" -> PAN 54.75000,19.75000
+square "HIGH" STOP "22 NM SW · 44% of 9 · 12-13Z" -> PAN 54.25000,19.75000
+square "HIGH" STOP "24 NM NE · 67% of 3 · 12-13Z" -> PAN 55.25000,21.25000
+square "HIGH" STOP "37 NM SW · 40% of 15 · 12-14Z" -> PAN 54.25000,19.25000
+square "HIGH" STOP "43 NM S · 17% of 6 · 11-12Z" -> PAN 53.75000,20.75000
+square "HIGH" STOP "46 NM SE · 40% of 5 · 09-11Z" -> PAN 53.75000,21.25000
+square "MED" CAUTION "46 NM SW · 6% of 16 · 14Z, 19-20Z" -> PAN 53.75000,19.75000
+square "HIGH" STOP "47 NM N · 33% of 15 · 09-10Z, 15Z" -> PAN 55.75000,20.75000
+square "HIGH" STOP "54 NM SW · 32% of 50 · 08-15Z, 19-20Z" -> PAN 54.25000,18.75000
+square "HIGH" STOP "55 NM SE · 11% of 9 · 10-11Z" -> PAN 53.75000,21.75000
+square "HIGH" STOP "55 NM SW · 14% of 28 · 12-14Z, 18-19Z" -> PAN 53.75000,19.25000
+square "HIGH" STOP "58 NM NE · 25% of 4 · 12-13Z" -> PAN 55.75000,21.75000
+square "MED" CAUTION "68 NM SE · 6% of 18 · 11-12Z" -> PAN 53.75000,22.25000
+square "HIGH" STOP "68 NM SW · 24% of 55 · 08Z, 12-20Z" -> PAN 53.75000,18.75000
+square "HIGH" STOP "69 NM E · 11% of 9 · 01Z" -> PAN 54.75000,22.75000
+square "HIGH" STOP "70 NM W · 36% of 28 · 06-09Z, 12-15Z" -> PAN 54.75000,18.25000
+square "HIGH" STOP "71 NM NE · 13% of 8 · 11-12Z" -> PAN 55.25000,22.75000
+square "HIGH" STOP "71 NM W · 22% of 79 · 06-20Z" -> PAN 54.25000,18.25000
+square "MED" CAUTION "73 NM S · 9% of 11 · 15-16Z" -> PAN 53.25000,20.25000
+square "MED" CAUTION "75 NM S · 8% of 25 · 15-16Z, 19Z" -> PAN 53.25000,19.75000
+square "HIGH" STOP "78 NM N · 17% of 29 · 06-07Z, 15-16Z" -> PAN 56.25000,20.75000
+square "MED" CAUTION "78 NM N · 8% of 50 · 06-07Z, 10Z" -> PAN 56.25000,20.25000
+square "MED" CAUTION "81 NM SW · 2% of 41 · 14-15Z" -> PAN 53.25000,19.25000
+square "HIGH" STOP "82 NM SE · 16% of 25 · 12-15Z" -> PAN 53.75000,22.75000
+square "HIGH" STOP "82 NM SW · 13% of 63 · 06-08Z, 11-12Z, 16-17Z" -> PAN 53.75000,18.25000
+square "MED" CAUTION "87 NM E · 7% of 15 · 08Z" -> PAN 54.75000,23.25000
+square "HIGH" STOP "87 NM W · 25% of 44 · 06Z, 09-10Z, 12-14Z, 17-18Z" -> PAN 54.75000,17.75000
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 199e9c2e
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e41a4c5c
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 1a43c9cc
+tap "here · 50% of 8 · 12-13Z" PAN 54.75000,20.75000: panTo 54.75,20.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e41a4c5c
+tap "0.3 NM W · 53% of 19 · 05-06Z, 11-14Z" PAN 54.75000,20.25000: panTo 54.75,20.25 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e41a4c5c
+tap "17 NM N · 67% of 3 · 12-13Z" PAN 55.25000,20.75000: panTo 55.25,20.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e41a4c5c
+tap "18 NM W · 22% of 9 · 12-13Z" PAN 54.75000,19.75000: panTo 54.75,19.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e41a4c5c
+
+##### 24. gps, DC
+header back "GPS" "1200Z" DIM
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=-,-,GO, "GOOD" GO alert
+  headline "No degraded GPS reported near you"
+  sentence "Aircraft within 150 NM of you reported good GPS all day yesterday."
+  status "AIRCRAFT · THU 12 NOV (UTC)" DIM2
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours GO ........................
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 983a8017
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 834955f6
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 5c527516
+
+##### 25. gps, no position
+header back "GPS" "1200Z" DIM
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=-,-,-, "…" DIM panel
+  waiting "No position yet (yours or the map's)."
+  status "AIRCRAFT · THU 12 NOV (UTC)" DIM2
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours DIM ........................
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 0577c672
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 1e0118aa
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 4cd27d2c
+
+##### 26. gps, never downloaded (HTTP 404)
+header back "GPS" "1200Z" DIM
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=-,-,-, "…" DIM panel
+  waiting "Waiting for the daily file…"
+  status "HTTP 404" CAUTION
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours DIM ........................
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 8704ccde
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model f2b4519e
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model faf50df0
+
+##### 27. gps, file 3 days old, download failing
+header back "GPS" "1200Z" DIM
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=STOP,-,-, "BAD" STOP alert
+  headline "37 high, 33 medium squares"
+  sentence "Nearest: at your position, 50% of 8 aircraft degraded, 12-13Z. Within 150 NM."
+  status "AIRCRAFT · THU 12 NOV (UTC) · OLD · HTTP 503" CAUTION
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours STOP .#..####################
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "DEGRADED SQUARES WITHIN 150 NM · 70" 11 DIM BOLD ls=0.15 pad=14,6
+square "HIGH" STOP "here · 50% of 8 · 12-13Z" -> PAN 54.75000,20.75000
+square "HIGH" STOP "0.3 NM W · 53% of 19 · 05-06Z, 11-14Z" -> PAN 54.75000,20.25000
+square "HIGH" STOP "17 NM N · 67% of 3 · 12-13Z" -> PAN 55.25000,20.75000
+square "HIGH" STOP "18 NM W · 22% of 9 · 12-13Z" -> PAN 54.75000,19.75000
+square "HIGH" STOP "22 NM SW · 44% of 9 · 12-13Z" -> PAN 54.25000,19.75000
+square "HIGH" STOP "24 NM NE · 67% of 3 · 12-13Z" -> PAN 55.25000,21.25000
+square "HIGH" STOP "37 NM SW · 40% of 15 · 12-14Z" -> PAN 54.25000,19.25000
+square "HIGH" STOP "43 NM S · 17% of 6 · 11-12Z" -> PAN 53.75000,20.75000
+square "HIGH" STOP "46 NM SE · 40% of 5 · 09-11Z" -> PAN 53.75000,21.25000
+square "MED" CAUTION "46 NM SW · 6% of 16 · 14Z, 19-20Z" -> PAN 53.75000,19.75000
+square "HIGH" STOP "47 NM N · 33% of 15 · 09-10Z, 15Z" -> PAN 55.75000,20.75000
+square "HIGH" STOP "54 NM SW · 32% of 50 · 08-15Z, 19-20Z" -> PAN 54.25000,18.75000
+square "HIGH" STOP "55 NM SE · 11% of 9 · 10-11Z" -> PAN 53.75000,21.75000
+square "HIGH" STOP "55 NM SW · 14% of 28 · 12-14Z, 18-19Z" -> PAN 53.75000,19.25000
+square "HIGH" STOP "58 NM NE · 25% of 4 · 12-13Z" -> PAN 55.75000,21.75000
+square "MED" CAUTION "68 NM SE · 6% of 18 · 11-12Z" -> PAN 53.75000,22.25000
+square "HIGH" STOP "68 NM SW · 24% of 55 · 08Z, 12-20Z" -> PAN 53.75000,18.75000
+square "HIGH" STOP "69 NM E · 11% of 9 · 01Z" -> PAN 54.75000,22.75000
+square "HIGH" STOP "70 NM W · 36% of 28 · 06-09Z, 12-15Z" -> PAN 54.75000,18.25000
+square "HIGH" STOP "71 NM NE · 13% of 8 · 11-12Z" -> PAN 55.25000,22.75000
+square "HIGH" STOP "71 NM W · 22% of 79 · 06-20Z" -> PAN 54.25000,18.25000
+square "MED" CAUTION "73 NM S · 9% of 11 · 15-16Z" -> PAN 53.25000,20.25000
+square "MED" CAUTION "75 NM S · 8% of 25 · 15-16Z, 19Z" -> PAN 53.25000,19.75000
+square "HIGH" STOP "78 NM N · 17% of 29 · 06-07Z, 15-16Z" -> PAN 56.25000,20.75000
+square "MED" CAUTION "78 NM N · 8% of 50 · 06-07Z, 10Z" -> PAN 56.25000,20.25000
+square "MED" CAUTION "81 NM SW · 2% of 41 · 14-15Z" -> PAN 53.25000,19.25000
+square "HIGH" STOP "82 NM SE · 16% of 25 · 12-15Z" -> PAN 53.75000,22.75000
+square "HIGH" STOP "82 NM SW · 13% of 63 · 06-08Z, 11-12Z, 16-17Z" -> PAN 53.75000,18.25000
+square "MED" CAUTION "87 NM E · 7% of 15 · 08Z" -> PAN 54.75000,23.25000
+square "HIGH" STOP "87 NM W · 25% of 44 · 06Z, 09-10Z, 12-14Z, 17-18Z" -> PAN 54.75000,17.75000
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 025cf68c
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 13cecd66
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model c415a68c
+tap "here · 50% of 8 · 12-13Z" PAN 54.75000,20.75000: panTo 54.75,20.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 13cecd66
+tap "0.3 NM W · 53% of 19 · 05-06Z, 11-14Z" PAN 54.75000,20.25000: panTo 54.75,20.25 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 13cecd66
+tap "17 NM N · 67% of 3 · 12-13Z" PAN 55.25000,20.75000: panTo 55.25,20.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 13cecd66
+tap "18 NM W · 22% of 9 · 12-13Z" PAN 54.75000,19.75000: panTo 54.75,19.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 13cecd66
+
+##### 28. gps, not started
+header back "GPS" "1401Z" DIM
+text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=14,6
+stoplight lamps=-,-,-, "…" DIM panel
+  waiting "Waiting for the daily file…"
+  status "Starting…" DIM2
+text "HOURS WITH DEGRADED GPS NEARBY · UTC" 11 DIM BOLD ls=0.15 pad=14,6
+hours DIM ........................
+ticks [00Z, 06Z, 12Z, 18Z, 24Z]
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+legend CAUTION "2–10%" STOP "over 10% of aircraft degraded"
+text "Squares of 0.5 degrees (about 30 NM) anywhere in the world where aircraft reported degraded GPS yesterday. Tap one for its numbers." 13 DIM2 SANS pad=4,4
+text "PLANNED GPS TESTS · FAA NOTAMS" 11 DIM BOLD ls=0.15 pad=14,6
+panel "Military GPS interference tests (area, altitude, times) will appear here once FAA NOTAMs are added."
+text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
+text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
+text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model d28a07d5
+tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 1b2c9746
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 108bd18e
+
+##### 29. notams
+header back "NOTAMS" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6
+notam-card "Critical NOTAMs near you and nation-wide (GPS interference tests, ATC and navaid outages, airport closures, airspace) are planned for a coming version."
+  how "They come from the FAA's NOTAM service, which needs a free key of your own: email NOTAMS@faa.gov to request a client ID and secret. You will be able to enter them here; they will stay on this device."
+text "Until then, TFRs, national and airport status, GPS quality and the airspace layers need no key." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 4ecbff4c
+tap "Refresh" REFRESH: refresh => page 4 NOTAMS | text "NOTAMS · WITH YOUR OWN FAA KEY" 11 DIM BOLD ls=0.15 pad=14,6 | model f819da4c
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+
+##### 30. map layers
+header back "MAP LAYERS" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "Permanent and long-term airspace from the FAA, drawn for the area on screen. Each layer is downloaded when first switched on and saved on this device for offline use. Tap an area on the map for its details." 13 DIM2 SANS pad=4,4
+text "LONG-TERM CLOSURES" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#40D9615A stroke=#FFD9615A "Prohibited areas" "2 AREAS · SAVED NOV 11 1600Z" DIM2
+  button "ON" selected min=72 -> LAYER PROHIBITED off
+layer fill=#1AD9615A stroke=#FFD9615A "DC SFRA and special rules areas" "1 AREA · SAVED NOV 13 1500Z" DIM2
+  button "ON" selected min=72 -> LAYER SPECIAL_RULES off
+layer fill=#14E0533F stroke=#FFE0533F "National defense and security areas" "HTTP 500 FROM THE FAA" CAUTION
+  button "ON" selected min=72 -> LAYER DEFENSE off
+layer fill=#26E08A3C stroke=#FFE08A3C "Restricted areas" "DOWNLOADING…" DIM2
+  button "ON" selected min=72 -> LAYER RESTRICTED off
+layer fill=#109C6BD9 stroke=#FF9C6BD9 "MOAs, warning and alert areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER MOA_W_A on
+text "DRONES" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#224F8FD9 stroke=#FF4F8FD9 "Drone ceilings near airports" "ZOOM IN TO SEE" DIM2
+  button "ON" selected min=72 -> LAYER UAS_GRID off
+layer fill=#40D9615A stroke=#FFD9615A "National security drone restrictions" "DOWNLOADING…" DIM2
+  button "ON" selected min=72 -> LAYER UAS_NATSEC off
+layer fill=#00D9C441 stroke=#FFD9C441 "Stadiums (game-day restriction)" "OFF" DIM2
+  button "OFF" min=72 -> LAYER STADIUMS on
+text "AIRSPACE" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#00000000 stroke=#FF4F8FD9 "Class B, C and D" "OFF" DIM2
+  button "OFF" min=72 -> LAYER CLASS_BCD on
+layer fill=#00000000 stroke=#FF8D96A1 "ATC centers (ARTCCs)" "OFF" DIM2
+  button "OFF" min=72 -> LAYER ARTCC on
+buttons pad=8
+  button "Update now" -> UPDATE_AIRSPACE
+text "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 6868ddf4
+tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Prohibited areas: ON" LAYER PROHIBITED off: setAirLayer PROHIBITED false => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "DC SFRA and special rules areas: ON" LAYER SPECIAL_RULES off: setAirLayer SPECIAL_RULES false => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "National defense and security areas: ON" LAYER DEFENSE off: setAirLayer DEFENSE false => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "Restricted areas: ON" LAYER RESTRICTED off: setAirLayer RESTRICTED false => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "Update now" UPDATE_AIRSPACE: refreshAirspace => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+
+##### 31. map layers, not started
+header back "MAP LAYERS" "1401Z" DIM
+text "Permanent and long-term airspace from the FAA, drawn for the area on screen. Each layer is downloaded when first switched on and saved on this device for offline use. Tap an area on the map for its details." 13 DIM2 SANS pad=4,4
+text "LONG-TERM CLOSURES" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#40D9615A stroke=#FFD9615A "Prohibited areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER PROHIBITED on
+layer fill=#1AD9615A stroke=#FFD9615A "DC SFRA and special rules areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER SPECIAL_RULES on
+layer fill=#14E0533F stroke=#FFE0533F "National defense and security areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER DEFENSE on
+layer fill=#26E08A3C stroke=#FFE08A3C "Restricted areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER RESTRICTED on
+layer fill=#109C6BD9 stroke=#FF9C6BD9 "MOAs, warning and alert areas" "OFF" DIM2
+  button "OFF" min=72 -> LAYER MOA_W_A on
+text "DRONES" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#224F8FD9 stroke=#FF4F8FD9 "Drone ceilings near airports" "BY AREA · ZOOMED IN" DIM2
+  button "OFF" min=72 -> LAYER UAS_GRID on
+layer fill=#40D9615A stroke=#FFD9615A "National security drone restrictions" "OFF" DIM2
+  button "OFF" min=72 -> LAYER UAS_NATSEC on
+layer fill=#00D9C441 stroke=#FFD9C441 "Stadiums (game-day restriction)" "OFF" DIM2
+  button "OFF" min=72 -> LAYER STADIUMS on
+text "AIRSPACE" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#00000000 stroke=#FF4F8FD9 "Class B, C and D" "OFF" DIM2
+  button "OFF" min=72 -> LAYER CLASS_BCD on
+layer fill=#00000000 stroke=#FF8D96A1 "ATC centers (ARTCCs)" "OFF" DIM2
+  button "OFF" min=72 -> LAYER ARTCC on
+buttons pad=8
+  button "Update now" -> UPDATE_AIRSPACE
+text "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model d28a07d5
+tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+tap "Prohibited areas: OFF" LAYER PROHIBITED on: setAirLayer PROHIBITED true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+tap "DC SFRA and special rules areas: OFF" LAYER SPECIAL_RULES on: setAirLayer SPECIAL_RULES true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+tap "National defense and security areas: OFF" LAYER DEFENSE on: setAirLayer DEFENSE true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+tap "Restricted areas: OFF" LAYER RESTRICTED on: setAirLayer RESTRICTED true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+tap "Update now" UPDATE_AIRSPACE: refreshAirspace => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model a7b8e2e8
+
+##### 32. airspace area detail
+header back "MAP LAYERS" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Map layers" -> BACK
+  button "Show on map" -> ZOOM 38.88000,-77.05000,38.90000,-77.03000
+text "P-56A" 17 TEXT BOLD pad=10,2
+text "Prohibited area: no flight without permission" 14 DIM2 SANS
+text "SFC up to but not including 18,000 ft MSL" 14 TEXT MONO pad=8,4
+text "When: CONTINUOUS\nControlled by: POTOMAC TRACON\nNear: WASHINGTON, DC\n\nSource: FAA aeronautical data, saved Nov 11 1600Z. Check current NOTAMs before flying: activation, times and temporary changes are published there." 14 TEXT SANS pad=6,0 selectable
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | buttons pad=0 | model dc7dc7b9
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "‹  Map layers" BACK: - => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "Show on map" ZOOM 38.88000,-77.05000,38.90000,-77.03000: zoomTo 38.88,-77.05,38.9,-77.03 => page 5 MAP LAYERS | buttons pad=0 | model dc7dc7b9
+
+##### 33. airspace area detail, no longer loaded
+header back "MAP LAYERS" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Map layers" -> BACK
+text "This area is no longer loaded (its layer was switched off or the map moved)." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | buttons pad=0 | model ffee3765
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "‹  Map layers" BACK: - => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model d92d981e
+
+##### 34. back from a detail page
+header back "TFRS" "1401Z · 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2
+choices
+  button "ALL TYPES" selected -> FILTER_ALL
+  button "SECURITY & VIP" -> FILTER_SECURITY
+  button "+ ENDED" -> FILTER_ENDED
+text "▾  ACTIVE NOW · 29" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION ACTIVE collapse
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "inside" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+tfr "Security · Goodlettsville, TENNESSEE" "ACTIVE until Aug 1 2359Z (23:59 UTC)" STOP "SFC–400 ft AGL · FDC 6/0708" "484 NM" #FFE53935 solid -> DETAIL 6/0708
+  button "MAP" min=72 desc="Show Security · Goodlettsville, TENNESSEE on the map" -> GO_TO 6/0708
+tfr "Security · MAYPORT, FLORIDA" "ACTIVE until Nov 4 0600Z (06:00 UTC)" STOP "SFC–2,500 ft MSL (4 areas) · FDC 6/4313" "541 NM" #FFE53935 solid -> DETAIL 6/4313
+  button "MAP" min=72 desc="Show Security · MAYPORT, FLORIDA on the map" -> GO_TO 6/4313
+tfr "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3634" "665 NM" #FFE53935 solid -> DETAIL 4/3634
+  button "MAP" min=72 desc="Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" -> GO_TO 4/3634
+tfr "Security · Santa Rosa Island, FLORIDA" "ACTIVE until Nov 3 1800Z (18:00 UTC)" STOP "SFC–FL250 (2 areas) · FDC 6/4688" "694 NM" #FFE53935 solid -> DETAIL 6/4688
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4688
+tfr "Security · Palm Beach, FLORIDA" "ACTIVE until Oct 20 1200Z (12:00 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0100" "746 NM" #FFE53935 solid -> DETAIL 6/0100
+  button "MAP" min=72 desc="Show Security · Palm Beach, FLORIDA on the map" -> GO_TO 6/0100
+tfr "Hazard / disaster · BAYOU GAUCHE, LOUISIANA" "ACTIVE until Nov 7 0015Z (00:15 UTC)" STOP "SFC–2,500 ft AGL · FDC 6/3889" "857 NM" #FFFF8F00 solid -> DETAIL 6/3889
+  button "MAP" min=72 desc="Show Hazard / disaster · BAYOU GAUCHE, LOUISIANA on the map" -> GO_TO 6/3889
+tfr "Security · Key West, FLORIDA" "ACTIVE until Apr 1 0359Z (03:59 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/5945" "893 NM" #FFE53935 solid -> DETAIL 6/5945
+  button "MAP" min=72 desc="Show Security · Key West, FLORIDA on the map" -> GO_TO 6/5945
+tfr "VIP · DALLAS, TEXAS" "ACTIVE (no published end)" STOP "SFC–1,500 ft AGL · FDC 9/2934" "1,025 NM" #FFD50000 solid -> DETAIL 9/2934
+  button "MAP" min=72 desc="Show VIP · DALLAS, TEXAS on the map" -> GO_TO 9/2934
+tfr "Security · GRAND FORKS AFB, NORTH DAKOTA" "ACTIVE until Mar 14 0659Z (06:59 UTC)" STOP "SFC–2,400 ft MSL (2 areas) · FDC 6/4116" "1,033 NM" #FFE53935 solid -> DETAIL 6/4116
+  button "MAP" min=72 desc="Show Security · GRAND FORKS AFB, NORTH DAKOTA on the map" -> GO_TO 6/4116
+tfr "Security · MCGREGOR, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 6/0543" "1,096 NM" #FFE53935 solid -> DETAIL 6/0543
+  button "MAP" min=72 desc="Show Security · MCGREGOR, TEXAS on the map" -> GO_TO 6/0543
+tfr "Security · SAN ANGELO, TEXAS" "ACTIVE until Mar 14 0800Z (08:00 UTC)" STOP "3,500 ft MSL–FL180 · FDC 6/2478" "1,227 NM" #FFE53935 solid -> DETAIL 6/2478
+  button "MAP" min=72 desc="Show Security · SAN ANGELO, TEXAS on the map" -> GO_TO 6/2478
+tfr "Security · South Padre Island, TEXAS" "ACTIVE (no published end)" STOP "SFC–6,000 ft AGL · FDC 5/6914" "1,272 NM" #FFE53935 solid -> DETAIL 5/6914
+  button "MAP" min=72 desc="Show Security · South Padre Island, TEXAS on the map" -> GO_TO 5/6914
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–5,000 ft AGL · FDC 5/3679" "1,273 NM" #FFE53935 solid -> DETAIL 5/3679
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3679
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–10,000 ft AGL · FDC 6/1666" "1,273 NM" #FFFF8F00 solid -> DETAIL 6/1666
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1666
+tfr "Security · Brownsville, TEXAS" "ACTIVE until Jan 1 0559Z (05:59 UTC)" STOP "SFC–2,000 ft AGL · FDC 5/3678" "1,277 NM" #FFE53935 solid -> DETAIL 5/3678
+  button "MAP" min=72 desc="Show Security · Brownsville, TEXAS on the map" -> GO_TO 5/3678
+tfr "Hazard / disaster · BROWNSVILLE, TEXAS" "ACTIVE until Nov 6 0500Z (05:00 UTC)" STOP "SFC–5,000 ft AGL · FDC 6/1671" "1,280 NM" #FFFF8F00 solid -> DETAIL 6/1671
+  button "MAP" min=72 desc="Show Hazard / disaster · BROWNSVILLE, TEXAS on the map" -> GO_TO 6/1671
+tfr "Security · CEIBA, PUERTO RICO" "ACTIVE until Mar 14 0359Z (03:59 UTC)" STOP "2,500 ft MSL–5,000 ft MSL · FDC 6/2670" "1,376 NM" #FFE53935 solid -> DETAIL 6/2670
+  button "MAP" min=72 desc="Show Security · CEIBA, PUERTO RICO on the map" -> GO_TO 6/2670
+tfr "Hazard / disaster · VIEQUES, PUERTO RICO" "ACTIVE until Dec 18 2100Z (21:00 UTC)" STOP "SFC–5,000 ft MSL · FDC 6/2698" "1,381 NM" #FFFF8F00 solid -> DETAIL 6/2698
+  button "MAP" min=72 desc="Show Hazard / disaster · VIEQUES, PUERTO RICO on the map" -> GO_TO 6/2698
+tfr "Hazard / disaster · PAGOSA SPRINGS, COLORADO" "ACTIVE until Nov 3 2359Z (23:59 UTC)" STOP "SFC–1,000 ft AGL · FDC 6/4198" "1,415 NM" #FFFF8F00 solid -> DETAIL 6/4198
+  button "MAP" min=72 desc="Show Hazard / disaster · PAGOSA SPRINGS, COLORADO on the map" -> GO_TO 6/4198
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2656" "1,866 NM" #FFE53935 solid -> DETAIL 6/2656
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2656
+tfr "Security · Calexico, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2657" "1,866 NM" #FFE53935 solid -> DETAIL 6/2657
+  button "MAP" min=72 desc="Show Security · Calexico, CALIFORNIA on the map" -> GO_TO 6/2657
+tfr "Security · El Centro, CALIFORNIA" "ACTIVE until Jul 14 0659Z (06:59 UTC)" STOP "15,000 ft MSL–17,999 ft MSL · FDC 6/4812" "1,904 NM" #FFE53935 solid -> DETAIL 6/4812
+  button "MAP" min=72 desc="Show Security · El Centro, CALIFORNIA on the map" -> GO_TO 6/4812
+tfr "Security · Coyote Wells, CALIFORNIA" "ACTIVE until Jan 2 2359Z (23:59 UTC)" STOP "SFC–500 ft AGL · FDC 6/2652" "1,908 NM" #FFE53935 solid -> DETAIL 6/2652
+  button "MAP" min=72 desc="Show Security · Coyote Wells, CALIFORNIA on the map" -> GO_TO 6/2652
+tfr "Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA" "ACTIVE (no published end)" STOP "SFC–3,000 ft AGL · FDC 4/3635" "1,985 NM" #FFE53935 solid -> DETAIL 4/3635
+  button "MAP" min=72 desc="Show Security · DISNEYLAND THEME PARK, ANAHEIM,, CALIFORNIA on the map" -> GO_TO 4/3635
+tfr "Security · Beale AFB, CALIFORNIA" "ACTIVE until Mar 14 0959Z (09:59 UTC)" STOP "4,100 ft MSL–FL180 · FDC 6/2547" "2,045 NM" #FFE53935 solid -> DETAIL 6/2547
+  button "MAP" min=72 desc="Show Security · Beale AFB, CALIFORNIA on the map" -> GO_TO 6/2547
+tfr "Security · Clear, ALASKA" "ACTIVE until Mar 14 1300Z (13:00 UTC)" STOP "1,500 ft AGL–FL430 (5 areas) · FDC 6/2481" "2,883 NM" #FFE53935 solid -> DETAIL 6/2481
+  button "MAP" min=72 desc="Show Security · Clear, ALASKA on the map" -> GO_TO 6/2481
+tfr "Security · ANDERSEN AFB, GUAM" "ACTIVE until Mar 8 1559Z (15:59 UTC)" STOP "2,600 ft MSL–FL200 (3 areas) · FDC 6/4143" "6,872 NM" #FFE53935 solid -> DETAIL 6/4143
+  button "MAP" min=72 desc="Show Security · ANDERSEN AFB, GUAM on the map" -> GO_TO 6/4143
+tfr "Security · S. FINEGAYAN, GUAM" "ACTIVE until May 22 1859Z (18:59 UTC)" STOP "SFC–6,000 ft MSL · FDC 6/2520" "6,889 NM" #FFE53935 solid -> DETAIL 6/2520
+  button "MAP" min=72 desc="Show Security · S. FINEGAYAN, GUAM on the map" -> GO_TO 6/2520
+text "▾  UPCOMING · 11" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION UPCOMING collapse
+tfr "Hazard / disaster · 8NM SW MONTICELLO, GEORGIA" "Starts Nov 3 1500Z (15:00 UTC), in 59 min" CAUTION "SFC–2,000 ft MSL · FDC 6/4857" "472 NM" #FFFF8F00 dashed -> DETAIL 6/4857
+  button "MAP" min=72 desc="Show Hazard / disaster · 8NM SW MONTICELLO, GEORGIA on the map" -> GO_TO 6/4857
+tfr "Air show / sports · Pensacola, FLORIDA" "Starts Nov 5 1430Z (14:30 UTC), in 2 d" CAUTION "SFC–15,000 ft MSL · FDC 6/4028" "716 NM" #FFFDD835 dashed -> DETAIL 6/4028
+  button "MAP" min=72 desc="Show Air show / sports · Pensacola, FLORIDA on the map" -> GO_TO 6/4028
+tfr "Air show / sports · Titusville, FLORIDA" "Starts Nov 6 1500Z (15:00 UTC), in 3 d" CAUTION "SFC–16,000 ft MSL · FDC 6/4077" "637 NM" #FFFDD835 dashed -> DETAIL 6/4077
+  button "MAP" min=72 desc="Show Air show / sports · Titusville, FLORIDA on the map" -> GO_TO 6/4077
+tfr "Air show / sports · Punta Gorda, FLORIDA" "Starts Nov 6 1600Z (16:00 UTC), in 3 d 1 h" CAUTION "SFC–10,000 ft MSL · FDC 6/4140" "754 NM" #FFFDD835 dashed -> DETAIL 6/4140
+  button "MAP" min=72 desc="Show Air show / sports · Punta Gorda, FLORIDA on the map" -> GO_TO 6/4140
+tfr "UAS public gathering · Orlando, FLORIDA" "Starts Nov 6 1700Z (17:00 UTC), in 3 d 2 h" CAUTION "SFC–400 ft AGL · FDC 6/4332" "657 NM" #FF8E24AA dashed -> DETAIL 6/4332
+  button "MAP" min=72 desc="Show UAS public gathering · Orlando, FLORIDA on the map" -> GO_TO 6/4332
+tfr "Air show / sports · San Marcos, TEXAS" "Starts Nov 6 1730Z (17:30 UTC), in 3 d 3 h" CAUTION "SFC–12,000 ft MSL · FDC 6/4084" "1,157 NM" #FFFDD835 dashed -> DETAIL 6/4084
+  button "MAP" min=72 desc="Show Air show / sports · San Marcos, TEXAS on the map" -> GO_TO 6/4084
+tfr "Air show / sports · Somerset, KENTUCKY" "Starts Nov 6 1900Z (19:00 UTC), in 3 d 4 h" CAUTION "SFC–11,000 ft MSL · FDC 6/4099" "371 NM" #FFFDD835 dashed -> DETAIL 6/4099
+  button "MAP" min=72 desc="Show Air show / sports · Somerset, KENTUCKY on the map" -> GO_TO 6/4099
+tfr "Air show / sports · Safford, ARIZONA" "Starts Nov 6 1930Z (19:30 UTC), in 3 d 5 h" CAUTION "SFC–12,500 ft MSL · FDC 6/4390" "1,616 NM" #FFFDD835 dashed -> DETAIL 6/4390
+  button "MAP" min=72 desc="Show Air show / sports · Safford, ARIZONA on the map" -> GO_TO 6/4390
+tfr "UAS public gathering · Raleigh, NORTH CAROLINA" "Starts Nov 7 1230Z (12:30 UTC), in 3 d 22 h" CAUTION "SFC–400 ft AGL · FDC 6/4333" "202 NM" #FF8E24AA dashed -> DETAIL 6/4333
+  button "MAP" min=72 desc="Show UAS public gathering · Raleigh, NORTH CAROLINA on the map" -> GO_TO 6/4333
+tfr "UAS public gathering · Tampa, FLORIDA" "Starts Nov 7 2200Z (22:00 UTC), in 4 d 7 h" CAUTION "SFC–400 ft AGL · FDC 6/4331" "708 NM" #FF8E24AA dashed -> DETAIL 6/4331
+  button "MAP" min=72 desc="Show UAS public gathering · Tampa, FLORIDA on the map" -> GO_TO 6/4331
+tfr "Security · Santa Rosa Island, FLORIDA" "Starts Nov 8 1100Z (11:00 UTC), in 4 d 20 h" CAUTION "SFC–FL250 (2 areas) · FDC 6/4687" "694 NM" #FFE53935 dashed -> DETAIL 6/4687
+  button "MAP" min=72 desc="Show Security · Santa Rosa Island, FLORIDA on the map" -> GO_TO 6/4687
+text "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" 12 DIM BOLD ls=0.12 pad=12,6 -> SECTION TEXT_ONLY collapse
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 0/0367" "" #FFE53935 solid -> DETAIL 0/0367
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 2/8783" "" #FFE53935 solid -> DETAIL 2/8783
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/1789" "" #FFE53935 solid -> DETAIL 4/1789
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/2565" "" #FFE53935 solid -> DETAIL 4/2565
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 4/9433" "" #FFE53935 solid -> DETAIL 4/9433
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/3402" "" #FFE53935 solid -> DETAIL 5/3402
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Oct 29 1430Z (14:30 UTC)" STOP "SFC–SFC · FDC 5/6379" "" #FFE53935 solid -> DETAIL 5/6379
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Mar 31 0500Z (05:00 UTC)" STOP "SFC–SFC · FDC 5/6874" "" #FFE53935 solid -> DETAIL 5/6874
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · WASHINGTON, DISTRICT OF COLUMBIA" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 5/7224" "" #FFE53935 solid -> DETAIL 5/7224
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE until Apr 16 1659Z (16:59 UTC)" STOP "SFC–SFC · FDC 6/3366" "" #FFE53935 solid -> DETAIL 6/3366
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–SFC · FDC 6/8818" "" #FFE53935 solid -> DETAIL 6/8818
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, ARIZONA" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9954" "" #FFE53935 solid -> DETAIL 6/9954
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9956" "" #FFE53935 solid -> DETAIL 6/9956
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
+  note "No map graphic in the FAA data. Read the NOTAM text."
+tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
+  note "No map graphic in the FAA data. Read the NOTAM text."
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 4ecbff4c
+tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 6fb6d024
+tap "+ ENDED" FILTER_ENDED: setShowEnded true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model c4af6792
+tap "▾  ACTIVE NOW · 29" SECTION ACTIVE collapse: setCollapsed ACTIVE true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 7d1d7059
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: onPage 2 => page 2 TFRS | buttons pad=0 | model 0a695aaf
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · Goodlettsville, TENNESSEE" DETAIL 6/0708: onPage 2 => page 2 TFRS | buttons pad=0 | model cfa012ba
+tap "Show Security · Goodlettsville, TENNESSEE on the map" GO_TO 6/0708: goTo 6/0708 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · MAYPORT, FLORIDA" DETAIL 6/4313: onPage 2 => page 2 TFRS | buttons pad=0 | model 4f1e999d
+tap "Show Security · MAYPORT, FLORIDA on the map" GO_TO 6/4313: goTo 6/4313 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA" DETAIL 4/3634: onPage 2 => page 2 TFRS | buttons pad=0 | model 5ac4fda7
+tap "Show Security · DISNEY WORLD THEME PARK, ORLANDO, FLORIDA on the map" GO_TO 4/3634: goTo 4/3634 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "▾  UPCOMING · 11" SECTION UPCOMING collapse: setCollapsed UPCOMING true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 0d06974a
+tap "▾  TEXT-ONLY (NO MAP GRAPHIC) · 15" SECTION TEXT_ONLY collapse: setCollapsed TEXT_ONLY true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 0cfc2ef1
+
+##### 35. display error: position source throws
+header back "TFRS" "1401Z · 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+display error "Display error while render: IllegalStateException. Please report it."
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | display error | model 40889db4
+tap "Refresh" REFRESH: refresh => page 2 TFRS | display error | model 3ef73413
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | display error | model 06a456d3
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | display error | model 06a456d3
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | display error | model 06a456d3

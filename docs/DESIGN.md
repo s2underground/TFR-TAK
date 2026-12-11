@@ -2,7 +2,7 @@
 
 ## Layers
 
-Since core refactor step 4a (see `CORE-REFACTOR.md`):
+Since core refactor step 4b (see `CORE-REFACTOR.md`):
 
 - `core/` plain Java, no Android or ATAK: coordinates, altitudes,
   schedules, WGS84 geodesics, outline building, the FAA list and XML
@@ -29,14 +29,19 @@ Since core refactor step 4a (see `CORE-REFACTOR.md`):
   tap, and `Pages`, which builds the header, the national-alert bar and
   every page from the snapshots, the switches and a `PaneQuery` (position,
   collapsed sections), and decides when a page needs rebuilding.
+- `core/app/` `TfrApp`, the pane's controller: open page, switches,
+  filters, detail pages, what each tap does (through its `Host`: map,
+  engines, settings), and `Frame`s (header, national bar, the page when it
+  changed) with an `Outcome` (redraw, scroll to top) after each change.
 - `jvm/` plain-Java host code, shared by ATAK and any later desktop or
   TAK-X host: `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
   `NasClient`, `ArcGisClient`, `DailyClient`, all through `SafeGet`: fixed
   hosts, allowlist checked before connecting and on the response URL,
   redirects refused, size caps, HTTP 200 required, identifying
   User-Agent).
-- `ui/` `TfrPane` (the Android pane: page state and taps) and
-  `PaneRenderer` (draws the screen model with Android views, `Theme`).
+- `ui/` `TfrPane` (the Android host of `TfrApp`: feeds it snapshots,
+  draws its frames, shows display errors) and `PaneRenderer` (draws the
+  screen model with Android views, `Theme`).
 - `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: render the overlay model
   as ATAK `Polyline`s and labels in their groups, registered with Overlay
   Manager; only changed shapes are touched. They use nothing of the

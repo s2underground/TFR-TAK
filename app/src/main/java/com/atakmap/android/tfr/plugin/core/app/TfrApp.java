@@ -1,0 +1,237 @@
+package com.atakmap.android.tfr.plugin.core.app;
+
+import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
+import com.atakmap.android.tfr.plugin.core.present.Format;
+import com.atakmap.android.tfr.plugin.core.present.Rows;
+import com.atakmap.android.tfr.plugin.core.screen.Act;
+import com.atakmap.android.tfr.plugin.core.screen.Header;
+import com.atakmap.android.tfr.plugin.core.screen.NationalBar;
+import com.atakmap.android.tfr.plugin.core.screen.Pages;
+import com.atakmap.android.tfr.plugin.core.screen.PaneQuery;
+import com.atakmap.android.tfr.plugin.core.screen.Screen;
+
+import java.util.List;
+import java.util.TimeZone;
+
+/**
+ * The pane's controller (1.2's pane behaviour, without a toolkit): which
+ * page is open, the switches and filters, the detail pages, what each tap
+ * does, and when a page needs rebuilding. A host (the ATAK pane; later a
+ * desktop or TAK-X window) feeds it snapshots, draws its {@link Frame}s,
+ * hands taps back as {@link Act}s and carries out the {@link Outcome}.
+ * One thread (the host's UI thread).
+ */
+public final class TfrApp {
+
+    /** The plugin side: what a tap may ask of the map, the engines and the settings. */
+    public interface Host extends PaneQuery {
+        void refresh();
+
+        void setSecurityOnly(boolean on);
+
+        void setShowEnded(boolean on);
+
+        /** Show or remove every TFR shape on the map. */
+        void setMapVisible(boolean on);
+
+        /** Show or hide the TFR labels (shapes stay). */
+        void setLabelsVisible(boolean on);
+
+        void setCollapsed(Rows.Box box, boolean collapsed);
+
+        /** Zoom the map to a TFR; false if it has nothing drawn. */
+        boolean goTo(String id);
+
+        /** Pan the map to a point. */
+        void panTo(double lat, double lon);
+
+        /** Zoom the map to a box. */
+        void zoomTo(double south, double west, double north, double east);
+
+        /** A page was opened. */
+        void onPage(int page);
+
+        /** Show or remove the worldwide GPS-quality squares. */
+        void setGpsLayer(boolean on);
+
+        /** Switch an airspace layer on or off. */
+        void setAirLayer(AirLayer layer, boolean on);
+
+        /** Download the airspace layers that are on again now. */
+        void refreshAirspace();
+    }
+
+    private final Host host;
+    private final Pages.State st = new Pages.State();
+    private String lastSig;
+
+    public TfrApp(Host host, boolean onMap, boolean labels, boolean securityOnly,
+            boolean showEnded, boolean gpsLayer) {
+        this.host = host;
+        st.onMap = onMap;
+        st.labels = labels;
+        st.securityOnly = securityOnly;
+        st.showEnded = showEnded;
+        st.gpsLayer = gpsLayer;
+    }
+
+    // ---- data -----------------------------------------------------------------
+
+    public void update(Snapshot s) {
+        st.snap = s;
+    }
+
+    public void updateNas(NasSnapshot s) {
+        st.nas = s;
+    }
+
+    public void updateGps(GpsSnapshot s) {
+        st.gps = s;
+    }
+
+    public void updateAirspace(AirspaceSnapshot s) {
+        st.air = s;
+    }
+
+    // ---- pages ----------------------------------------------------------------
+
+    public int page() {
+        return st.page;
+    }
+
+    public Outcome showPage(int p) {
+        st.page = p >= Pages.PAGE_HOME && p <= Pages.PAGE_LAYERS ? p : Pages.PAGE_HOME;
+        st.detailTfr = null;
+        st.detailAirport = null;
+        st.detailAir = null;
+        host.onPage(st.page);
+        return Outcome.NEW_PAGE;
+    }
+
+    /** A TFR's detail page (from the list or a tap on its shape). */
+    public Outcome showDetail(String id) {
+        showPage(Pages.PAGE_TFRS);
+        st.detailTfr = id;
+        return Outcome.NEW_PAGE;
+    }
+
+    /** Details of an airspace area tapped on the map. */
+    public Outcome showAirDetail(String uid) {
+        showPage(Pages.PAGE_LAYERS);
+        st.detailAir = uid;
+        return Outcome.NEW_PAGE;
+    }
+
+    /** Back from a detail page, else to Home; not handled if already home. */
+    public Outcome back() {
+        if (st.inDetail()) {
+            st.detailTfr = null;
+            st.detailAirport = null;
+            st.detailAir = null;
+            return Outcome.REDRAW;
+        }
+        if (st.page == Pages.PAGE_HOME)
+            return Outcome.NOT_HANDLED;
+        return showPage(Pages.PAGE_HOME);
+    }
+
+    // ---- taps -----------------------------------------------------------------
+
+    /** Does what a tapped item asks. */
+    public Outcome tap(Act a) {
+        switch (a.kind) {
+            case BACK:
+                return back();
+            case REFRESH:
+                host.refresh();
+                return Outcome.NONE;
+            case PAGE:
+                return showPage(a.page);
+            case TOGGLE_MAP:
+                st.onMap = !st.onMap;
+                host.setMapVisible(st.onMap);
+                return Outcome.REDRAW;
+            case TOGGLE_LABELS:
+                st.labels = !st.labels;
+                host.setLabelsVisible(st.labels);
+                return Outcome.REDRAW;
+            case TOGGLE_GPS:
+                st.gpsLayer = !st.gpsLayer;
+                host.setGpsLayer(st.gpsLayer);
+                return Outcome.REDRAW;
+            case FILTER_ALL:
+                st.securityOnly = false;
+                host.setSecurityOnly(false);
+                return Outcome.REDRAW;
+            case FILTER_SECURITY:
+                st.securityOnly = true;
+                host.setSecurityOnly(true);
+                return Outcome.REDRAW;
+            case FILTER_ENDED:
+                st.showEnded = !st.showEnded;
+                host.setShowEnded(st.showEnded);
+                return Outcome.REDRAW;
+            case SECTION:
+                host.setCollapsed(a.box, a.on);
+                return Outcome.REDRAW;
+            case DETAIL:
+                return showDetail(a.id);
+            case GO_TO:
+                host.goTo(a.id);
+                return Outcome.NONE;
+            case AIRPORT:
+                st.detailAirport = a.airport;
+                st.detailAirportDist = a.distanceM;
+                st.detailTfr = null;
+                return Outcome.NEW_PAGE;
+            case PAN:
+                host.panTo(a.lat, a.lon);
+                return Outcome.NONE;
+            case ZOOM:
+                host.zoomTo(a.south, a.west, a.north, a.east);
+                return Outcome.NONE;
+            case LAYER:
+                host.setAirLayer(a.layer, a.on);
+                return Outcome.NONE;
+            case UPDATE_AIRSPACE:
+                host.refreshAirspace();
+                return Outcome.NONE;
+            default:
+                throw new IllegalStateException("unhandled " + a);
+        }
+    }
+
+    // ---- drawing --------------------------------------------------------------
+
+    /**
+     * What to show now. The page itself only when force is set or what it
+     * shows changed since the last frame. The zone is the host's (times on
+     * the pages); clockMs is the host's clock, used only before any data has
+     * a time.
+     */
+    public Frame frame(boolean force, TimeZone zone, long clockMs) {
+        Pages pages = new Pages(st, host, new Format(zone));
+        Header h = pages.header(clockMs);
+        List<NationalBar> n = pages.nationalBar();
+        try {
+            String sig = pages.signature();
+            if (!force && sig.equals(lastSig))
+                return new Frame(h, n, null, null);
+            lastSig = sig;
+            Screen content = pages.content();
+            return new Frame(h, n, content, null);
+        } catch (RuntimeException e) {
+            lastSig = null;
+            return new Frame(h, n, null, e);
+        }
+    }
+
+    /** The page shown is not the last frame's (a display error replaced it). */
+    public void invalidate() {
+        lastSig = null;
+    }
+}

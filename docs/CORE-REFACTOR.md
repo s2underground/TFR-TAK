@@ -20,7 +20,7 @@ so users update once.
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
-| 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | prep, 4a done |
+| 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | done (prep, 4a, 4b) |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
 | 6 | Desktop host, then TAK-X | |
 
@@ -269,5 +269,33 @@ it. `pane.txt` and every other golden unchanged.
   the header (checked pixel by pixel).
 - 186 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
 
-Next, 4b: the page state and the taps move from `TfrPane` into a core
-controller, so a desktop or TAK-X host gets the same behaviour.
+
+## Step 4b: the pane's controller in the core
+
+The pane's behaviour now lives in the core; `TfrPane` is an Android host.
+`pane.txt` and every other golden unchanged.
+
+- `core/app/TfrApp`: the page state (open page, the five switches and
+  filters, the TFR, airport or airspace detail open), `showPage`,
+  `showDetail`, `showAirDetail`, `back`, `tap(Act)` doing what 1.2's click
+  handlers did, and `frame(force, zone, clock)`: header and national bar
+  always, the page only when forced or when what it shows changed (1.2's
+  signature), or the failure to show as a display error. Each change
+  returns an `Outcome` (redraw, scroll to top; whether back was handled).
+  `TfrApp.Host` is what a tap may ask of the plugin (1.2's
+  `TfrPane.Actions`, which now just extends it; `TfrPlugin` unchanged).
+  Step 5 splits it into ports.
+- `ui/TfrPane`: feeds snapshots to `TfrApp`, draws its frames through
+  `PaneRenderer`, carries out outcomes, and keeps 1.2's guard: a display
+  error is logged and shown in place of the page, never thrown into ATAK.
+- New `golden/PaneModelTest` and `pane-model.txt`: the same 35 states
+  driven through `TfrApp` alone (no Android): header, national bar and
+  every item of the page as the core describes them, and every tap with
+  the calls to the plugin and the page it opens. `ModelPane` in that test
+  is the smallest host (the ATAK pane's rules without views), the starting
+  point for the desktop and TAK-X hosts of step 6. The 35 states are
+  shared with the view golden (`PaneStates`).
+- Proof: `pane.txt` unchanged; screenshots as after 4a (29 byte-identical,
+  6 differ only in the header clock); the taps in `pane.txt` and
+  `pane-model.txt` lead to the same calls and pages.
+- 187 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
