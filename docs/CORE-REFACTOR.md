@@ -21,7 +21,7 @@ so users update once.
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
 | 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
 | 4 | Screen model for the pane: golden of 1.2's own pane (prep), model + renderer (4a), controller (4b) | done (prep, 4a, 4b) |
-| 5 | Ports: clock, settings, position, notifications, alerts in the core, GPS save time (5a); map control, UI thread, log, the plugin's session in the core (5b) | 5a done |
+| 5 | Ports: clock, settings, position, notifications, alerts in the core, GPS save time (5a); map, UI thread, pane, log, the plugin's session in the core (5b) | done (5a, 5b) |
 | 6 | Desktop host, then TAK-X | |
 
 Every step after 1 must leave the golden files unchanged, unless a change is
@@ -337,3 +337,51 @@ Every golden unchanged except two reviewed ones (below).
 - `sessions.txt` changed only in the GPS cache listings, which now show
   `ok.txt`; every snapshot, save time included, is the same.
 - 190 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.
+
+## Step 5b: the plugin's session in the core
+
+What 1.2's `TfrPlugin` did now lives in `core/app/TfrSession`; the plugin
+class only builds the ATAK side of the ports and the engines. Every
+earlier golden unchanged.
+
+- New ports: `UiThread` (post, post delayed), `MapControl` (view bounds,
+  resolution, centre, pan, fit points), `MapLayers` (the TFR, airspace and
+  GPS groups, TFR labels on/off), `PaneHost` (build the pane once, feed
+  it, show it, hear when it closes), `Log`.
+- `TfrSession`: reads the saved switches, starts and stops the four
+  engines, hops their snapshots to the UI thread, keeps the latest of
+  each, draws the map groups, debounces map moves (300 ms; first look 2 s
+  after start), turns map taps into pane pages, feeds the pane (TFR and
+  NAS while it is on screen, airspace and GPS while it is open, as 1.2
+  did), posts the alerts, and implements `TfrApp.Host`: what the pane's
+  taps ask (switches saved in 1.2's keys, refresh, go to, zoom, pan,
+  where). A stopped session ignores taps and the toolbar.
+- ATAK side: `atak/AtakMap`, `atak/AtakLayers` (the three groups, removed
+  together at stop), `atak/AtakPosition` (self marker), `atak/AtakLog`,
+  `atak/MainThread` (main looper), `ui/AtakPaneHost` (`TfrPane` in an ATAK
+  side pane). `TfrPane` takes a `TfrApp.Host`; its `Actions` alias is gone.
+- `TfrPlugin`: toolbar button, the ports, the engines with their HTTPS
+  clients, schedulers and cache folders, map click and move listeners
+  calling the session; on stop the session stops the engines and closes
+  the pane, then the plugin shuts the schedulers, removes its listeners
+  and toolbar button, drops queued UI work and removes the map groups.
+- Proof: every ATAK/Android method the plugin called at 5a is still
+  called and nothing new is (call sites compared in the compiled classes
+  of b146860 and 5b). Counts fell only where call sites merged into one
+  adapter: 7 `Handler.post` into `MainThread`, the two `scaleToFit` (and
+  their `getWidth`/`getHeight`) into `AtakMap.fit`, the two
+  `getMapResolution` into `AtakMap.resolution`, the session's four
+  `Log.e` into `AtakLog`, 1.2's second read of the view's north and south.
+- New golden `session.txt` (`golden/SessionGoldenTest`, plain JUnit): two
+  runs of the session on fake ports in virtual time with the engines on
+  the golden fixtures. Nov 2-3: start, open the pane, a burst of map
+  moves, every switch, GPS layer, restricted areas, drone grid, map taps
+  on a TFR, an airspace area and a GPS square, go to / zoom / pan, the
+  pane closed by the user, a new TFR at your position (notification),
+  refresh, a draw failure logged, no UI service, stop, nothing after
+  stop. Nov 13 evening: the nationwide ground stop and a YUL ground stop
+  18 NM away as notifications, then a restart offline that shows the
+  saved copies and alerts nothing. Every call to the host is logged in
+  order. `ModelPane` (step 4b) plus this session are what a desktop or
+  TAK-X host needs to match.
+- 191 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.

@@ -1,0 +1,26 @@
+package com.atakmap.android.tfr.plugin.core.port;
+
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
+import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
+
+import java.util.List;
+
+/**
+ * The plugin's map groups (ATAK: atak/MapLayer and two atak/ShapeGroups).
+ * Each call replaces what the group shows; the host touches only shapes
+ * that changed.
+ */
+public interface MapLayers {
+
+    /** The TFR group: shapes and their labels. */
+    void tfrs(Overlays.TfrMap map);
+
+    /** Whether TFR labels are drawn. */
+    void labelsVisible(boolean on);
+
+    /** The FAA airspace group. */
+    void airspace(List<OverlayShape> shapes);
+
+    /** The GPS quality group. */
+    void gps(List<OverlayShape> shapes);
+}

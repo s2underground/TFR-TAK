@@ -2,7 +2,7 @@
 
 ## Layers
 
-Since core refactor step 5a (see `CORE-REFACTOR.md`):
+Since core refactor step 5b (see `CORE-REFACTOR.md`):
 
 - `core/` plain Java, no Android or ATAK: coordinates, altitudes,
   schedules, WGS84 geodesics, outline building, the FAA list and XML
@@ -30,10 +30,15 @@ Since core refactor step 5a (see `CORE-REFACTOR.md`):
   every page from the snapshots, the switches and a `PaneQuery` (position,
   collapsed sections), and decides when a page needs rebuilding.
 - `core/port/` what the core asks of its host: `Clock` (time and the
-  zone shown), `Settings`, `PositionSource`, `Notifier`.
-- `core/app/` `Alerts` (new TFRs, national events and airport closures
-  near you, as notifications), `Prefs` (1.2's setting keys), and
-  `TfrApp`, the pane's controller: open page, switches,
+  zone shown), `Settings`, `PositionSource`, `Notifier`, `UiThread`,
+  `MapControl` (view, pan, fit), `MapLayers` (the three map groups),
+  `PaneHost` (the pane), `Log`.
+- `core/app/` `TfrSession`, one run of the plugin: engines, latest
+  snapshots, switches, map drawing, map moves and taps, feeding the pane,
+  alerts, and what the pane's taps ask. `Alerts` (new TFRs, national
+  events and airport closures near you, as notifications), `Prefs`
+  (1.2's setting keys), and `TfrApp`, the pane's controller: open page,
+  switches,
   filters, detail pages, what each tap does (through its `Host`: map,
   engines, settings), and `Frame`s (header, national bar, the page when it
   changed) with an `Outcome` (redraw, scroll to top) after each change.
@@ -44,15 +49,19 @@ Since core refactor step 5a (see `CORE-REFACTOR.md`):
   redirects refused, size caps, HTTP 200 required, identifying
   User-Agent).
 - `ui/` `TfrPane` (the Android host of `TfrApp`: feeds it snapshots,
-  draws its frames, shows display errors) and `PaneRenderer` (draws the
-  screen model with Android views, `Theme`).
+  draws its frames, shows display errors), `PaneRenderer` (draws the
+  screen model with Android views, `Theme`) and `AtakPaneHost` (the pane
+  in an ATAK side pane, behind `PaneHost`).
 - `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: render the overlay model
   as ATAK `Polyline`s and labels in their groups, registered with Overlay
   Manager; only changed shapes are touched. They use nothing of the
   plugin's but `core/overlay`, `core/port` and `LatLon`
-  (`AtakLayerBoundaryTest`). `AtakSettings` and `AtakNotifier`: the
-  shared preferences and the notification tray behind the ports.
-- `TfrPlugin`: wiring (lifecycle, pane, map, engines, ports).
+  (`AtakLayerBoundaryTest`). Behind the other ports: `AtakSettings`
+  (shared preferences), `AtakNotifier` (notification tray), `AtakMap`,
+  `AtakLayers`, `AtakPosition` (self marker), `AtakLog`, `MainThread`.
+- `TfrPlugin`: builds the ports and the engines (HTTPS clients,
+  schedulers, cache folders), hands them to `TfrSession`, and forwards
+  the toolbar button, map clicks and map moves.
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
 

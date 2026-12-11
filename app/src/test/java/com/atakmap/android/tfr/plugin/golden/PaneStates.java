@@ -4,6 +4,7 @@ import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
@@ -17,7 +18,6 @@ import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
-import com.atakmap.android.tfr.plugin.ui.TfrPane;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -127,7 +127,7 @@ final class PaneStates {
     // ------------------------------------------------------------- the plugin side
 
     /** The plugin as the pane sees it: answers questions, logs what it is asked to do. */
-    static final class Rec implements TfrPane.Actions {
+    static final class Rec implements TfrApp.Host {
         final List<String> log = new ArrayList<>();
         final Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         LatLon self, where;

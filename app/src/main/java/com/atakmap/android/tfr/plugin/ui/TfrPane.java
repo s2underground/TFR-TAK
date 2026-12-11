@@ -33,10 +33,6 @@ public final class TfrPane {
 
     private static final String TAG = "TfrPane";
 
-    /** What the pane asks of the plugin: the controller's host. */
-    public interface Actions extends TfrApp.Host {
-    }
-
     public static final int PAGE_HOME = Pages.PAGE_HOME, PAGE_AIRSPACE = Pages.PAGE_AIRSPACE,
             PAGE_TFRS = Pages.PAGE_TFRS, PAGE_GPS = Pages.PAGE_GPS,
             PAGE_NOTAMS = Pages.PAGE_NOTAMS, PAGE_LAYERS = Pages.PAGE_LAYERS;
@@ -49,8 +45,8 @@ public final class TfrPane {
     private final TextView headerStatus, pageTitle, backButton;
     private final LinearLayout nationalBar, header;
 
-
-    public TfrPane(Context pluginContext, Actions actions, Clock clock, boolean onMap,
+    /** actions: what the pane's taps ask of the plugin (since step 5b, the core's TfrSession). */
+    public TfrPane(Context pluginContext, TfrApp.Host actions, Clock clock, boolean onMap,
             boolean labels, boolean secOnly, boolean ended, boolean gpsLayer) {
         Context ctx = pluginContext;
         this.clock = clock;
