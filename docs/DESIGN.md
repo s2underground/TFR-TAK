@@ -168,3 +168,52 @@ plugins' charcoal palette (WX-TAK "C"): background #111316, panels
 TFRs and NOTAMs tabs. Every click and render is guarded (a display error
 is shown in the pane, never thrown into ATAK). The open tab is remembered
 (`tfrtak.tab`).
+
+## Airspace layers (1.2)
+
+`core/airspace/AirLayer` lists the layers, their FAA ADDS ArcGIS services
+(`services6.arcgis.com/ssFJjBXIUyZDrSYZ`), query, fields, colours and line
+style. `AirFeature` parses one GeoJSON page (outer rings only; stadium
+points become 3 NM circles; limits shown as published: SFC, FL, ft
+AGL/MSL, -9998 = unlimited). `engine/AirspaceStore` downloads whole layers
+in pages of 2,000 when switched on, all-or-nothing, saves the raw pages
+plus `ok.txt` (written last) under `tools/tfrtak/airspace/<layer>/`, and
+refreshes weekly (checked every 6 h, 30 min back-off after a failure). The
+drone grid is too big to fetch whole: it is fetched per view in 0.25° tiles
+(at most 12, only when the view is under 0.6° tall), kept 28 days on the
+device and 48 in memory; a tile is saved only if it fit in one page.
+`ui/OverlayPlan` plans the outlines in and around the view (skip under
+4 px, at most 700) and `atak/ShapeGroup` draws them in the
+"FAA airspace (TFR-TAK)" group. Requests go through `net/SafeGet`: https
+only, port 443, no redirects, host allowlist, size caps.
+
+## GPS quality (1.2)
+
+`core/gps/DailyGrid` reads the s2underground gps-quality-daily file
+(`s2-gps-quality/1`, 0.5° squares: aircraft, bad, hour mask). Percent =
+100 × (bad − 1) / aircraft (GPSJam's method): under 2 % good, 2–10 %
+degraded, over 10 % bad. Stoplight for 150 NM: red if a high square is
+within 50 NM; amber if a medium one is within 50 NM or a high one within
+150 NM; green if any square with data is within 50 NM; otherwise no data.
+`engine/GpsMonitor` downloads the file when the copy held is older than
+yesterday (UTC), checks hourly, never replaces a newer file with an older
+one, and keeps the last file in `tools/tfrtak/gps/`. The worldwide layer
+draws high squares first, at most 1,500 ("GPS quality (TFR-TAK)" group).
+
+## Offline airspace status (1.2)
+
+`NasMonitor` saves every good raw answer in `tools/tfrtak/nas/`
+(airports.json, list-<date>.html, text-<date>-<n>.html, state.txt with
+the fetch times), keeps only today's and yesterday's, and at start-up
+publishes the saved copy marked `fromCache` ("SAVED COPY"). A saved copy
+never raises an alert, and the events in it don't count as seen, so the
+first live answer decides what is new. A copy dated more than an hour in
+the future is ignored.
+
+## Pane (1.2)
+
+Home page (option A): alert strip of four tiles (TFR NEAR = active TFRs
+within 50 NM, GND STOP, DELAY PGM, GPS), big buttons (Airspace, TFRs, GPS,
+NOTAMs) with a status line and chip, then the map switches. Each page has
+an on-screen ‹ back button; the pane always opens on Home.
+

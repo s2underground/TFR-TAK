@@ -8,7 +8,11 @@ TFR-TAK is an ATAK plugin that puts the FAA's Temporary Flight
 Restrictions on the map by itself, straight from the FAA's public TFR
 site (tfr.faa.gov), and shows national airspace status: nationwide ground
 stops and other Command Center events, and airport ground stops, delay
-programs and closures (nasstatus.faa.gov, www.fly.faa.gov). No server of our own is involved. It is meant for
+programs and closures (nasstatus.faa.gov, www.fly.faa.gov). Since 1.2 it
+also shows GPS interference reported by aircraft, worldwide (S2Underground
+gps-quality-daily), and the FAA's permanent airspace as map layers (FAA
+ADDS). No server of our own is involved and nothing about the user is
+sent. It is meant for
 people on the ground (incident and disaster response, drone operators,
 prepared citizens) who want to know when an airspace closure goes into
 effect near them; pilots should keep using their aviation apps.
@@ -24,15 +28,25 @@ effect near them; pilots should keep using their aviation apps.
 - Solid outline = in effect now; dashed = published but not active yet,
   or between scheduled windows; dotted = dropped from the FAA list
   (possibly cancelled)
-- Pane: data age and any feed problem at the top; "Show TFRs on map"
-  and "Show labels" switches; boxes for Active now (nearest first), Upcoming (soonest start
+- Home page (1.2): counts of TFRs near you, ground stops, delay programs
+  and GPS quality; big buttons for Airspace, TFRs, GPS and NOTAMs; the
+  map switches (TFR shapes, labels, GPS interference, airspace layers)
+- TFRs page: data age and any feed problem at the top; boxes for Active now (nearest first), Upcoming (soonest start
   first) and Text-only (collapsed); "Security & VIP only" filter; full
   NOTAM text, every area's altitudes and schedule, and "Show on map"
 - Tap a TFR on the map to open its details
-- Airspace tab: national Command Center events (e.g. the Nov 13, 2026
+- GPS page (1.2): stoplight for 150 NM around you from yesterday's
+  aircraft reports, hours with degraded GPS, nearby degraded squares, and
+  a worldwide map layer of degraded squares
+- Map layers (1.2): prohibited areas, DC SFRA and special rules areas,
+  national defense and security areas (on by default); restricted areas,
+  MOAs, drone ceilings near airports, national security drone
+  restrictions, stadiums, Class B/C/D and ATC centers (off). Saved on the
+  device, refreshed weekly; tap an area for its limits and schedule
+- Airspace page: national Command Center events (e.g. the Nov 13, 2026
   nationwide ground stop) with the advisory text, and airport events
   (ground stops, delay programs, closures, delays), nearest first; a
-  national-alert bar on every tab
+  national-alert bar on every page
 - Notification when a newly posted TFR is within 50 NM of you, when a
   national Command Center event is issued, and when an airport within
   50 NM gets a ground stop or a full closure
@@ -65,13 +79,22 @@ HOW IT STAYS CORRECT
   cancelled" and only removed if still missing at the next.
 - The last FAA files received are cached on the device
   (atak/tools/tfrtak/), so the picture survives a restart without
-  signal. Data older than 30 minutes is flagged STALE.
+  signal. Data older than 30 minutes is flagged STALE. Since 1.2 the
+  airspace status is cached too (shown as SAVED COPY until the first
+  live answer, and never alerted on), and so are the GPS file and the
+  map layers.
 
 See docs/DESIGN.md for details and the FAA file format notes.
 
 _________________________________________________________________
 STATUS
 
+1.2 (rebuilt Dec 2026, not released yet): home page with an alert strip
+and big buttons, on-screen back button, bigger MAP buttons; GPS page and
+worldwide GPS interference layer; FAA airspace map layers; offline copy
+of the airspace status. The original 1.2 source was lost with a chat
+sandbox; this is a clean rebuild from the 1.2 test build. See
+docs/REBUILD-1.2.md.
 1.1 (Nov 13, 2026): national airspace status (Airspace tab: nationwide
 ground stops and other Command Center events, airport ground stops, delay
 programs, closures and delays); new look (tabs, the S2 plugins' charcoal
@@ -110,8 +133,9 @@ S2Underground - s2underground@protonmail.com
 _________________________________________________________________
 PORTS REQUIRED
 
-Outbound HTTPS (443) to tfr.faa.gov, nasstatus.faa.gov and
-www.fly.faa.gov only.
+Outbound HTTPS (443) to tfr.faa.gov, nasstatus.faa.gov,
+www.fly.faa.gov, services6.arcgis.com (FAA ADDS airspace layers) and
+raw.githubusercontent.com (the daily GPS file) only.
 
 _________________________________________________________________
 EQUIPMENT REQUIRED
@@ -131,8 +155,10 @@ Release builds target ATAK 5.6.0. For the 5.5.1 developer build:
 
     ./gradlew assembleCivDebug -PatakVersion=5.5.0
 
-Unit tests use real FAA files captured Nov 2, 2026
-(app/src/test/resources/fixtures/). A live end-to-end test against
+Unit tests use real FAA files captured Nov 2 and Nov 13, 2026 and the
+real gps-quality-daily file for Nov 12, 2026
+(app/src/test/resources/fixtures/). The airspace-layer tests use small
+hand-made pages in the FAA format until real pages are captured. A live end-to-end test against
 tfr.faa.gov runs only on request:
 
     ./gradlew testCivDebugUnitTest -Ptfr.live=true

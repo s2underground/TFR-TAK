@@ -1,0 +1,76 @@
+package com.atakmap.android.tfr.plugin.net;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Locale;
+
+/**
+ * The hardened HTTPS GET shared by the 1.2 clients (FAA airspace layers and
+ * the daily GPS file): HTTPS on port 443 to an allowed host only, checked
+ * before connecting and again on the response; no redirects; size caps;
+ * truncation detected.
+ */
+final class SafeGet {
+
+    private SafeGet() {
+    }
+
+    static final int CONNECT_TIMEOUT_MS = 15000;
+
+    static boolean allowed(URL u, String... hosts) {
+        if (u == null || !"https".equals(u.getProtocol()))
+            return false;
+        if ((u.getPort() != -1 && u.getPort() != 443) || u.getUserInfo() != null)
+            return false;
+        String h = u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.US);
+        for (String a : hosts) {
+            if (a.equals(h))
+                return true;
+        }
+        return false;
+    }
+
+    static byte[] get(URL url, int maxBytes, int readTimeoutMs, String userAgent,
+            String... hosts) throws IOException {
+        if (!allowed(url, hosts))
+            throw new IOException("blocked: not an allowed address");
+        HttpURLConnection c = (HttpURLConnection) url.openConnection();
+        try {
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            c.setReadTimeout(readTimeoutMs);
+            c.setUseCaches(false);
+            c.setRequestProperty("User-Agent", userAgent);
+            c.setRequestProperty("Accept", "application/json, application/octet-stream");
+            int code = c.getResponseCode();
+            if (!allowed(c.getURL(), hosts))
+                throw new IOException("blocked: response from another host");
+            if (code != 200)
+                throw new FaaClient.HttpStatusException(code);
+            long len = c.getContentLength(); // -1 if unknown or > 2 GB
+            if (len > maxBytes)
+                throw new IOException("response too large");
+            try (InputStream in = c.getInputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream(
+                        len > 0 ? (int) len : 65536);
+                byte[] buf = new byte[16384];
+                int n;
+                long total = 0;
+                while ((n = in.read(buf)) > 0) {
+                    total += n;
+                    if (total > maxBytes)
+                        throw new IOException("response too large");
+                    out.write(buf, 0, n);
+                }
+                if (len > 0 && total != len)
+                    throw new IOException("response truncated");
+                return out.toByteArray();
+            }
+        } finally {
+            c.disconnect();
+        }
+    }
+}

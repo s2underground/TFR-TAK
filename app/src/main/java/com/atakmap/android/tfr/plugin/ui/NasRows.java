@@ -160,7 +160,7 @@ public final class NasRows {
             ok = Math.max(s.airportsOkMs, s.advisoriesOkMs);
         if (ok <= 0)
             return "No answer from the FAA yet";
-        return (s.stale() ? "STALE · " : "") + "FAA status "
+        return (s.fromCache ? "SAVED COPY · " : s.stale() ? "STALE · " : "") + "FAA status "
                 + Format.ago(s.nowMs, ok);
     }
 

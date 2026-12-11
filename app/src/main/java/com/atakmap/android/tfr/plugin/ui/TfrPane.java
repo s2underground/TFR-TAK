@@ -3,6 +3,7 @@ package com.atakmap.android.tfr.plugin.ui;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -11,22 +12,33 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.atakmap.android.tfr.plugin.atak.MapLayer;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.coremap.log.Log;
+import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
+import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.engine.AirspaceSnapshot;
+import com.atakmap.android.tfr.plugin.engine.GpsMonitor;
+import com.atakmap.android.tfr.plugin.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.engine.Snapshot;
+import com.atakmap.android.tfr.plugin.engine.Tuning;
+import com.atakmap.coremap.log.Log;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * The TFR-TAK pane (1.1): header, three tabs (Airspace · TFRs · NOTAMs), a
- * national-alert bar, and detail pages. Look = the S2 plugins' charcoal
- * "instrument panel" ({@link Theme}). Built in code; renders what
- * {@link Rows} and {@link NasRows} compute. Every entry point is guarded:
- * a display error is shown, never thrown into ATAK. Main thread only.
+ * The TFR-TAK pane (1.2): a home page (alert strip of four count tiles, big
+ * buttons for Airspace, TFRs, GPS and NOTAMs, and the map switches) and one
+ * page per data type, with an on-screen back button, a national-alert bar,
+ * and detail pages. Look = the S2 plugins' charcoal "instrument panel"
+ * ({@link Theme}). Built in code; renders what {@link Rows}, {@link NasRows}
+ * and {@link GpsRows} compute. Every entry point is guarded: a display error
+ * is shown, never thrown into ATAK. Main thread only.
  */
 public final class TfrPane {
 
@@ -55,42 +67,64 @@ public final class TfrPane {
         /** Pan the map to a point. */
         void panTo(double lat, double lon);
 
+        /** Zoom the map to a box. */
+        void zoomTo(double south, double west, double north, double east);
+
         /** Current self position, or null if unknown. */
         LatLon self();
 
-        /** Remember the open tab. */
-        void setTab(int tab);
+        /** Where the GPS page looks: self, else the map centre; may be null. */
+        LatLon where();
+
+        /** A page was opened. */
+        void onPage(int page);
+
+        /** Show or remove the worldwide GPS-quality squares. */
+        void setGpsLayer(boolean on);
+
+        /** Switch an airspace layer on or off. */
+        void setAirLayer(AirLayer layer, boolean on);
+
+        /** Download the airspace layers that are on again now. */
+        void refreshAirspace();
     }
 
-    public static final int TAB_AIRSPACE = 0, TAB_TFRS = 1, TAB_NOTAMS = 2;
+    public static final int PAGE_HOME = 0, PAGE_AIRSPACE = 1, PAGE_TFRS = 2,
+            PAGE_GPS = 3, PAGE_NOTAMS = 4, PAGE_LAYERS = 5;
+    private static final String[] TITLES = { MapLayer.GROUP_NAME, "AIRSPACE",
+            "TFRS", "GPS", "NOTAMS", "MAP LAYERS" };
+    /** "Near" on the home page: active TFRs within 50 NM. */
+    static final int NEAR_NM = 50;
 
     private final Context ctx;
     private final Actions actions;
     private final ScrollView scroll;
     private final LinearLayout content;
-    private final TextView headerStatus;
-    private final LinearLayout tabs, nationalBar, header;
-    private final TextView[] tabViews = new TextView[3];
+    private final TextView headerStatus, pageTitle, backButton;
+    private final LinearLayout nationalBar, header;
 
     private Snapshot snap;
     private NasSnapshot nas;
-    private int tab;
-    private boolean onMap, labels, securityOnly, showEnded;
-    /** Detail page: a TFR id, or an airport event key; null = tab page. */
+    private GpsSnapshot gps;
+    private AirspaceSnapshot air;
+    private int page = PAGE_HOME;
+    private boolean onMap, labels, securityOnly, showEnded, gpsLayer;
+    /** Detail page: a TFR id, an airport event or an airspace uid; else none. */
     private String detailTfr;
     private AirportEvent detailAirport;
     private double detailAirportDist = Double.NaN;
+    private String detailAir;
     private String lastSig;
 
     public TfrPane(Context pluginContext, Actions actions, boolean onMap,
-            boolean labels, boolean secOnly, boolean ended, int tab) {
+            boolean labels, boolean secOnly, boolean ended, boolean gpsLayer) {
         this.ctx = pluginContext;
         this.actions = actions;
         this.onMap = onMap;
         this.labels = labels;
         this.securityOnly = secOnly;
         this.showEnded = ended;
-        this.tab = tab >= 0 && tab <= 2 ? tab : TAB_AIRSPACE;
+        this.gpsLayer = gpsLayer;
 
         scroll = new ScrollView(ctx);
         scroll.setBackgroundColor(Theme.BG);
@@ -102,13 +136,30 @@ public final class TfrPane {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // ---- header: title, data age, refresh
+        // ---- header: back, page title, data age, refresh
         header = new LinearLayout(ctx);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = text("TFR-TAK", 18, Theme.TEXT, true);
-        title.setLetterSpacing(0.15f);
-        header.addView(title);
+        backButton = squareButton("‹");
+        backButton.setContentDescription("Back");
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                guard("back", new Runnable() {
+                    @Override
+                    public void run() {
+                        back();
+                    }
+                });
+            }
+        });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(44),
+                dp(44));
+        blp.setMargins(0, 0, dp(10), 0);
+        header.addView(backButton, blp);
+        pageTitle = text(TITLES[PAGE_HOME], 18, Theme.TEXT, true);
+        pageTitle.setLetterSpacing(0.15f);
+        header.addView(pageTitle);
         headerStatus = mono("", 11, Theme.DIM);
         headerStatus.setPadding(dp(10), 0, 0, 0);
         header.addView(headerStatus, new LinearLayout.LayoutParams(0,
@@ -129,37 +180,7 @@ public final class TfrPane {
         header.addView(refresh);
         root.addView(header);
 
-        // ---- tabs
-        tabs = new LinearLayout(ctx);
-        tabs.setOrientation(LinearLayout.HORIZONTAL);
-        tabs.setPadding(0, dp(8), 0, 0);
-        String[] names = { "AIRSPACE", "TFRS", "NOTAMS" };
-        for (int i = 0; i < 3; i++) {
-            final int t = i;
-            TextView tv = text(names[i], 13, Theme.TEXT, true);
-            tv.setGravity(Gravity.CENTER);
-            tv.setLetterSpacing(0.1f);
-            tv.setMinHeight(dp(52));
-            tv.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    guard("tab", new Runnable() {
-                        @Override
-                        public void run() {
-                            showTab(t);
-                        }
-                    });
-                }
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
-                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            lp.setMargins(i == 0 ? 0 : dp(3), 0, i == 2 ? 0 : dp(3), 0);
-            tabs.addView(tv, lp);
-            tabViews[i] = tv;
-        }
-        root.addView(tabs);
-
-        // ---- national alert bar (any tab)
+        // ---- national alert bar (every page but Airspace)
         nationalBar = vbox();
         nationalBar.setPadding(0, dp(8), 0, 0);
         root.addView(nationalBar);
@@ -183,30 +204,55 @@ public final class TfrPane {
         render(false);
     }
 
-    public void showTab(int t) {
-        tab = t;
+    public void updateGps(GpsSnapshot s) {
+        gps = s;
+        render(false);
+    }
+
+    public void updateAirspace(AirspaceSnapshot s) {
+        air = s;
+        render(false);
+    }
+
+    public int page() {
+        return page;
+    }
+
+    public void showPage(int p) {
+        page = p >= PAGE_HOME && p <= PAGE_LAYERS ? p : PAGE_HOME;
         detailTfr = null;
         detailAirport = null;
-        actions.setTab(t);
+        detailAir = null;
+        actions.onPage(page);
         render(true);
         scroll.scrollTo(0, 0);
     }
 
     public void showDetail(String id) {
-        tab = TAB_TFRS;
+        showPage(PAGE_TFRS);
         detailTfr = id;
-        detailAirport = null;
         render(true);
-        scroll.scrollTo(0, 0);
     }
 
-    /** Back from a detail page; false if already on a tab page. */
-    public boolean back() {
-        if (detailTfr == null && detailAirport == null)
-            return false;
-        detailTfr = null;
-        detailAirport = null;
+    /** Details of an airspace area tapped on the map. */
+    public void showAirDetail(String uid) {
+        showPage(PAGE_LAYERS);
+        detailAir = uid;
         render(true);
+    }
+
+    /** Back from a detail page, else to Home; false if already home. */
+    public boolean back() {
+        if (detailTfr != null || detailAirport != null || detailAir != null) {
+            detailTfr = null;
+            detailAirport = null;
+            detailAir = null;
+            render(true);
+            return true;
+        }
+        if (page == PAGE_HOME)
+            return false;
+        showPage(PAGE_HOME);
         return true;
     }
 
@@ -223,12 +269,13 @@ public final class TfrPane {
 
     private void renderImpl(boolean force) {
         Format f = new Format(TimeZone.getDefault());
+        backButton.setVisibility(page == PAGE_HOME ? View.GONE : View.VISIBLE);
+        pageTitle.setText(TITLES[page]);
         headerStatus.setText(headerLine(f));
         headerStatus.setTextColor(
                 (snap != null && Rows.statusIsWarning(snap))
                         || (nas != null && nas.stale()) ? Theme.CAUTION
                                 : Theme.DIM);
-        renderTabs();
         renderNationalBar(f);
 
         // Rebuild the page only when what it shows changed.
@@ -241,10 +288,18 @@ public final class TfrPane {
             tfrDetail(f);
         else if (detailAirport != null)
             airportDetail(f);
-        else if (tab == TAB_AIRSPACE)
+        else if (detailAir != null)
+            airDetail(f);
+        else if (page == PAGE_HOME)
+            homePage(f);
+        else if (page == PAGE_AIRSPACE)
             airspacePage(f);
-        else if (tab == TAB_TFRS)
+        else if (page == PAGE_TFRS)
             tfrPage(f);
+        else if (page == PAGE_GPS)
+            gpsPage(f);
+        else if (page == PAGE_LAYERS)
+            layersPage(f);
         else
             notamPage();
         content.addView(footer());
@@ -255,82 +310,50 @@ public final class TfrPane {
         long now = snap != null ? snap.nowMs
                 : nas != null ? nas.nowMs : System.currentTimeMillis();
         b.append(f.zulu(now));
-        if (snap != null && snap.lastListOkMs > 0)
-            b.append(" · TFRs ").append(Format.ago(snap.nowMs, snap.lastListOkMs));
+        if ((page == PAGE_HOME || page == PAGE_TFRS) && snap != null
+                && snap.lastListOkMs > 0)
+            b.append(page == PAGE_HOME ? " · FAA " : " · ")
+                    .append(Format.ago(snap.nowMs, snap.lastListOkMs));
         if ((snap != null && Rows.statusIsWarning(snap))
                 || (nas != null && nas.stale()))
             b.append(" · STALE");
         return b.toString();
     }
 
-    private void renderTabs() {
-        String[] subs = { airspaceTag(), tfrTag(), "SOON" };
-        int[] colors = { nas != null && nas.severeNational() ? Theme.STOP
-                : nas != null && !nas.national.isEmpty() ? Theme.CAUTION
-                        : Theme.DIM, Theme.DIM, Theme.DIM };
-        String[] names = { "AIRSPACE", "TFRS", "NOTAMS" };
-        for (int i = 0; i < 3; i++) {
-            TextView tv = tabViews[i];
-            boolean sel = i == tab;
-            tv.setText(names[i] + "\n" + subs[i]);
-            tv.setTextColor(sel ? Theme.BG : Theme.TEXT);
-            tv.setBackground(sel ? Theme.fill(Theme.TEXT, dp(4))
-                    : Theme.panel(colors[i], dp(4), dp(1), dp(3)));
-        }
-    }
-
-    private String airspaceTag() {
-        if (nas == null)
-            return "…";
-        if (nas.severeNational())
-            return "NAT STOP";
-        if (!nas.national.isEmpty())
-            return "NATIONAL";
-        int gs = 0;
-        for (AirportEvent e : nas.airports)
-            if (e.type == AirportEvent.Type.GROUND_STOP)
-                gs++;
-        return gs > 0 ? gs + " GS" : nas.airports.size() + " EVENTS";
-    }
-
-    private String tfrTag() {
-        if (snap == null)
-            return "…";
-        int near = 0;
-        LatLon self = actions.self();
-        if (self != null) {
-            for (Rows.Row r : Rows.build(snap, new Rows.Filter(false, false),
-                    self, new Format(TimeZone.getDefault())))
-                if (!r.status.startsWith("Ended") && r.distanceM >= 0
-                        && r.distanceM <= 50 * 1852.0)
-                    near++;
-            return near + " NEAR";
-        }
-        return snap.items.size() + " LISTED";
-    }
-
     private void renderNationalBar(Format f) {
         nationalBar.removeAllViews();
-        if (nas == null || tab == TAB_AIRSPACE && detailAirport == null)
+        if (nas == null || page == PAGE_AIRSPACE && detailAirport == null)
             return; // the Airspace page shows the full cards
         for (National.Event e : nas.national) {
             if (e.cancelled)
                 continue;
-            final int c = e.kind.severe ? Theme.STOP : Theme.CAUTION;
-            TextView bar = text("●  " + NasRows.title(e) + "  ·  "
-                    + (e.text != null && e.text.eventStartMs > 0
-                            ? "since " + f.zulu(e.text.eventStartMs)
-                            : "sent " + f.zulu(e.advisory.sentMs))
-                    + "  ›", 13, Theme.TEXT, true);
-            bar.setPadding(dp(10), dp(10), dp(10), dp(10));
+            int c = e.kind.severe ? Theme.STOP : Theme.CAUTION;
+            LinearLayout bar = vbox();
+            bar.setPadding(dp(12), dp(10), dp(12), dp(10));
             bar.setBackground(Theme.alert(c, dp(4), dp(1)));
+            LinearLayout top = new LinearLayout(ctx);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            top.addView(chip("NATIONAL", c));
+            TextView t = text(NasRows.title(e), 15, Theme.TEXT, true);
+            t.setPadding(dp(8), 0, 0, 0);
+            top.addView(t, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            bar.addView(top);
+            TextView sub = mono("ADVZY " + e.advisory.number + " · "
+                    + (e.text != null && e.text.eventStartMs > 0
+                            ? "SINCE " + f.zulu(e.text.eventStartMs)
+                            : "SENT " + f.zulu(e.advisory.sentMs))
+                    + (nas.fromCache ? " · SAVED COPY" : "") + "  ›", 11,
+                    Theme.DIM2);
+            sub.setPadding(0, dp(4), 0, 0);
+            bar.addView(sub);
             bar.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     guard("national", new Runnable() {
                         @Override
                         public void run() {
-                            showTab(TAB_AIRSPACE);
+                            showPage(PAGE_AIRSPACE);
                         }
                     });
                 }
@@ -345,20 +368,27 @@ public final class TfrPane {
 
     private String signature() {
         StringBuilder b = new StringBuilder();
-        b.append(tab).append(detailTfr).append(detailAirport == null ? ""
-                : detailAirport.key()).append(onMap).append(labels)
-                .append(securityOnly).append(showEnded).append('|');
-        if (detailTfr != null || detailAirport != null)
-            return b.append(snap == null ? 0 : snap.nowMs / 60000)
-                    .append(nas == null ? 0 : nas.nowMs).toString();
-        if (tab == TAB_AIRSPACE && nas != null) {
+        b.append(page).append(detailTfr).append(detailAir)
+                .append(detailAirport == null ? "" : detailAirport.key())
+                .append(onMap).append(labels).append(securityOnly)
+                .append(showEnded).append(gpsLayer).append('|');
+        if (detailTfr != null || detailAirport != null || detailAir != null)
+            return b.append(snap == null ? 0 : snap.nowMs / Tuning.TICK_MS)
+                    .append(nas == null ? 0 : nas.nowMs)
+                    .append(air == null ? 0 : air.nowMs).toString();
+        if (page == PAGE_HOME) {
+            b.append(homeTiles()).append(gpsSig()).append(airOnCount())
+                    .append(nas == null ? 0 : nas.airportsOkMs)
+                    .append(snap == null ? 0 : snap.nowMs / Tuning.TICK_MS);
+        } else if (page == PAGE_AIRSPACE && nas != null) {
             b.append(nas.airportsOkMs).append(nas.advisoriesOkMs)
-                    .append(nas.airportsError).append(nas.advisoriesError);
+                    .append(nas.airportsError).append(nas.advisoriesError)
+                    .append(nas.fromCache);
             for (National.Event e : nas.national)
                 b.append(e.advisory.key()).append(e.text != null)
                         .append(e.cancelled);
             b.append(nas.airports.size()).append(actions.self() == null);
-        } else if (tab == TAB_TFRS && snap != null) {
+        } else if (page == PAGE_TFRS && snap != null) {
             Rows.Filter filter = new Rows.Filter(securityOnly, showEnded);
             for (Rows.Section sec : Rows.sections(Rows.build(snap, filter,
                     actions.self(), new Format(TimeZone.getDefault())))) {
@@ -368,11 +398,263 @@ public final class TfrPane {
                             .append(r.notes.size()).append('|');
             }
             b.append(Rows.warningLine(snap));
+        } else if (page == PAGE_GPS) {
+            b.append(gpsSig()).append(gps == null ? 0 : gps.nowMs / Tuning.TICK_MS);
+        } else if (page == PAGE_LAYERS && air != null) {
+            for (AirspaceSnapshot.Status st : air.status.values())
+                b.append(st.on).append(st.count).append(st.okMs)
+                        .append(st.error).append(st.note).append('|');
         }
         return b.toString();
     }
 
-    // ---- Airspace tab ------------------------------------------------------
+    private String gpsSig() {
+        if (gps == null)
+            return "-";
+        DailyGrid.Area a = GpsRows.area(gps, actions.where());
+        return gps.okMs + "/" + gps.error + "/"
+                + (gps.grid == null ? "" : gps.grid.date) + "/"
+                + (a == null ? "" : a.level + "," + a.medium + "," + a.high
+                        + "," + a.squares);
+    }
+
+    // ---- Home page ------------------------------------------------------------
+
+    /** Active TFRs within 50 NM of self; -1 if no TFR list or no position. */
+    private int nearTfrs() {
+        LatLon self = actions.self();
+        if (snap == null || self == null)
+            return -1;
+        int near = 0;
+        for (Rows.Row r : Rows.build(snap, new Rows.Filter(false, false), self,
+                new Format(TimeZone.getDefault())))
+            if (r.statusColor == Rows.ACTIVE_COLOR && r.distanceM >= 0
+                    && r.distanceM <= NEAR_NM * 1852.0)
+                near++;
+        return near;
+    }
+
+    private int count(AirportEvent.Type t) {
+        int n = 0;
+        if (nas != null)
+            for (AirportEvent e : nas.airports)
+                if (e.type == t)
+                    n++;
+        return n;
+    }
+
+    private String homeTiles() {
+        return nearTfrs() + "/" + count(AirportEvent.Type.GROUND_STOP) + "/"
+                + count(AirportEvent.Type.DELAY_PROGRAM) + "/"
+                + (nas != null && nas.severeNational());
+    }
+
+    private int airOnCount() {
+        int n = 0;
+        for (AirLayer l : AirLayer.values())
+            if (airOn(l))
+                n++;
+        return n;
+    }
+
+    private boolean airOn(AirLayer l) {
+        AirspaceSnapshot.Status st = air == null ? null : air.status.get(l);
+        return st != null && st.on;
+    }
+
+    private void homePage(Format f) {
+        // Alert strip
+        LinearLayout tiles = new LinearLayout(ctx);
+        tiles.setPadding(0, dp(6), 0, 0);
+        int near = nearTfrs();
+        tiles.addView(tile("TFR NEAR", near < 0 ? "—" : String.valueOf(near),
+                near >= 0 ? "IN " + NEAR_NM + " NM"
+                        : snap == null ? "…" : snap.items.size() + " US",
+                near > 0 ? Theme.STOP : Theme.TEXT), weight());
+        boolean nat = nas != null && nas.severeNational();
+        int gs = count(AirportEvent.Type.GROUND_STOP);
+        tiles.addView(tile("GND STOP",
+                nas == null ? "…" : nat ? "ALL" : String.valueOf(gs),
+                nat ? "NATIONWIDE" : "AIRPORTS",
+                nat || gs > 0 ? Theme.STOP : Theme.TEXT), weight());
+        int gdp = count(AirportEvent.Type.DELAY_PROGRAM);
+        tiles.addView(tile("DELAY PGM", nas == null ? "…" : String.valueOf(gdp),
+                "AIRPORTS", gdp > 0 ? Theme.CAUTION : Theme.TEXT), weight());
+        DailyGrid.Area area = GpsRows.area(gps, actions.where());
+        DailyGrid.Level lv = GpsRows.level(area);
+        tiles.addView(tile("GPS", area == null ? "—"
+                : lv == DailyGrid.Level.GOOD ? "OK"
+                : lv == DailyGrid.Level.UNKNOWN ? "?" : lv.word.substring(0, 3),
+                area == null ? "…" : "YESTERDAY", gpsColor(lv)), lastWeight());
+        content.addView(tiles);
+
+        // Big buttons
+        content.addView(section("TOOLS"));
+        String airStatus = nas == null ? "CHECKING…"
+                : (nat ? "NAT GS · " : gs > 0 ? gs + " GS · " : "") + gdp
+                        + " GDP · "
+                        + (count(AirportEvent.Type.DEPARTURE_DELAY)
+                                + count(AirportEvent.Type.ARRIVAL_DELAY))
+                        + " DLY";
+        String airTag = nas == null ? "…" : nat || gs > 0 ? "STOP"
+                : !nas.national.isEmpty() || gdp > 0 ? "CAU" : "OK";
+        int airColor = airTag.equals("STOP") ? Theme.STOP
+                : airTag.equals("CAU") ? Theme.CAUTION
+                : airTag.equals("OK") ? Theme.GO : Theme.DIM;
+        String tfrStatus = snap == null ? "LOADING…"
+                : (near >= 0 ? near + " NEAR · " : "") + snap.items.size() + " US";
+        String gpsStatus = area != null
+                ? GpsRows.headline(area).toUpperCase(Locale.US)
+                : gps != null && gps.error != null ? "NO DATA" : "LOADING…";
+        LinearLayout r1 = new LinearLayout(ctx);
+        r1.addView(bigButton("Airspace", airStatus, airTag, airColor,
+                PAGE_AIRSPACE), weight());
+        r1.addView(bigButton("TFRs", tfrStatus,
+                near > 0 ? "NEAR" : snap == null ? "…" : "OK",
+                near > 0 ? Theme.STOP : Theme.GO, PAGE_TFRS), lastWeight());
+        content.addView(r1);
+        LinearLayout r2 = new LinearLayout(ctx);
+        r2.setPadding(0, dp(6), 0, 0);
+        r2.addView(bigButton("GPS", gpsStatus, area != null ? lv.word : "—",
+                gpsColor(lv), PAGE_GPS), weight());
+        r2.addView(bigButton("NOTAMs", "COMING WITH FAA KEY", "SOON", Theme.DIM,
+                PAGE_NOTAMS), lastWeight());
+        content.addView(r2);
+
+        // Map switches
+        content.addView(section("ON THE MAP"));
+        content.addView(toggleRow("TFR shapes", onMap, true, new Runnable() {
+            @Override
+            public void run() {
+                onMap = !onMap;
+                actions.setMapVisible(onMap);
+                render(true);
+            }
+        }));
+        content.addView(toggleRow("Labels", labels, onMap, new Runnable() {
+            @Override
+            public void run() {
+                labels = !labels;
+                actions.setLabelsVisible(labels);
+                render(true);
+            }
+        }));
+        content.addView(gpsToggle());
+        content.addView(linkRow("Airspace layers", airOnCount() + " ON  ›",
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        showPage(PAGE_LAYERS);
+                    }
+                }));
+    }
+
+    private static int gpsColor(DailyGrid.Level l) {
+        switch (l) {
+            case BAD:
+                return Theme.STOP;
+            case DEGRADED:
+                return Theme.CAUTION;
+            case GOOD:
+                return Theme.GO;
+            default:
+                return Theme.DIM;
+        }
+    }
+
+    private View tile(String label, String value, String sub, int color) {
+        LinearLayout t = vbox();
+        t.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        t.setPadding(dp(8), dp(8), dp(8), dp(8));
+        TextView l = text(label, 10, Theme.DIM, true);
+        l.setLetterSpacing(0.1f);
+        t.addView(l);
+        t.addView(mono(value, 20, color));
+        TextView s = mono(sub, 10, Theme.DIM);
+        s.setSingleLine(true);
+        t.addView(s);
+        return t;
+    }
+
+    /** Big home-page button: colour bar, name, status chip, one status line. */
+    private View bigButton(String name, String status, String tag, int color,
+            final int target) {
+        LinearLayout b = vbox();
+        b.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        b.setMinimumHeight(dp(104));
+        View bar = new View(ctx);
+        bar.setBackground(Theme.fill(color, dp(2)));
+        b.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
+        LinearLayout in = vbox();
+        in.setPadding(dp(10), dp(8), dp(10), dp(10));
+        LinearLayout top = new LinearLayout(ctx);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(text(name, 17, Theme.TEXT, true),
+                new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        top.addView(chip(tag, color));
+        in.addView(top);
+        TextView s = mono(status, 11, Theme.DIM2);
+        s.setSingleLine(true);
+        s.setEllipsize(TextUtils.TruncateAt.END);
+        s.setPadding(0, dp(28), 0, 0);
+        in.addView(s);
+        b.addView(in);
+        b.setClickable(true);
+        b.setContentDescription(name + ": " + status);
+        b.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                guard("open", new Runnable() {
+                    @Override
+                    public void run() {
+                        showPage(target);
+                    }
+                });
+            }
+        });
+        return b;
+    }
+
+    private LinearLayout.LayoutParams lastWeight() {
+        return new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+    }
+
+    private View linkRow(String label, String right, final Runnable click) {
+        LinearLayout row = new LinearLayout(ctx);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        row.setPadding(dp(12), dp(4), dp(12), dp(4));
+        row.setMinimumHeight(dp(48));
+        row.addView(text(label, 14, Theme.TEXT, true),
+                new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(mono(right, 12, Theme.DIM2));
+        row.setClickable(true);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                guard("link", click);
+            }
+        });
+        return spaced(row, 4);
+    }
+
+    private View gpsToggle() {
+        return toggleRow("GPS interference (worldwide)", gpsLayer, true,
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        gpsLayer = !gpsLayer;
+                        actions.setGpsLayer(gpsLayer);
+                        render(true);
+                    }
+                });
+    }
+
+    // ---- Airspace page -----------------------------------------------------
 
     private void airspacePage(Format f) {
         content.addView(dimLine(NasRows.status(nas, f)));
@@ -504,7 +786,7 @@ public final class TfrPane {
         content.addView(t);
     }
 
-    // ---- TFRs tab ----------------------------------------------------------
+    // ---- TFRs page ------------------------------------------------------------
 
     private void tfrPage(Format f) {
         if (snap == null) {
@@ -518,25 +800,6 @@ public final class TfrPane {
         String w = Rows.warningLine(snap);
         if (w != null)
             content.addView(warn(w));
-
-        // Map switches
-        content.addView(toggleRow("TFR shapes on the map", onMap, true,
-                new Runnable() {
-                    @Override
-                    public void run() {
-                        onMap = !onMap;
-                        actions.setMapVisible(onMap);
-                        render(true);
-                    }
-                }));
-        content.addView(toggleRow("Labels", labels, onMap, new Runnable() {
-            @Override
-            public void run() {
-                labels = !labels;
-                actions.setLabelsVisible(labels);
-                render(true);
-            }
-        }));
 
         // Filters
         LinearLayout chips = new LinearLayout(ctx);
@@ -629,13 +892,17 @@ public final class TfrPane {
         right.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         if (!r.distance.isEmpty())
             right.addView(mono(r.distance, 13, Theme.TEXT));
-        if (r.hasOutline)
-            right.addView(button("MAP", false, new Runnable() {
+        if (r.hasOutline) {
+            TextView map = button("MAP", false, new Runnable() {
                 @Override
                 public void run() {
                     actions.goTo(r.id);
                 }
-            }));
+            });
+            map.setContentDescription("Show " + r.title + " on the map");
+            map.setMinWidth(dp(72));
+            right.addView(map);
+        }
         row.addView(right);
         row.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -653,7 +920,7 @@ public final class TfrPane {
 
     private void tfrDetail(Format f) {
         LinearLayout bar = new LinearLayout(ctx);
-        bar.addView(button("‹  All TFRs", false, new Runnable() {
+        bar.addView(button("‹  TFRs", false, new Runnable() {
             @Override
             public void run() {
                 back();
@@ -677,16 +944,315 @@ public final class TfrPane {
         content.addView(t);
     }
 
-    // ---- NOTAMs tab ----------------------------------------------------------
+    // ---- GPS page --------------------------------------------------------------
+
+    private void gpsPage(Format f) {
+        LatLon at = actions.where();
+        DailyGrid.Area area = GpsRows.area(gps, at);
+        DailyGrid.Level lv = GpsRows.level(area);
+        int c = gpsColor(lv);
+        content.addView(section("GPS NEAR YOU · " + GpsMonitor.RADIUS_NM
+                + " NM · YESTERDAY, FROM AIRCRAFT"));
+
+        // Stoplight card
+        LinearLayout card = new LinearLayout(ctx);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackground(area != null ? Theme.alert(c, dp(4), dp(1))
+                : Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        card.setPadding(dp(12), dp(12), dp(12), dp(12));
+        LinearLayout light = vbox();
+        light.setGravity(Gravity.CENTER_HORIZONTAL);
+        light.setMinimumWidth(dp(84));
+        DailyGrid.Level[] order = { DailyGrid.Level.BAD,
+                DailyGrid.Level.DEGRADED, DailyGrid.Level.GOOD };
+        for (DailyGrid.Level o : order) {
+            View dot = new View(ctx);
+            GradientDrawable d = new GradientDrawable();
+            d.setShape(GradientDrawable.OVAL);
+            d.setColor(o == lv ? gpsColor(o) : Theme.UNLIT);
+            d.setStroke(dp(1), o == lv ? gpsColor(o) : Theme.BORDER);
+            dot.setBackground(d);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(18),
+                    dp(18));
+            lp.setMargins(0, 0, 0, dp(4));
+            light.addView(dot, lp);
+        }
+        TextView w = text(area == null ? "…" : lv.word, 14, c, true);
+        w.setLetterSpacing(0.12f);
+        light.addView(w);
+        card.addView(light);
+        LinearLayout body = vbox();
+        body.setPadding(dp(12), 0, 0, 0);
+        if (area != null) {
+            body.addView(text(GpsRows.headline(area), 16, Theme.TEXT, true));
+            TextView sen = text(GpsRows.sentence(area), 13, Theme.TEXT, false);
+            sen.setPadding(0, dp(4), 0, dp(4));
+            body.addView(sen);
+        } else {
+            body.addView(text(at == null
+                    ? "No position yet (yours or the map's)."
+                    : "Waiting for the daily file…", 14, Theme.TEXT, true));
+        }
+        body.addView(mono(GpsRows.status(gps), 11,
+                gps != null && (gps.error != null || gps.old()) ? Theme.CAUTION
+                        : Theme.DIM2));
+        card.addView(body, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        content.addView(spaced(card, 4));
+
+        // Hours
+        content.addView(section("HOURS WITH DEGRADED GPS NEARBY · UTC"));
+        LinearLayout bars = new LinearLayout(ctx);
+        bars.setGravity(Gravity.BOTTOM);
+        bars.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        bars.setPadding(dp(8), dp(6), dp(8), dp(6));
+        for (boolean on : GpsRows.hours(area)) {
+            View bar = new View(ctx);
+            bar.setBackgroundColor(on ? c : Theme.BORDER);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                    dp(on ? 24 : 2), 1f);
+            lp.setMargins(dp(1), 0, dp(1), 0);
+            bars.addView(bar, lp);
+        }
+        bars.setMinimumHeight(dp(36));
+        content.addView(spaced(bars, 2));
+        LinearLayout ticks = new LinearLayout(ctx);
+        ticks.setPadding(dp(8), 0, dp(8), 0);
+        for (String tk : new String[] { "00Z", "06Z", "12Z", "18Z", "24Z" })
+            ticks.addView(mono(tk, 10, Theme.DIM), new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        content.addView(ticks);
+
+        // Map layer
+        content.addView(section("ON THE MAP"));
+        content.addView(gpsToggle());
+        LinearLayout legend = new LinearLayout(ctx);
+        legend.setGravity(Gravity.CENTER_VERTICAL);
+        legend.setPadding(dp(2), dp(2), 0, dp(4));
+        addLegend(legend, Theme.CAUTION, "2–10%");
+        addLegend(legend, Theme.STOP, "over 10% of aircraft degraded");
+        content.addView(legend);
+        content.addView(dimLine("Squares of 0.5 degrees (about 30 NM) anywhere "
+                + "in the world where aircraft reported degraded GPS yesterday. "
+                + "Tap one for its numbers."));
+
+        // Flagged squares nearby
+        if (area != null && !area.flagged.isEmpty()) {
+            content.addView(section("DEGRADED SQUARES WITHIN "
+                    + GpsMonitor.RADIUS_NM + " NM · " + area.flagged.size()));
+            int shown = 0;
+            for (final DailyGrid.Near n : area.flagged) {
+                if (shown++ >= 30)
+                    break;
+                LinearLayout row = new LinearLayout(ctx);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+                row.setPadding(dp(10), dp(6), dp(10), dp(6));
+                row.setMinimumHeight(dp(44));
+                row.addView(chip(n.square.level == DailyGrid.Level.BAD ? "HIGH"
+                        : "MED", gpsColor(n.square.level)));
+                TextView t = mono(GpsRows.row(n, at), 12, Theme.TEXT);
+                t.setPadding(dp(10), 0, 0, 0);
+                row.addView(t, new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.setClickable(true);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        guard("square", new Runnable() {
+                            @Override
+                            public void run() {
+                                LatLon ce = n.square.center();
+                                actions.panTo(ce.lat, ce.lon);
+                            }
+                        });
+                    }
+                });
+                content.addView(spaced(row, 4));
+            }
+        }
+
+        content.addView(section("PLANNED GPS TESTS · FAA NOTAMS"));
+        TextView planned = text("Military GPS interference tests (area, "
+                + "altitude, times) will appear here once FAA NOTAMs are added.",
+                13, Theme.DIM2, false);
+        planned.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+        planned.setPadding(dp(12), dp(10), dp(12), dp(10));
+        content.addView(spaced(planned, 4));
+
+        content.addView(section("HOW THIS WORKS"));
+        // Wording as in the 1.2 user manual (it matches the published
+        // file's method; the last 1.2 test build still had older text).
+        content.addView(dimLine("Aircraft broadcast how accurate their GPS "
+                + "position is (ADS-B). Every day, S2Underground's "
+                + "gps-quality-daily reads the previous day of the whole sky "
+                + "from adsb.lol and marks the squares where aircraft in the "
+                + "air reported position accuracy and integrity below the "
+                + "ADS-B Out minimums for 30 s or more, confirmed by another "
+                + "aircraft within the hour. Parked aircraft, radar "
+                + "rebroadcasts, uncertified receivers and receivers faulty "
+                + "all day are left out. Percent = (bad - 1) / aircraft, as on "
+                + "GPSJam: 2-10% medium, over 10% high. Measured at altitude: "
+                + "on the ground the effect is usually smaller; it can't tell "
+                + "jamming from spoofing or a test."));
+        content.addView(dimLine("Every device downloads the same file once a "
+                + "day (about 100 KB): nothing about you or your map is sent. "
+                + "Kept on the device for offline use. "
+                + (gps != null && gps.grid != null
+                        && !gps.grid.attribution.isEmpty()
+                                ? gps.grid.attribution
+                                : "Contains data from adsb.lol (ODbL 1.0).")));
+    }
+
+    private void addLegend(LinearLayout l, int color, String label) {
+        View sw = new View(ctx);
+        sw.setBackgroundColor(color);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(12),
+                dp(12));
+        lp.setMargins(0, 0, dp(5), 0);
+        l.addView(sw, lp);
+        TextView t = text(label, 11, Theme.DIM2, false);
+        t.setPadding(0, 0, dp(12), 0);
+        l.addView(t);
+    }
+
+    // ---- Map layers page ---------------------------------------------------------
+
+    private void layersPage(Format f) {
+        content.addView(dimLine("Permanent and long-term airspace from the FAA, "
+                + "drawn for the area on screen. Each layer is downloaded when "
+                + "first switched on and saved on this device for offline use. "
+                + "Tap an area on the map for its details."));
+        AirLayer.Group g = null;
+        for (final AirLayer l : AirLayer.values()) {
+            if (l.group != g) {
+                g = l.group;
+                content.addView(section(g.title));
+            }
+            final boolean on = airOn(l);
+            LinearLayout row = new LinearLayout(ctx);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
+            row.setPadding(dp(10), dp(6), dp(6), dp(6));
+            row.setMinimumHeight(dp(52));
+            View sw = new View(ctx);
+            GradientDrawable d = new GradientDrawable();
+            d.setColor(l.fill);
+            d.setStroke(dp(2), l.stroke);
+            d.setCornerRadius(dp(2));
+            sw.setBackground(d);
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(14),
+                    dp(14));
+            slp.setMargins(0, 0, dp(10), 0);
+            row.addView(sw, slp);
+            LinearLayout col = vbox();
+            col.addView(text(l.title, 14, Theme.TEXT, true));
+            String sub = layerSub(l, f);
+            boolean bad = sub.startsWith("!");
+            col.addView(mono(bad ? sub.substring(1) : sub, 11,
+                    bad ? Theme.CAUTION : Theme.DIM2));
+            row.addView(col, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView b = button(on ? "ON" : "OFF", on, new Runnable() {
+                @Override
+                public void run() {
+                    actions.setAirLayer(l, !on);
+                }
+            });
+            b.setMinWidth(dp(72));
+            row.addView(b);
+            content.addView(spaced(row, 4));
+        }
+        LinearLayout bar = new LinearLayout(ctx);
+        bar.setPadding(0, dp(8), 0, 0);
+        bar.addView(button("Update now", false, new Runnable() {
+            @Override
+            public void run() {
+                actions.refreshAirspace();
+            }
+        }));
+        content.addView(bar);
+        content.addView(dimLine("Source: FAA aeronautical data (ADDS), the data "
+                + "behind the FAA's charts. Saved copies are refreshed weekly "
+                + "while switched on. Restricted areas and MOAs are only active "
+                + "at published times or by NOTAM: tap one for its schedule. "
+                + "Drone ceilings: download by area, zoomed in, kept 28 days."));
+    }
+
+    /** A layer's status line; a leading "!" marks an error. */
+    private String layerSub(AirLayer l, Format f) {
+        AirspaceSnapshot.Status st = air == null ? null : air.status.get(l);
+        if (st == null || !st.on)
+            return l.tiled() ? "BY AREA · ZOOMED IN" : "OFF";
+        if (st.error != null)
+            return "!" + st.error.toUpperCase(Locale.US);
+        if (l.tiled()) {
+            if (!st.note.isEmpty())
+                return st.note.toUpperCase(Locale.US);
+            return st.count < 0 ? "LOADING…" : st.count + " GRID SQUARES IN VIEW";
+        }
+        if (st.count < 0)
+            return "DOWNLOADING…";
+        return st.count + (st.count == 1 ? " AREA" : " AREAS") + " · SAVED "
+                + f.zuluWithDate(st.okMs).toUpperCase(Locale.US);
+    }
+
+    private void airDetail(Format f) {
+        final AirFeature a = air == null ? null : air.find(detailAir);
+        LinearLayout bar = new LinearLayout(ctx);
+        bar.addView(button("‹  Map layers", false, new Runnable() {
+            @Override
+            public void run() {
+                back();
+            }
+        }));
+        if (a != null)
+            bar.addView(button("Show on map", false, new Runnable() {
+                @Override
+                public void run() {
+                    actions.zoomTo(a.south, a.west, a.north, a.east);
+                }
+            }));
+        content.addView(bar);
+        if (a == null) {
+            content.addView(dimLine("This area is no longer loaded (its layer "
+                    + "was switched off or the map moved)."));
+            return;
+        }
+        TextView name = text(a.name, 17, Theme.TEXT, true);
+        name.setPadding(0, dp(10), 0, dp(2));
+        content.addView(name);
+        content.addView(text(a.kind, 14, Theme.DIM2, false));
+        if (!a.vertical.isEmpty()) {
+            TextView v = mono(a.vertical, 14, Theme.TEXT);
+            v.setPadding(0, dp(8), 0, dp(4));
+            content.addView(v);
+        }
+        StringBuilder b = new StringBuilder();
+        for (String d : a.details)
+            b.append(d).append('\n');
+        AirspaceSnapshot.Status st = air.status.get(a.layer);
+        b.append("\nSource: FAA aeronautical data");
+        if (st != null && st.okMs > 0)
+            b.append(", saved ").append(f.zuluWithDate(st.okMs));
+        b.append(". Check current NOTAMs before flying: activation, times and "
+                + "temporary changes are published there.");
+        TextView t = text(b.toString(), 14, Theme.TEXT, false);
+        t.setTextIsSelectable(true);
+        t.setPadding(0, dp(6), 0, 0);
+        content.addView(t);
+    }
+
+    // ---- NOTAMs page ----------------------------------------------------------
 
     private void notamPage() {
-        content.addView(section("NOTAMS · COMING IN 1.2"));
+        content.addView(section("NOTAMS · WITH YOUR OWN FAA KEY"));
         LinearLayout card = vbox();
         card.setBackground(Theme.panel(Theme.BORDER, dp(4), dp(1), 0));
         card.setPadding(dp(12), dp(12), dp(12), dp(12));
         card.addView(text("Critical NOTAMs near you and nation-wide (GPS "
-                + "interference, ATC and navaid outages, airport closures, "
-                + "airspace) are planned for the next version.", 14,
+                + "interference tests, ATC and navaid outages, airport "
+                + "closures, airspace) are planned for a coming version.", 14,
                 Theme.TEXT, false));
         TextView how = text("They come from the FAA's NOTAM service, which "
                 + "needs a free key of your own: email NOTAMS@faa.gov to "
@@ -696,8 +1262,8 @@ public final class TfrPane {
         how.setPadding(0, dp(8), 0, 0);
         card.addView(how);
         content.addView(card);
-        content.addView(dimLine("Until then: TFRs (TFRs tab) and national and "
-                + "airport status (Airspace tab) need no key."));
+        content.addView(dimLine("Until then, TFRs, national and airport status, "
+                + "GPS quality and the airspace layers need no key."));
     }
 
     // ---- view helpers ----------------------------------------------------------
@@ -870,6 +1436,8 @@ public final class TfrPane {
         static final int GO = 0xFF5FB37A;
         static final int CAUTION = 0xFFD9A441;
         static final int STOP = 0xFFD9615A;
+        /** Unlit stoplight lamp. */
+        static final int UNLIT = 0xFF22262B;
 
         static GradientDrawable fill(int color, int radius) {
             GradientDrawable d = new GradientDrawable();

@@ -4,7 +4,7 @@
 
 #show: userguide.with(
    plugin-name: "TFR-TAK",
-   plugin-version: "1.1",
+   plugin-version: "1.2",
    platform: "ATAK",
    platform-version: "5.6.0",
 )
@@ -15,19 +15,19 @@
 #toolbox.side-by-side(columns: (.75fr, 9fr))[
 #image("plugin_icon.png", width: 70%)
 ][
-TFR-TAK puts the FAA's *Temporary Flight Restrictions* (TFRs) on the ATAK map by itself, straight from the FAA's public TFR site, *tfr.faa.gov*, and shows *national airspace status*: nationwide ground stops and other FAA Command Center events, and airport ground stops, delay programs and closures. No other server is involved. It is meant for people on the ground (incident and disaster response, drone operators, prepared citizens) who want to know when an airspace closure goes into effect near them. Pilots should keep using their aviation apps.
+TFR-TAK puts the FAA's *Temporary Flight Restrictions* (TFRs) on the ATAK map by itself, straight from the FAA's public TFR site, *tfr.faa.gov*, and shows *national airspace status*: nationwide ground stops and other FAA Command Center events, and airport ground stops, delay programs and closures. Since 1.2 it also shows *GPS interference* reported by aircraft, worldwide, and the FAA's *permanent airspace* (prohibited and restricted areas, the DC SFRA, drone ceilings and more) as map layers. It is meant for people on the ground (incident and disaster response, drone operators, prepared citizens) who want to know when an airspace closure goes into effect near them. Pilots should keep using their aviation apps.
 
 *For awareness only. Not for navigation or flight planning.* The NOTAM text is the authority; the map is a depiction of it.
 ]
 = Getting started
 - The device needs internet the first time. TFR-TAK loads every active TFR (usually 50 to 60 nationwide) within about a minute, then checks for changes every 10 minutes.
-- Tap the *TFR-TAK* toolbar button to open the pane. It has three tabs: *Airspace*, *TFRs* and *NOTAMs*. The refresh button (top right) checks right away.
-- A national event (such as a nationwide ground stop) shows as a red or amber bar on every tab; tap it for the details.
-- On the TFRs tab, *TFR shapes on the map* (ON/OFF) removes every TFR shape from the map, for screenshots or when TFRs don't matter. The list, the updates and the nearby alerts keep running.
+- Tap the *TFR-TAK* toolbar button. The home page shows counts (TFRs near you, ground stops, delay programs, GPS) and four big buttons: *Airspace*, *TFRs*, *GPS* and *NOTAMs*. Each opens its page; *‹* returns home. The refresh button (top right) checks right away.
+- A national event (such as a nationwide ground stop) shows as a red or amber bar at the top; tap it for the details.
+- On the map (home page): *TFR shapes* (ON/OFF) removes every TFR shape from the map, for screenshots or when TFRs don't matter. The list, the updates and the nearby alerts keep running.
 - *Labels* (ON/OFF) hides the TFR labels and keeps the shapes, for clean screenshots.
 - TFR-TAK also appears in ATAK's *Overlay Manager*, where the TFRs can be hidden like any other layer and each TFR area is listed.
 - *Security & VIP only* hides every other kind of TFR, on the map and in the list.
-- Tap a TFR on the map, or a row in the list, for its details and the full NOTAM text. *Map* / *Show on map* zooms to it.
+- Tap a TFR on the map, or a row in the list, for its details and the full NOTAM text. The *MAP* button on each row (or *Show on map*) zooms to it.
 ]
 
 #tak-slide[
@@ -57,14 +57,26 @@ Each TFR's details show the regulation, place, controlling ARTCC, effective and 
 ]
 
 #tak-slide[
-  = Airspace tab
+  = Airspace page
 - *National · FAA Command Center:* nation-wide events in force, from the FAA Command Center's advisories (fly.faa.gov): ground stops of all airports, nationwide airborne holding, diversion recovery and similar. Each card shows since when, the planned end ("may be extended"), the full advisory text and its number. Red: traffic stopped. Amber: other.
 - *Airports:* ground stops (GS), delay programs (GDP), closures (CLSD) and departure/arrival delays reported to the FAA's NAS Status (nasstatus.faa.gov), nearest first. Most closures are partial (for example, closed to non-scheduled transient aircraft without prior permission): those are amber; see the NOTAM in the details. Tap a row for details and *Show on map*.
-- The FAA advisories server often answers empty: TFR-TAK retries and never takes an empty answer as "no event". If no answer arrives, the tab says so.
-- Updated every 5 minutes. Data older than 30 minutes is marked STALE.
+- The FAA advisories server often answers empty: TFR-TAK retries and never takes an empty answer as "no event". If no answer arrives, the page says so.
+- Updated every 5 minutes. Data older than 30 minutes is marked STALE. The last answer is kept on the device and shown (marked *SAVED COPY*) after a restart without signal.
 
-= NOTAMs tab
-Critical NOTAMs (GPS interference, ATC and navaid outages, closures, airspace) are planned for the next version. They will need a free FAA key of your own (email NOTAMS\@faa.gov).
+= NOTAMs
+Critical NOTAMs (GPS interference tests, ATC and navaid outages, closures, airspace) are planned for a coming version. They will need a free FAA key of your own (email NOTAMS\@faa.gov).
+]
+
+#tak-slide[
+  = GPS page
+- *GPS near you* (150 NM), from yesterday's aircraft reports (UTC day): *Good* (green), *Degraded* (amber) or *Bad* (red). Red: a square within 50 NM where over 10% of aircraft reported degraded GPS (likely jamming or spoofing); amber: 2 to 10% within 50 NM, or over 10% further out; *No data*: too few aircraft flew near you.
+- *Hours with degraded GPS nearby* (UTC), the list of degraded squares near you (tap one to pan to it), and *GPS interference (worldwide)* (ON/OFF): amber and red squares of about 30 NM anywhere in the world. Tap one on the map for its numbers.
+- Method: aircraft in the air reporting position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad − 1) / aircraft, as on GPSJam.
+- Measured at altitude: on the ground the effect is usually smaller. It can't tell jamming from spoofing or a test.
+- Every device downloads the same daily file (about 100 KB) from S2Underground's gps-quality-daily: nothing about you or your map is sent. It is kept on the device for offline use.
+
+= Map layers
+Home page, *Airspace layers*: FAA permanent and long-term airspace, each layer ON/OFF. *Prohibited areas*, *DC SFRA and special rules areas* and *National defense and security areas* start ON; restricted areas, MOAs, warning and alert areas, drone ceilings near airports (FAA UAS facility map; zoom in to about 30 NM across), national security drone restrictions, stadiums, Class B, C and D and ATC centers start OFF. Tap an area on the map for its floor, ceiling, schedule and agency. Layers are saved on the device for offline use and refreshed weekly.
 ]
 
 #tak-slide[
@@ -74,7 +86,7 @@ When a TFR is newly posted within *50 NM* of your position, TFR-TAK shows an ATA
 
 = Without a connection
 
-The last FAA data is kept on the device (`atak/tools/tfrtak/`), so the TFRs come back after a restart without signal. Active / upcoming / ended keep being worked out from the published times. TFRs posted, changed or cancelled while offline can't be known: watch the *STALE* warning.
+The last FAA data is kept on the device (`atak/tools/tfrtak/`), so the TFRs, the airspace status and the map layers come back after a restart without signal. Active / upcoming / ended keep being worked out from the published times. TFRs posted, changed or cancelled while offline can't be known: watch the *STALE* warning.
 
 = How the data is checked
 - Every outline is built from the TFR's published definition (points, circles and arcs on WGS84) and checked against the FAA's own graphic. If they disagree, the FAA's graphic is shown and the details say so.
@@ -85,12 +97,12 @@ The last FAA data is kept on the device (`atak/tools/tfrtak/`), so the TFRs come
 #tak-slide[
   = Caveats
 - For awareness only. Not for navigation or flight planning. Before any flight, including drones, check the current NOTAMs at #link("https://tfr.faa.gov")[tfr.faa.gov] or with Flight Service (1-800-WX-BRIEF).
-- Not every restriction is a TFR: permanent restricted and prohibited areas, the Washington DC SFRA/FRZ and similar airspace are not shown.
+- Not every restriction is a TFR: permanent airspace is shown only through *Map layers*, and restricted areas and MOAs there are active only at their published times or by NOTAM.
 - Some TFRs have no shape in the FAA data and are listed as text only.
 - TFRs posted after the last successful update are not shown. TFRs are often issued at short notice during incidents.
 - Altitudes are shown as published and never converted; MSL altitudes are above sea level, not above the ground where you are.
 
 = Source
 
-FAA Temporary Flight Restrictions, #link("https://tfr.faa.gov")[tfr.faa.gov]: the list of active TFRs and each TFR's published XML. FAA NAS Status (#link("https://nasstatus.faa.gov")[nasstatus.faa.gov]) and the FAA Command Center advisories database (#link("https://www.fly.faa.gov/adv/advADB")[fly.faa.gov]). TFR-TAK is not endorsed by the FAA. Contact: S2Underground, s2underground\@protonmail.com.
+FAA Temporary Flight Restrictions, #link("https://tfr.faa.gov")[tfr.faa.gov]: the list of active TFRs and each TFR's published XML. FAA NAS Status (#link("https://nasstatus.faa.gov")[nasstatus.faa.gov]) and the FAA Command Center advisories database (#link("https://www.fly.faa.gov/adv/advADB")[fly.faa.gov]). Map layers: FAA aeronautical data (ADDS). GPS quality: S2Underground #link("https://github.com/s2underground/gps-quality-daily")[gps-quality-daily], built from adsb.lol open data (ODbL 1.0). TFR-TAK is not endorsed by the FAA. Contact: S2Underground, s2underground\@protonmail.com.
 ]

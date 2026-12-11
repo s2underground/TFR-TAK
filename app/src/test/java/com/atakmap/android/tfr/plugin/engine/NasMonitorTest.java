@@ -9,9 +9,13 @@ import static org.junit.Assert.assertTrue;
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.nas.Advisory;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,8 +24,11 @@ public class NasMonitorTest {
 
     static final String D = "/fixtures/nas/2026-11-13/";
 
+    @Rule
+    public TemporaryFolder tmp = new TemporaryFolder();
+
     /** Answers like the real server: mostly "no advisories". */
-    static final class FlakySource implements NasMonitor.Source {
+    static class FlakySource implements NasMonitor.Source {
         int listCalls, textCalls;
         int goodEvery = 4; // 1 in 4 list answers is real
         String listFile = "adv_list.html";
@@ -57,7 +64,12 @@ public class NasMonitorTest {
 
     static NasMonitor monitor(TfrEngineTest.ManualScheduler s, FlakySource src,
             final List<NasSnapshot> out) {
-        NasMonitor m = new NasMonitor(s, src);
+        return monitor(s, src, null, out);
+    }
+
+    static NasMonitor monitor(TfrEngineTest.ManualScheduler s, FlakySource src,
+            File dir, final List<NasSnapshot> out) {
+        NasMonitor m = new NasMonitor(s, src, dir);
         m.setListener(new NasMonitor.Listener() {
             @Override
             public void onNas(NasSnapshot snap) {
@@ -170,5 +182,116 @@ public class NasMonitorTest {
         s.advance(3 * NasMonitor.POLL_MS + 1000);
         // One chain: about one poll per POLL_MS, not two.
         assertTrue(out.size() - afterRefresh <= 3);
+    }
+
+    // ---- offline cache (1.2) ------------------------------------------------
+
+    /** Everything down: the server answers nothing at all. */
+    static final class DownSource extends FlakySource {
+        int calls;
+
+        @Override
+        public byte[] airportEvents() throws IOException {
+            calls++;
+            throw new IOException("offline");
+        }
+
+        @Override
+        public byte[] advisoryList(int date) throws IOException {
+            calls++;
+            throw new IOException("offline");
+        }
+
+        @Override
+        public byte[] advisoryText(int date, int number) throws IOException {
+            calls++;
+            throw new IOException("offline");
+        }
+    }
+
+    @Test
+    public void savedCopyIsShownAtStartUpAndNeverAlerts() throws Exception {
+        File dir = tmp.newFolder("nas");
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = Fixtures.utc("2026-11-13T21:30");
+        FlakySource src = new FlakySource();
+        List<NasSnapshot> out = new ArrayList<>();
+        monitor(s, src, dir, out).start();
+        s.advance(1000);
+        NasSnapshot live = out.get(out.size() - 1);
+        assertFalse(live.fromCache);
+        assertTrue(new File(dir, NasMonitor.STATE).isFile());
+        assertTrue(new File(dir, NasMonitor.AIRPORTS).isFile());
+        assertTrue(new File(dir, "list-20261113.html").isFile());
+        assertTrue(new File(dir, "text-20261113-111.html").isFile());
+
+        // Restart 20 minutes later with no network at all.
+        TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
+        s2.now = s.now + 20 * 60_000L;
+        DownSource down = new DownSource();
+        List<NasSnapshot> out2 = new ArrayList<>();
+        monitor(s2, down, dir, out2).start();
+        s2.advance(1000);
+        NasSnapshot first = out2.get(0);
+        assertTrue(first.fromCache);
+        assertTrue(first.severeNational());
+        assertEquals(111, first.national.get(0).advisory.number);
+        assertNotNull(first.national.get(0).text);
+        assertTrue(first.newNational.isEmpty());
+        assertEquals(live.airports.size(), first.airports.size());
+        assertEquals(live.airportsOkMs, first.airportsOkMs);
+        assertEquals(live.advisoriesOkMs, first.advisoriesOkMs);
+        // The failed live poll that follows keeps the saved data (aging).
+        NasSnapshot after = out2.get(out2.size() - 1);
+        assertFalse(after.fromCache);
+        assertTrue(after.severeNational());
+        assertTrue("no alert for what was already known", after.newNational.isEmpty());
+        assertNotNull(after.airportsError);
+    }
+
+    @Test
+    public void savedCopyFromTheFutureIsIgnored() throws Exception {
+        File dir = tmp.newFolder("nas");
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = Fixtures.utc("2026-11-13T21:30");
+        monitor(s, new FlakySource(), dir, new ArrayList<NasSnapshot>()).start();
+        s.advance(1000);
+
+        TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
+        s2.now = s.now - 3 * 3600_000L; // clock went back
+        List<NasSnapshot> out2 = new ArrayList<>();
+        monitor(s2, new DownSource(), dir, out2).start();
+        s2.advance(1000);
+        for (NasSnapshot x : out2)
+            assertFalse(x.fromCache);
+        assertTrue(out2.get(out2.size() - 1).national.isEmpty());
+    }
+
+    @Test
+    public void damagedSavedCopyIsIgnored() throws Exception {
+        File dir = tmp.newFolder("nas");
+        AtomicFiles.write(new File(dir, NasMonitor.STATE), "nonsense".getBytes(StandardCharsets.US_ASCII));
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = Fixtures.utc("2026-11-13T21:30");
+        List<NasSnapshot> out = new ArrayList<>();
+        monitor(s, new DownSource(), dir, out).start();
+        s.advance(1000);
+        for (NasSnapshot x : out)
+            assertFalse(x.fromCache);
+    }
+
+    @Test
+    public void oldDaysArePrunedFromTheCache() throws Exception {
+        File dir = tmp.newFolder("nas");
+        AtomicFiles.write(new File(dir, "list-20261101.html"), new byte[] { 1 });
+        AtomicFiles.write(new File(dir, "text-20261101-5.html"), new byte[] { 1 });
+        AtomicFiles.write(new File(dir, "list-20261112.html"), new byte[] { 1 });
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = Fixtures.utc("2026-11-13T21:30");
+        monitor(s, new FlakySource(), dir, new ArrayList<NasSnapshot>()).start();
+        s.advance(1000);
+        assertFalse(new File(dir, "list-20261101.html").exists());
+        assertFalse(new File(dir, "text-20261101-5.html").exists());
+        assertTrue("yesterday kept", new File(dir, "list-20261112.html").exists());
     }
 }

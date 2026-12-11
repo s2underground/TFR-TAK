@@ -15,37 +15,49 @@ import com.atakmap.android.maps.MapView;
 import com.atakmap.android.maps.Marker;
 import com.atakmap.android.preference.AtakPreferences;
 import com.atakmap.android.tfr.plugin.atak.MapLayer;
+import com.atakmap.android.tfr.plugin.atak.ShapeGroup;
 import com.atakmap.android.tfr.plugin.core.Boundary;
 import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.Schedule;
 import com.atakmap.android.tfr.plugin.core.Tfr;
 import com.atakmap.android.tfr.plugin.core.TfrArea;
+import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.engine.AirspaceSnapshot;
+import com.atakmap.android.tfr.plugin.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.engine.ExecutorScheduler;
+import com.atakmap.android.tfr.plugin.engine.GpsMonitor;
+import com.atakmap.android.tfr.plugin.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.engine.NasMonitor;
 import com.atakmap.android.tfr.plugin.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.engine.TfrEngine;
+import com.atakmap.android.tfr.plugin.net.ArcGisClient;
+import com.atakmap.android.tfr.plugin.net.DailyClient;
 import com.atakmap.android.tfr.plugin.net.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.net.NasClient;
 import com.atakmap.android.tfr.plugin.ui.Format;
 import com.atakmap.android.tfr.plugin.ui.MapPlan;
+import com.atakmap.android.tfr.plugin.ui.OverlayPlan;
 import com.atakmap.android.tfr.plugin.ui.Rows;
 import com.atakmap.android.tfr.plugin.ui.TfrPane;
 import com.atakmap.android.util.ATAKUtilities;
 import com.atakmap.android.util.NotificationUtil;
 import com.atakmap.coremap.filesystem.FileSystemUtils;
 import com.atakmap.coremap.log.Log;
+import com.atakmap.coremap.maps.coords.GeoBounds;
 import com.atakmap.coremap.maps.coords.GeoPoint;
+import com.atakmap.map.AtakMapView;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.TimeZone;
 
 import gov.tak.api.plugin.IPlugin;
@@ -59,8 +71,10 @@ import gov.tak.platform.marshal.MarshalManager;
 
 /**
  * TFR-TAK: FAA Temporary Flight Restrictions on the ATAK map, read directly
- * from tfr.faa.gov. No server of our own in the loop; the last data
- * received is cached on the device.
+ * from tfr.faa.gov, plus national airspace status, permanent airspace layers
+ * (FAA ADDS) and yesterday's worldwide GPS quality (s2underground
+ * gps-quality-daily). No server of our own in the loop and nothing about the
+ * user is sent; the last data received is cached on the device.
  */
 public final class TfrPlugin implements IPlugin {
 
@@ -71,7 +85,9 @@ public final class TfrPlugin implements IPlugin {
     static final String PREF_LABELS_VISIBLE = "tfrtak.labelsVisible";
     static final String PREF_COLLAPSED = "tfrtak.collapsed.";
     static final String PREF_ALERT_NM = "tfrtak.alertNm";
-    static final String PREF_TAB = "tfrtak.tab";
+    static final String PREF_GPS_LAYER = "tfrtak.gpsLayer";
+    /** + layer name: an airspace layer is on. */
+    static final String PREF_AIR = "tfrtak.air.";
     static final int DEFAULT_ALERT_NM = 50;
     private static final int NOTIFY_BASE = 0x7F70;
 
@@ -95,6 +111,46 @@ public final class TfrPlugin implements IPlugin {
     private final Handler main = new Handler(Looper.getMainLooper());
     private Snapshot latest;
     private boolean securityOnly, showEnded, mapVisible, labelsVisible;
+    /** Pane on screen (from its lifecycle callbacks). */
+    private boolean paneOpen;
+
+    // 1.2: airspace layers and GPS quality
+    private AirspaceStore airStore;
+    private ExecutorScheduler airSched;
+    private ShapeGroup airGroup;
+    private AirspaceSnapshot latestAir;
+    private final Set<AirLayer> airOn = EnumSet.noneOf(AirLayer.class);
+    private GpsMonitor gpsMonitor;
+    private ExecutorScheduler gpsSched;
+    private ShapeGroup gpsGroup;
+    private GpsSnapshot latestGps;
+    private boolean gpsLayer;
+    /** A view check is already queued (map moves come in bursts). */
+    private boolean viewQueued;
+
+    private final Runnable viewCheck = new Runnable() {
+        @Override
+        public void run() {
+            viewQueued = false;
+            onViewChanged();
+        }
+    };
+
+    /** Called on the GL thread: hop to main, then settle for 300 ms. */
+    private final AtakMapView.OnMapMovedListener mapMoved = new AtakMapView.OnMapMovedListener() {
+        @Override
+        public void onMapMoved(AtakMapView view, boolean animate) {
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (!viewQueued && mapView != null) {
+                        viewQueued = true;
+                        main.postDelayed(viewCheck, 300);
+                    }
+                }
+            });
+        }
+    };
 
     public TfrPlugin(IServiceController serviceController) {
         final PluginContextProvider ctxProvider = serviceController
@@ -130,6 +186,10 @@ public final class TfrPlugin implements IPlugin {
         showEnded = prefs.getBoolean(PREF_SHOW_ENDED, false);
         mapVisible = prefs.getBoolean(PREF_MAP_VISIBLE, true);
         labelsVisible = prefs.getBoolean(PREF_LABELS_VISIBLE, true);
+        gpsLayer = prefs.getBoolean(PREF_GPS_LAYER, false);
+        for (AirLayer l : AirLayer.values())
+            if (prefs.getBoolean(PREF_AIR + l.name(), l.defaultOn))
+                airOn.add(l);
         if (uiService != null)
             uiService.addToolbarItem(toolbarItem);
 
@@ -140,9 +200,20 @@ public final class TfrPlugin implements IPlugin {
             @Override
             public void onMapEvent(MapEvent event) {
                 MapItem item = event.getItem();
-                String id = item == null ? null : MapPlan.idOf(item.getUID());
-                if (id != null && showPane())
-                    controller.showDetail(id);
+                String uid = item == null ? null : item.getUID();
+                if (uid == null)
+                    return;
+                if (uid.startsWith(OverlayPlan.AIR_PREFIX)) {
+                    if (showPane())
+                        controller.showAirDetail(OverlayPlan.airOwner(uid));
+                } else if (uid.startsWith(OverlayPlan.GPS_PREFIX)) {
+                    if (showPane())
+                        controller.showPage(TfrPane.PAGE_GPS);
+                } else {
+                    String id = MapPlan.idOf(uid);
+                    if (id != null && showPane())
+                        controller.showDetail(id);
+                }
             }
         };
         mapView.getMapEventDispatcher().addMapEventListener(MapEvent.ITEM_CLICK,
@@ -183,7 +254,7 @@ public final class TfrPlugin implements IPlugin {
                     throws IOException {
                 return nc.advisoryText(date, number);
             }
-        });
+        }, new File(cache, "nas"));
         nasMonitor.setListener(new NasMonitor.Listener() {
             @Override
             public void onNas(final NasSnapshot s) {
@@ -196,6 +267,150 @@ public final class TfrPlugin implements IPlugin {
             }
         });
         nasMonitor.start();
+
+        // Airspace layers (1.2): FAA ADDS, saved for offline use.
+        airGroup = new ShapeGroup(mapView, "FAA airspace (TFR-TAK)", iconUri());
+        gpsGroup = new ShapeGroup(mapView, "GPS quality (TFR-TAK)", iconUri());
+        final ArcGisClient ac = new ArcGisClient(version());
+        airSched = new ExecutorScheduler();
+        airStore = new AirspaceStore(airSched, new AirspaceStore.Source() {
+            @Override
+            public byte[] page(AirLayer.Source s, int offset) throws IOException {
+                return ac.page(s, offset);
+            }
+
+            @Override
+            public byte[] box(AirLayer.Source s, double south, double west,
+                    double north, double east, int offset) throws IOException {
+                return ac.box(s, south, west, north, east, offset);
+            }
+        }, new File(cache, "airspace"));
+        airStore.setListener(new AirspaceStore.Listener() {
+            @Override
+            public void onAirspace(final AirspaceSnapshot s) {
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        onAirMain(s);
+                    }
+                });
+            }
+        });
+        airStore.setEnabled(airOn);
+
+        // GPS quality (1.2): one daily file, the same for every device.
+        gpsSched = new ExecutorScheduler();
+        final DailyClient dc = new DailyClient(version());
+        gpsMonitor = new GpsMonitor(gpsSched, new GpsMonitor.Source() {
+            @Override
+            public byte[] latest() throws IOException {
+                return dc.latest();
+            }
+        }, new File(cache, "gps"));
+        gpsMonitor.setListener(new GpsMonitor.Listener() {
+            @Override
+            public void onGps(final GpsSnapshot s) {
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        onGpsMain(s);
+                    }
+                });
+            }
+        });
+        gpsMonitor.start();
+        mapView.addOnMapMovedListener(mapMoved);
+        main.postDelayed(viewCheck, 2000);
+    }
+
+    private void onAirMain(AirspaceSnapshot s) {
+        if (layer == null)
+            return; // stopped
+        latestAir = s;
+        redrawAir();
+        if (controller != null && paneOpen)
+            controller.updateAirspace(s);
+    }
+
+    private void onGpsMain(GpsSnapshot s) {
+        if (layer == null)
+            return; // stopped
+        latestGps = s;
+        redrawGps();
+        if (controller != null && paneOpen)
+            controller.updateGps(s);
+    }
+
+    /** The map stopped moving: hand the view to the drone grid and redraw. */
+    private void onViewChanged() {
+        if (mapView == null || airStore == null)
+            return;
+        double[] b = viewBounds();
+        if (b != null && airOn.contains(AirLayer.UAS_GRID))
+            airStore.setView(b[0], b[1], b[2], b[3]);
+        redrawAir();
+        redrawGps();
+    }
+
+    /** {south, west, north, east} of the view; whole width across 180°. */
+    private double[] viewBounds() {
+        try {
+            GeoBounds b = mapView.getBounds();
+            if (b == null || Double.isNaN(b.getSouth())
+                    || Double.isNaN(b.getNorth()))
+                return null;
+            double w = b.getWest(), e = b.getEast();
+            if (w > e) {
+                w = -180;
+                e = 180;
+            }
+            return new double[] { b.getSouth(), w, b.getNorth(), e };
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private void redrawAir() {
+        if (airGroup == null)
+            return;
+        try {
+            double[] b = viewBounds();
+            if (latestAir != null && b != null)
+                airGroup.apply(OverlayPlan.airspace(latestAir.features, b[0],
+                        b[1], b[2], b[3], mapView.getMapResolution()));
+            else
+                airGroup.apply(new ArrayList<OverlayPlan.Draw>());
+        } catch (RuntimeException e) {
+            Log.e(TAG, "airspace draw failed", e);
+        }
+    }
+
+    private void redrawGps() {
+        if (gpsGroup == null)
+            return;
+        try {
+            double[] b = viewBounds();
+            if (gpsLayer && latestGps != null && b != null)
+                gpsGroup.apply(OverlayPlan.gps(latestGps.grid, b[0], b[1], b[2],
+                        b[3], mapView.getMapResolution()));
+            else
+                gpsGroup.apply(new ArrayList<OverlayPlan.Draw>());
+        } catch (RuntimeException e) {
+            Log.e(TAG, "GPS draw failed", e);
+        }
+    }
+
+    /** Where the GPS page looks: self, else the map centre. */
+    private LatLon gpsWhere() {
+        LatLon s = self();
+        if (s != null)
+            return s;
+        try {
+            GeoPoint c = mapView.getCenterPoint().get();
+            return c == null ? null : new LatLon(c.getLatitude(), c.getLongitude());
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private void onNasMain(NasSnapshot s) {
@@ -205,6 +420,8 @@ public final class TfrPlugin implements IPlugin {
         if (controller != null && pane != null && uiService != null
                 && uiService.isPaneVisible(pane))
             controller.updateNas(s);
+        if (s.fromCache)
+            return; // the saved copy at start-up never alerts
         try {
             alertNas(s);
         } catch (RuntimeException e) {
@@ -317,6 +534,26 @@ public final class TfrPlugin implements IPlugin {
             nasSched.shutdown();
             nasSched = null;
         }
+        if (gpsMonitor != null) {
+            gpsMonitor.setListener(null);
+            gpsMonitor.stop();
+            gpsMonitor = null;
+        }
+        if (airStore != null) {
+            airStore.setListener(null);
+            airStore.stop();
+            airStore = null;
+        }
+        if (gpsSched != null) {
+            gpsSched.shutdown();
+            gpsSched = null;
+        }
+        if (airSched != null) {
+            airSched.shutdown();
+            airSched = null;
+        }
+        if (mapView != null)
+            mapView.removeOnMapMovedListener(mapMoved);
         if (uiService != null) {
             if (pane != null && uiService.isPaneVisible(pane))
                 uiService.closePane(pane);
@@ -332,6 +569,15 @@ public final class TfrPlugin implements IPlugin {
             layer.dispose();
             layer = null;
         }
+        if (airGroup != null) {
+            airGroup.dispose();
+            airGroup = null;
+        }
+        if (gpsGroup != null) {
+            gpsGroup.dispose();
+            gpsGroup = null;
+        }
+        paneOpen = false;
         controller = null;
         pane = null;
     }
@@ -437,6 +683,8 @@ public final class TfrPlugin implements IPlugin {
                         engine.refreshNow();
                     if (nasMonitor != null)
                         nasMonitor.refreshNow();
+                    if (gpsMonitor != null)
+                        gpsMonitor.refreshNow();
                 }
 
                 @Override
@@ -448,8 +696,47 @@ public final class TfrPlugin implements IPlugin {
                 }
 
                 @Override
-                public void setTab(int tab) {
-                    prefs.edit().putInt(PREF_TAB, tab).apply();
+                public void zoomTo(double s, double w, double n, double e) {
+                    if (mapView != null)
+                        ATAKUtilities.scaleToFit(mapView, new GeoPoint[] {
+                                new GeoPoint(s, w), new GeoPoint(n, e) },
+                                mapView.getWidth(), mapView.getHeight());
+                }
+
+                @Override
+                public void onPage(int page) {
+                    // Nothing to remember: the pane always opens on Home.
+                }
+
+                @Override
+                public LatLon where() {
+                    return gpsWhere();
+                }
+
+                @Override
+                public void setGpsLayer(boolean on) {
+                    gpsLayer = on;
+                    prefs.edit().putBoolean(PREF_GPS_LAYER, on).apply();
+                    redrawGps();
+                }
+
+                @Override
+                public void setAirLayer(AirLayer l, boolean on) {
+                    if (on)
+                        airOn.add(l);
+                    else
+                        airOn.remove(l);
+                    prefs.edit().putBoolean(PREF_AIR + l.name(), on).apply();
+                    if (airStore != null) {
+                        airStore.setEnabled(airOn);
+                        onViewChanged();
+                    }
+                }
+
+                @Override
+                public void refreshAirspace() {
+                    if (airStore != null)
+                        airStore.refreshNow();
                 }
 
                 @Override
@@ -495,15 +782,14 @@ public final class TfrPlugin implements IPlugin {
 
                 @Override
                 public boolean goTo(String id) {
-                    return zoomTo(id);
+                    return TfrPlugin.this.zoomTo(id);
                 }
 
                 @Override
                 public LatLon self() {
                     return TfrPlugin.this.self();
                 }
-            }, mapVisible, labelsVisible, securityOnly, showEnded,
-                    prefs.getInt(PREF_TAB, TfrPane.TAB_AIRSPACE));
+            }, mapVisible, labelsVisible, securityOnly, showEnded, gpsLayer);
             pane = new PaneBuilder(controller.getView())
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
                     .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.45D)
@@ -514,10 +800,35 @@ public final class TfrPlugin implements IPlugin {
             controller.update(latest);
         if (latestNas != null)
             controller.updateNas(latestNas);
+        if (latestGps != null)
+            controller.updateGps(latestGps);
+        if (latestAir != null)
+            controller.updateAirspace(latestAir);
         if (!uiService.isPaneVisible(pane)) {
-            controller.back();
-            uiService.showPane(pane, null);
+            controller.showPage(TfrPane.PAGE_HOME);
+            uiService.showPane(pane, new IHostUIService.IPaneLifecycleListener() {
+                @Override
+                public void onPaneVisible(final boolean visible) {
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            paneOpen = visible;
+                        }
+                    });
+                }
+
+                @Override
+                public void onPaneClose() {
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            paneOpen = false;
+                        }
+                    });
+                }
+            });
         }
+        paneOpen = true;
         if (engine != null)
             engine.republish();
         return true;

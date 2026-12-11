@@ -4,7 +4,9 @@ import com.atakmap.android.tfr.plugin.core.nas.Advisory;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -26,6 +28,11 @@ import java.util.Set;
  * <li>A failed or unreadable airport feed keeps the last good one (flagged
  * by its age).</li>
  * <li>{@code stop()} is honoured between requests.</li>
+ * <li>Offline cache: every good raw answer is saved in the cache folder
+ * (airports.json, list-&lt;date&gt;.html, text-&lt;date&gt;-&lt;n&gt;.html and
+ * state.txt with the times they were fetched). At start-up the saved copy is
+ * shown at once, marked {@link NasSnapshot#fromCache}, and never raises an
+ * alert; the first live answer replaces it.</li>
  * </ul>
  */
 public final class NasMonitor {
@@ -47,9 +54,14 @@ public final class NasMonitor {
     static final int LIST_TRIES = 8;
     static final int TEXT_TRIES = 6;
     static final long TRY_GAP_MS = 1200;
+    static final String STATE = "state.txt";
+    static final String AIRPORTS = "airports.json";
+    static final int MAX_AIRPORTS_BYTES = 4 * 1024 * 1024;
 
     private final Scheduler sched;
     private final Source src;
+    /** Offline cache folder, or null for none. */
+    private final File dir;
     private volatile Listener listener;
     private volatile boolean stopped;
 
@@ -69,8 +81,13 @@ public final class NasMonitor {
     private long lastPollMs = -1;
 
     public NasMonitor(Scheduler sched, Source src) {
+        this(sched, src, null);
+    }
+
+    public NasMonitor(Scheduler sched, Source src, File cacheDir) {
         this.sched = sched;
         this.src = src;
+        this.dir = cacheDir;
     }
 
     public void setListener(Listener l) {
@@ -82,6 +99,7 @@ public final class NasMonitor {
         sched.execute(new Runnable() {
             @Override
             public void run() {
+                loadCache();
                 poll(++gen);
             }
         });
@@ -116,6 +134,7 @@ public final class NasMonitor {
             airports = AirportEvent.parse(b);
             airportsOkMs = sched.now();
             airportsError = null;
+            save(AIRPORTS, b);
         } catch (IOException | AirportEvent.ParseException
                 | RuntimeException e) {
             airportsError = "Airport status: " + describe(e);
@@ -140,6 +159,7 @@ public final class NasMonitor {
             if (!k.startsWith(today + "-") && !k.startsWith(yesterday + "-"))
                 it.remove();
         }
+        prune(today, yesterday);
         boolean gotToday = fetchList(today);
         if (!lists.containsKey(yesterday))
             fetchList(yesterday);
@@ -172,7 +192,8 @@ public final class NasMonitor {
         }
         if (stopped)
             return;
-        publish();
+        saveState();
+        publish(false);
         sched.schedule(new Runnable() {
             @Override
             public void run() {
@@ -184,13 +205,15 @@ public final class NasMonitor {
     private boolean fetchList(int date) {
         for (int i = 0; i < LIST_TRIES && !stopped; i++) {
             try {
-                List<Advisory> l = Advisory.parseList(src.advisoryList(date),
-                        date);
+                byte[] raw = src.advisoryList(date);
+                List<Advisory> l = Advisory.parseList(raw, date);
                 if (l != null) {
                     List<Advisory> old = lists.get(date);
                     // A day's list only grows; a shorter answer is ignored.
-                    if (old == null || l.size() >= old.size())
+                    if (old == null || l.size() >= old.size()) {
                         lists.put(date, l);
+                        save("list-" + date + ".html", raw);
+                    }
                     return true;
                 }
             } catch (IOException | RuntimeException e) {
@@ -204,12 +227,13 @@ public final class NasMonitor {
     private Advisory.Text fetchText(Advisory a) {
         for (int i = 0; i < TEXT_TRIES && !stopped; i++) {
             try {
-                Advisory.Text t = Advisory.parseText(
-                        src.advisoryText(a.date, a.number), a.date);
-                if (t != null && t.header.contains(" " + three(a.number)))
+                byte[] raw = src.advisoryText(a.date, a.number);
+                Advisory.Text t = Advisory.parseText(raw, a.date);
+                if (t != null && (t.header.contains(" " + three(a.number))
+                        || t.header.contains(" " + a.number + " "))) {
+                    save("text-" + a.date + "-" + a.number + ".html", raw);
                     return t;
-                if (t != null && t.header.contains(" " + a.number + " "))
-                    return t;
+                }
             } catch (IOException | RuntimeException e) {
                 // retry
             }
@@ -222,7 +246,11 @@ public final class NasMonitor {
         return n < 10 ? "00" + n : n < 100 ? "0" + n : String.valueOf(n);
     }
 
-    private void publish() {
+    /**
+     * @param fromCache true for the saved copy at start-up: no event in it
+     *     counts as seen or new, so the first live poll decides what alerts.
+     */
+    private void publish(boolean fromCache) {
         long now = sched.now();
         List<Advisory> all = new ArrayList<>();
         for (List<Advisory> l : lists.values())
@@ -235,18 +263,123 @@ public final class NasMonitor {
                     }
                 }, now);
         List<National.Event> fresh = new ArrayList<>();
-        for (National.Event e : nat) {
-            if (e.cancelled)
-                continue;
-            if (seenNational.add(e.advisory.key()) && firstDone)
-                fresh.add(e);
+        if (!fromCache) {
+            for (National.Event e : nat) {
+                if (e.cancelled)
+                    continue;
+                if (seenNational.add(e.advisory.key()) && firstDone)
+                    fresh.add(e);
+            }
+            firstDone = true;
         }
-        firstDone = true;
         NasSnapshot s = new NasSnapshot(now, airports, airportsOkMs,
-                airportsError, nat, advOkMs, advError, fresh);
+                airportsError, nat, advOkMs, advError, fresh, fromCache);
         Listener l = listener;
         if (l != null && !stopped)
             l.onNas(s);
+    }
+
+    // ---- offline cache (engine thread) ----
+
+    private void save(String name, byte[] raw) {
+        if (dir == null)
+            return;
+        try {
+            AtomicFiles.write(new File(dir, name), raw);
+        } catch (IOException | RuntimeException e) {
+            // A full or read-only disk only loses the offline copy.
+        }
+    }
+
+    private void saveState() {
+        if (dir == null || (airportsOkMs <= 0 && advOkMs <= 0))
+            return;
+        try {
+            AtomicFiles.write(new File(dir, STATE),
+                    (airportsOkMs + " " + advOkMs)
+                            .getBytes(StandardCharsets.US_ASCII));
+        } catch (IOException | RuntimeException e) {
+            // as above
+        }
+    }
+
+    /** Deletes saved lists and texts that are not today's or yesterday's. */
+    private void prune(int today, int yesterday) {
+        String[] names = dir == null ? null : dir.list();
+        if (names == null)
+            return;
+        for (String n : names) {
+            if (!n.startsWith("list-") && !n.startsWith("text-"))
+                continue;
+            if (n.startsWith("list-" + today + ".")
+                    || n.startsWith("list-" + yesterday + ".")
+                    || n.startsWith("text-" + today + "-")
+                    || n.startsWith("text-" + yesterday + "-"))
+                continue;
+            AtomicFiles.delete(new File(dir, n));
+        }
+    }
+
+    /**
+     * Loads the saved copy, if any, and publishes it marked as from the
+     * cache. A damaged or future-dated copy is ignored (the live poll that
+     * follows replaces it either way).
+     */
+    void loadCache() {
+        if (dir == null || !dir.isDirectory())
+            return;
+        boolean any = false;
+        try {
+            byte[] st = AtomicFiles.read(new File(dir, STATE), 256);
+            if (st == null)
+                return;
+            String[] p = new String(st, StandardCharsets.US_ASCII).trim()
+                    .split(" ");
+            long aOk = Long.parseLong(p[0]);
+            long vOk = Long.parseLong(p[1]);
+            long now = sched.now();
+            // Saved "in the future": the clock was wrong then or is now.
+            if (aOk > now + 3600_000L || vOk > now + 3600_000L)
+                return;
+            if (aOk > 0) {
+                byte[] ap = AtomicFiles.read(new File(dir, AIRPORTS),
+                        MAX_AIRPORTS_BYTES);
+                if (ap != null) {
+                    airports = AirportEvent.parse(ap);
+                    airportsOkMs = aOk;
+                    any = true;
+                }
+            }
+            int today = Advisory.dateOf(now);
+            int yesterday = Advisory.dateOf(now - 24 * 3600_000L);
+            boolean gotList = false;
+            for (int d : new int[] {today, yesterday}) {
+                byte[] lb = AtomicFiles.read(new File(dir, "list-" + d + ".html"),
+                        Advisory.MAX_LIST_BYTES);
+                List<Advisory> l = lb == null ? null : Advisory.parseList(lb, d);
+                if (l == null)
+                    continue;
+                lists.put(d, l);
+                gotList = true;
+                any = true;
+                for (Advisory a : l) {
+                    if (a.nationalKind() == null)
+                        continue;
+                    byte[] tb = AtomicFiles.read(new File(dir,
+                            "text-" + d + "-" + a.number + ".html"),
+                            Advisory.MAX_TEXT_BYTES);
+                    Advisory.Text t = tb == null ? null : Advisory.parseText(tb, d);
+                    if (t != null)
+                        texts.put(a.key(), t);
+                }
+            }
+            if (gotList)
+                advOkMs = vOk;
+        } catch (AirportEvent.ParseException | IOException | RuntimeException e) {
+            // Keep whatever loaded before the damaged file.
+        }
+        if (any && !stopped)
+            publish(true);
     }
 
     private static String describe(Throwable e) {

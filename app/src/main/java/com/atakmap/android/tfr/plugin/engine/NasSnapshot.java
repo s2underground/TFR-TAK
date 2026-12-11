@@ -20,11 +20,26 @@ public final class NasSnapshot {
     public final String advisoriesError;
     /** National events first seen in this poll (not on the first load). */
     public final List<National.Event> newNational;
+    /**
+     * True while showing the copy saved on the device at start-up, before the
+     * first live answer: shown as "SAVED COPY" and never alerted on.
+     */
+    public final boolean fromCache;
 
     public NasSnapshot(long nowMs, List<AirportEvent> airports,
             long airportsOkMs, String airportsError,
             List<National.Event> national, long advisoriesOkMs,
             String advisoriesError, List<National.Event> newNational) {
+        this(nowMs, airports, airportsOkMs, airportsError, national,
+                advisoriesOkMs, advisoriesError, newNational, false);
+    }
+
+    public NasSnapshot(long nowMs, List<AirportEvent> airports,
+            long airportsOkMs, String airportsError,
+            List<National.Event> national, long advisoriesOkMs,
+            String advisoriesError, List<National.Event> newNational,
+            boolean fromCache) {
+        this.fromCache = fromCache;
         this.nowMs = nowMs;
         this.airports = Collections.unmodifiableList(airports);
         this.airportsOkMs = airportsOkMs;
