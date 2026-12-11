@@ -33,9 +33,9 @@ import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
+import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.present.Format;
-import com.atakmap.android.tfr.plugin.core.present.MapPlan;
-import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.jvm.ArcGisClient;
 import com.atakmap.android.tfr.plugin.jvm.DailyClient;
@@ -203,16 +203,21 @@ public final class TfrPlugin implements IPlugin {
                 String uid = item == null ? null : item.getUID();
                 if (uid == null)
                     return;
-                if (uid.startsWith(OverlayPlan.AIR_PREFIX)) {
-                    if (showPane())
-                        controller.showAirDetail(OverlayPlan.airOwner(uid));
-                } else if (uid.startsWith(OverlayPlan.GPS_PREFIX)) {
-                    if (showPane())
-                        controller.showPage(TfrPane.PAGE_GPS);
-                } else {
-                    String id = MapPlan.idOf(uid);
-                    if (id != null && showPane())
-                        controller.showDetail(id);
+                switch (Overlays.tapKind(uid)) {
+                    case AIRSPACE:
+                        if (showPane())
+                            controller.showAirDetail(Overlays.tapOwner(uid));
+                        break;
+                    case GPS:
+                        if (showPane())
+                            controller.showPage(TfrPane.PAGE_GPS);
+                        break;
+                    case TFR:
+                        if (showPane())
+                            controller.showDetail(Overlays.tapOwner(uid));
+                        break;
+                    default:
+                        break;
                 }
             }
         };
@@ -269,8 +274,8 @@ public final class TfrPlugin implements IPlugin {
         nasMonitor.start();
 
         // Airspace layers (1.2): FAA ADDS, saved for offline use.
-        airGroup = new ShapeGroup(mapView, "FAA airspace (TFR-TAK)", iconUri());
-        gpsGroup = new ShapeGroup(mapView, "GPS quality (TFR-TAK)", iconUri());
+        airGroup = new ShapeGroup(mapView, Overlays.GROUP_AIRSPACE, iconUri());
+        gpsGroup = new ShapeGroup(mapView, Overlays.GROUP_GPS, iconUri());
         final ArcGisClient ac = new ArcGisClient(version());
         airSched = new ExecutorScheduler();
         airStore = new AirspaceStore(airSched, new AirspaceStore.Source() {
@@ -376,10 +381,10 @@ public final class TfrPlugin implements IPlugin {
         try {
             double[] b = viewBounds();
             if (latestAir != null && b != null)
-                airGroup.apply(OverlayPlan.airspace(latestAir.features, b[0],
+                airGroup.apply(Overlays.airspace(latestAir.features, b[0],
                         b[1], b[2], b[3], mapView.getMapResolution()));
             else
-                airGroup.apply(new ArrayList<OverlayPlan.Draw>());
+                airGroup.apply(new ArrayList<OverlayShape>());
         } catch (RuntimeException e) {
             Log.e(TAG, "airspace draw failed", e);
         }
@@ -391,10 +396,10 @@ public final class TfrPlugin implements IPlugin {
         try {
             double[] b = viewBounds();
             if (gpsLayer && latestGps != null && b != null)
-                gpsGroup.apply(OverlayPlan.gps(latestGps.grid, b[0], b[1], b[2],
+                gpsGroup.apply(Overlays.gps(latestGps.grid, b[0], b[1], b[2],
                         b[3], mapView.getMapResolution()));
             else
-                gpsGroup.apply(new ArrayList<OverlayPlan.Draw>());
+                gpsGroup.apply(new ArrayList<OverlayShape>());
         } catch (RuntimeException e) {
             Log.e(TAG, "GPS draw failed", e);
         }
@@ -602,9 +607,9 @@ public final class TfrPlugin implements IPlugin {
             return;
         try {
             if (mapVisible && latest != null)
-                layer.apply(MapPlan.build(latest, securityOnly));
+                layer.apply(Overlays.tfrs(latest, securityOnly));
             else
-                layer.apply(new ArrayList<MapPlan.Shape>());
+                layer.apply(Overlays.tfrs(null, securityOnly));
         } catch (RuntimeException e) {
             Log.e(TAG, "map update failed", e);
         }

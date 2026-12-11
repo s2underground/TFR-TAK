@@ -7,8 +7,8 @@ import com.atakmap.android.maps.MapView;
 import com.atakmap.android.maps.Polyline;
 import com.atakmap.android.maps.Shape;
 import com.atakmap.android.overlay.DefaultMapGroupOverlay;
-import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.core.present.MapPlan;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
+import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.coremap.maps.coords.GeoPoint;
 import com.atakmap.map.AtakMapView;
@@ -20,7 +20,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Draws a {@link MapPlan} as ATAK polylines in the plugin's own map group.
+ * Draws the TFR layer of the overlay model ({@link Overlays#tfrs}) as ATAK
+ * polylines in the plugin's own map group.
  * Items are local only: never saved by ATAK, never sent over CoT, not
  * editable; they are redrawn from the cache when ATAK starts. Only shapes
  * whose signature changed are touched. The group is registered with ATAK's
@@ -32,9 +33,7 @@ import java.util.Set;
 public final class MapLayer {
 
     private static final String TAG = "TfrMapLayer";
-    public static final String GROUP_NAME = "TFR-TAK";
-    /** Name used by 0.1-0.3; removed if left over. */
-    private static final String OLD_GROUP_NAME = "TFRs (TFR-TAK)";
+    public static final String GROUP_NAME = Overlays.GROUP_TFR;
 
     private final MapView mapView;
     /** base64:// icon for the Overlay Manager entry; may be null. */
@@ -117,7 +116,7 @@ public final class MapLayer {
                 mapView.getRootGroup().addGroup(group);
             }
             group.addOnVisibleChangedListener(groupVisListener);
-            MapGroup old = mapView.getRootGroup().findMapGroup(OLD_GROUP_NAME);
+            MapGroup old = mapView.getRootGroup().findMapGroup(Overlays.OLD_GROUP_TFR);
             if (old != null) {
                 old.clearItems();
                 mapView.getRootGroup().removeGroup(old);
@@ -133,7 +132,8 @@ public final class MapLayer {
         return group;
     }
 
-    public void apply(List<MapPlan.Shape> plan) {
+    public void apply(Overlays.TfrMap map) {
+        List<OverlayShape> plan = map.shapes;
         MapGroup g = group();
         if (!labelsChecked) {
             labelsChecked = true;
@@ -144,31 +144,31 @@ public final class MapLayer {
             }
         }
         final double minPixels = labels != null ? labels.minPixels()
-                : MapPlan.LABEL_MIN_DP
+                : Overlays.LABEL_MIN_DP
                         * mapView.getResources().getDisplayMetrics().density;
         Set<String> wanted = new HashSet<>();
-        for (MapPlan.Shape s : plan) {
-            wanted.add(s.uid);
+        for (OverlayShape s : plan) {
+            wanted.add(s.id);
             String sig = s.signature();
-            MapItem existing = g.deepFindUID(s.uid);
+            MapItem existing = g.deepFindUID(s.id);
             if (existing != null && existing.getGroup() != null
-                    && sig.equals(drawn.get(s.uid)))
+                    && sig.equals(drawn.get(s.id)))
                 continue;
             try {
                 if (existing instanceof Polyline && existing.getGroup() != null)
                     style((Polyline) existing, s, labels == null && labelsOn,
                             minPixels);
                 else {
-                    Polyline p = new Polyline(s.uid);
+                    Polyline p = new Polyline(s.id);
                     style(p, s, labels == null && labelsOn, minPixels);
                     p.addOnVisibleChangedListener(visListener);
                     // Hidden from Overlay Manager: new TFRs stay hidden too.
                     p.setVisible(g.getVisible());
                     g.addItem(p);
                 }
-                drawn.put(s.uid, sig);
+                drawn.put(s.id, sig);
             } catch (RuntimeException e) {
-                Log.e(TAG, "could not draw " + s.uid, e);
+                Log.e(TAG, "could not draw " + s.id, e);
             }
         }
         for (String uid : new HashSet<>(drawn.keySet())) {
@@ -182,7 +182,7 @@ public final class MapLayer {
             drawn.remove(uid);
         }
         if (labels != null)
-            labels.apply(MapPlan.labels(plan), visibility);
+            labels.apply(map.labels, visibility);
     }
 
     private void refreshLabels() {
@@ -190,23 +190,19 @@ public final class MapLayer {
             labels.refresh(visibility);
     }
 
-    private static void style(Polyline p, MapPlan.Shape s,
+    private static void style(Polyline p, OverlayShape s,
             boolean shapeLabels, double minPixels) {
-        List<LatLon> o = s.outline;
-        GeoPoint[] pts = new GeoPoint[o.size()];
+        GeoPoint[] pts = new GeoPoint[s.pointCount()];
         for (int i = 0; i < pts.length; i++)
-            pts[i] = new GeoPoint(o.get(i).lat, o.get(i).lon);
+            pts[i] = new GeoPoint(s.lat(i), s.lon(i));
         p.setPoints(pts);
         p.setStyle(Polyline.STYLE_CLOSED_MASK | Shape.STYLE_STROKE_MASK
                 | Shape.STYLE_FILLED_MASK);
-        p.setStrokeColor(s.stroke);
-        p.setFillColor(s.fill);
-        p.setStrokeWeight(3.0);
-        p.setBasicLineStyle(s.line == MapPlan.Line.DASHED
-                ? Shape.BASIC_LINE_STYLE_DASHED
-                : s.line == MapPlan.Line.DOTTED ? Shape.BASIC_LINE_STYLE_DOTTED
-                        : Shape.BASIC_LINE_STYLE_SOLID);
-        if (!Double.isNaN(s.heightM))
+        p.setStrokeColor(s.style.strokeArgb);
+        p.setFillColor(s.style.fillArgb);
+        p.setStrokeWeight(s.style.width);
+        p.setBasicLineStyle(ShapeGroup.lineStyle(s.style.line));
+        if (s.extruded())
             p.setHeight(s.heightM);
         p.setTitle(s.title);
         if (shapeLabels) {
@@ -216,8 +212,8 @@ public final class MapLayer {
             // and maxLabelRenderResolution (fine; 0 = all the way in).
             // The coarse limit is the exact resolution of the label's level
             // (a hair finer, so ATAK's rounding lands on that level).
-            double coarse = MapPlan.levelResolution(MapPlan.labelLevel(
-                    s.extentM, minPixels)) * 0.999;
+            double coarse = Overlays.labelLevelResolution(s.extentM,
+                    minPixels) * 0.999;
             p.setMetaString("centerPointLabel", s.label);
             p.setMinLabelRenderResolution(coarse);
             p.setMaxLabelRenderResolution(0.0);
@@ -226,7 +222,7 @@ public final class MapLayer {
         } else {
             p.removeMetaData("centerPointLabel");
         }
-        p.setMetaString("tfrtak.id", s.tfrId);
+        p.setMetaString("tfrtak.id", s.owner);
         p.setClickable(true);
         p.setEditable(false);
         p.setMovable(false);

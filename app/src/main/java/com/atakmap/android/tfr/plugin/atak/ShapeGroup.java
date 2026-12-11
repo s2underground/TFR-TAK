@@ -7,9 +7,8 @@ import com.atakmap.android.maps.MapView;
 import com.atakmap.android.maps.Polyline;
 import com.atakmap.android.maps.Shape;
 import com.atakmap.android.overlay.DefaultMapGroupOverlay;
-import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.core.present.MapPlan;
-import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
+import com.atakmap.android.tfr.plugin.core.overlay.Style;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.coremap.maps.coords.GeoPoint;
 
@@ -22,7 +21,8 @@ import java.util.Set;
 /**
  * One named map group of flat outlines (an airspace layer set or the GPS
  * squares), listed in the Overlay Manager so users can hide it there. Only
- * draws what {@link OverlayPlan} planned; must be used on the main thread.
+ * draws the overlay model's shapes (core/overlay); must be used on the main
+ * thread.
  */
 public final class ShapeGroup {
 
@@ -65,31 +65,31 @@ public final class ShapeGroup {
     }
 
     /** Makes the map match the plan: adds, restyles and removes outlines. */
-    public void apply(List<OverlayPlan.Draw> plan) {
+    public void apply(List<OverlayShape> plan) {
         if (plan.isEmpty() && group == null) {
             return;
         }
         MapGroup g = group();
         Set<String> wanted = new HashSet<>();
-        for (OverlayPlan.Draw d : plan) {
-            wanted.add(d.uid);
+        for (OverlayShape d : plan) {
+            wanted.add(d.id);
             String sig = d.signature();
-            MapItem item = g.deepFindUID(d.uid);
-            if (item != null && item.getGroup() != null && sig.equals(drawn.get(d.uid))) {
+            MapItem item = g.deepFindUID(d.id);
+            if (item != null && item.getGroup() != null && sig.equals(drawn.get(d.id))) {
                 continue;
             }
             try {
                 if (item instanceof Polyline && item.getGroup() != null) {
                     style((Polyline) item, d);
                 } else {
-                    Polyline p = new Polyline(d.uid);
+                    Polyline p = new Polyline(d.id);
                     style(p, d);
                     p.setVisible(g.getVisible());
                     g.addItem(p);
                 }
-                drawn.put(d.uid, sig);
+                drawn.put(d.id, sig);
             } catch (RuntimeException e) {
-                Log.e(TAG, "could not draw " + d.uid, e);
+                Log.e(TAG, "could not draw " + d.id, e);
             }
         }
         for (String uid : new HashSet<>(drawn.keySet())) {
@@ -103,24 +103,28 @@ public final class ShapeGroup {
         }
     }
 
-    private static void style(Polyline p, OverlayPlan.Draw d) {
-        List<LatLon> o = d.points;
-        GeoPoint[] pts = new GeoPoint[o.size()];
+    /** ATAK's basic line style for a model line (DEFAULT: solid). */
+    static int lineStyle(Style.Line l) {
+        return l == Style.Line.DASHED ? Shape.BASIC_LINE_STYLE_DASHED
+                : l == Style.Line.DOTTED ? Shape.BASIC_LINE_STYLE_DOTTED
+                : Shape.BASIC_LINE_STYLE_SOLID;
+    }
+
+    private static void style(Polyline p, OverlayShape d) {
+        GeoPoint[] pts = new GeoPoint[d.pointCount()];
         for (int i = 0; i < pts.length; i++) {
-            pts[i] = new GeoPoint(o.get(i).lat, o.get(i).lon);
+            pts[i] = new GeoPoint(d.lat(i), d.lon(i));
         }
         p.setPoints(pts);
         int style = Polyline.STYLE_CLOSED_MASK | Shape.STYLE_STROKE_MASK;
-        if ((d.fill >>> 24) != 0) {
+        if (!d.style.noFill()) {
             style |= Shape.STYLE_FILLED_MASK;
         }
         p.setStyle(style);
-        p.setStrokeColor(d.stroke);
-        p.setFillColor(d.fill);
-        p.setStrokeWeight(d.weight);
-        p.setBasicLineStyle(d.line == MapPlan.Line.DASHED ? Shape.BASIC_LINE_STYLE_DASHED
-                : d.line == MapPlan.Line.DOTTED ? Shape.BASIC_LINE_STYLE_DOTTED
-                : Shape.BASIC_LINE_STYLE_SOLID);
+        p.setStrokeColor(d.style.strokeArgb);
+        p.setFillColor(d.style.fillArgb);
+        p.setStrokeWeight(d.style.width);
+        p.setBasicLineStyle(lineStyle(d.style.line));
         p.setTitle(d.title);
         p.setClickable(true);
         p.setEditable(false);

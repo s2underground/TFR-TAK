@@ -19,7 +19,7 @@ so users update once.
 | 0 | Inventory | done (below) |
 | 1 | Golden snapshots of 1.2's behaviour (tests only) | done |
 | 2 | Wall off the core: moves (2a), core/json, core/Num, boundary test (2b) | done |
-| 3 | Overlay model (core/overlay); ATAK layers draw only the model | |
+| 3 | Overlay model (core/overlay); ATAK layers draw only the model | done |
 | 4 | Screen model for the pane | needs before-screenshots of every 1.2 page |
 | 5 | Ports: net, clock/scheduler, store, position, map control, alerts, settings | |
 | 6 | Desktop host, then TAK-X | |
@@ -161,3 +161,37 @@ file's modification time moves to step 5, where file access goes behind
 the store port and the save time can travel with the copy.
 `GpsRows.headline` and `sentence` stay as they are: the pane only calls
 them with an area.
+
+## Step 3: overlay model
+
+What goes on the map is now described in the core, and the ATAK layer only
+renders it. Goldens unchanged.
+
+- `core/overlay`:
+  - `Style` and `OverlayShape`: Blast-TAK's shared vocabulary (colours,
+    width, line kind; circle, polygon, polyline), with TFR-TAK's extras on
+    the shape: owner (what a tap opens), extrusion height, the one-line
+    label and extent for hosts that can only label a shape, and a
+    signature that changes when anything drawn changes.
+  - `OverlayLabel`: a label the host draws on its own (x-ray in ATAK):
+    text, anchor, the box whose on-screen size decides it, its shapes, and
+    the minimum span (160 dp), which used to be fixed in the ATAK layer.
+  - `Overlays`: `tfrs()` (MapPlan shapes and labels), `airspace()` and
+    `gps()` (OverlayPlan outlines), the three map group names, the TFR
+    line width, and `tapKind`/`tapOwner`, which used to be uid prefix
+    checks in `TfrPlugin`.
+- `atak/MapLayer`, `LabelLayer`, `ShapeGroup` take the model;
+  `TfrPlugin` builds it and routes taps through `Overlays`.
+  `AtakLayerBoundaryTest` keeps `atak/` to `core/overlay` and `LatLon`.
+- `MapSpec` (the goldens' transcription of the ATAK layer) now reads the
+  model too; the planners' own facts (area name, center, extent, tile
+  levels) are still printed beside it from `MapPlan`.
+- New `OverlaysTest`: the model carries exactly what the planners planned
+  (every point, colour, line, height, label, box), on the real fixtures and
+  the synthetic airspace pages; taps; signatures; points copied.
+- Checked in bytecode against the 1.2 APK: every method of `atak/` and
+  `TfrPlugin` makes the same ATAK and Android calls in the same order as
+  1.2 (only the data now comes from the model). Shape signatures changed
+  form (all points hashed for airspace and GPS too, where 1.2 sampled
+  two), which only decides what is redrawn.
+- 184 tests, 0 failures, 1 skipped; lint 0 errors, the same 3 warnings.

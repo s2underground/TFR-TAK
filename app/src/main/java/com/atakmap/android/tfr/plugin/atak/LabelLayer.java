@@ -7,7 +7,8 @@ import android.graphics.Typeface;
 import com.atakmap.android.maps.MapTextFormat;
 import com.atakmap.android.maps.MapView;
 import com.atakmap.android.tfr.plugin.core.LatLon;
-import com.atakmap.android.tfr.plugin.core.present.MapPlan;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayLabel;
+import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.coremap.log.Log;
 import com.atakmap.map.layer.feature.Feature;
 import com.atakmap.map.layer.feature.geometry.Point;
@@ -33,11 +34,12 @@ import java.util.Set;
  * markers behind terrain. In the flat (nadir) view nothing changes.
  *
  * <p>Zoom: a label is shown while its area's bounding box spans at least
- * {@link MapPlan#LABEL_MIN_DP} on screen, measured here by projecting the
- * box's corners whenever the map moves ({@link #refresh}). 1.0.1 left this
- * to ATAK's per-label level of detail, which a device (Nov 13, 2026) did not
- * honour: a small TFR's label stayed on at national zoom. Show/hide
- * ({@code setVisible}) is honoured, so the plugin decides. Main thread only.
+ * the label's {@link OverlayLabel#minSpanDp} on screen (160 dp for a TFR),
+ * measured here by projecting the box's corners whenever the map moves
+ * ({@link #refresh}). 1.0.1 left this to ATAK's per-label level of detail,
+ * which a device (Nov 13, 2026) did not honour: a small TFR's label stayed
+ * on at national zoom. Show/hide ({@code setVisible}) is honoured, so the
+ * plugin decides. Main thread only.
  */
 final class LabelLayer {
 
@@ -45,6 +47,7 @@ final class LabelLayer {
 
     private final MapView mapView;
     private final GLLabelManager labels;
+    private final double density;
     private final double minPixels;
     private final MapTextFormat format;
     private final Map<String, Integer> ids = new HashMap<>();
@@ -52,13 +55,16 @@ final class LabelLayer {
     private final Map<String, List<String>> members = new HashMap<>();
     private final Map<String, Boolean> shown = new HashMap<>();
     private final Map<String, LatLon[]> boxes = new HashMap<>();
+    /** Pixels each label's box must span (its minSpanDp on this screen). */
+    private final Map<String, Double> minSpans = new HashMap<>();
     private boolean labelsOn = true;
 
     private LabelLayer(MapView mapView, GLLabelManager labels,
             double density) {
         this.mapView = mapView;
         this.labels = labels;
-        this.minPixels = MapPlan.LABEL_MIN_DP * Math.max(1.0, density);
+        this.density = Math.max(1.0, density);
+        this.minPixels = Overlays.LABEL_MIN_DP * this.density;
         this.format = new MapTextFormat(Typeface.DEFAULT,
                 MapView.getDefaultTextFormat().getFontSize());
     }
@@ -79,7 +85,7 @@ final class LabelLayer {
         }
     }
 
-    /** Pixels an area must span for its label (this screen). */
+    /** Pixels an area must span for a TFR label (this screen). */
     double minPixels() {
         return minPixels;
     }
@@ -89,33 +95,34 @@ final class LabelLayer {
         boolean isShown(String shapeUid);
     }
 
-    void apply(List<MapPlan.Label> plan, Visibility vis) {
+    void apply(List<OverlayLabel> plan, Visibility vis) {
         Set<String> wanted = new HashSet<>();
-        for (MapPlan.Label l : plan) {
-            wanted.add(l.uid);
+        for (OverlayLabel l : plan) {
+            wanted.add(l.id);
             String sig = l.signature();
-            Integer id = ids.get(l.uid);
+            Integer id = ids.get(l.id);
             try {
                 if (id == null) {
                     id = labels.addLabel(l.text);
-                    ids.put(l.uid, id);
+                    ids.put(l.id, id);
                     style(id);
                 }
-                if (!sig.equals(signatures.get(l.uid))) {
+                if (!sig.equals(signatures.get(l.id))) {
                     labels.setText(id, l.text);
-                    labels.setGeometry(id,
-                            new Point(l.anchor.lon, l.anchor.lat));
+                    labels.setGeometry(id, new Point(l.lon, l.lat));
                     labels.setAltitudeMode(id,
                             Feature.AltitudeMode.ClampToGround);
                     // Zoom is decided in refresh(); ATAK's own level of
                     // detail is left wide open so the two can't disagree.
                     labels.setLevelOfDetail(id, 0, Integer.MAX_VALUE);
-                    signatures.put(l.uid, sig);
-                    members.put(l.uid, l.shapeUids);
-                    boxes.put(l.uid, new LatLon[] { l.sw, l.ne });
+                    signatures.put(l.id, sig);
+                    members.put(l.id, l.shapeIds);
+                    boxes.put(l.id, new LatLon[] { new LatLon(l.south, l.west),
+                            new LatLon(l.north, l.east) });
+                    minSpans.put(l.id, l.minSpanDp * density);
                 }
             } catch (RuntimeException e) {
-                Log.e(TAG, "could not label " + l.uid, e);
+                Log.e(TAG, "could not label " + l.id, e);
             }
         }
         for (String uid : new HashSet<>(ids.keySet()))
@@ -158,9 +165,11 @@ final class LabelLayer {
             if (labelsOn && m != null)
                 for (String uid : m)
                     v |= vis.isShown(uid);
-            if (v)
-                v = MapPlan.bigEnough(screenSpan(boxes.get(e.getKey())),
-                        minPixels);
+            if (v) {
+                Double min = minSpans.get(e.getKey());
+                v = Overlays.bigEnough(screenSpan(boxes.get(e.getKey())),
+                        min != null ? min : minPixels);
+            }
             if (!Boolean.valueOf(v).equals(shown.get(e.getKey()))) {
                 try {
                     labels.setVisible(e.getValue(), v);
@@ -191,6 +200,7 @@ final class LabelLayer {
     private void remove(String uid) {
         Integer id = ids.remove(uid);
         boxes.remove(uid);
+        minSpans.remove(uid);
         signatures.remove(uid);
         members.remove(uid);
         shown.remove(uid);

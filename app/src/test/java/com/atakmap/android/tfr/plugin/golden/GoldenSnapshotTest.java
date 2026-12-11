@@ -1,5 +1,7 @@
 package com.atakmap.android.tfr.plugin.golden;
 
+import static org.junit.Assert.assertEquals;
+
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.NotamId;
@@ -21,6 +23,9 @@ import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.Advisory;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayLabel;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
+import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.GpsRows;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
@@ -41,6 +46,7 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -283,7 +289,6 @@ public class GoldenSnapshotTest {
         for (int set = 0; set < SETS.length; set++) {
             Snapshot first = firstLoad(set);
             Snapshot base = null;
-            List<MapPlan.Shape> basePlan = null;
             b.append("\n##### set ").append(SETS[set]).append(", first load at ")
                     .append(SET_TIMES[set]).append("Z\n");
             snapshot(b, first);
@@ -304,11 +309,9 @@ public class GoldenSnapshotTest {
                 }
                 rows(b, s);
                 details(b, s, set, off, base);
-                mapPlan(b, s, off == 0 ? null : basePlan);
-                if (off == 0) {
+                mapPlan(b, s, off == 0 ? null : base);
+                if (off == 0)
                     base = s;
-                    basePlan = MapPlan.build(s, false);
-                }
             }
         }
         format(b);
@@ -409,22 +412,20 @@ public class GoldenSnapshotTest {
      * that changed. The security-only plan is the same shapes filtered, so
      * only its ids are listed.
      */
-    static void mapPlan(StringBuilder b, Snapshot s, List<MapPlan.Shape> base) {
-        List<MapPlan.Shape> plan = MapPlan.build(s, false);
-        List<MapPlan.Shape> sec = MapPlan.build(s, true);
-        b.append("-- map plan: ").append(plan.size()).append(" shapes; security only ")
-                .append(sec.size()).append(':');
-        for (MapPlan.Shape sh : sec)
-            b.append(' ').append(sh.uid);
+    static void mapPlan(StringBuilder b, Snapshot s, Snapshot base) {
+        Overlays.TfrMap map = Overlays.tfrs(s, false);
+        Overlays.TfrMap sec = Overlays.tfrs(s, true);
+        b.append("-- map plan: ").append(map.shapes.size()).append(" shapes; security only ")
+                .append(sec.shapes.size()).append(':');
+        for (OverlayShape sh : sec.shapes)
+            b.append(' ').append(sh.id);
         b.append('\n');
-        Map<String, String> before = new HashMap<>();
-        if (base != null)
-            for (MapPlan.Shape sh : base)
-                before.put(sh.uid, shape(sh));
+        Map<String, String> before = base == null ? new HashMap<String, String>()
+                : shapeTexts(base);
         int same = 0;
-        for (MapPlan.Shape sh : plan) {
-            String text = shape(sh);
-            if (text.equals(before.remove(sh.uid))) {
+        for (Map.Entry<String, String> e : shapeTexts(s).entrySet()) {
+            String text = e.getValue();
+            if (text.equals(before.remove(e.getKey()))) {
                 same++;
                 continue;
             }
@@ -436,16 +437,14 @@ public class GoldenSnapshotTest {
             b.append("unchanged since +0 h: ").append(same).append("; gone: ").append(gone)
                     .append('\n');
         }
-        List<MapPlan.Label> labels = MapPlan.labels(plan);
-        Map<String, String> labelsBefore = new HashMap<>();
-        if (base != null)
-            for (MapPlan.Label l : MapPlan.labels(base))
-                labelsBefore.put(l.uid, label(l));
+        Map<String, String> labels = labelTexts(s);
+        Map<String, String> labelsBefore = base == null ? new HashMap<String, String>()
+                : labelTexts(base);
         b.append("-- labels: ").append(labels.size()).append('\n');
         int sameLabels = 0;
-        for (MapPlan.Label l : labels) {
-            String text = label(l);
-            if (text.equals(labelsBefore.remove(l.uid))) {
+        for (Map.Entry<String, String> e : labels.entrySet()) {
+            String text = e.getValue();
+            if (text.equals(labelsBefore.remove(e.getKey()))) {
                 sameLabels++;
                 continue;
             }
@@ -459,19 +458,45 @@ public class GoldenSnapshotTest {
         }
     }
 
-    static String label(MapPlan.Label l) {
-        StringBuilder b = new StringBuilder(MapSpec.label(l, MapPlan.LABEL_MIN_DP));
-        b.append("  extent ").append(Golden.num(l.extentM, 1)).append(" m levels");
-        for (double mp : MIN_PIXELS)
-            b.append(' ').append(Golden.num(mp, 0)).append("px=").append(l.level(mp));
-        return b.append('\n').toString();
+    /**
+     * Each TFR shape as the ATAK layer draws it from the overlay model, plus
+     * the planner's own facts about it (area name, center, box, extent).
+     */
+    static Map<String, String> shapeTexts(Snapshot s) {
+        List<MapPlan.Shape> plan = MapPlan.build(s, false);
+        List<OverlayShape> shapes = Overlays.tfrs(s, false).shapes;
+        assertEquals(plan.size(), shapes.size());
+        Map<String, String> out = new LinkedHashMap<>();
+        for (int i = 0; i < plan.size(); i++) {
+            MapPlan.Shape sh = plan.get(i);
+            OverlayShape o = shapes.get(i);
+            assertEquals(sh.uid, o.id);
+            out.put(o.id, MapSpec.tfrShape(o, true, Overlays.LABEL_MIN_DP) + "  area \""
+                    + sh.areaName + "\" center " + Dump.of(sh.center) + " box "
+                    + Dump.of(sh.sw) + ' ' + Dump.of(sh.ne) + " extent "
+                    + Golden.num(sh.extentM, 1) + " m label \""
+                    + sh.label.replace("\n", "\\n") + "\"\n");
+        }
+        return out;
     }
 
-    static String shape(MapPlan.Shape sh) {
-        return MapSpec.tfrShape(sh, true, MapPlan.LABEL_MIN_DP) + "  area \"" + sh.areaName
-                + "\" center " + Dump.of(sh.center) + " box " + Dump.of(sh.sw) + ' '
-                + Dump.of(sh.ne) + " extent " + Golden.num(sh.extentM, 1) + " m label \""
-                + sh.label.replace("\n", "\\n") + "\"\n";
+    /** Each TFR label as drawn from the model, plus its tile levels (planner). */
+    static Map<String, String> labelTexts(Snapshot s) {
+        List<MapPlan.Label> plan = MapPlan.labels(MapPlan.build(s, false));
+        List<OverlayLabel> labels = Overlays.tfrs(s, false).labels;
+        assertEquals(plan.size(), labels.size());
+        Map<String, String> out = new LinkedHashMap<>();
+        for (int i = 0; i < plan.size(); i++) {
+            MapPlan.Label l = plan.get(i);
+            OverlayLabel o = labels.get(i);
+            assertEquals(l.uid, o.id);
+            StringBuilder b = new StringBuilder(MapSpec.label(o));
+            b.append("  extent ").append(Golden.num(l.extentM, 1)).append(" m levels");
+            for (double mp : MIN_PIXELS)
+                b.append(' ').append(Golden.num(mp, 0)).append("px=").append(l.level(mp));
+            out.put(o.id, b.append('\n').toString());
+        }
+        return out;
     }
 
     static void format(StringBuilder b) {
@@ -983,15 +1008,15 @@ public class GoldenSnapshotTest {
                 { 38.5, -77.6, 39.3, -76.5, 50 }, { 35, -80, 42, -74, 2000 },
                 { 35, -80, 42, -74, 20000 }, { 10, 10, 11, 11, 10 } };
         for (double[] v : views) {
-            List<OverlayPlan.Draw> d = OverlayPlan.airspace(layers, v[0], v[1], v[2], v[3], v[4]);
+            List<OverlayShape> d = Overlays.airspace(layers, v[0], v[1], v[2], v[3], v[4]);
             b.append("\n=== airspace view ").append(Golden.num(v[0], 2)).append(',')
                     .append(Golden.num(v[1], 2)).append(' ').append(Golden.num(v[2], 2))
                     .append(',').append(Golden.num(v[3], 2)).append(" at ")
                     .append(Golden.num(v[4], 0)).append(" m/px: ").append(d.size())
                     .append(" shapes\n");
-            for (OverlayPlan.Draw x : d) {
-                b.append(MapSpec.draw("FAA airspace (TFR-TAK)", x));
-                b.append("  airOwner ").append(OverlayPlan.airOwner(x.uid)).append('\n');
+            for (OverlayShape x : d) {
+                b.append(MapSpec.draw(Overlays.GROUP_AIRSPACE, x));
+                b.append("  airOwner ").append(OverlayPlan.airOwner(x.id)).append('\n');
             }
         }
         b.append("\n=== airOwner of other uids\n");
@@ -1076,25 +1101,26 @@ public class GoldenSnapshotTest {
                 { 33, 31, 34, 32, 200 }, { -60, -180, 75, 180, 2000 },
                 { -60, -180, 75, 180, 20000 }, { 38, -78, 40, -76, 500 } };
         for (double[] v : views) {
-            List<OverlayPlan.Draw> d = OverlayPlan.gps(g, v[0], v[1], v[2], v[3], v[4]);
+            List<OverlayShape> d = Overlays.gps(g, v[0], v[1], v[2], v[3], v[4]);
             b.append("\n=== gps view ").append(Golden.num(v[0], 0)).append(',')
                     .append(Golden.num(v[1], 0)).append(' ').append(Golden.num(v[2], 0))
                     .append(',').append(Golden.num(v[3], 0)).append(" at ")
                     .append(Golden.num(v[4], 0)).append(" m/px: ").append(d.size())
                     .append(" shapes\n");
             for (int k = 0; k < d.size(); k++) {
-                OverlayPlan.Draw x = d.get(k);
+                OverlayShape x = d.get(k);
                 if (k < 40)
-                    b.append(MapSpec.draw("GPS quality (TFR-TAK)", x));
+                    b.append(MapSpec.draw(Overlays.GROUP_GPS, x));
                 else
-                    b.append(x.uid).append(' ').append(x.owner).append(' ')
-                            .append(MapSpec.hex(x.stroke)).append(' ').append(MapSpec.hex(x.fill))
-                            .append(' ').append(Golden.num(x.weight, 2)).append(' ')
-                            .append(x.line).append(" \"").append(x.title).append("\" ")
-                            .append(MapSpec.points(x.points)).append('\n');
+                    b.append(x.id).append(' ').append(x.owner).append(' ')
+                            .append(MapSpec.hex(x.style.strokeArgb)).append(' ')
+                            .append(MapSpec.hex(x.style.fillArgb)).append(' ')
+                            .append(Golden.num(x.style.width, 2)).append(' ')
+                            .append(x.style.line).append(" \"").append(x.title).append("\" ")
+                            .append(MapSpec.points(x)).append('\n');
             }
         }
-        b.append("\ngps with no file: ").append(OverlayPlan.gps(null, 0, 0, 1, 1, 10).size())
+        b.append("\ngps with no file: ").append(Overlays.gps(null, 0, 0, 1, 1, 10).size())
                 .append('\n');
         for (DailyGrid.Level l : DailyGrid.Level.values())
             b.append("color ").append(l).append(' ').append(MapSpec.hex(OverlayPlan.gpsColor(l)))

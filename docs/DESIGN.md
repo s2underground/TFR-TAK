@@ -2,21 +2,27 @@
 
 ## Layers
 
-Since core refactor step 2 (see `CORE-REFACTOR.md`):
+Since core refactor step 3 (see `CORE-REFACTOR.md`):
 
 - `core/` plain Java, no Android or ATAK: coordinates, altitudes,
   schedules, WGS84 geodesics, outline building, the FAA list and XML
   parsers (`core/`), national airspace status (`core/nas`), airspace layers
   (`core/airspace`), the daily GPS file (`core/gps`). Unit-tested against
-  real FAA files.
+  real FAA files. Its own JSON reader (`core/json`) reads and writes as
+  Android's org.json does.
 - `core/engine/` `TfrEngine`, `NasMonitor`, `AirspaceStore`, `GpsMonitor`:
   all state on one thread (`Scheduler`), publishing immutable snapshots.
   Their network sources are interfaces (`FaaClient`, `NasMonitor.Source`,
   `AirspaceStore.Source`, `GpsMonitor.Source`). Tested with a virtual-time
   scheduler and fakes serving the fixtures.
 - `core/present/` `Rows`, `NasRows`, `GpsRows`, `MapPlan`, `OverlayPlan`,
-  `Format`: snapshot to pane text and map shapes (tested, and locked by the
+  `Format`: snapshot to pane text and map plans (tested, and locked by the
   golden snapshots).
+- `core/overlay/` the overlay model, the only thing a map host renders:
+  `OverlayShape` (TFR areas, airspace outlines, GPS squares; same
+  vocabulary as Blast-TAK's core), `OverlayLabel` (TFR labels drawn by the
+  host), `Style`, and `Overlays`: the plans as shapes and labels, the map
+  group names, and what a tap on a shape opens.
 - `jvm/` plain-Java host code, shared by ATAK and any later desktop or
   TAK-X host: `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
   `NasClient`, `ArcGisClient`, `DailyClient`, all through `SafeGet`: fixed
@@ -24,9 +30,10 @@ Since core refactor step 2 (see `CORE-REFACTOR.md`):
   redirects refused, size caps, HTTP 200 required, identifying
   User-Agent).
 - `ui/` `TfrPane`: the Android pane; it only renders.
-- `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: apply the map plans as
-  ATAK `Polyline`s and labels in their groups, registered with Overlay
-  Manager; only changed shapes are touched.
+- `atak/` `MapLayer`, `LabelLayer`, `ShapeGroup`: render the overlay model
+  as ATAK `Polyline`s and labels in their groups, registered with Overlay
+  Manager; only changed shapes are touched. They use nothing of the
+  plugin's but `core/overlay` and `LatLon` (`AtakLayerBoundaryTest`).
 - `TfrPlugin`: wiring (lifecycle, pane, map, alerts, preferences).
 
 ## FAA data format (learned from the 54 TFRs active Nov 2, 2026)
