@@ -60,6 +60,38 @@ decompile, which keeps casts and control flow.
   lambda written as an anonymous class, ternaries split across appends,
   constants declared as fields, anonymous class numbering).
 
+## Control-flow and NaN checks (Dec 12)
+
+Two more checks from the Anemos restore, which the bag of instructions
+can't make: `cfg_compare.py` (each method's control-flow graph: a lost
+`continue`, `break` or `catch`) and `nan_compare.py --bounds`
+(floating-point tests whose NaN result flipped, `<` against `<=`). Run on
+the c22cacc test APK against the original 1.2 test APK (005f344d).
+
+- `cfg_compare` flagged 20 methods; each was read in Vineflower
+  decompiles of both APKs. One real difference: `NasMonitor.loadCache`
+  checked the saved airport time before reading `airports.json`, 1.2
+  reads the file first. They differ only when the time is 0 and the file
+  can't be read (too large or unreadable): 1.2 then drops the whole saved
+  copy, the rebuild kept the advisories. Fixed to read first, as 1.2
+  does, with a test (`NasMonitorTest.savedCopyWithoutAirportTime`).
+- The rest, same behaviour: the documented fixes (`GpsMonitor.check`,
+  the GPS sentence, the GPS page text); try blocks that cover more
+  statements that can't throw what they catch (`AirFeature.parse`,
+  `DailyGrid.parse`, `AirspaceStore.tile` and `download`); loop-invariant
+  values computed once (`DailyGrid.near`, `OverlayPlan.airspace`);
+  strings built another way with the same result (`GpsRows.headline`,
+  `OverlayPlan.Draw.signature`, `TfrPane.layersPage`); `DailyGrid.hours`
+  appending ", " after the "all day" check instead of before (it can
+  only return "all day" for the first range, when nothing was appended);
+  inlined constants (`gpsRadius()` = 150, `TITLES[0]` = "TFR-TAK"); a
+  one-line `publish()` wrapper called directly as `publish(false)`; a
+  lambda written as an anonymous class; two anonymous classes numbered
+  the other way round (`AirspaceStore$2`/`$3`, identical bytecode).
+- `nan_compare`: one hit, the GPS sentence fix (NaN distance gives the
+  same branch in both); the two `--bounds` hits are the renumbered
+  `AirspaceStore$2`/`$3`.
+
 ## Tests
 
 57 new unit tests (154 in all, 1 live test skipped by default):

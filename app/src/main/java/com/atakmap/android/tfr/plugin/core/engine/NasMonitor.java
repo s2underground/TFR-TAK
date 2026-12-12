@@ -341,14 +341,13 @@ public final class NasMonitor {
             // Saved "in the future": the clock was wrong then or is now.
             if (aOk > now + 3600_000L || vOk > now + 3600_000L)
                 return;
-            if (aOk > 0) {
-                byte[] ap = AtomicFiles.read(new File(dir, AIRPORTS),
-                        MAX_AIRPORTS_BYTES);
-                if (ap != null) {
-                    airports = AirportEvent.parse(ap);
-                    airportsOkMs = aOk;
-                    any = true;
-                }
+            // Read before the time is checked, as 1.2 does: an unreadable
+            // file drops the whole saved copy even when its time is 0.
+            byte[] ap = AtomicFiles.read(new File(dir, AIRPORTS), MAX_AIRPORTS_BYTES);
+            if (ap != null && aOk > 0) {
+                airports = AirportEvent.parse(ap);
+                airportsOkMs = aOk;
+                any = true;
             }
             int today = Advisory.dateOf(now);
             int yesterday = Advisory.dateOf(now - 24 * 3600_000L);

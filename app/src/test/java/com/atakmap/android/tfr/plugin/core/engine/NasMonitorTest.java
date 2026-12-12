@@ -280,6 +280,46 @@ public class NasMonitorTest {
             assertFalse(x.fromCache);
     }
 
+    /** A saved copy whose airport time is 0 (airports never came), as 1.2 reads it. */
+    @Test
+    public void savedCopyWithoutAirportTime() throws Exception {
+        File dir = tmp.newFolder("nas");
+        TfrEngineTest.ManualScheduler s = new TfrEngineTest.ManualScheduler();
+        s.now = Fixtures.utc("2026-11-13T21:30");
+        monitor(s, new FlakySource(), dir, new ArrayList<NasSnapshot>()).start();
+        s.advance(1000);
+        File state = new File(dir, NasMonitor.STATE);
+        String[] saved = new String(AtomicFiles.read(state, 256), StandardCharsets.US_ASCII)
+                .trim().split(" ");
+        AtomicFiles.write(state, ("0 " + saved[1]).getBytes(StandardCharsets.US_ASCII));
+
+        // the airport file is there but has no time: advisories only
+        TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
+        s2.now = s.now + 20 * 60_000L;
+        List<NasSnapshot> out2 = new ArrayList<>();
+        monitor(s2, new DownSource(), dir, out2).start();
+        s2.advance(1000);
+        NasSnapshot first = out2.get(0);
+        assertTrue(first.fromCache);
+        assertTrue(first.severeNational());
+        assertTrue(first.airports.isEmpty());
+        assertEquals(0, first.airportsOkMs);
+
+        // an unreadable airport file drops the whole saved copy, time or not
+        try (java.io.RandomAccessFile big = new java.io.RandomAccessFile(
+                new File(dir, NasMonitor.AIRPORTS), "rw")) {
+            big.setLength(NasMonitor.MAX_AIRPORTS_BYTES + 1L);
+        }
+        TfrEngineTest.ManualScheduler s3 = new TfrEngineTest.ManualScheduler();
+        s3.now = s2.now;
+        List<NasSnapshot> out3 = new ArrayList<>();
+        monitor(s3, new DownSource(), dir, out3).start();
+        s3.advance(1000);
+        for (NasSnapshot x : out3)
+            assertFalse(x.fromCache);
+        assertTrue(out3.get(out3.size() - 1).national.isEmpty());
+    }
+
     @Test
     public void oldDaysArePrunedFromTheCache() throws Exception {
         File dir = tmp.newFolder("nas");
