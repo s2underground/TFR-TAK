@@ -92,6 +92,43 @@ the c22cacc test APK against the original 1.2 test APK (005f344d).
   same branch in both); the two `--bounds` hits are the renumbered
   `AirspaceStore$2`/`$3`.
 
+## Constructor order and pane start test (Dec 15)
+
+One more lesson from the Anemos restore: a view built in a field
+initialiser (which runs before the constructor has set the context)
+crashed its panel in every restored build, and the bag, cfg and NaN checks
+all missed it.
+
+- `order_compare2.py` on the c22cacc test APK against the original 1.2
+  test APK: 9 hits, none in a constructor (`AirFeature.parse`,
+  `DailyGrid.near`, `AirspaceStore.download`, `AirspaceStore$2.run` and
+  `$3.run`, `GpsMonitor.check`, `OverlayPlan$Draw.signature`,
+  `TfrPane.gpsPage`, `TfrPane.layersPage`). They are the methods read for
+  the control-flow check above, for the same reasons.
+- All 51 constructors of the original compared one by one (calls and
+  field writes, in order): 50 identical; `AirspaceStore`'s builds `$3`
+  where 1.2's built `$2`, the renumbering above.
+- No view is built in a field initialiser anywhere on the Android side
+  (`ui/`, `atak/`, `TfrPlugin`) of the branch head.
+- New `golden/PaneStartTest` (Robolectric): the real pane, opened the way
+  the plugin opens it. TfrPlugin's wiring, with everything that runs
+  without ATAK kept real (the core's session, `TfrPane` on a context with
+  the plugin's theme, `atak/MainThread`, `atak/AtakSettings`,
+  `atak/AtakLog`); ATAK's side pane is an activity window, so each step is
+  laid out for real. It opens the pane from the toolbar (before and after
+  data arrives) and from map taps, shows every page and detail page, taps
+  every tappable view on them through the real session, takes the
+  nationwide ground stop of Nov 13, restarts offline, and tries a phone
+  screen. After each step it draws the pane and fails on a display error
+  in the pane, an error logged, or a pane shown but not laid out.
+  Screenshots of each step: `app/build/pane-start/`.
+- Checked that it fails where it should: with a `TextView` built in a
+  `TfrPane` field initialiser before the context (the Anemos bug), with a
+  page that throws while drawing, and with a pane that is never laid out,
+  all five of its runs fail.
+- `unitTests.includeAndroidResources = true` (app/build.gradle) so the
+  pane is built with the plugin's own theme (`ATAKPluginTheme`).
+
 ## Tests
 
 57 new unit tests (154 in all, 1 live test skipped by default):

@@ -246,6 +246,9 @@ android {
         }
     }
     testOptions {
+        // Robolectric gets the plugin's resources (PaneStartTest builds the
+        // pane on a context with the plugin's own theme).
+        unitTests.includeAndroidResources = true
         unitTests.all {
             // Live FAA test only on request: gradle ... -Ptfr.live=true
             systemProperty 'tfr.live', project.findProperty('tfr.live') ?: 'false'
