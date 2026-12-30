@@ -93,6 +93,8 @@ public class PaneSnapshotTest {
             p.updateGps(s.gps);
         if (s.air != null)
             p.updateAirspace(s.air);
+        if (s.notices != null)
+            p.updateNotices(s.notices);
         p.showPage(TfrPane.PAGE_HOME);
         r.failSelf = s.failSelf;
         if (s.nav != null)
@@ -116,6 +118,11 @@ public class PaneSnapshotTest {
             @Override
             public void showAirDetail(String uid) {
                 p.showAirDetail(uid);
+            }
+
+            @Override
+            public void showNotice(String id) {
+                p.showNotice(id);
             }
 
             @Override

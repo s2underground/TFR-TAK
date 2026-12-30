@@ -213,7 +213,7 @@ public class NoticeReadTest {
     @Test
     public void unreadableTimesCountAsInForce() throws Exception {
         for (String s : new String[] { "", "\nSFC - UNL: EFFECTIVE IMMEDIATELY",
-                "\nSFC - UNL: 31 JUN 1843 UTC 2026 UNTIL 30 JUL 1900 UTC 2026",
+                "\nSFC - UNL: 31 NOV 1843 UTC 2026 UNTIL 30 JAN 1900 UTC 2027",
                 "\nSFC - UNL: 30 DEC 1900 UTC 2026 UNTIL 29 DEC 1843 UTC 2026",
                 // 20:27 in 2026, or 20:26 in 2027?
                 "\nSFC - UNL: 29 DEC 2026 2027 UNTIL 30 DEC 2026 2028" }) {
@@ -221,6 +221,9 @@ public class NoticeReadTest {
             assertEquals(s, Schedule.State.ACTIVE, n.stateAt(Fixtures.utc("2026-12-30T00:00")));
             assertEquals(s, 1, n.warnings.size());
         }
+        // but an end that can be read counts, whatever the start says
+        assertEquals(Schedule.State.EXPIRED, text("ALL ALTITUDES\nSFC - UNL: 31 JUN 1843 UTC"
+                + " 2026 UNTIL 30 JUL 1900 UTC 2026").stateAt(Fixtures.utc("2026-12-30T00:00")));
     }
 
     @Test

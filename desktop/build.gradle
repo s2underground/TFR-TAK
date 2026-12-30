@@ -43,6 +43,7 @@ sourceSets {
             srcDirs = ['src/test/java', '../app/src/test/java']
             include "$plugin/core/Fixtures.java"
             include "$plugin/core/engine/PaneFixtures.java"
+            include "$plugin/core/notice/NoticeFixtures.java"
             include "$plugin/golden/Golden.java"
             include "$plugin/golden/Dump.java"
             include "$plugin/golden/VirtualScheduler.java"

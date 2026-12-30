@@ -95,9 +95,10 @@ public class DesktopWorkflowTest {
         waitForAllTfrs();
         int[] counts = onEdt(() -> new int[] { d.map.tfrShapes().size(),
                 d.map.tfrLabels().size(), d.map.gpsShapes().size() });
-        // the plugin's session golden draws 31 shapes and 25 labels for this list
-        assertEquals(31, counts[0]);
-        assertEquals(25, counts[1]);
+        // the plugin's session golden draws 31 shapes and 25 labels for this list;
+        // the overseas notices add their 2 outlines (Cuba, the Pacific)
+        assertEquals(31 + 2, counts[0]);
+        assertEquals(25 + 2, counts[1]);
         assertEquals("GPS squares are off until switched on", 0, counts[2]);
 
         // the pane opens on Home with the national status
@@ -168,8 +169,15 @@ public class DesktopWorkflowTest {
             d.session.setMapVisible(false);
             return null;
         });
-        assertTrue(onEdt(() -> d.map.tfrShapes().isEmpty()));
+        assertEquals("only the overseas notices are left", 2,
+                (int) onEdt(() -> d.map.tfrShapes().size()));
         assertEquals(Boolean.FALSE, settings.values.get(Prefs.MAP_VISIBLE));
+        onEdt(() -> {
+            d.session.setNoticesOnMap(false);
+            return null;
+        });
+        assertTrue(onEdt(() -> d.map.tfrShapes().isEmpty()));
+        assertEquals(Boolean.FALSE, settings.values.get(Prefs.NOTICES_VISIBLE));
         assertNoErrors();
     }
 
@@ -232,7 +240,7 @@ public class DesktopWorkflowTest {
 
     /** The list comes in parts as details arrive: wait for the whole of it. */
     private void waitForAllTfrs() throws Exception {
-        waitFor("all 31 TFR shapes on the map", () -> d.map.tfrShapes().size() >= 31);
+        waitFor("all 31 TFR shapes and 2 notices on the map", () -> d.map.tfrShapes().size() >= 33);
     }
 
     private void assertNoErrors() {

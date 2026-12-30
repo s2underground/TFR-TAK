@@ -35,7 +35,7 @@ import java.util.TimeZone;
 
 /**
  * Refactor step 4b: golden of the pane's controller ({@link TfrApp}) without
- * Android, in the same 35 states as {@link PaneSnapshotTest}: the header,
+ * Android, in the same 40 states as {@link PaneSnapshotTest}: the header,
  * the national bar and every item of the page as the core describes them,
  * and what each tap does. A desktop or TAK-X host drawing these frames
  * shows what the ATAK pane shows. {@link ModelPane} is the smallest host:
@@ -77,6 +77,10 @@ public class PaneModelTest {
             }
             if (s.air != null) {
                 app.updateAirspace(s.air);
+                render(false);
+            }
+            if (s.notices != null) {
+                app.updateNotices(s.notices);
                 render(false);
             }
             showPage(Pages.PAGE_HOME);
@@ -140,6 +144,11 @@ public class PaneModelTest {
         @Override
         public void showAirDetail(String uid) {
             apply(app.showAirDetail(uid));
+        }
+
+        @Override
+        public void showNotice(String id) {
+            apply(app.showNotice(id));
         }
 
         @Override

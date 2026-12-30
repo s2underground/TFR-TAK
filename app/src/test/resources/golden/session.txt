@@ -12,6 +12,7 @@ setting tfrtak.showEnded -> false
 setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
+setting tfrtak.noticesVisible -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true
@@ -258,6 +259,7 @@ setting tfrtak.showEnded -> false
 setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
+setting tfrtak.noticesVisible -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true
@@ -338,6 +340,7 @@ setting tfrtak.showEnded -> false
 setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
+setting tfrtak.noticesVisible -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true

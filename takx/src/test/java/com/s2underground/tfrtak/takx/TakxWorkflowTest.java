@@ -118,9 +118,10 @@ public class TakxWorkflowTest {
         waitForAllTfrs();
         int[] counts = onEdt(() -> new int[] { host.map.tfr.size(),
                 host.map.tfrLabels().size(), host.map.gps.size() });
-        // the plugin's session golden draws 31 shapes and 25 labels for this list
-        assertEquals(31, counts[0]);
-        assertEquals(25, counts[1]);
+        // the plugin's session golden draws 31 shapes and 25 labels for this list;
+        // the overseas notices add their 2 outlines (Cuba, the Pacific)
+        assertEquals(31 + 2, counts[0]);
+        assertEquals(25 + 2, counts[1]);
         assertEquals("GPS squares are off until switched on", 0, counts[2]);
 
         waitFor("the national ground stop in the pane",
@@ -266,7 +267,7 @@ public class TakxWorkflowTest {
 
     /** The list comes in parts as details arrive: wait for the whole of it. */
     private void waitForAllTfrs() throws Exception {
-        waitFor("all 31 TFR shapes on the globe", () -> host.map.tfr.size() >= 31);
+        waitFor("all 31 TFR shapes and 2 notices on the globe", () -> host.map.tfr.size() >= 33);
     }
 
     private void assertNoErrors() {

@@ -8,12 +8,15 @@ import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.PaneFixtures;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.notice.NoticeFixtures;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
@@ -32,12 +35,13 @@ import java.util.TimeZone;
 /**
  * The pane states both pane goldens use (PaneSnapshotTest: Android views;
  * PaneModelTest: the core's frames): inputs, the plugin side as the pane
- * sees it, and the 35 states with how to reach each.
+ * sees it, and the 40 states with how to reach each.
  */
 final class PaneStates {
 
     static final long MIN = 60_000L, HOUR = 3_600_000L, DAY = 24 * HOUR;
     static final LatLon DC = GoldenSnapshotTest.DC, LA = GoldenSnapshotTest.LA;
+    static final LatLon GUANTANAMO = new LatLon(19.9065, -75.2071);
     static final LatLon KALININGRAD = new LatLon(54.71, 20.51);
 
     private PaneStates() {
@@ -51,11 +55,12 @@ final class PaneStates {
         NasSnapshot nas, nasFailing, nasSaved, nasNever, nasNoAdvisories;
         GpsSnapshot gps, gpsOld, gpsFailing;
         AirspaceSnapshot air;
+        NoticeSnapshot notices;
         String airUid;
     }
 
     static Inputs inputs(File dir) throws Exception {
-        Inputs in = new Inputs();
+        final Inputs in = new Inputs();
         VirtualScheduler s = new VirtualScheduler(Fixtures.utc("2026-11-03T14:00"));
         TfrEngine e = new TfrEngine(s, new GoldenSnapshotTest.SetFaa("2026-11-03", s),
                 mkdir(new File(dir, "tfr")));
@@ -115,6 +120,18 @@ final class PaneStates {
         st.put(AirLayer.UAS_NATSEC, PaneFixtures.status(true, -1, 0, null, ""));
         in.air = new AirspaceSnapshot(anow, st, features);
         in.airUid = features.get(AirLayer.PROHIBITED).get(0).uid;
+
+        s = new VirtualScheduler(Fixtures.utc("2026-12-30T02:35"));
+        NoticeMonitor m = new NoticeMonitor(s, new NoticeFixtures.Site(), null);
+        m.setListener(new NoticeMonitor.Listener() {
+            @Override
+            public void onNotices(NoticeSnapshot n) {
+                in.notices = n;
+            }
+        });
+        m.start();
+        s.advance(60_000L);
+        m.stop();
         return in;
     }
 
@@ -243,6 +260,8 @@ final class PaneStates {
 
         void showAirDetail(String uid);
 
+        void showNotice(String id);
+
         void back();
 
         /** Taps the i-th airport row of the page. */
@@ -262,6 +281,7 @@ final class PaneStates {
         NasSnapshot nas;
         GpsSnapshot gps;
         AirspaceSnapshot air;
+        NoticeSnapshot notices;
         String zone = "UTC";
         Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         Nav nav;
@@ -281,6 +301,11 @@ final class PaneStates {
             nas = n;
             gps = g;
             air = a;
+            return this;
+        }
+
+        State notices(NoticeSnapshot n) {
+            notices = n;
             return this;
         }
 
@@ -428,7 +453,26 @@ final class PaneStates {
                 });
         s.failSelf = true;
         l.add(s);
+        l.add(new State("home, overseas notices").at(GUANTANAMO).notices(in.notices)
+                .page(Pages.PAGE_HOME));
+        l.add(new State("notams, overseas notices, at Guantanamo").at(GUANTANAMO)
+                .notices(in.notices).page(Pages.PAGE_NOTAMS));
+        l.add(new State("overseas notice detail: Cuba").at(GUANTANAMO).notices(in.notices)
+                .nav(notice(NoticeFixtures.CUBA)));
+        l.add(new State("overseas notice detail: area only in words").at(GUANTANAMO)
+                .notices(in.notices).nav(notice("A0053/26")));
+        l.add(new State("overseas notice detail: no longer on the page").at(GUANTANAMO)
+                .notices(in.notices).nav(notice("A0001/26")));
         return l;
+    }
+
+    private static Nav notice(final String id) {
+        return new Nav() {
+            @Override
+            public void go(Driver p) {
+                p.showNotice(id);
+            }
+        };
     }
 
     /** Index, among the airport rows, of the first airport without a position. */

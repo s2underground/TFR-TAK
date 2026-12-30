@@ -39,7 +39,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
 
 /**
- * The Swing pane against the ATAK pane: for each of the 35 states of the
+ * The Swing pane against the ATAK pane: for each of the 40 states of the
  * plugin's pane golden (golden/pane.txt, recorded from 1.2's Android views),
  * the Swing pane must show the same texts in the same order, each in the
  * same size, colour and type. With -Pshots=folder it also saves a picture
@@ -93,6 +93,8 @@ public class SwingPaneStatesTest {
                 p.updateGps(s.gps);
             if (s.air != null)
                 p.updateAirspace(s.air);
+            if (s.notices != null)
+                p.updateNotices(s.notices);
             p.showPage(Pages.PAGE_HOME);
             r.failSelf = s.failSelf;
             if (s.nav != null)
@@ -113,6 +115,11 @@ public class SwingPaneStatesTest {
         @Override
         public void showAirDetail(String uid) {
             p.showAirDetail(uid);
+        }
+
+        @Override
+        public void showNotice(String id) {
+            p.showNotice(id);
         }
 
         @Override

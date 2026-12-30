@@ -59,7 +59,7 @@ public final class NoticeList {
     private static final Pattern FILE_NUMBER = Pattern.compile(
             "(?i)KICZ.*?(?<![A-Za-z])([A-Z]\\d{4})[-_](\\d{2})(?!\\d)");
     private static final Pattern PDF_PATH = Pattern.compile(
-            "^/air_traffic/publications/[A-Za-z0-9 _.,()&'+=/-]{1,300}\\.pdf$",
+            "^/air_traffic/publications/[A-Za-z0-9 _.,()&'+=/\u2013\u2014-]{1,300}\\.pdf$",
             Pattern.CASE_INSENSITIVE);
 
     /**
