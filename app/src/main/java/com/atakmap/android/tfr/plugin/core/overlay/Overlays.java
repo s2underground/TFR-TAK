@@ -3,9 +3,11 @@ package com.atakmap.android.tfr.plugin.core.overlay;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
+import com.atakmap.android.tfr.plugin.core.present.NoticePlan;
 import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
 
 import java.util.ArrayList;
@@ -36,7 +38,7 @@ public final class Overlays {
 
     /** What a tapped map item is. */
     public enum Tap {
-        TFR, AIRSPACE, GPS, NONE
+        TFR, NOTICE, AIRSPACE, GPS, NONE
     }
 
     private Overlays() {
@@ -51,15 +53,35 @@ public final class Overlays {
             this.shapes = Collections.unmodifiableList(shapes);
             this.labels = Collections.unmodifiableList(labels);
         }
+
+        /** Both together, this one first. */
+        public TfrMap plus(TfrMap o) {
+            List<OverlayShape> s = new ArrayList<>(shapes);
+            s.addAll(o.shapes);
+            List<OverlayLabel> l = new ArrayList<>(labels);
+            l.addAll(o.labels);
+            return new TfrMap(s, l);
+        }
     }
 
     /** The TFRs to draw from a snapshot; empty for none (null). */
     public static TfrMap tfrs(Snapshot s, boolean securityOnly) {
+        return map(s == null ? Collections.<MapPlan.Shape>emptyList()
+                : MapPlan.build(s, securityOnly));
+    }
+
+    /**
+     * The FAA's overseas security notices that give an outline; they go in
+     * the TFR group, with the same kind of label. Empty for none (null).
+     */
+    public static TfrMap notices(NoticeSnapshot s, long now) {
+        return map(s == null ? Collections.<MapPlan.Shape>emptyList()
+                : NoticePlan.build(s, now));
+    }
+
+    private static TfrMap map(List<MapPlan.Shape> plan) {
         List<OverlayShape> shapes = new ArrayList<>();
         List<OverlayLabel> labels = new ArrayList<>();
-        if (s == null)
-            return new TfrMap(shapes, labels);
-        List<MapPlan.Shape> plan = MapPlan.build(s, securityOnly);
         for (MapPlan.Shape sh : plan)
             shapes.add(OverlayShape.area(sh.uid, sh.tfrId, points(sh.outline),
                     true, sh.title, new Style(sh.stroke, sh.fill, TFR_WIDTH,
@@ -109,17 +131,21 @@ public final class Overlays {
             return Tap.AIRSPACE;
         if (id.startsWith(OverlayPlan.GPS_PREFIX))
             return Tap.GPS;
+        if (NoticePlan.idOf(id) != null)
+            return Tap.NOTICE;
         return MapPlan.idOf(id) != null ? Tap.TFR : Tap.NONE;
     }
 
     /**
-     * What a tap on it opens: the TFR's NOTAM id, the airspace feature's id,
+     * What a tap on it opens: the TFR's or notice's NOTAM id, the airspace feature's id,
      * or null (GPS squares open the GPS page; anything else, nothing).
      */
     public static String tapOwner(String id) {
         switch (tapKind(id)) {
             case TFR:
                 return MapPlan.idOf(id);
+            case NOTICE:
+                return NoticePlan.idOf(id);
             case AIRSPACE:
                 return OverlayPlan.airOwner(id);
             default:

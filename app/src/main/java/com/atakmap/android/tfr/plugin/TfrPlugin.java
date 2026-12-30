@@ -24,6 +24,7 @@ import com.atakmap.android.tfr.plugin.core.app.TfrSession;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
@@ -32,6 +33,7 @@ import com.atakmap.android.tfr.plugin.jvm.DailyClient;
 import com.atakmap.android.tfr.plugin.jvm.ExecutorScheduler;
 import com.atakmap.android.tfr.plugin.jvm.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.jvm.NasClient;
+import com.atakmap.android.tfr.plugin.jvm.NoticeClient;
 import com.atakmap.android.tfr.plugin.jvm.SystemClock;
 import com.atakmap.android.tfr.plugin.ui.AtakPaneHost;
 import com.atakmap.coremap.filesystem.FileSystemUtils;
@@ -50,8 +52,8 @@ import java.io.IOException;
 
 /**
  * TFR-TAK: FAA Temporary Flight Restrictions on the ATAK map, read directly
- * from tfr.faa.gov, plus national airspace status, permanent airspace layers
- * (FAA ADDS) and yesterday's worldwide GPS quality (s2underground
+ * from tfr.faa.gov, plus the FAA's overseas security notices (www.faa.gov),
+ * national airspace status, permanent airspace layers (FAA ADDS) and yesterday's worldwide GPS quality (s2underground
  * gps-quality-daily). No server of our own in the loop and nothing about the
  * user is sent; the last data received is cached on the device.
  *
@@ -71,7 +73,7 @@ public final class TfrPlugin implements IPlugin {
     private volatile TfrSession session;
     private MainThread main;
     private AtakLayers layers;
-    private ExecutorScheduler nasSched, airSched, gpsSched;
+    private ExecutorScheduler nasSched, airSched, gpsSched, noticeSched;
     private MapEventDispatcher.MapEventDispatchListener clickListener;
 
     /** Called on the GL thread; the session hops to main and waits for the map to settle. */
@@ -175,7 +177,12 @@ public final class TfrPlugin implements IPlugin {
             }
         }, new File(cache, "gps"));
 
-        session = new TfrSession(new TfrSession.Engines(engine, nas, air, gps),
+        // Overseas security notices: the FAA's page on www.faa.gov.
+        noticeSched = new ExecutorScheduler();
+        NoticeMonitor notices = new NoticeMonitor(noticeSched, new NoticeClient(version()),
+                new File(cache, "notices"));
+
+        session = new TfrSession(new TfrSession.Engines(engine, nas, air, gps, notices),
                 new TfrSession.Ports(
                         new AtakSettings(AtakPreferences.getInstance(mapView.getContext())
                                 .getSharedPrefs()),
@@ -247,6 +254,10 @@ public final class TfrPlugin implements IPlugin {
         if (gpsSched != null) {
             gpsSched.shutdown();
             gpsSched = null;
+        }
+        if (noticeSched != null) {
+            noticeSched.shutdown();
+            noticeSched = null;
         }
         if (airSched != null) {
             airSched.shutdown();

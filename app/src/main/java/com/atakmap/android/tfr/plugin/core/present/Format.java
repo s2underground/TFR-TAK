@@ -47,6 +47,13 @@ public final class Format {
         return zuluWithDate(t) + " (" + local(t) + ")";
     }
 
+    /** "Mar 13, 2027 0500Z": for ends that can be years away. */
+    public String whenWithYear(long t) {
+        if (t == Schedule.FOREVER)
+            return "no published end";
+        return fmt("MMM d, yyyy HHmm", UTC, t) + "Z (" + local(t) + ")";
+    }
+
     /** "45 min", "3 h 10 min", "2 d 4 h". */
     public static String duration(long ms) {
         long min = Math.max(0, (ms + 59999) / 60000);

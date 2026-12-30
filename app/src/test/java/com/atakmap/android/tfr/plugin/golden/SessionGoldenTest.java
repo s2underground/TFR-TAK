@@ -12,6 +12,7 @@ import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
@@ -602,6 +603,11 @@ public class SessionGoldenTest {
         }
 
         @Override
+        public void updateNotices(NoticeSnapshot s) {
+            h.log("pane <- overseas notices: " + s.items.size());
+        }
+
+        @Override
         public void showPage(int page) {
             h.log("pane page " + Pages.title(page));
         }
@@ -614,6 +620,11 @@ public class SessionGoldenTest {
         @Override
         public void showAirDetail(String featureUid) {
             h.log("pane airspace detail " + featureUid);
+        }
+
+        @Override
+        public void showNotice(String id) {
+            h.log("pane notice detail " + id);
         }
 
         @Override

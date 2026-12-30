@@ -4,6 +4,7 @@ import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
@@ -58,6 +59,9 @@ public final class TfrApp {
         /** Show or remove the worldwide GPS-quality squares. */
         void setGpsLayer(boolean on);
 
+        /** Show or remove the overseas security notices. */
+        void setNoticesOnMap(boolean on);
+
         /** Switch an airspace layer on or off. */
         void setAirLayer(AirLayer layer, boolean on);
 
@@ -97,6 +101,10 @@ public final class TfrApp {
         st.air = s;
     }
 
+    public void updateNotices(NoticeSnapshot s) {
+        st.notices = s;
+    }
+
     // ---- pages ----------------------------------------------------------------
 
     public int page() {
@@ -108,6 +116,7 @@ public final class TfrApp {
         st.detailTfr = null;
         st.detailAirport = null;
         st.detailAir = null;
+        st.detailNotice = null;
         host.onPage(st.page);
         return Outcome.NEW_PAGE;
     }
@@ -126,12 +135,20 @@ public final class TfrApp {
         return Outcome.NEW_PAGE;
     }
 
+    /** An overseas security notice, from the list or a tap on its area. */
+    public Outcome showNotice(String id) {
+        showPage(Pages.PAGE_NOTAMS);
+        st.detailNotice = id;
+        return Outcome.NEW_PAGE;
+    }
+
     /** Back from a detail page, else to Home; not handled if already home. */
     public Outcome back() {
         if (st.inDetail()) {
             st.detailTfr = null;
             st.detailAirport = null;
             st.detailAir = null;
+            st.detailNotice = null;
             return Outcome.REDRAW;
         }
         if (st.page == Pages.PAGE_HOME)
@@ -163,6 +180,11 @@ public final class TfrApp {
                 st.gpsLayer = !st.gpsLayer;
                 host.setGpsLayer(st.gpsLayer);
                 return Outcome.REDRAW;
+            case TOGGLE_NOTICES:
+                host.setNoticesOnMap(!host.noticesOnMap());
+                return Outcome.REDRAW;
+            case NOTICE:
+                return showNotice(a.id);
             case FILTER_ALL:
                 st.securityOnly = false;
                 host.setSecurityOnly(false);

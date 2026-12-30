@@ -131,7 +131,7 @@ final class PaneStates {
         final List<String> log = new ArrayList<>();
         final Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         LatLon self, where;
-        boolean failSelf;
+        boolean failSelf, notices = true;
 
         @Override
         public void refresh() {
@@ -209,6 +209,17 @@ final class PaneStates {
         @Override
         public void setGpsLayer(boolean on) {
             log.add("setGpsLayer " + on);
+        }
+
+        @Override
+        public boolean noticesOnMap() {
+            return notices;
+        }
+
+        @Override
+        public void setNoticesOnMap(boolean on) {
+            log.add("setNoticesOnMap " + on);
+            notices = on;
         }
 
         @Override

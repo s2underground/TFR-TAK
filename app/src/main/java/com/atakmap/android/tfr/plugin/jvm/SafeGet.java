@@ -37,6 +37,12 @@ final class SafeGet {
 
     static byte[] get(URL url, int maxBytes, int readTimeoutMs, String userAgent,
             String... hosts) throws IOException {
+        return get(url, "application/json, application/octet-stream", maxBytes, readTimeoutMs,
+                userAgent, hosts);
+    }
+
+    static byte[] get(URL url, String accept, int maxBytes, int readTimeoutMs, String userAgent,
+            String... hosts) throws IOException {
         if (!allowed(url, hosts))
             throw new IOException("blocked: not an allowed address");
         HttpURLConnection c = (HttpURLConnection) url.openConnection();
@@ -46,7 +52,7 @@ final class SafeGet {
             c.setReadTimeout(readTimeoutMs);
             c.setUseCaches(false);
             c.setRequestProperty("User-Agent", userAgent);
-            c.setRequestProperty("Accept", "application/json, application/octet-stream");
+            c.setRequestProperty("Accept", accept);
             int code = c.getResponseCode();
             if (!allowed(c.getURL(), hosts))
                 throw new IOException("blocked: response from another host");

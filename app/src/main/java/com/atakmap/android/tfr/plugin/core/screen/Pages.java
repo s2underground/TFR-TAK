@@ -2,20 +2,24 @@ package com.atakmap.android.tfr.plugin.core.screen;
 
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
+import com.atakmap.android.tfr.plugin.core.Schedule;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Tuning;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.notice.Notice;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.GpsRows;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
+import com.atakmap.android.tfr.plugin.core.present.NoticeRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 
 import java.util.ArrayList;
@@ -45,16 +49,19 @@ public final class Pages {
         public NasSnapshot nas;
         public GpsSnapshot gps;
         public AirspaceSnapshot air;
+        public NoticeSnapshot notices;
         public int page = PAGE_HOME;
         public boolean onMap, labels, securityOnly, showEnded, gpsLayer;
-        /** Detail page: a TFR id, an airport event or an airspace uid; else none. */
+        /** Detail page: a TFR id, an airport event, an airspace uid or a notice id; else none. */
         public String detailTfr;
         public AirportEvent detailAirport;
         public double detailAirportDist = Double.NaN;
         public String detailAir;
+        public String detailNotice;
 
         public boolean inDetail() {
-            return detailTfr != null || detailAirport != null || detailAir != null;
+            return detailTfr != null || detailAirport != null || detailAir != null
+                    || detailNotice != null;
         }
     }
 
@@ -125,7 +132,9 @@ public final class Pages {
         b.append(st.page).append(st.detailTfr).append(st.detailAir)
                 .append(st.detailAirport == null ? "" : st.detailAirport.key())
                 .append(st.onMap).append(st.labels).append(st.securityOnly)
-                .append(st.showEnded).append(st.gpsLayer).append('|');
+                .append(st.showEnded).append(st.gpsLayer).append(st.detailNotice).append('|');
+        if (st.page == PAGE_HOME || st.page == PAGE_NOTAMS)
+            b.append(noticeSig());
         if (st.inDetail())
             return b.append(snap == null ? 0 : snap.nowMs / Tuning.TICK_MS)
                     .append(nas == null ? 0 : nas.nowMs)
@@ -161,6 +170,27 @@ public final class Pages {
         return b.toString();
     }
 
+    /** Changes with the notices, the minute, and the position (for distances). */
+    private String noticeSig() {
+        NoticeSnapshot s = st.notices;
+        StringBuilder b = new StringBuilder().append(q.noticesOnMap());
+        if (s == null)
+            return b.toString();
+        b.append(s.okMs).append(s.error).append(s.fromCache).append(now() / Tuning.TICK_MS);
+        for (NoticeSnapshot.Item it : s.items)
+            b.append(it.notice.id).append(it.notice.text.hashCode()).append(it.error)
+                    .append(it.possiblyWithdrawn);
+        if (st.page == PAGE_NOTAMS)
+            b.append(q.self());
+        return b.append('|').toString();
+    }
+
+    /** The newest time any data has: how the notices' states are judged. */
+    private long now() {
+        long t = st.notices == null ? 0 : st.notices.nowMs;
+        return st.snap == null ? t : Math.max(t, st.snap.nowMs);
+    }
+
     private String gpsSig() {
         GpsSnapshot gps = st.gps;
         if (gps == null)
@@ -183,6 +213,8 @@ public final class Pages {
             airportDetail(s);
         else if (st.detailAir != null)
             airDetail(s);
+        else if (st.detailNotice != null)
+            noticeDetail(s);
         else if (st.page == PAGE_HOME)
             homePage(s);
         else if (st.page == PAGE_AIRSPACE)
@@ -310,15 +342,31 @@ public final class Pages {
         s.add(new BigButtons(6,
                 new BigButtons.Big("GPS", gpsStatus, area != null ? lv.word : "—",
                         gpsTone(lv), Act.page(PAGE_GPS)),
-                new BigButtons.Big("NOTAMs", "COMING WITH FAA KEY", "SOON", Tone.DIM,
-                        Act.page(PAGE_NOTAMS))));
+                noticesButton()));
 
         // Map switches
         s.add(Text.section("ON THE MAP"));
         s.add(new Toggle("TFR shapes", st.onMap, true, Act.of(Act.Kind.TOGGLE_MAP)));
-        s.add(new Toggle("Labels", st.labels, st.onMap, Act.of(Act.Kind.TOGGLE_LABELS)));
+        s.add(new Toggle("Labels", st.labels, st.onMap || q.noticesOnMap(),
+                Act.of(Act.Kind.TOGGLE_LABELS)));
         s.add(gpsToggle());
+        s.add(noticesToggle());
         s.add(new Link("Airspace layers", airOnCount() + " ON  ›", Act.page(PAGE_LAYERS)));
+    }
+
+    private BigButtons.Big noticesButton() {
+        NoticeSnapshot n = st.notices;
+        boolean none = n == null || n.items.isEmpty();
+        boolean fresh = !none && NoticeRows.anyNew(n, now());
+        return new BigButtons.Big("NOTAMs", !none ? NoticeRows.summary(n, now())
+                : n != null && n.error != null ? "NO DATA" : "LOADING…",
+                none ? "…" : fresh ? "NEW" : "OK",
+                none ? Tone.DIM : fresh ? Tone.CAUTION : Tone.GO, Act.page(PAGE_NOTAMS));
+    }
+
+    private Toggle noticesToggle() {
+        return new Toggle("Overseas security notices", q.noticesOnMap(), true,
+                Act.of(Act.Kind.TOGGLE_NOTICES));
     }
 
     static Tone gpsTone(DailyGrid.Level l) {
@@ -629,7 +677,23 @@ public final class Pages {
 
     // ---- NOTAMs page -------------------------------------------------------------------
 
-    private static void notamPage(Screen s) {
+    private void notamPage(Screen s) {
+        NoticeSnapshot n = st.notices;
+        s.add(Text.section("OVERSEAS · FAA SECURITY NOTICES"));
+        s.add(Text.dim(NoticeRows.status(n, now())));
+        if (n != null && n.error != null)
+            s.add(Text.warn(n.error));
+        else if (n != null && n.okMs > 0 && n.stale(now()))
+            s.add(Text.warn("Not updated for over an hour."));
+        s.add(noticesToggle());
+        if (n != null && !n.items.isEmpty()) {
+            noticeRows(s, "PROHIBITED", n, false);
+            noticeRows(s, "ADVISORIES", n, true);
+        }
+        s.add(Text.dim("Bans and warnings for U.S. operators and U.S.-registered aircraft in "
+                + "other countries' airspace. They are international NOTAMs, not TFRs, so the "
+                + "TFR list never has them. Only an area given as coordinates can be drawn."));
+
         s.add(Text.section("NOTAMS · WITH YOUR OWN FAA KEY"));
         s.add(new NotamCard("Critical NOTAMs near you and nation-wide (GPS "
                 + "interference tests, ATC and navaid outages, airport "
@@ -639,6 +703,46 @@ public final class Pages {
                 + "request a client ID and secret. You will be able to enter "
                 + "them here; they will stay on this device."));
         s.add(Text.dim("Until then, TFRs, national and airport status, "
-                + "GPS quality and the airspace layers need no key."));
+                + "GPS quality, the airspace layers and the overseas notices need no key."));
+    }
+
+    private void noticeRows(Screen s, String title, NoticeSnapshot n, boolean advisories) {
+        List<NoticeRows.Row> rows = NoticeRows.rows(n, advisories, q.self(), now(), f);
+        s.add(Text.section(title + " · " + rows.size()));
+        if (rows.isEmpty())
+            s.add(Text.dim("None in force."));
+        for (NoticeRows.Row r : rows) {
+            boolean active = r.state == Schedule.State.ACTIVE;
+            s.add(new TfrRow(r.title, r.status, !active || r.notice.kind == Notice.Kind.ADVISORY
+                    ? Tone.CAUTION : Tone.STOP, r.subtitle, r.notes, r.distance,
+                    r.notice.kind.color, active, noticeMap(r.notice, "MAP"),
+                    Act.notice(r.notice.id)));
+        }
+    }
+
+    /** A button that zooms to the notice's areas; null if it has none. */
+    private static Button noticeMap(Notice n, String text) {
+        if (!n.hasOutline())
+            return null;
+        double south = 90, west = 180, north = -90, east = -180;
+        for (List<LatLon> a : n.areas)
+            for (LatLon p : a) {
+                south = Math.min(south, p.lat);
+                north = Math.max(north, p.lat);
+                west = Math.min(west, p.lon);
+                east = Math.max(east, p.lon);
+            }
+        Button b = Button.of(text, false, Act.zoom(south, west, north, east));
+        return text.equals("MAP") ? b.described("Show " + n.country + " on the map").minWidth(72)
+                : b;
+    }
+
+    private void noticeDetail(Screen s) {
+        NoticeSnapshot.Item it = st.notices == null ? null : st.notices.find(st.detailNotice);
+        Button back = Button.of("‹  NOTAMs", false, Act.of(Act.Kind.BACK));
+        Button map = it == null ? null : noticeMap(it.notice, "Show on map");
+        s.add(map == null ? new Buttons(0, back) : new Buttons(0, back, map));
+        s.add(Text.detail(it == null ? "KICZ " + st.detailNotice
+                + " is no longer on the FAA's page." : NoticeRows.detail(it, now(), f)));
     }
 }

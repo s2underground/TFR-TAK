@@ -17,4 +17,7 @@ public interface PaneQuery {
     LatLon where();
 
     boolean isCollapsed(Rows.Box box);
+
+    /** Whether the overseas security notices are on the map. */
+    boolean noticesOnMap();
 }

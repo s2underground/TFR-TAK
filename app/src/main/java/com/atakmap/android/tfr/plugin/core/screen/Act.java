@@ -19,6 +19,10 @@ public final class Act {
         TOGGLE_MAP,
         TOGGLE_LABELS,
         TOGGLE_GPS,
+        /** Show or hide the overseas security notices on the map. */
+        TOGGLE_NOTICES,
+        /** Open an overseas security notice ({@link #id}). */
+        NOTICE,
         FILTER_ALL,
         FILTER_SECURITY,
         FILTER_ENDED,
@@ -93,6 +97,10 @@ public final class Act {
         return withId(Kind.GO_TO, id);
     }
 
+    public static Act notice(String id) {
+        return withId(Kind.NOTICE, id);
+    }
+
     private static Act withId(Kind k, String id) {
         return new Act(k, -1, id, null, null, false, null, Double.NaN, Double.NaN, Double.NaN,
                 Double.NaN, Double.NaN, Double.NaN, Double.NaN);
@@ -130,6 +138,7 @@ public final class Act {
                 return "PAGE " + page;
             case DETAIL:
             case GO_TO:
+            case NOTICE:
                 return kind + " " + id;
             case SECTION:
                 return "SECTION " + box + (on ? " collapse" : " open");

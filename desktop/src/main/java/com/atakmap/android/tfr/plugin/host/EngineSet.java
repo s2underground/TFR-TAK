@@ -6,6 +6,7 @@ import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.jvm.ArcGisClient;
@@ -13,6 +14,7 @@ import com.atakmap.android.tfr.plugin.jvm.DailyClient;
 import com.atakmap.android.tfr.plugin.jvm.ExecutorScheduler;
 import com.atakmap.android.tfr.plugin.jvm.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.jvm.NasClient;
+import com.atakmap.android.tfr.plugin.jvm.NoticeClient;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The four engines a host hands to {@link TfrSession}, each on its own
+ * The engines a host hands to {@link TfrSession}, each on its own
  * background thread, as the ATAK plugin builds them (TfrPlugin.onStart):
  * live, on the plugin's plain-Java network clients, or on the recorded
  * test data ({@link DemoSources}). The cache folder has the same layout as
@@ -72,28 +74,32 @@ public final class EngineSet {
             public byte[] latest() throws IOException {
                 return dc.latest();
             }
-        });
+        }, new NoticeClient(version));
     }
 
     /** The recorded test data, on the demo's time. */
     public static EngineSet demo(File cache, DemoSources d, DemoTime time) {
-        return build(cache, time, d.faa(), d.nas(), d.airspace(), d.gps());
+        return build(cache, time, d.faa(), d.nas(), d.airspace(), d.gps(), d.notices());
     }
 
     private static EngineSet build(File cache, DemoTime demo, FaaClient faa,
-            NasMonitor.Source nasSrc, AirspaceStore.Source airSrc, GpsMonitor.Source gpsSrc) {
-        for (String d : new String[] { "nas", "airspace", "gps" })
+            NasMonitor.Source nasSrc, AirspaceStore.Source airSrc, GpsMonitor.Source gpsSrc,
+            NoticeMonitor.Source noticeSrc) {
+        for (String d : new String[] { "nas", "airspace", "gps", "notices" })
             new File(cache, d).mkdirs();
         List<Scheduler> all = new ArrayList<>();
         Scheduler tfrSched = sched(all, demo);
         Scheduler nasSched = sched(all, demo);
         Scheduler airSched = sched(all, demo);
         Scheduler gpsSched = sched(all, demo);
+        Scheduler noticeSched = sched(all, demo);
         TfrEngine tfr = new TfrEngine(tfrSched, faa, cache);
         NasMonitor nas = new NasMonitor(nasSched, nasSrc, new File(cache, "nas"));
         AirspaceStore air = new AirspaceStore(airSched, airSrc, new File(cache, "airspace"));
         GpsMonitor gps = new GpsMonitor(gpsSched, gpsSrc, new File(cache, "gps"));
-        return new EngineSet(new TfrSession.Engines(tfr, nas, air, gps), all);
+        NoticeMonitor notices = new NoticeMonitor(noticeSched, noticeSrc,
+                new File(cache, "notices"));
+        return new EngineSet(new TfrSession.Engines(tfr, nas, air, gps, notices), all);
     }
 
     private static Scheduler sched(List<Scheduler> all, DemoTime demo) {

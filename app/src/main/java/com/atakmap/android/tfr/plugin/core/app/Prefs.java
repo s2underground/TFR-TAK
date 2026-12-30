@@ -15,6 +15,8 @@ public final class Prefs {
     /** Alert distance for new TFRs and airport closures, NM; 0 = no alerts. */
     public static final String ALERT_NM = "tfrtak.alertNm";
     public static final String GPS_LAYER = "tfrtak.gpsLayer";
+    /** The FAA's overseas security notices are on the map (default on). */
+    public static final String NOTICES_VISIBLE = "tfrtak.noticesVisible";
     /** + layer name: an airspace layer is on. */
     public static final String AIR = "tfrtak.air.";
     public static final int DEFAULT_ALERT_NM = 50;

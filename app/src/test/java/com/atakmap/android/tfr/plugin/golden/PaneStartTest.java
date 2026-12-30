@@ -34,6 +34,7 @@ import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
@@ -423,6 +424,11 @@ public class PaneStartTest {
                 }
 
                 @Override
+                public void updateNotices(NoticeSnapshot s) {
+                    c.updateNotices(s);
+                }
+
+                @Override
                 public void showPage(int page) {
                     c.showPage(page);
                 }
@@ -435,6 +441,11 @@ public class PaneStartTest {
                 @Override
                 public void showAirDetail(String featureUid) {
                     c.showAirDetail(featureUid);
+                }
+
+                @Override
+                public void showNotice(String id) {
+                    c.showNotice(id);
                 }
 
                 @Override

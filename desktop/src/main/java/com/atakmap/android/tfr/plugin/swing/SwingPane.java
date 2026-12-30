@@ -6,6 +6,7 @@ import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.port.Log;
@@ -150,6 +151,11 @@ public final class SwingPane {
         render(false);
     }
 
+    public void updateNotices(NoticeSnapshot s) {
+        app.updateNotices(s);
+        render(false);
+    }
+
     public int page() {
         return app.page();
     }
@@ -165,6 +171,11 @@ public final class SwingPane {
     /** Details of an airspace area tapped on the map. */
     public void showAirDetail(String uid) {
         apply(app.showAirDetail(uid));
+    }
+
+    /** An overseas security notice tapped on the map. */
+    public void showNotice(String id) {
+        apply(app.showNotice(id));
     }
 
     /** Back from a detail page, else to Home; false if already home. */

@@ -6,6 +6,7 @@ import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
@@ -76,6 +77,11 @@ public final class AtakPaneHost implements PaneHost {
         }
 
         @Override
+        public void updateNotices(NoticeSnapshot s) {
+            c.updateNotices(s);
+        }
+
+        @Override
         public void showPage(int page) {
             c.showPage(page);
         }
@@ -88,6 +94,11 @@ public final class AtakPaneHost implements PaneHost {
         @Override
         public void showAirDetail(String featureUid) {
             c.showAirDetail(featureUid);
+        }
+
+        @Override
+        public void showNotice(String id) {
+            c.showNotice(id);
         }
 
         @Override

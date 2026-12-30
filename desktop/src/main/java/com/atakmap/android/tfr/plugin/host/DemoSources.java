@@ -6,6 +6,7 @@ import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -24,7 +25,9 @@ import java.util.concurrent.atomic.AtomicInteger;
  * does: the first look gets the 22:50Z files, every later one (the next
  * poll, or Refresh) the 23:00Z advisory list with the nationwide ground
  * stop and the airport file with the YUL ground stop. The FAA airspace
- * layers have no recorded pages yet, so they fail with a plain message.
+ * layers have no recorded pages yet, so they fail with a plain message. The
+ * overseas security notices are those of Dec 30, 2026 (the Cuba prohibition
+ * is still to come at the demo's time).
  */
 public final class DemoSources {
 
@@ -34,6 +37,7 @@ public final class DemoSources {
     /** The day of the recorded advisory lists (UTC, yyyymmdd). */
     static final int NAS_DATE = 20261113;
     static final String NAS_DIR = "nas/2026-11-13/";
+    static final String NOTICE_DIR = "notices/2026-12-30/";
     static final String GPS_FILE = "gps/2026-11-12.json.gz";
 
     private final File fixtures;
@@ -111,6 +115,22 @@ public final class DemoSources {
             @Override
             public byte[] latest() throws IOException {
                 return read(GPS_FILE);
+            }
+        };
+    }
+
+    /** Overseas notices: the FAA page and PDFs as recorded (see fixtures/notices). */
+    public NoticeMonitor.Source notices() {
+        return new NoticeMonitor.Source() {
+            @Override
+            public byte[] page() throws IOException {
+                return read(NOTICE_DIR + "page.html");
+            }
+
+            @Override
+            public byte[] pdf(String path) throws IOException {
+                return read(NOTICE_DIR + path.substring(path.lastIndexOf('/') + 1)
+                        .replaceAll("[ ()]", "_"));
             }
         };
     }

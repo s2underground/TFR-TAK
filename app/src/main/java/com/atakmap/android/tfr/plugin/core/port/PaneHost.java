@@ -4,6 +4,7 @@ import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 
 /**
@@ -33,11 +34,16 @@ public interface PaneHost {
 
         void updateAirspace(AirspaceSnapshot s);
 
+        void updateNotices(NoticeSnapshot s);
+
         void showPage(int page);
 
         void showDetail(String tfrId);
 
         void showAirDetail(String featureUid);
+
+        /** An overseas security notice's page ("A0062/26"). */
+        void showNotice(String id);
 
         /** On screen now. */
         boolean isVisible();
