@@ -183,6 +183,7 @@ public final class NoticeParser {
     /** What may stand between two corners of one outline. */
     private static final Pattern BETWEEN = Pattern.compile(
             "[\\s,;.\\-\u2013\u2014]*(?:(?:THENCE|THEN|AND|TO)\\s*){0,3}[\\s,]*");
+    private static final int MAX_BETWEEN = 40;
     private static final Pattern CLOSED = Pattern.compile("^[\\s,;.\\-\u2013\u2014]*(?:(?:THENCE|"
             + "THEN|AND|BACK|TO|THE)\\s+)*(?:POINT|PLACE) OF (?:ORIGIN|BEGINNING)");
     private static final Pattern NOT_INSIDE = Pattern.compile(
@@ -197,8 +198,8 @@ public final class NoticeParser {
             boolean more = m.find();
             if (more)
                 any = true;
-            if (!ring.isEmpty() && (!more || !BETWEEN.matcher(
-                    flat.substring(end, m.start())).matches())) {
+            if (!ring.isEmpty() && (!more || m.start() - end > MAX_BETWEEN
+                    || !BETWEEN.matcher(flat.substring(end, m.start())).matches())) {
                 ok &= finish(flat, start, end, ring, out);
                 ring = new ArrayList<>();
             }
@@ -222,7 +223,8 @@ public final class NoticeParser {
             List<List<LatLon>> out) {
         if (ring.contains(null))
             return false;
-        boolean closed = CLOSED.matcher(flat.substring(end)).find();
+        boolean closed = CLOSED.matcher(flat.substring(end,
+                Math.min(flat.length(), end + 80))).find();
         if (ring.size() > 1 && ring.get(0).equals(ring.get(ring.size() - 1))) {
             closed = true;
             ring.remove(ring.size() - 1);

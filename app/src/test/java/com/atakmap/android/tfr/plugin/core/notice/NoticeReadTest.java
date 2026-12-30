@@ -238,6 +238,29 @@ public class NoticeReadTest {
             }
     }
 
+    /** Long junk is read (or refused) at once: no pattern goes quadratic. */
+    @Test(timeout = 30_000)
+    public void hostileInputIsNotSlow() throws Exception {
+        String[] junk = { ", ", "SFC - ", "TO ", "2000N07500W TO ", "2000N07500W,", "29 DEC ",
+                "1", "SFC - UNL: 29 DEC 1843 UTC ", "KICZ A", "<a href=\"", "<h2>", "<", "&#1", "<a>", "</a>", "<a href=\"KICZ\">",
+                "KICZ A0062/26 ", "KICZ",
+                "<a href=\"KICZ ", " " };
+        for (String j : junk) {
+            long t0 = System.nanoTime();
+            StringBuilder b = new StringBuilder("WITHIN 2000N07500W");
+            while (b.length() < 200_000)
+                b.append(j);
+            text(b.toString());
+            try {
+                NoticeList.parse(b.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            } catch (IOException expected) {
+                // no notices
+            }
+            long ms = (System.nanoTime() - t0) / 1_000_000;
+            assertTrue("\"" + j + "\" took " + ms + " ms", ms < 5000);
+        }
+    }
+
     // ---- damaged PDFs ----
 
     /** Any damage gives text or an IOException, never another failure or a hang. */

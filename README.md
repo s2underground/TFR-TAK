@@ -10,8 +10,10 @@ site (tfr.faa.gov), and shows national airspace status: nationwide ground
 stops and other Command Center events, and airport ground stops, delay
 programs and closures (nasstatus.faa.gov, www.fly.faa.gov). Since 1.2 it
 also shows GPS interference reported by aircraft, worldwide (S2Underground
-gps-quality-daily), and the FAA's permanent airspace as map layers (FAA
-ADDS). No server of our own is involved and nothing about the user is
+gps-quality-daily), the FAA's permanent airspace as map layers (FAA
+ADDS), and the FAA's overseas security notices: bans and warnings for
+U.S. operators in other countries' airspace, such as Cuba, which are not
+TFRs and are never in the TFR list (www.faa.gov). No server of our own is involved and nothing about the user is
 sent. It is meant for
 people on the ground (incident and disaster response, drone operators,
 prepared citizens) who want to know when an airspace closure goes into
@@ -35,6 +37,12 @@ effect near them; pilots should keep using their aviation apps.
   first) and Text-only (collapsed); "Security & VIP only" filter; full
   NOTAM text, every area's altitudes and schedule, and "Show on map"
 - Tap a TFR on the map to open its details
+- NOTAMs page (1.2): the FAA's overseas security notices, prohibitions
+  first, newest on top, with full text. Those that give their area as
+  coordinates are drawn on the map (red = prohibition, orange =
+  advisory); an area only described in words ("the Libya flight
+  information region") is listed, not drawn. Own map switch, on by
+  default; saved for offline use
 - GPS page (1.2): stoplight for 150 NM around you from yesterday's
   aircraft reports, hours with degraded GPS, nearby degraded squares, and
   a worldwide map layer of degraded squares
@@ -134,7 +142,7 @@ _________________________________________________________________
 PORTS REQUIRED
 
 Outbound HTTPS (443) to tfr.faa.gov, nasstatus.faa.gov,
-www.fly.faa.gov, services6.arcgis.com (FAA ADDS airspace layers) and
+www.fly.faa.gov, www.faa.gov (overseas notices), services6.arcgis.com (FAA ADDS airspace layers) and
 raw.githubusercontent.com (the daily GPS file) only.
 
 _________________________________________________________________
@@ -163,10 +171,15 @@ tfr.faa.gov runs only on request:
 
     ./gradlew testCivDebugUnitTest -Ptfr.live=true
 
+The overseas notices are tested on the FAA's page and all 24 of its
+notices as they were on Dec 30, 2026 (fixtures/notices/).
+
 _________________________________________________________________
 DEVELOPER NOTES
 
 Data source: https://tfr.faa.gov/tfrapi/exportTfrList (JSON list) and
 https://tfr.faa.gov/download/detail_<n>_<nnnn>.xml (per TFR). These are
 the FAA's public website endpoints; if they change, only jvm/ and
-core/TfrListParser / core/TfrXmlParser need updating.
+core/TfrListParser / core/TfrXmlParser need updating. Overseas notices:
+https://www.faa.gov/air_traffic/publications/us_restrictions and the PDFs
+it links (core/notice/, see docs/DESIGN.md).

@@ -51,9 +51,10 @@ public final class NoticeList {
         return new Link(id, country, title, isPath(path) ? path : null);
     }
 
-    private static final Pattern ITEM = Pattern.compile(
-            "<h2\\b[^>]*>(.*?)</h2>|<a\\b[^>]*?\\bhref\\s*=\\s*\"([^\"]*)\"[^>]*>(.*?)</a>",
-            Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
+    private static final Pattern HREF = Pattern.compile("\\bhref\\s{0,9}=\\s{0,9}\"([^\"]*)\"",
+            Pattern.CASE_INSENSITIVE);
+    /** Longer tags, headings and link texts are not a notice's. */
+    private static final int MAX_TAG = 2000;
     private static final Pattern NUMBER = Pattern.compile(
             "KICZ\\D{0,12}\\b([A-Z]\\d{4})/(\\d{2})\\b");
     private static final Pattern FILE_NUMBER = Pattern.compile(
@@ -74,15 +75,40 @@ public final class NoticeList {
         String s = new String(html, StandardCharsets.UTF_8);
         List<Link> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        String country = "";
-        Matcher m = ITEM.matcher(s);
-        while (m.find() && out.size() < MAX_LINKS) {
-            if (m.group(1) != null) {
-                country = text(m.group(1));
+        String country = "", href = null;
+        int heading = -1, link = -1;
+        // One pass over the tags, so a damaged page can't make it slow.
+        for (int lt = s.indexOf('<'), gt = 0; lt >= 0 && out.size() < MAX_LINKS;
+                lt = s.indexOf('<', lt + 1)) {
+            if (gt <= lt)
+                gt = s.indexOf('>', lt);
+            if (gt < 0)
+                break;
+            boolean h2 = isTag(s, lt + 1, "h2"), a = isTag(s, lt + 1, "a");
+            if (h2) {
+                heading = gt + 1;
                 continue;
             }
-            String title = text(m.group(3));
-            String href = percentDecode(unescape(m.group(2)).trim());
+            if (a) {
+                Matcher h = HREF.matcher(gt - lt > MAX_TAG ? "" : s.substring(lt, gt));
+                href = h.find() ? percentDecode(unescape(h.group(1)).trim()) : null;
+                link = gt + 1;
+                continue;
+            }
+            if (s.charAt(lt + 1) != '/')
+                continue;
+            if (heading >= 0 && isTag(s, lt + 2, "h2")) {
+                country = heading <= lt && lt - heading <= MAX_TAG
+                        ? text(s.substring(heading, lt)) : "";
+                heading = -1;
+                continue;
+            }
+            if (link < 0 || !isTag(s, lt + 2, "a"))
+                continue;
+            String title = link <= lt && lt - link <= MAX_TAG ? text(s.substring(link, lt)) : "";
+            link = -1;
+            if (href == null)
+                continue;
             Matcher n = NUMBER.matcher(title);
             if (!n.find()) {
                 n = FILE_NUMBER.matcher(href);
@@ -96,6 +122,13 @@ public final class NoticeList {
         if (out.isEmpty())
             throw new IOException("no notices found on the FAA page (has it changed?)");
         return Collections.unmodifiableList(out);
+    }
+
+    /** Whether a tag of this name (lower case) starts at i, just after its "<" or "</". */
+    private static boolean isTag(String s, int i, String name) {
+        int end = i + name.length();
+        return s.regionMatches(true, i, name, 0, name.length()) && end < s.length()
+                && !Character.isLetterOrDigit(s.charAt(end)) && s.charAt(end) != '-';
     }
 
     /** The path of a link to a PDF in the FAA's publications folder; else null. */

@@ -272,3 +272,47 @@ within 50 NM, GND STOP, DELAY PGM, GPS), big buttons (Airspace, TFRs, GPS,
 NOTAMs) with a status line and chip, then the map switches. Each page has
 an on-screen ‹ back button; the pane always opens on Home.
 
+## Overseas security notices (1.2, Dec 30, 2026)
+
+Why: on Dec 29, 2026 the FAA closed part of Cuban airspace around
+Guantanamo to U.S. operators (KICZ A0062/26) and the plugin showed
+nothing. Such bans are international NOTAMs issued as KICZ, not TFRs:
+tfr.faa.gov had no trace of it (list of 60 TFRs checked), nor do the NAS
+Status page or the Command Center advisories carry them.
+
+- Source (public, no key): the FAA's "Prohibitions, Restrictions and
+  Notices" page, `https://www.faa.gov/air_traffic/publications/us_restrictions`
+  (no trailing slash: that is a redirect, which `SafeGet` refuses). It is a
+  hand-kept HTML page: a heading per country and a link to a PDF per
+  notice. Not usable: the NOTAM Search site refuses automated clients
+  (HTTP 403) and the FAA's NOTAM API needs a key.
+- `core/notice/NoticeList` reads the page (one pass over its tags), and
+  accepts only PDFs in `/air_traffic/publications/`. No notices at all is
+  an error: the page must have changed.
+- `core/notice/PdfText` gets the text out of a PDF: enough of the format
+  for the FAA's files (compressed objects and streams, font maps), with
+  size, depth and page limits; anything else is "could not be read".
+  Checked against pdftotext on every file of Dec 30.
+- `core/notice/NoticeParser` reads the number (it must match the link),
+  kind, times, altitudes and outlines. An outline is drawn only if the text
+  closes it ("TO POINT OF ORIGIN", or the first corner again), it doesn't
+  cross itself or the date line, and it isn't an exclusion. Sides at one
+  latitude follow the parallel, others the shortest line. Times that can't
+  be read count as in force, with a warning; a notice is never hidden
+  because of its wording.
+- `core/engine/NoticeMonitor`: the page every 15 min (5 min after a
+  failure); a PDF when new or relinked, again after 6 h (7 days for
+  notices longer than 30 days) in case it was replaced in place; gone from
+  the page for two looks = dropped. Offline copy: `tools/tfrtak/notices/
+  notices.json` (texts, parsed again at start).
+- Drawn in the TFR group (`core/present/NoticePlan`): solid, dashed until
+  in force, off the map when it ends. "TFR shapes" and "Security & VIP"
+  don't affect them; they have their own switch (`tfrtak.noticesVisible`,
+  on by default). Labels follow the "Labels" switch.
+- No notifications yet: a new notice is marked NEW on the home page for a
+  week.
+- Known limits: 22 of the 24 notices of Dec 30 name a country or flight
+  information region in words, or give only part of an outline (Haiti), so
+  they are listed but not drawn. The notice covers only the airspace its
+  text names inside the outline (Cuba's outline reaches over the sea).
+  The page is updated by hand, so it can lag the NOTAM system.
