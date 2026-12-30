@@ -277,8 +277,7 @@ an on-screen ‹ back button; the pane always opens on Home.
 Why: on Dec 29, 2026 the FAA closed part of Cuban airspace around
 Guantanamo to U.S. operators (KICZ A0062/26) and the plugin showed
 nothing. Such bans are international NOTAMs issued as KICZ, not TFRs:
-tfr.faa.gov had no trace of it (list of 60 TFRs checked), nor do the NAS
-Status page or the Command Center advisories carry them.
+tfr.faa.gov had no trace of it (its list of 60 TFRs, Dec 30, 02:35Z).
 
 - Source (public, no key): the FAA's "Prohibitions, Restrictions and
   Notices" page, `https://www.faa.gov/air_traffic/publications/us_restrictions`
@@ -292,7 +291,7 @@ Status page or the Command Center advisories carry them.
 - `core/notice/PdfText` gets the text out of a PDF: enough of the format
   for the FAA's files (compressed objects and streams, font maps), with
   size, depth and page limits; anything else is "could not be read".
-  Checked against pdftotext on every file of Dec 30.
+  Same words as pdftotext on all 24 files of Dec 30.
 - `core/notice/NoticeParser` reads the number (it must match the link),
   kind, times, altitudes and outlines. An outline is drawn only if the text
   closes it ("TO POINT OF ORIGIN", or the first corner again), it doesn't
