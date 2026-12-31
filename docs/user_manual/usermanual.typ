@@ -4,7 +4,7 @@
 
 #show: userguide.with(
    plugin-name: "TFR-TAK",
-   plugin-version: "1.2",
+   plugin-version: "1.2-test1",
    platform: "ATAK",
    platform-version: "5.6.0",
 )
