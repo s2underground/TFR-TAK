@@ -104,8 +104,9 @@ public final class WeatherWarnings {
                 : type.equals("AIRMET") ? Notice.Kind.AIRMET : Notice.Kind.SIGMET;
         String where = part == 2 ? str(p, "name") : str(p, "firName");
         String fir = str(p, "firId");
-        if (where.startsWith(fir + " "))
-            where = where.substring(fir.length() + 1);
+        // "MMFO MAZATLAN OCEANICA" comes with firId MMFR, "CZQX GANDER OCEANIC" with CZQX/O
+        if (where.matches("[A-Z]{4} .+") && fir.startsWith(where.substring(0, 1)))
+            where = where.substring(5);
         d.place = (name != null ? name : hazard.isEmpty() ? "Weather" : hazard)
                 + (where.isEmpty() ? "" : " \u00b7 " + SeaWarnings.words(where));
         d.title = str(p, "qualifier");
