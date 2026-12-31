@@ -9,6 +9,7 @@ import static org.junit.Assert.fail;
 import com.atakmap.android.tfr.plugin.core.Boundary;
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.LatLon;
+import com.atakmap.android.tfr.plugin.core.region.AreaReader;
 import com.atakmap.android.tfr.plugin.core.Schedule;
 
 import org.junit.Test;
@@ -114,31 +115,31 @@ public class NoticeReadTest {
 
     /** Each notice: id, kind, from, to, altitudes, outlines (checked by hand against the PDFs). */
     private static final String[] ALL = {
-            "A0007/25 PROHIBITION 2025-07-01T13:46 2028-07-25T23:59 SFC\u2013FL319 0",
-            "A0003/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 0",
-            "A0054/26 ADVISORY 2026-09-14T18:23 2027-03-13T05:00 SFC\u2013UNL 0",
-            "A0050/26 ADVISORY 2026-09-10T14:23 2027-03-13T05:00 SFC\u2013UNL 0",
+            "A0007/25 PROHIBITION 2025-07-01T13:46 2028-07-25T23:59 SFC\u2013FL319 1",
+            "A0003/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 1",
+            "A0054/26 ADVISORY 2026-09-14T18:23 2027-03-13T05:00 SFC\u2013UNL 1",
+            "A0050/26 ADVISORY 2026-09-10T14:23 2027-03-13T05:00 SFC\u2013UNL 1",
             "A0062/26 PROHIBITION 2026-12-29T18:43 2026-12-30T19:00 SFC\u2013UNL 1",
-            "A0051/26 ADVISORY 2026-09-10T14:36 2027-03-13T05:00 SFC\u2013UNL 0",
-            "A0046/26 PROHIBITION 2026-09-01T12:30 2027-03-02T05:00 SFC\u20139,999 ft MSL 0",
-            "A0011/24 PROHIBITION 2024-10-04T15:30 2027-10-31T23:59 SFC\u2013UNL 0",
-            "A0013/24 PROHIBITION 2024-10-16T13:40 2027-10-26T23:59 SFC\u2013FL320 0",
-            "A0003/24 PROHIBITION 2024-03-13T13:35 2028-09-18T23:59 SFC\u2013UNL 0",
-            "A0005/25 PROHIBITION 2025-03-20T16:00 2028-03-20T23:59 SFC\u2013UNL 0",
-            "A0023/26 ADVISORY 2026-02-20T20:01 2027-02-21T23:59 SFC\u2013UNL 0",
-            "A0053/26 ADVISORY 2026-09-10T14:54 2027-03-13T05:00 SFC\u2013UNL 0",
-            "A0047/26 ADVISORY 2026-09-10T13:33 2027-03-13T05:00 SFC\u2013UNL 0",
+            "A0051/26 ADVISORY 2026-09-10T14:36 2027-03-13T05:00 SFC\u2013UNL 2",
+            "A0046/26 PROHIBITION 2026-09-01T12:30 2027-03-02T05:00 SFC\u20139,999 ft MSL 1",
+            "A0011/24 PROHIBITION 2024-10-04T15:30 2027-10-31T23:59 SFC\u2013UNL 1",
+            "A0013/24 PROHIBITION 2024-10-16T13:40 2027-10-26T23:59 SFC\u2013FL320 1",
+            "A0003/24 PROHIBITION 2024-03-13T13:35 2028-09-18T23:59 SFC\u2013UNL 1",
+            "A0005/25 PROHIBITION 2025-03-20T16:00 2028-03-20T23:59 SFC\u2013UNL 1",
+            "A0023/26 ADVISORY 2026-02-20T20:01 2027-02-21T23:59 SFC\u2013UNL 1",
+            "A0053/26 ADVISORY 2026-09-10T14:54 2027-03-13T05:00 SFC\u2013UNL 1",
+            "A0047/26 ADVISORY 2026-09-10T13:33 2027-03-13T05:00 SFC\u2013UNL 1",
             "A0052/26 ADVISORY 2026-09-10T14:48 2027-03-13T05:00 SFC\u2013UNL 1",
-            "A0048/26 ADVISORY 2026-09-10T13:46 2027-03-13T05:00 SFC\u2013UNL 0",
-            "A0016/20 ADVISORY 2020-02-17T19:54 PERM SFC\u2013UNL 0",
-            "A0005/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 0",
-            "A0057/26 ADVISORY 2026-12-09T12:49 2027-03-10T05:00 SFC\u2013UNL 0",
-            "A0020/22 PROHIBITION 2022-12-29T11:27 2027-01-07T23:59 SFC\u2013FL259 0",
-            "A0012/23 PROHIBITION 2023-12-27T14:30 2028-12-30T23:59 SFC\u2013UNL 0",
-            "A0009/18 ADVISORY 2018-04-14T00:16 PERM SFC\u2013UNL 0",
-            "A0004/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 0",
+            "A0048/26 ADVISORY 2026-09-10T13:46 2027-03-13T05:00 SFC\u2013UNL 1",
+            "A0016/20 ADVISORY 2020-02-17T19:54 PERM SFC\u2013UNL 3",
+            "A0005/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 1",
+            "A0057/26 ADVISORY 2026-12-09T12:49 2027-03-10T05:00 SFC\u2013UNL 1",
+            "A0020/22 PROHIBITION 2022-12-29T11:27 2027-01-07T23:59 SFC\u2013FL259 1",
+            "A0012/23 PROHIBITION 2023-12-27T14:30 2028-12-30T23:59 SFC\u2013UNL 1",
+            "A0009/18 ADVISORY 2018-04-14T00:16 PERM SFC\u2013UNL 1",
+            "A0004/22 PROHIBITION 2022-02-24T19:30 PERM SFC\u2013UNL 5",
             // its end is given in Eastern time: 07 JAN 23:59 ET
-            "A0022/24 PROHIBITION 2024-12-30T14:30 2028-01-08T04:59 SFC\u2013UNL 0" };
+            "A0022/24 PROHIBITION 2024-12-30T14:30 2028-01-08T04:59 SFC\u2013UNL 1" };
 
     @Test
     public void readsEveryNoticeOnThePage() throws Exception {
@@ -148,8 +149,7 @@ public class NoticeReadTest {
             assertFalse(l.id, n.text.indexOf('\uFFFD') >= 0);
             got.add(n.id + "|" + n.kind + "|" + n.fromMs + "|" + n.toMs + "|" + n.vertical + "|"
                     + n.areas.size());
-            // Haiti gives one coordinate inside a description in words
-            assertEquals(l.id + n.warnings, l.id.equals("A0046/26") ? 1 : 0, n.warnings.size());
+            assertTrue(l.id + n.warnings, n.warnings.isEmpty());
         }
         for (String s : ALL) {
             String[] w = s.split(" ", 5);
@@ -200,14 +200,25 @@ public class NoticeReadTest {
                         + " TO POINT OF ORIGIN" + WHEN, // 60 minutes
                 "WITHIN 2000N07500W TO 2100N07400W TO 2100N07500W TO 2000N07400W"
                         + " TO POINT OF ORIGIN" + WHEN, // crosses itself
-                "WITHIN 17NM OF 191000N0723100W" + WHEN,
-                "WITHIN 1000N17500E TO 1000N17500W TO 2000N17500W TO POINT OF ORIGIN" + WHEN };
+                "WITHIN 2000N07500W TO 2000N07400W TO POINT OF ORIGIN" + WHEN }; // a line
         for (String s : none) {
             Notice n = text(s);
-            assertTrue(s, n.areas.isEmpty());
+            // not half an area, but all of Cuba, and that is said
+            assertEquals(s, AreaReader.Fit.PART, n.fit);
+            assertEquals(s, "Cuba", n.region);
             assertEquals(s, 1, n.warnings.size());
         }
-        assertTrue(text("THE HAVANA FIR" + WHEN).warnings.isEmpty());
+        Notice n = text("THE HAVANA FIR" + WHEN);
+        assertEquals(AreaReader.Fit.REGION, n.fit);
+        assertTrue(n.warnings.isEmpty());
+        n = text("WITHIN 17NM OF 191000N0723100W" + WHEN);
+        assertEquals(AreaReader.Fit.LIMITS, n.fit);
+        assertEquals(34 / 60.0, n.north - n.south, 0.03);
+        assertTrue(n.warnings.isEmpty());
+        // across 180 degrees: one outline on each side
+        n = text("WITHIN 1000N17500E TO 1000N17500W TO 2000N17500W TO POINT OF ORIGIN" + WHEN);
+        assertEquals(AreaReader.Fit.COORDINATES, n.fit);
+        assertEquals(2, n.areas.size());
     }
 
     @Test

@@ -78,10 +78,18 @@ public final class NoticeParser {
         areas(flat, d.areas, d.warnings);
         if (!d.areas.isEmpty())
             d.fit = Fit.COORDINATES;
-        else
-            named(d, regions.read(flat, l.country));
+        else {
+            AreaReader.Area a = regions.read(flat, l.country);
+            // "WITHIN 17NM OF 191000N0723100W": the coordinates were part of the words.
+            if (a.fit == Fit.LIMITS)
+                d.warnings.remove(ODD_OUTLINE);
+            named(d, a);
+        }
         return d.build();
     }
+
+    private static final String ODD_OUTLINE =
+            "It has coordinates that don't make a simple outline.";
 
     /** Takes over an area found from the words. */
     static void named(Notice.Draft d, AreaReader.Area a) {
@@ -231,7 +239,7 @@ public final class NoticeParser {
         if (any && !ok) {
             // Half an area would be worse than the whole region it is in.
             out.clear();
-            warn.add("It has coordinates that don't make a simple outline.");
+            warn.add(ODD_OUTLINE);
         }
     }
 

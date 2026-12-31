@@ -49,19 +49,22 @@ public final class WeatherWarnings {
             HAZARDS.put(h[i], h[i + 1]);
     }
 
+    /** What stands for the service's answer "no content": none in force. */
+    public static byte[] none() {
+        return "{\"features\":[]}".getBytes(StandardCharsets.UTF_8);
+    }
+
     /**
      * One product's warnings.
      *
      * @param part index into {@link #PARTS}
      */
     public static List<Notice> parse(int part, byte[] json) throws IOException {
-        if (json == null)
+        if (json == null || json.length == 0)
             throw new IOException("empty answer");
         if (json.length > MAX_BYTES)
             throw new IOException("answer too large");
         List<Notice> out = new ArrayList<>();
-        if (json.length == 0)
-            return out; // "no content": none in force
         try {
             JSONArray a = new JSONObject(new String(json, StandardCharsets.UTF_8))
                     .optJSONArray("features");

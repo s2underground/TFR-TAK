@@ -1,5 +1,6 @@
 package com.atakmap.android.tfr.plugin.jvm;
 
+import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 import com.atakmap.android.tfr.plugin.core.engine.FeedMonitor;
 import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.notice.GpsTests;
@@ -43,8 +44,14 @@ public final class FeedClient implements FeedMonitor.Source {
                 return SafeGet.get(u, "application/xml", UkNotams.MAX_BYTES, READ_TIMEOUT_MS,
                         userAgent, u.getHost());
             case WEATHER:
-                return SafeGet.get(u, "application/json", WeatherWarnings.MAX_BYTES,
-                        READ_TIMEOUT_MS, userAgent, u.getHost());
+                try {
+                    return SafeGet.get(u, "application/json", WeatherWarnings.MAX_BYTES,
+                            READ_TIMEOUT_MS, userAgent, u.getHost());
+                } catch (FaaClient.HttpStatusException e) {
+                    if (e.status == 204) // "no content": none in force
+                        return WeatherWarnings.none();
+                    throw e;
+                }
             default:
                 return SafeGet.get(u, "application/pdf", PdfText.MAX_BYTES, READ_TIMEOUT_MS,
                         userAgent, u.getHost());

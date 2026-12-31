@@ -265,6 +265,7 @@ public class FeedReadTest {
                 .getBytes(StandardCharsets.UTF_8);
         assertTrue(WeatherWarnings.parse(1, none).isEmpty());
         assertTrue(WeatherWarnings.parse(2, none).isEmpty());
+        assertTrue("\"no content\"", WeatherWarnings.parse(2, WeatherWarnings.none()).isEmpty());
         for (String s : new String[] { "", "[]", "{}", "{\"error\":\"x\"}", "<html>" })
             for (int i = 0; i < WeatherWarnings.PARTS.length; i++)
                 try {

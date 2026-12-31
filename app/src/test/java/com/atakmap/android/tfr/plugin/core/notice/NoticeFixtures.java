@@ -171,7 +171,7 @@ public final class NoticeFixtures {
         }
     }
 
-    static List<NoticeList.Link> links() throws IOException {
+    public static List<NoticeList.Link> links() throws IOException {
         return NoticeList.parse(page());
     }
 }

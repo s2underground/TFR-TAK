@@ -39,24 +39,44 @@ public class AreaReaderTest {
     private static final String[] FAA = {
             "A0007/25 REGION in 34.53,69.17 out 41.30,69.24 out 33.69,73.05", // Kabul
             "A0003/22 REGION in 53.90,27.56 out 54.69,25.28 out 52.23,21.01", // Minsk
+            // the Pacific side only: not Managua, not the Caribbean
+            "A0054/26 LIMITS in 10,-90 out 12.13,-86.25 out 15.5,-82",
+            "A0050/26 LIMITS in 4,-79.5 out 4.71,-74.07 out 11.5,-75.5", // not Bogota
             "A0062/26 COORDINATES in 19.91,-75.21 out 23.13,-82.36", // Cuba, corners given
-            "A0004/22 REGION in 50.45,30.52 in 46.48,30.72 out 52.23,21.01", // Ukraine
-            "A0005/22 REGION in 55.75,37.62 in 47.23,39.70 out 59.93,30.34", // Moscow, Rostov
+            "A0051/26 LIMITS in -2,-85 out -0.18,-78.47", // not Quito
+            // Port-au-Prince and the 17 NM circle; not Cap-Haitien, Les Cayes, Santo Domingo
+            "A0046/26 LIMITS in 18.54,-72.34 in 19.4,-72.5 out 19.76,-72.20 out 18.2,-73.75"
+                    + " out 18.47,-69.9",
             "A0011/24 REGION in 35.69,51.39 out 33.31,44.36", // Tehran
             "A0013/24 REGION in 33.31,44.36 out 35.69,51.39", // Baghdad
             "A0003/24 REGION in 39.03,125.75 out 37.57,126.98", // Pyongyang
             "A0005/25 REGION in 32.88,13.19 out 36.81,10.18", // Tripoli
+            "A0023/26 REGION in 12.64,-8.00 out 13.51,2.11", // Bamako
+            // the Pacific and the Gulf of California; not Mexico City, not the Gulf of Mexico
+            "A0053/26 LIMITS in 26.5,-110.8 in 16,-100 out 19.43,-99.13 out 22,-95",
+            "A0047/26 REGION in 20,-112 out 19.43,-99.13", // Mazatlan Oceanic
+            "A0052/26 COORDINATES in 12,-105 out 5,-100",
+            "A0048/26 LIMITS in 6.5,-80 out 8.98,-79.52 out 10,-79.5", // not Panama City
+            // five regions, over the two gulfs only: not Riyadh, not the Red Sea
+            "A0016/20 LIMITS in 27,51 in 24.3,58.3 in 29,48.7 out 24.7,46.7 out 20,38",
+            // Rostov and Belgorod are within 160 NM of Ukraine's regions, Moscow isn't
+            "A0005/22 LIMITS in 47.23,39.70 in 50.60,36.59 out 55.75,37.62 out 50.45,30.52",
+            "A0057/26 REGION in 21.5,39.2 out 25.2,55.3", // Jeddah
+            "A0020/22 REGION in 2.05,45.32 out -1.29,36.82", // Mogadishu
             "A0012/23 REGION in 33.51,36.29 out 33.89,35.50", // Damascus
-            "A0052/26 COORDINATES in 12,-105 out 5,-100" };
+            // 200 NM around the Damascus region
+            "A0009/18 LIMITS in 33.89,35.50 in 35.17,33.36 out 41,29 out 24.7,46.7",
+            "A0004/22 REGION in 50.45,30.52 in 46.48,30.72 out 52.23,21.01", // Ukraine
+            "A0022/24 PART in 15.35,44.21 out 9.03,38.74" }; // Sanaa
 
     @Test
     public void everyOverseasNoticeHasAnArea() throws Exception {
-        for (com.atakmap.android.tfr.plugin.core.notice.Notice n : NoticeFixtures.all())
-            assertTrue(n.id + " " + n.place, n.hasOutline());
+        assertEquals(NoticeFixtures.links().size(), FAA.length);
         for (String s : FAA) {
             String[] w = s.split(" ");
             Notice n = NoticeFixtures.notice(w[0]);
             assertEquals(s, w[1], n.fit.name());
+            assertTrue(s + n.warnings, n.warnings.isEmpty());
             for (int i = 2; i < w.length; i += 2) {
                 String[] p = w[i + 1].split(",");
                 assertEquals(w[0] + " " + n.place + " " + w[i] + " " + w[i + 1],

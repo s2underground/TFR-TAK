@@ -58,6 +58,9 @@ public final class AreaReader {
     private static final Area NOTHING = new Area(Fit.NONE, new ArrayList<List<LatLon>>(), "");
     /** Most separate pieces drawn for one notice. */
     static final int MAX_PIECES = 24;
+    /** Longer texts are cut; the longest real one has under 5,000 letters, and says where first. */
+    private static final int MAX_TEXT = 10_000;
+    private static final int MAX_DISTANCES = 8;
 
     private final Regions regions;
     /** Upper-case name to country; longer names are tried first. */
@@ -176,7 +179,7 @@ public final class AreaReader {
     public Area read(String flat, String heading) {
         if (regions.isEmpty())
             return NOTHING;
-        String where = where(flat);
+        String where = where(flat.length() > MAX_TEXT ? flat.substring(0, MAX_TEXT) : flat);
         Area a = readOrder(order(where));
         if (a == null)
             a = readOrder(cut(where));
@@ -200,7 +203,7 @@ public final class AreaReader {
         String rest = s;
 
         Matcher m = WITHIN.matcher(s);
-        while (m.find()) {
+        for (int i = 0; i < MAX_DISTANCES && m.find(); i++) {
             double d = Integer.parseInt(m.group(1)) * (m.group(2).startsWith("K") ? 1 / 1.852 : 1);
             Matcher p = POINT_AFTER.matcher(s.substring(m.end()).trim());
             if (p.find()) {
@@ -230,11 +233,11 @@ public final class AreaReader {
         List<Region> waters = seas(s);
         Region inside = null;
         if (base.isEmpty() && !toBoundary)
-            base = land(s);
+            base = land(s, false);
         else if (!base.isEmpty()) {
             // "FIR KHARTOUM (HSSS) OVER THE TERRITORY OF SUDAN",
             // "MALI AIRSPACE, FIR NIAMEY (DRRR) AND FIR DAKAR (GOOO)"
-            List<Region> c = land(s);
+            List<Region> c = land(s, true);
             Matcher o = OVER_LAND.matcher(s);
             if (c.size() == 1 && (base.size() > 1 || o.find()))
                 inside = c.get(0);
@@ -382,8 +385,16 @@ public final class AreaReader {
     private static final Pattern LAND_AIRSPACE = Pattern.compile("^ AIRSPACE\\b");
     private static final Pattern MORE_LAND = Pattern.compile("^(?:,|,? AND|/) ?(?:THE )?");
 
-    /** The countries named after "territory and airspace of", "in", "over"... */
-    private List<Region> land(String s) {
+    /** "IN THE KUWAIT FLIGHT INFORMATION REGION (FIR) (OKAC)" names no country. */
+    private static final Pattern FIR_AFTER = Pattern.compile("^ (?:OCEANIC |UPPER )?"
+            + "(?:FLIGHT INFORMATION|INFORMATION REGION|FIR\\b|UIR\\b|\\([A-Z]{4}\\))");
+
+    /**
+     * The countries named after "territory and airspace of", "in", "over"...
+     *
+     * @param besideFirs names of flight information regions are not countries
+     */
+    private List<Region> land(String s, boolean besideFirs) {
         List<Region> out = new ArrayList<>();
         if (country == null)
             return out;
@@ -394,8 +405,9 @@ public final class AreaReader {
             Matcher c = country.matcher(s);
             c.region(at, s.length());
             while (c.lookingAt()) {
-                add(out, countries.get(c.group(1)));
                 at = c.end();
+                if (!besideFirs || !FIR_AFTER.matcher(s.substring(at)).find())
+                    add(out, countries.get(c.group(1)));
                 Matcher more = MORE_LAND.matcher(s.substring(at));
                 if (!more.find())
                     break;
