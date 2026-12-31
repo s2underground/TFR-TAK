@@ -173,7 +173,7 @@ public final class SwingPane {
         apply(app.showAirDetail(uid));
     }
 
-    /** An overseas security notice tapped on the map. */
+    /** An airspace notice tapped on the map. */
     public void showNotice(String id) {
         apply(app.showNotice(id));
     }

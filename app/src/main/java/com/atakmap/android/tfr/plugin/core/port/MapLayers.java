@@ -6,7 +6,7 @@ import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import java.util.List;
 
 /**
- * The plugin's map groups (ATAK: atak/MapLayer and two atak/ShapeGroups).
+ * The plugin's map groups (ATAK: two atak/MapLayers and two atak/ShapeGroups).
  * Each call replaces what the group shows; the host touches only shapes
  * that changed.
  */
@@ -15,7 +15,10 @@ public interface MapLayers {
     /** The TFR group: shapes and their labels. */
     void tfrs(Overlays.TfrMap map);
 
-    /** Whether TFR labels are drawn. */
+    /** The airspace notices group: shapes and their labels, for the area on screen. */
+    void notices(Overlays.TfrMap map);
+
+    /** Whether the TFRs' and notices' labels are drawn. */
     void labelsVisible(boolean on);
 
     /** The FAA airspace group. */

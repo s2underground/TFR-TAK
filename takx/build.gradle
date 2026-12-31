@@ -134,6 +134,13 @@ tasks.register('checkIndex', JavaExec) {
 }
 check.dependsOn checkIndex
 
+// The region outlines and their licence note, from the ATAK plugin's assets.
+processResources {
+    from('../app/src/main/assets') {
+        include 'regions.*'
+    }
+}
+
 test {
     systemProperty 'java.awt.headless', 'true'
 }

@@ -6,15 +6,17 @@ import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
-import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngine;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngines;
 import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
+import com.atakmap.android.tfr.plugin.core.region.Atlas;
 import com.atakmap.android.tfr.plugin.jvm.ArcGisClient;
 import com.atakmap.android.tfr.plugin.jvm.DailyClient;
 import com.atakmap.android.tfr.plugin.jvm.ExecutorScheduler;
 import com.atakmap.android.tfr.plugin.jvm.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.jvm.NasClient;
-import com.atakmap.android.tfr.plugin.jvm.NoticeClient;
+import com.atakmap.android.tfr.plugin.jvm.NoticeNet;
 
 import java.io.File;
 import java.io.IOException;
@@ -38,7 +40,7 @@ public final class EngineSet {
         this.schedulers = schedulers;
     }
 
-    /** Live data from the FAA and gps-quality-daily. */
+    /** Live data from the FAA, gps-quality-daily and the notices' publishers. */
     public static EngineSet live(File cache, String version) {
         final NasClient nc = new NasClient(version);
         final ArcGisClient ac = new ArcGisClient(version);
@@ -74,7 +76,7 @@ public final class EngineSet {
             public byte[] latest() throws IOException {
                 return dc.latest();
             }
-        }, new NoticeClient(version));
+        }, new NoticeNet(version));
     }
 
     /** The recorded test data, on the demo's time. */
@@ -84,7 +86,7 @@ public final class EngineSet {
 
     private static EngineSet build(File cache, DemoTime demo, FaaClient faa,
             NasMonitor.Source nasSrc, AirspaceStore.Source airSrc, GpsMonitor.Source gpsSrc,
-            NoticeMonitor.Source noticeSrc) {
+            NoticeEngines.Sources noticeSrc) {
         for (String d : new String[] { "nas", "airspace", "gps", "notices" })
             new File(cache, d).mkdirs();
         List<Scheduler> all = new ArrayList<>();
@@ -92,12 +94,13 @@ public final class EngineSet {
         Scheduler nasSched = sched(all, demo);
         Scheduler airSched = sched(all, demo);
         Scheduler gpsSched = sched(all, demo);
-        Scheduler noticeSched = sched(all, demo);
         TfrEngine tfr = new TfrEngine(tfrSched, faa, cache);
         NasMonitor nas = new NasMonitor(nasSched, nasSrc, new File(cache, "nas"));
         AirspaceStore air = new AirspaceStore(airSched, airSrc, new File(cache, "airspace"));
         GpsMonitor gps = new GpsMonitor(gpsSched, gpsSrc, new File(cache, "gps"));
-        NoticeMonitor notices = new NoticeMonitor(noticeSched, noticeSrc,
+        // The region outlines are in the jar, from the plugin's assets.
+        Atlas atlas = new Atlas(() -> EngineSet.class.getResourceAsStream("/regions.bin"));
+        List<NoticeEngine> notices = NoticeEngines.all(noticeSrc, () -> sched(all, demo), atlas,
                 new File(cache, "notices"));
         return new EngineSet(new TfrSession.Engines(tfr, nas, air, gps, notices), all);
     }

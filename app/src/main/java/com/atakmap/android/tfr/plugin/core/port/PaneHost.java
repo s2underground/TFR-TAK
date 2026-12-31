@@ -42,8 +42,8 @@ public interface PaneHost {
 
         void showAirDetail(String featureUid);
 
-        /** An overseas security notice's page ("A0062/26"). */
-        void showNotice(String id);
+        /** A notice's page ("OVERSEAS:A0062/26"). */
+        void showNotice(String key);
 
         /** On screen now. */
         boolean isVisible();

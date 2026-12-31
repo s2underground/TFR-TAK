@@ -1,6 +1,7 @@
 package com.atakmap.android.tfr.plugin.core.screen;
 
 import com.atakmap.android.tfr.plugin.core.LatLon;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 
 /**
@@ -18,6 +19,6 @@ public interface PaneQuery {
 
     boolean isCollapsed(Rows.Box box);
 
-    /** Whether the overseas security notices are on the map. */
-    boolean noticesOnMap();
+    /** Whether a source of notices is switched on. */
+    boolean feedOn(Feed f);
 }

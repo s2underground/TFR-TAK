@@ -510,6 +510,8 @@ public final class SwingRenderer {
         east.setOpaque(false);
         east.add(button(x.button));
         row.add(east, BorderLayout.EAST);
+        if (x.act != null)
+            onTap(row, "layer", x.act);
         return spaced(atLeast(row, 52), 4);
     }
 

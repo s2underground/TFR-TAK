@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+            Test data: made-up NOTAMs in the form of the United Kingdom's NOTAM list
+            (pibs.nats.co.uk). None of these is real.
+        --><Pib PIBType="F" PIBId="400000100000000" NewNOTAMDuration="250">
+    <AreaPIBHeader>
+        <ShortSystemTitle>EAD</ShortSystemTitle>
+        <AuthorityName>UNITED KINGDOM</AuthorityName>
+        <Validity>
+            <ValidFrom>2026-12-31T00:00:36+00:00</ValidFrom>
+            <ValidTo>2027-01-07T00:00:00+00:00</ValidTo>
+        </Validity>
+        <Issued>2026-12-31T00:00:36+00:00</Issued>
+        <PibUid>EG000000000000</PibUid>
+    </AreaPIBHeader>
+    <FIRSection>
+            <NotamList>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>J</Series>
+                    <Number>9001</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>RT</Code23>
+                        <Code45>CA</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5130N00010W</Coordinates>
+                    <Radius>2</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2612300800</StartValidity>
+                    <EndValidity>2701051800</EndValidity>
+                    <ItemE>RESTRICTION OF FLYING REGULATIONS MADE UNDER ARTICLE 239 OF THE AIR 
+NAVIGATION ORDER 2016. NO AIRCRAFT IS TO FLY WI THE AREA BOUNDED BY STRAIGHT 
+LINES JOINING SUCCESSIVELY THE FLW POINTS: 513200N 0001300W - 513200N 
+0000700W - 512800N 0000700W - 512800N 0001300W - 513200N 0001300W.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>2500FT AMSL</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>J</Series>
+                    <Number>9002</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>RD</Code23>
+                        <Code45>CA</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5700N00500W</Coordinates>
+                    <Radius>15</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2701040700</StartValidity>
+                    <EndValidity>2702282300</EndValidity>
+                    <ItemD>0700-2300</ItemD>
+                    <ItemE>DANGER AREA COMPLEX D999 ACT. AREA BOUNDED BY A CLOCKWISE ARC OF A CIRCLE 
+RADIUS 15NM CENTRED ON 570000N 0050000W.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>FL550</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>H</Series>
+                    <Number>9003</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>WU</Code23>
+                        <Code45>LW</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5215N00130W</Coordinates>
+                    <Radius>1</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2611010654</StartValidity>
+                    <EndValidity>2701281642</EndValidity>
+                    <ItemD>SR-SS</ItemD>
+                    <ItemE>UNMANNED AIRCRAFT (BVLOS) WI 0.5 NM RADIUS OF 521500N 0013000W (TESTTOWN). 
+MAX HGT 400FT AGL.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>1600FT AMSL</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>H</Series>
+                    <Number>9004</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>WM</Code23>
+                        <Code45>LW</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5100N00400W</Coordinates>
+                    <Radius>8</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2612200600</StartValidity>
+                    <EndValidity>2701102359</EndValidity>
+                    <ItemE>GUNNERY FIRING WI: 510500N 0040500W - 510500N 0035500W - 505500N 0035500W - 
+505500N 0040500W</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>10000FT AMSL</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>G</Series>
+                    <Number>9005</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>GW</Code23>
+                        <Code45>LW</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>999</Upper>
+                    </QLine>
+                    <Coordinates>5830N00500W</Coordinates>
+                    <Radius>150</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2701060800</StartValidity>
+                    <EndValidity>2701081700</EndValidity>
+                    <ItemD>0800-1700</ItemD>
+                    <ItemE>GPS JAMMING TRIALS WI 5NM RADIUS OF 583000N 0050000W. GPS MAY BE UNRELIABLE.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>UNL</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>V</Series>
+                    <Number>9006</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>OSTT</FIR>
+                        <Code23>RD</Code23>
+                        <Code45>LP</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>999</Upper>
+                    </QLine>
+                    <ItemA>OSTT</ItemA>
+                    <StartValidity>2612010000</StartValidity>
+                    <EndValidity>PERM</EndValidity>
+                    <ItemE>UK REGISTERED AIR OPERATORS ARE RECOMMENDED NOT TO ENTER FIR DAMASCUS (OSTT).</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>UNL</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>J</Series>
+                    <Number>9007</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>RD</Code23>
+                        <Code45>CD</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5700N00500W</Coordinates>
+                    <Radius>15</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2701040700</StartValidity>
+                    <EndValidity>2702282300</EndValidity>
+                    <ItemE>DANGER AREA D998 DEACTIVATED.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>FL550</ItemG>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>L</Series>
+                    <Number>9008</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>OB</Code23>
+                        <Code45>CE</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <Coordinates>5407N00312W</Coordinates>
+                    <Radius>1</Radius>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2611210000</StartValidity>
+                    <EndValidity>2702212359</EndValidity>
+                    <ItemE>CRANE OPR AT 540700N 0031200W. MAX HGT 190FT AMSL.</ItemE>
+                </Notam>
+                <Notam OriginalMessage="false" PIBSection="WARN">
+                    <NOF>EGGN</NOF>
+                    <Series>H</Series>
+                    <Number>9009</Number>
+                    <Year>26</Year>
+                    <Type>N</Type>
+                    <QLine>
+                        <FIR>EGTT</FIR>
+                        <Code23>WE</Code23>
+                        <Code45>LW</Code45>
+                        <Traffic>IV</Traffic>
+                        <Purpose>M</Purpose>
+                        <Scope>W</Scope>
+                        <Lower>0</Lower>
+                        <Upper>20</Upper>
+                    </QLine>
+                    <ItemA>EGTT</ItemA>
+                    <StartValidity>2612310000</StartValidity>
+                    <EndValidity>2701022359</EndValidity>
+                    <ItemE>MILITARY EXERCISE. DETAILS BY PHONE.</ItemE>
+                    <ItemF>SFC</ItemF>
+                    <ItemG>FL100</ItemG>
+                </Notam>
+            </NotamList>
+    </FIRSection>
+</Pib>

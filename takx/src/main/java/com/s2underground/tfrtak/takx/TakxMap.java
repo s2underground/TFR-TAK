@@ -84,6 +84,7 @@ final class TakxMap implements MapControl, MapLayers {
     private final Supplier<IGlobeDelegate> globe;
     final Group gps = new Group(Overlays.GROUP_GPS);
     final Group air = new Group(Overlays.GROUP_AIRSPACE);
+    final Group notices = new Group(Overlays.GROUP_NOTICES);
     final Group tfr = new Group(Overlays.GROUP_TFR);
     final RenderableLayer labelLayer = new RenderableLayer();
     private final AnnotationAttributes labelStyle = new AnnotationAttributes();
@@ -92,6 +93,7 @@ final class TakxMap implements MapControl, MapLayers {
     private WorldWindow window;
     private final SelectListener clicks = this::selected;
     private List<OverlayLabel> labels = Collections.emptyList();
+    private List<OverlayLabel> noticeLabels = Collections.emptyList();
     private final Map<String, GlobeAnnotation> labelViews = new HashMap<>();
     private boolean labelsOn = true;
     private String lastView;
@@ -128,8 +130,8 @@ final class TakxMap implements MapControl, MapLayers {
         if (g == null)
             return false;
         try {
-            for (RenderableLayer l : new RenderableLayer[] { gps.layer, air.layer, tfr.layer,
-                    labelLayer })
+            for (RenderableLayer l : new RenderableLayer[] { gps.layer, air.layer,
+                    notices.layer, tfr.layer, labelLayer })
                 added.add(g.addLayer(l, LayerGroup.UNLISTED_OVERLAY));
             window = windowOf(g);
             if (window != null)
@@ -221,6 +223,14 @@ final class TakxMap implements MapControl, MapLayers {
         sorted.sort(Comparator.comparingDouble(TakxMap::boxArea).reversed());
         tfr.set(sorted);
         labels = new ArrayList<>(newLabels);
+        updateLabels();
+        redraw();
+    }
+
+    @Override
+    public void notices(Overlays.TfrMap map) {
+        notices.set(map.shapes); // the core has the largest first already
+        noticeLabels = new ArrayList<>(map.labels);
         updateLabels();
         redraw();
     }
@@ -346,7 +356,9 @@ final class TakxMap implements MapControl, MapLayers {
         if (!labelsOn)
             return;
         Map<String, GlobeAnnotation> keep = new HashMap<>();
-        for (OverlayLabel l : labels) {
+        List<OverlayLabel> all = new ArrayList<>(noticeLabels);
+        all.addAll(labels);
+        for (OverlayLabel l : all) {
             GlobeAnnotation a = labelViews.get(l.id + "|" + l.signature());
             if (a == null) {
                 a = new GlobeAnnotation(l.text, Position.fromDegrees(l.lat, l.lon, 0),

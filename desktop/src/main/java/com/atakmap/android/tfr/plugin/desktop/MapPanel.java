@@ -63,6 +63,8 @@ final class MapPanel extends JPanel implements MapLayers {
     private double cLat, cLon, zoom;
     private List<OverlayShape> tfrShapes = Collections.emptyList();
     private List<OverlayLabel> tfrLabels = Collections.emptyList();
+    private List<OverlayShape> noticeShapes = Collections.emptyList();
+    private List<OverlayLabel> noticeLabels = Collections.emptyList();
     private List<OverlayShape> air = Collections.emptyList();
     private List<OverlayShape> gps = Collections.emptyList();
     private boolean labels = true;
@@ -192,6 +194,21 @@ final class MapPanel extends JPanel implements MapLayers {
         tfrShapes = new ArrayList<>(shapes);
         tfrLabels = new ArrayList<>(labels);
         repaint();
+    }
+
+    @Override
+    public void notices(Overlays.TfrMap map) {
+        noticeShapes = new ArrayList<>(map.shapes);
+        noticeLabels = new ArrayList<>(map.labels);
+        repaint();
+    }
+
+    List<OverlayShape> noticeShapes() {
+        return noticeShapes;
+    }
+
+    List<OverlayLabel> noticeLabels() {
+        return noticeLabels;
     }
 
     @Override
@@ -446,6 +463,8 @@ final class MapPanel extends JPanel implements MapLayers {
     String shapeAt(int x, int y) {
         String id = hit(tfrShapes, x, y);
         if (id == null)
+            id = hit(noticeShapes, x, y);
+        if (id == null)
             id = hit(air, x, y);
         if (id == null)
             id = hit(gps, x, y);
@@ -506,7 +525,7 @@ final class MapPanel extends JPanel implements MapLayers {
         String id = shapeAt(e.getX(), e.getY());
         if (id == null)
             return null;
-        for (List<OverlayShape> l : List.of(tfrShapes, air, gps))
+        for (List<OverlayShape> l : List.of(tfrShapes, noticeShapes, air, gps))
             for (OverlayShape sh : l)
                 if (sh.id.equals(id))
                     return sh.title;
@@ -531,12 +550,18 @@ final class MapPanel extends JPanel implements MapLayers {
                 shape(g, sh);
             for (OverlayShape sh : air)
                 shape(g, sh);
+            for (OverlayShape sh : noticeShapes)
+                shape(g, sh);
             for (OverlayShape sh : tfrShapes)
                 shape(g, sh);
-            if (labels)
+            if (labels) {
+                for (OverlayLabel l : noticeLabels)
+                    if (labelShown(l))
+                        label(g, l);
                 for (OverlayLabel l : tfrLabels)
                     if (labelShown(l))
                         label(g, l);
+            }
             self(g);
             corner(g);
         } finally {

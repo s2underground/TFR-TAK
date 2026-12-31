@@ -6,6 +6,7 @@ import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.core.screen.Act;
@@ -59,8 +60,8 @@ public final class TfrApp {
         /** Show or remove the worldwide GPS-quality squares. */
         void setGpsLayer(boolean on);
 
-        /** Show or remove the overseas security notices. */
-        void setNoticesOnMap(boolean on);
+        /** Switch a source of notices on or off. */
+        void setFeedOn(Feed f, boolean on);
 
         /** Switch an airspace layer on or off. */
         void setAirLayer(AirLayer layer, boolean on);
@@ -102,7 +103,7 @@ public final class TfrApp {
     }
 
     public void updateNotices(NoticeSnapshot s) {
-        st.notices = s;
+        st.notices.put(s.feed, s);
     }
 
     // ---- pages ----------------------------------------------------------------
@@ -117,6 +118,7 @@ public final class TfrApp {
         st.detailAirport = null;
         st.detailAir = null;
         st.detailNotice = null;
+        st.feed = null;
         host.onPage(st.page);
         return Outcome.NEW_PAGE;
     }
@@ -135,10 +137,19 @@ public final class TfrApp {
         return Outcome.NEW_PAGE;
     }
 
-    /** An overseas security notice, from the list or a tap on its area. */
-    public Outcome showNotice(String id) {
+    /** A notice, from a list or a tap on its area; Back returns to the list it was in. */
+    public Outcome showNotice(String key) {
+        Feed list = st.page == Pages.PAGE_NOTAMS ? st.feed : null;
         showPage(Pages.PAGE_NOTAMS);
-        st.detailNotice = id;
+        st.feed = list;
+        st.detailNotice = key;
+        return Outcome.NEW_PAGE;
+    }
+
+    /** All notices of one source. */
+    public Outcome showFeed(Feed f) {
+        showPage(Pages.PAGE_NOTAMS);
+        st.feed = f;
         return Outcome.NEW_PAGE;
     }
 
@@ -151,6 +162,8 @@ public final class TfrApp {
             st.detailNotice = null;
             return Outcome.REDRAW;
         }
+        if (st.feed != null)
+            return showPage(Pages.PAGE_NOTAMS);
         if (st.page == Pages.PAGE_HOME)
             return Outcome.NOT_HANDLED;
         return showPage(Pages.PAGE_HOME);
@@ -180,9 +193,11 @@ public final class TfrApp {
                 st.gpsLayer = !st.gpsLayer;
                 host.setGpsLayer(st.gpsLayer);
                 return Outcome.REDRAW;
-            case TOGGLE_NOTICES:
-                host.setNoticesOnMap(!host.noticesOnMap());
+            case FEED_ON_MAP:
+                host.setFeedOn(a.feed(), a.on);
                 return Outcome.REDRAW;
+            case FEED:
+                return showFeed(a.feed());
             case NOTICE:
                 return showNotice(a.id);
             case FILTER_ALL:

@@ -20,8 +20,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Draws the TFR layer of the overlay model ({@link Overlays#tfrs}) as ATAK
- * polylines in the plugin's own map group.
+ * Draws the TFR or the notice layer of the overlay model ({@link Overlays#tfrs},
+ * {@link Overlays#notices}) as ATAK polylines in a map group of the plugin's own.
  * Items are local only: never saved by ATAK, never sent over CoT, not
  * editable; they are redrawn from the cache when ATAK starts. Only shapes
  * whose signature changed are touched. The group is registered with ATAK's
@@ -33,9 +33,10 @@ import java.util.Set;
 public final class MapLayer {
 
     private static final String TAG = "TfrMapLayer";
-    public static final String GROUP_NAME = Overlays.GROUP_TFR;
 
     private final MapView mapView;
+    /** The map group's name, as listed in the Overlay Manager. */
+    private final String name;
     /** base64:// icon for the Overlay Manager entry; may be null. */
     private final String iconUri;
     private MapGroup group;
@@ -100,19 +101,20 @@ public final class MapLayer {
         }
     };
 
-    public MapLayer(MapView mapView, String iconUri) {
+    public MapLayer(MapView mapView, String name, String iconUri) {
         this.mapView = mapView;
+        this.name = name;
         this.iconUri = iconUri;
     }
 
     private MapGroup group() {
         if (group == null) {
-            MapGroup existing = mapView.getRootGroup().findMapGroup(GROUP_NAME);
+            MapGroup existing = mapView.getRootGroup().findMapGroup(name);
             if (existing != null) {
                 group = existing;
                 group.clearItems();
             } else {
-                group = new DefaultMapGroup(GROUP_NAME);
+                group = new DefaultMapGroup(name);
                 mapView.getRootGroup().addGroup(group);
             }
             group.addOnVisibleChangedListener(groupVisListener);

@@ -14,6 +14,7 @@ import com.atakmap.android.tfr.plugin.core.engine.Tuning;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.notice.Notice;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.present.Format;
@@ -23,8 +24,10 @@ import com.atakmap.android.tfr.plugin.core.present.NoticeRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * The pane's pages as screens (1.2's content, moved out of the Android
@@ -49,10 +52,12 @@ public final class Pages {
         public NasSnapshot nas;
         public GpsSnapshot gps;
         public AirspaceSnapshot air;
-        public NoticeSnapshot notices;
+        public final Map<Feed, NoticeSnapshot> notices = new EnumMap<>(Feed.class);
         public int page = PAGE_HOME;
         public boolean onMap, labels, securityOnly, showEnded, gpsLayer;
-        /** Detail page: a TFR id, an airport event, an airspace uid or a notice id; else none. */
+        /** On the NOTAMs page: the source whose list is open; null for the overview. */
+        public Feed feed;
+        /** Detail page: a TFR id, an airport event, an airspace uid or a notice key; else none. */
         public String detailTfr;
         public AirportEvent detailAirport;
         public double detailAirportDist = Double.NaN;
@@ -96,7 +101,8 @@ public final class Pages {
                 || (nas != null && nas.stale());
         if (stale)
             b.append(" · STALE");
-        return new Header(st.page != PAGE_HOME, TITLES[st.page], b.toString(),
+        return new Header(st.page != PAGE_HOME, st.feed == null ? TITLES[st.page]
+                : st.feed.tab.toUpperCase(Locale.US), b.toString(),
                 stale ? Tone.CAUTION : Tone.DIM);
     }
 
@@ -132,8 +138,8 @@ public final class Pages {
         b.append(st.page).append(st.detailTfr).append(st.detailAir)
                 .append(st.detailAirport == null ? "" : st.detailAirport.key())
                 .append(st.onMap).append(st.labels).append(st.securityOnly)
-                .append(st.showEnded).append(st.gpsLayer).append(st.detailNotice).append('|');
-        if (st.page == PAGE_HOME || st.page == PAGE_NOTAMS)
+                .append(st.showEnded).append(st.gpsLayer).append(st.detailNotice).append(st.feed).append('|');
+        if (st.page == PAGE_HOME || st.page == PAGE_NOTAMS || st.page == PAGE_GPS)
             b.append(noticeSig());
         if (st.inDetail())
             return b.append(snap == null ? 0 : snap.nowMs / Tuning.TICK_MS)
@@ -172,23 +178,39 @@ public final class Pages {
 
     /** Changes with the notices, the minute, and the position (for distances). */
     private String noticeSig() {
-        NoticeSnapshot s = st.notices;
-        StringBuilder b = new StringBuilder().append(q.noticesOnMap());
-        if (s == null)
-            return b.toString();
-        b.append(s.okMs).append(s.error).append(s.fromCache).append(now() / Tuning.TICK_MS);
-        for (NoticeSnapshot.Item it : s.items)
-            b.append(it.notice.id).append(it.notice.text.hashCode()).append(it.error)
-                    .append(it.possiblyWithdrawn);
-        if (st.page == PAGE_NOTAMS)
-            b.append(q.self());
+        StringBuilder b = new StringBuilder();
+        for (Feed f : Feed.values()) {
+            NoticeSnapshot s = st.notices.get(f);
+            b.append(q.feedOn(f) ? '+' : '-');
+            if (s == null)
+                continue;
+            b.append(s.okMs).append(s.error).append(s.fromCache);
+            int h = s.items.size();
+            for (NoticeSnapshot.Item it : s.items)
+                h = h * 31 + (it.notice.id.hashCode() * 31 + it.notice.text.hashCode()) * 31
+                        + (it.error == null ? 0 : it.error.hashCode())
+                        + (it.possiblyWithdrawn ? 1 : 0);
+            b.append('/').append(h).append(' ');
+        }
+        b.append(now() / Tuning.TICK_MS).append(q.self());
         return b.append('|').toString();
     }
 
     /** The newest time any data has: how the notices' states are judged. */
     private long now() {
-        long t = st.notices == null ? 0 : st.notices.nowMs;
-        return st.snap == null ? t : Math.max(t, st.snap.nowMs);
+        long t = st.snap == null ? 0 : st.snap.nowMs;
+        for (NoticeSnapshot s : st.notices.values())
+            t = Math.max(t, s.nowMs);
+        return t;
+    }
+
+    /** The sources that are switched on and have been read. */
+    private List<NoticeSnapshot> feedsOn() {
+        List<NoticeSnapshot> out = new ArrayList<>();
+        for (NoticeSnapshot s : st.notices.values())
+            if (q.feedOn(s.feed))
+                out.add(s);
+        return out;
     }
 
     private String gpsSig() {
@@ -347,26 +369,64 @@ public final class Pages {
         // Map switches
         s.add(Text.section("ON THE MAP"));
         s.add(new Toggle("TFR shapes", st.onMap, true, Act.of(Act.Kind.TOGGLE_MAP)));
-        s.add(new Toggle("Labels", st.labels, st.onMap || q.noticesOnMap(),
+        s.add(new Toggle("Labels", st.labels, st.onMap || feedCount() > 0,
                 Act.of(Act.Kind.TOGGLE_LABELS)));
         s.add(gpsToggle());
-        s.add(noticesToggle());
+        s.add(new Link("Airspace notices", feedCount() + " OF " + Feed.values().length
+                + " ON  ›", Act.page(PAGE_NOTAMS)));
+        String bad = badFeeds();
+        if (!bad.isEmpty())
+            s.add(Text.warn("Out of date or missing: " + bad + "."));
         s.add(new Link("Airspace layers", airOnCount() + " ON  ›", Act.page(PAGE_LAYERS)));
     }
 
-    private BigButtons.Big noticesButton() {
-        NoticeSnapshot n = st.notices;
-        boolean none = n == null || n.items.isEmpty();
-        boolean fresh = !none && NoticeRows.anyNew(n, now());
-        return new BigButtons.Big("NOTAMs", !none ? NoticeRows.summary(n, now())
-                : n != null && n.error != null ? "NO DATA" : "LOADING…",
-                none ? "…" : fresh ? "NEW" : "OK",
-                none ? Tone.DIM : fresh ? Tone.CAUTION : Tone.GO, Act.page(PAGE_NOTAMS));
+    private int feedCount() {
+        int n = 0;
+        for (Feed f : Feed.values())
+            if (q.feedOn(f))
+                n++;
+        return n;
     }
 
-    private Toggle noticesToggle() {
-        return new Toggle("Overseas security notices", q.noticesOnMap(), true,
-                Act.of(Act.Kind.TOGGLE_NOTICES));
+    /** The sources that are on but old, incomplete or not answering, by name. */
+    private String badFeeds() {
+        StringBuilder b = new StringBuilder();
+        for (NoticeSnapshot s : feedsOn())
+            if (NoticeRows.health(s, now()).bad())
+                b.append(b.length() == 0 ? "" : ", ").append(s.feed.title);
+        return b.toString();
+    }
+
+    private BigButtons.Big noticesButton() {
+        List<NoticeSnapshot> on = feedsOn();
+        int bad = 0, force = 0;
+        boolean fresh = false;
+        for (NoticeSnapshot n : on) {
+            if (NoticeRows.health(n, now()).bad())
+                bad++;
+            for (NoticeSnapshot.Item it : n.items)
+                if (it.notice.stateAt(now()) == Schedule.State.ACTIVE)
+                    force++;
+            // only the bans: the other sources have something new every day
+            fresh |= n.feed == Feed.OVERSEAS && NoticeRows.anyNew(n, now());
+        }
+        int near = 0;
+        boolean severe = false;
+        for (NoticeRows.Row r : NoticeRows.near(on, q.self(), NEAR_NM * 1852.0, now(), f))
+            if (r.state == Schedule.State.ACTIVE) {
+                near++;
+                severe |= r.notice.kind.severe;
+            }
+        String tag = on.isEmpty() ? feedCount() == 0 ? "OFF" : "…" : near > 0 ? "NEAR"
+                : bad > 0 ? "OLD" : fresh ? "NEW" : "OK";
+        return new BigButtons.Big("NOTAMs", on.isEmpty()
+                ? feedCount() == 0 ? "ALL SOURCES OFF" : "LOADING…"
+                : (q.self() == null ? "" : near + " NEAR · ") + (bad > 0
+                        ? bad + (bad == 1 ? " SOURCE OLD" : " SOURCES OLD") : force + " IN FORCE"),
+                tag, near > 0 && severe ? Tone.STOP
+                        : near > 0 || bad > 0 || fresh ? Tone.CAUTION
+                        : on.isEmpty() ? Tone.DIM : Tone.GO,
+                Act.page(PAGE_NOTAMS));
     }
 
     static Tone gpsTone(DailyGrid.Level l) {
@@ -572,9 +632,13 @@ public final class Pages {
             }
         }
 
-        s.add(Text.section("PLANNED GPS TESTS · FAA NOTAMS"));
-        s.add(new Panel("Military GPS interference tests (area, "
-                + "altitude, times) will appear here once FAA NOTAMs are added."));
+        s.add(Text.section("PLANNED GPS JAMMING TESTS · U.S. MILITARY"));
+        s.add(feedRow(Feed.GPS_TESTS));
+        NoticeSnapshot tests = st.notices.get(Feed.GPS_TESTS);
+        if (tests != null) {
+            feedTrouble(s, tests);
+            noticeRows(s, tests, null, "None published.");
+        }
 
         s.add(Text.section("HOW THIS WORKS"));
         // Wording as in the 1.2 user manual (it matches the published
@@ -677,46 +741,115 @@ public final class Pages {
 
     // ---- NOTAMs page -------------------------------------------------------------------
 
-    private void notamPage(Screen s) {
-        NoticeSnapshot n = st.notices;
-        s.add(Text.section("OVERSEAS · FAA SECURITY NOTICES"));
-        s.add(Text.dim(NoticeRows.status(n, now())));
-        if (n != null && n.error != null)
-            s.add(Text.warn(n.error));
-        else if (n != null && n.okMs > 0 && n.stale(now()))
-            s.add(Text.warn("Not updated for over an hour."));
-        s.add(noticesToggle());
-        if (n != null && !n.items.isEmpty()) {
-            noticeRows(s, "PROHIBITED", n, false);
-            noticeRows(s, "ADVISORIES", n, true);
-        }
-        s.add(Text.dim("Bans and warnings for U.S. operators and U.S.-registered aircraft in "
-                + "other countries' airspace. They are international NOTAMs, not TFRs, so the "
-                + "TFR list never has them. Only an area given as coordinates can be drawn."));
+    /** Most notices in a list, nearest or newest first. */
+    static final int MAX_ROWS = 60;
+    /** The overview shows the nearest notices this far out, and at most this many. */
+    static final int NEARBY_NM = 500, MAX_NEARBY = 10;
 
-        s.add(Text.section("NOTAMS · WITH YOUR OWN FAA KEY"));
-        s.add(new NotamCard("Critical NOTAMs near you and nation-wide (GPS "
-                + "interference tests, ATC and navaid outages, airport "
-                + "closures, airspace) are planned for a coming version.",
-                "They come from the FAA's NOTAM service, which "
-                + "needs a free key of your own: email NOTAMS@faa.gov to "
-                + "request a client ID and secret. You will be able to enter "
-                + "them here; they will stay on this device."));
-        s.add(Text.dim("Until then, TFRs, national and airport status, "
-                + "GPS quality, the airspace layers and the overseas notices need no key."));
+    /** The overview: every source with its switch, then what is nearest to you. */
+    private void notamPage(Screen s) {
+        if (st.feed != null) {
+            feedPage(s);
+            return;
+        }
+        s.add(Text.section("SOURCES · TAP ONE FOR ITS LIST"));
+        for (Feed f : Feed.values())
+            s.add(feedRow(f));
+        s.add(Text.dim("Each source updates by itself. OFF takes its notices off the map and out "
+                + "of the list below; its own list stays up to date."));
+
+        LatLon self = q.self();
+        List<NoticeRows.Row> near = NoticeRows.near(feedsOn(), self, NEARBY_NM * 1852.0, now(),
+                f);
+        s.add(Text.section("NEAREST TO YOU · WITHIN " + NEARBY_NM + " NM · " + near.size()));
+        if (self == null)
+            s.add(Text.dim("No position yet."));
+        else if (near.isEmpty())
+            s.add(Text.dim(st.notices.isEmpty() ? "Reading the sources…"
+                    : "None from the sources that are on."));
+        noticeRows(s, near, MAX_NEARBY);
+        s.add(Text.dim("Dashed outline: not active yet. Dotted: possibly withdrawn. Country and "
+                + "flight region outlines are approximate."));
+
+        s.add(Text.section("WHAT IS NOT HERE"));
+        s.add(new NotamCard("Other countries' own NOTAMs (Canada's and Mexico's too): only the "
+                + "United Kingdom publishes its list openly. And U.S. NOTAMs such as ATC and "
+                + "navaid outages or airport closures.",
+                "The U.S. ones come from the FAA's NOTAM service, which "
+                + "needs a free key of your own (email NOTAMS@faa.gov for a client ID and "
+                + "secret). Entering one here is planned for a coming version."));
     }
 
-    private void noticeRows(Screen s, String title, NoticeSnapshot n, boolean advisories) {
-        List<NoticeRows.Row> rows = NoticeRows.rows(n, advisories, q.self(), now(), f);
+    /** A source: its colour, how it is doing, and its switch. */
+    private LayerRow feedRow(Feed feed) {
+        boolean on = q.feedOn(feed);
+        NoticeSnapshot n = st.notices.get(feed);
+        return new LayerRow(0x40000000 | feed.kind.color & 0xFFFFFF, feed.kind.color, feed.title,
+                (on ? "" : "OFF · ") + NoticeRows.summary(n, now()),
+                NoticeRows.health(n, now()).bad() ? Tone.CAUTION : Tone.DIM2,
+                Button.of(on ? "ON" : "OFF", on, Act.feedOnMap(feed, !on))
+                        .described(feed.title + (on ? ", on" : ", off")).minWidth(72),
+                Act.feed(feed));
+    }
+
+    private void feedTrouble(Screen s, NoticeSnapshot n) {
+        String t = NoticeRows.trouble(n, now(), f);
+        if (t != null)
+            s.add(Text.warn(t));
+        if (n.error != null)
+            s.add(Text.warn(n.error));
+    }
+
+    /** One source: its state and everything it has. */
+    private void feedPage(Screen s) {
+        Feed feed = st.feed;
+        NoticeSnapshot n = st.notices.get(feed);
+        s.add(new Buttons(0, Button.of("‹  All sources", false, Act.of(Act.Kind.BACK))));
+        s.add(feedRow(feed));
+        s.add(Text.dim(NoticeRows.status(n, now(), f)));
+        if (n != null)
+            feedTrouble(s, n);
+        if (n != null && !(n.items.isEmpty() && n.okMs <= 0)) {
+            if (feed == Feed.OVERSEAS) {
+                noticeSection(s, "PROHIBITED", n, Notice.Kind.PROHIBITION);
+                noticeSection(s, "ADVISORIES", n, Notice.Kind.ADVISORY);
+            } else {
+                noticeSection(s, NoticeRows.newestFirst(feed) ? "NEWEST FIRST"
+                        : q.self() != null ? "NEAREST FIRST" : "ACTIVE FIRST", n, null);
+            }
+        }
+        s.add(Text.section("ABOUT THIS SOURCE"));
+        s.add(Text.dim(feed.about + " Read every " + Format.duration(feed.pollMs) + " from "
+                + feed.source + "; nothing about you or your map is sent."));
+    }
+
+    private void noticeSection(Screen s, String title, NoticeSnapshot n, Notice.Kind kind) {
+        List<NoticeRows.Row> rows = NoticeRows.rows(n, kind, q.self(), now(), f);
         s.add(Text.section(title + " · " + rows.size()));
         if (rows.isEmpty())
             s.add(Text.dim("None in force."));
+        noticeRows(s, rows, MAX_ROWS);
+    }
+
+    private void noticeRows(Screen s, NoticeSnapshot n, Notice.Kind kind, String none) {
+        List<NoticeRows.Row> rows = NoticeRows.rows(n, kind, q.self(), now(), f);
+        if (rows.isEmpty() && n.okMs > 0)
+            s.add(Text.dim(none));
+        noticeRows(s, rows, MAX_ROWS);
+    }
+
+    private static void noticeRows(Screen s, List<NoticeRows.Row> rows, int max) {
+        int shown = 0;
         for (NoticeRows.Row r : rows) {
+            if (shown++ == max) {
+                s.add(Text.dim((rows.size() - max) + " more not listed here: all are on the map, "
+                        + "tap one there to read it."));
+                break;
+            }
             boolean active = r.state == Schedule.State.ACTIVE;
-            s.add(new TfrRow(r.title, r.status, !active || r.notice.kind == Notice.Kind.ADVISORY
-                    ? Tone.CAUTION : Tone.STOP, r.subtitle, r.notes, r.distance,
-                    r.notice.kind.color, active, noticeMap(r.notice, "MAP"),
-                    Act.notice(r.notice.id)));
+            s.add(new TfrRow(r.title, r.status, active && r.notice.kind.severe ? Tone.STOP
+                    : Tone.CAUTION, r.subtitle, r.notes, r.distance, r.notice.kind.color, active,
+                    noticeMap(r.notice, "MAP"), Act.notice(r.notice.key())));
         }
     }
 
@@ -724,25 +857,43 @@ public final class Pages {
     private static Button noticeMap(Notice n, String text) {
         if (!n.hasOutline())
             return null;
-        double south = 90, west = 180, north = -90, east = -180;
-        for (List<LatLon> a : n.areas)
+        double[] b = { n.south, n.west, n.north, n.east };
+        if (b[3] - b[1] > 180 && n.areas.size() > 1)
+            b = largest(n); // cut in two at 180°: its box is the whole world
+        Button z = Button.of(text, false, Act.zoom(b[0], b[1], b[2], b[3]));
+        return text.equals("MAP") ? z.described("Show " + (n.place.isEmpty() ? n.ref : n.place)
+                + " on the map").minWidth(72) : z;
+    }
+
+    private static double[] largest(Notice n) {
+        double[] best = null;
+        for (List<LatLon> a : n.areas) {
+            double[] b = { 90, 180, -90, -180 };
             for (LatLon p : a) {
-                south = Math.min(south, p.lat);
-                north = Math.max(north, p.lat);
-                west = Math.min(west, p.lon);
-                east = Math.max(east, p.lon);
+                b[0] = Math.min(b[0], p.lat);
+                b[1] = Math.min(b[1], p.lon);
+                b[2] = Math.max(b[2], p.lat);
+                b[3] = Math.max(b[3], p.lon);
             }
-        Button b = Button.of(text, false, Act.zoom(south, west, north, east));
-        return text.equals("MAP") ? b.described("Show " + n.country + " on the map").minWidth(72)
-                : b;
+            if (best == null || (b[3] - b[1]) * (b[2] - b[0])
+                    > (best[3] - best[1]) * (best[2] - best[0]))
+                best = b;
+        }
+        return best;
     }
 
     private void noticeDetail(Screen s) {
-        NoticeSnapshot.Item it = st.notices == null ? null : st.notices.find(st.detailNotice);
-        Button back = Button.of("‹  NOTAMs", false, Act.of(Act.Kind.BACK));
+        Feed feed = Notice.feedOf(st.detailNotice);
+        NoticeSnapshot n = feed == null ? null : st.notices.get(feed);
+        NoticeSnapshot.Item it = n == null ? null
+                : n.find(st.detailNotice.substring(feed.name().length() + 1));
+        Button back = Button.of("‹  " + (st.feed == null ? "NOTAMs" : st.feed.tab), false,
+                Act.of(Act.Kind.BACK));
         Button map = it == null ? null : noticeMap(it.notice, "Show on map");
         s.add(map == null ? new Buttons(0, back) : new Buttons(0, back, map));
-        s.add(Text.detail(it == null ? "KICZ " + st.detailNotice
-                + " is no longer on the FAA's page." : NoticeRows.detail(it, now(), f)));
+        if (it != null && !q.feedOn(feed))
+            s.add(Text.warn(feed.title + " are switched off: this one is not on the map."));
+        s.add(Text.detail(it == null ? "This notice is no longer published."
+                : NoticeRows.detail(it, now(), f)));
     }
 }

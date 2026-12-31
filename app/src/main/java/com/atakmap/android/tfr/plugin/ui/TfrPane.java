@@ -174,9 +174,9 @@ public final class TfrPane {
         apply(app.showAirDetail(uid));
     }
 
-    /** An overseas security notice tapped on the map. */
-    public void showNotice(String id) {
-        apply(app.showNotice(id));
+    /** An airspace notice tapped on the map. */
+    public void showNotice(String key) {
+        apply(app.showNotice(key));
     }
 
     /** Back from a detail page, else to Home; false if already home. */

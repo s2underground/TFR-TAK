@@ -2,6 +2,7 @@ package com.atakmap.android.tfr.plugin.core.screen;
 
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 
 import java.util.Locale;
@@ -19,9 +20,11 @@ public final class Act {
         TOGGLE_MAP,
         TOGGLE_LABELS,
         TOGGLE_GPS,
-        /** Show or hide the overseas security notices on the map. */
-        TOGGLE_NOTICES,
-        /** Open an overseas security notice ({@link #id}). */
+        /** Switch a notice source ({@link #feed()}) on ({@link #on}) or off. */
+        FEED_ON_MAP,
+        /** Open a notice source's list ({@link #feed()}). */
+        FEED,
+        /** Open a notice ({@link #id}: its key). */
         NOTICE,
         FILTER_ALL,
         FILTER_SECURITY,
@@ -97,8 +100,24 @@ public final class Act {
         return withId(Kind.GO_TO, id);
     }
 
-    public static Act notice(String id) {
-        return withId(Kind.NOTICE, id);
+    /** A notice's page, by {@code Notice.key()}. */
+    public static Act notice(String key) {
+        return withId(Kind.NOTICE, key);
+    }
+
+    /** A notice source's list. */
+    public static Act feed(Feed f) {
+        return withId(Kind.FEED, f.name());
+    }
+
+    public static Act feedOnMap(Feed f, boolean on) {
+        return new Act(Kind.FEED_ON_MAP, -1, f.name(), null, null, on, null, Double.NaN,
+                Double.NaN, Double.NaN, Double.NaN, Double.NaN, Double.NaN, Double.NaN);
+    }
+
+    /** The source of a FEED or FEED_ON_MAP. */
+    public Feed feed() {
+        return Feed.of(id);
     }
 
     private static Act withId(Kind k, String id) {
@@ -139,7 +158,10 @@ public final class Act {
             case DETAIL:
             case GO_TO:
             case NOTICE:
+            case FEED:
                 return kind + " " + id;
+            case FEED_ON_MAP:
+                return "FEED_ON_MAP " + id + (on ? " on" : " off");
             case SECTION:
                 return "SECTION " + box + (on ? " collapse" : " open");
             case LAYER:

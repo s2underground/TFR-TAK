@@ -6,7 +6,12 @@ import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.FeedMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngines;
 import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
+import com.atakmap.android.tfr.plugin.core.notice.SeaWarnings;
+import com.atakmap.android.tfr.plugin.core.notice.WeatherWarnings;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -26,8 +31,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * poll, or Refresh) the 23:00Z advisory list with the nationwide ground
  * stop and the airport file with the YUL ground stop. The FAA airspace
  * layers have no recorded pages yet, so they fail with a plain message. The
- * overseas security notices are those of Dec 30, 2026 (the Cuba prohibition
- * is still to come at the demo's time).
+ * airspace notices are those of Dec 30 and 31, 2026 (many, such as the Cuba
+ * prohibition, are still to come at the demo's time), but the UK's are made up.
  */
 public final class DemoSources {
 
@@ -38,6 +43,7 @@ public final class DemoSources {
     static final int NAS_DATE = 20261113;
     static final String NAS_DIR = "nas/2026-11-13/";
     static final String NOTICE_DIR = "notices/2026-12-30/";
+    static final String FEED_DIR = "notices/2026-12-31/";
     static final String GPS_FILE = "gps/2026-11-12.json.gz";
 
     private final File fixtures;
@@ -119,18 +125,40 @@ public final class DemoSources {
         };
     }
 
-    /** Overseas notices: the FAA page and PDFs as recorded (see fixtures/notices). */
-    public NoticeMonitor.Source notices() {
-        return new NoticeMonitor.Source() {
+    /** Airspace notices, each source as recorded (see fixtures/notices). */
+    public NoticeEngines.Sources notices() {
+        return new NoticeEngines.Sources() {
             @Override
-            public byte[] page() throws IOException {
-                return read(NOTICE_DIR + "page.html");
+            public NoticeMonitor.Source documents(final Feed f) {
+                return new NoticeMonitor.Source() {
+                    @Override
+                    public byte[] page() throws IOException {
+                        return read(f == Feed.OVERSEAS ? NOTICE_DIR + "page.html"
+                                : FEED_DIR + "easa/list.json");
+                    }
+
+                    @Override
+                    public byte[] pdf(String path) throws IOException {
+                        String name = path.substring(path.lastIndexOf('/') + 1);
+                        return read(f == Feed.OVERSEAS
+                                ? NOTICE_DIR + name.replaceAll("[ ()]", "_")
+                                : FEED_DIR + "easa/" + name + ".pdf");
+                    }
+                };
             }
 
             @Override
-            public byte[] pdf(String path) throws IOException {
-                return read(NOTICE_DIR + path.substring(path.lastIndexOf('/') + 1)
-                        .replaceAll("[ ()]", "_"));
+            public FeedMonitor.Source files(final Feed f) {
+                return new FeedMonitor.Source() {
+                    @Override
+                    public byte[] part(int part) throws IOException {
+                        return read(FEED_DIR + (f == Feed.RANGES
+                                ? "nga/mem" + SeaWarnings.PARTS[part] + ".txt"
+                                : f == Feed.WEATHER
+                                ? "weather/" + WeatherWarnings.PARTS[part] + ".json"
+                                : f == Feed.UK ? "uk/PIB.xml" : "gps/schedule.pdf"));
+                    }
+                };
             }
         };
     }

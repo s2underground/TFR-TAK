@@ -9,10 +9,12 @@ import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
-import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngine;
 import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
+import com.atakmap.android.tfr.plugin.core.engine.Tuning;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
@@ -30,8 +32,11 @@ import com.atakmap.android.tfr.plugin.core.screen.Pages;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -53,20 +58,20 @@ public final class TfrSession implements TfrApp.Host {
         final NasMonitor nas;
         final AirspaceStore air;
         final GpsMonitor gps;
-        /** Overseas security notices; null in a host without them. */
-        final NoticeMonitor notices;
+        /** The sources of airspace notices; none in a host without them. */
+        final List<NoticeEngine> notices;
 
         public Engines(TfrEngine tfr, NasMonitor nas, AirspaceStore air, GpsMonitor gps) {
-            this(tfr, nas, air, gps, null);
+            this(tfr, nas, air, gps, Collections.<NoticeEngine>emptyList());
         }
 
         public Engines(TfrEngine tfr, NasMonitor nas, AirspaceStore air, GpsMonitor gps,
-                NoticeMonitor notices) {
+                List<? extends NoticeEngine> notices) {
             this.tfr = nonNull(tfr);
             this.nas = nonNull(nas);
             this.air = nonNull(air);
             this.gps = nonNull(gps);
-            this.notices = notices;
+            this.notices = new ArrayList<NoticeEngine>(notices);
         }
     }
 
@@ -117,8 +122,12 @@ public final class TfrSession implements TfrApp.Host {
     private NasSnapshot latestNas;
     private AirspaceSnapshot latestAir;
     private GpsSnapshot latestGps;
-    private NoticeSnapshot latestNotices;
-    private boolean securityOnly, showEnded, mapVisible, labelsVisible, gpsLayer, noticesVisible;
+    private final Map<Feed, NoticeSnapshot> latestNotices = new EnumMap<>(Feed.class);
+    /** Each source's areas, as of {@link #noticesMs}. */
+    private final Map<Feed, Overlays.NoticeShapes> noticeShapes = new EnumMap<>(Feed.class);
+    private long noticesMs;
+    private boolean securityOnly, showEnded, mapVisible, labelsVisible, gpsLayer;
+    private final Set<Feed> feedsOn = EnumSet.noneOf(Feed.class);
     private final Set<AirLayer> airOn = EnumSet.noneOf(AirLayer.class);
     private PaneHost.Pane pane;
     /** Pane on screen (from its visibility callbacks). */
@@ -156,7 +165,10 @@ public final class TfrSession implements TfrApp.Host {
         mapVisible = settings.getBoolean(Prefs.MAP_VISIBLE, true);
         labelsVisible = settings.getBoolean(Prefs.LABELS_VISIBLE, true);
         gpsLayer = settings.getBoolean(Prefs.GPS_LAYER, false);
-        noticesVisible = settings.getBoolean(Prefs.NOTICES_VISIBLE, true);
+        // All on at first: a hazard that is not shown can't be missed by its user.
+        for (Feed f : Feed.values())
+            if (settings.getBoolean(Prefs.notices(f), true))
+                feedsOn.add(f);
         for (AirLayer l : AirLayer.values())
             if (settings.getBoolean(Prefs.AIR + l.name(), l.defaultOn))
                 airOn.add(l);
@@ -218,9 +230,9 @@ public final class TfrSession implements TfrApp.Host {
         });
         e.gps.start();
 
-        // Overseas security notices: the FAA's own page, not the TFR list.
-        if (e.notices != null) {
-            e.notices.setListener(new NoticeMonitor.Listener() {
+        // Airspace notices other than TFRs, each source on its own schedule.
+        for (NoticeEngine n : e.notices) {
+            n.setListener(new NoticeEngine.Listener() {
                 @Override
                 public void onNotices(final NoticeSnapshot s) {
                     ui.post(new Runnable() {
@@ -231,7 +243,7 @@ public final class TfrSession implements TfrApp.Host {
                     });
                 }
             });
-            e.notices.start();
+            n.start();
         }
         ui.postDelayed(viewCheck, FIRST_VIEW_MS);
     }
@@ -249,9 +261,9 @@ public final class TfrSession implements TfrApp.Host {
         e.nas.stop();
         e.gps.setListener(null);
         e.gps.stop();
-        if (e.notices != null) {
-            e.notices.setListener(null);
-            e.notices.stop();
+        for (NoticeEngine n : e.notices) {
+            n.setListener(null);
+            n.stop();
         }
         e.air.setListener(null);
         e.air.stop();
@@ -268,6 +280,9 @@ public final class TfrSession implements TfrApp.Host {
             return;
         latest = s;
         redraw();
+        // The list's ticks also move the notices on: some start, some end.
+        if (clock.now() - noticesMs >= Tuning.TICK_MS)
+            replanNotices();
         // The list work (distances etc.) only while the pane is on screen;
         // showPane() hands it the latest snapshot when it opens.
         if (pane != null && pane.isVisible())
@@ -312,8 +327,9 @@ public final class TfrSession implements TfrApp.Host {
     private void onNoticesMain(NoticeSnapshot s) {
         if (!running)
             return;
-        latestNotices = s;
-        redraw();
+        latestNotices.put(s.feed, s);
+        noticeShapes.put(s.feed, Overlays.noticeShapes(s, clock.now()));
+        redrawNotices();
         if (pane != null && paneOpen)
             pane.updateNotices(s);
     }
@@ -368,6 +384,7 @@ public final class TfrSession implements TfrApp.Host {
             e.air.setView(b[0], b[1], b[2], b[3]);
         redrawAir();
         redrawGps();
+        redrawNotices();
     }
 
     /** {south, west, north, east} of the view; whole width across 180°. */
@@ -383,17 +400,37 @@ public final class TfrSession implements TfrApp.Host {
         return new double[] { b[0], w, b[2], east };
     }
 
-    /** Draw the latest TFRs and overseas notices, each if switched on. */
+    /** Draw the latest TFRs, if switched on. */
     private void redraw() {
         if (!running)
             return;
         try {
-            Overlays.TfrMap m = Overlays.tfrs(mapVisible ? latest : null, securityOnly);
-            if (noticesVisible && latestNotices != null)
-                m = m.plus(Overlays.notices(latestNotices, clock.now()));
-            layers.tfrs(m);
+            layers.tfrs(Overlays.tfrs(mapVisible ? latest : null, securityOnly));
         } catch (RuntimeException ex) {
             log.e("map update failed", ex);
+        }
+    }
+
+    /** Which notices are in force has to be looked at again. */
+    private void replanNotices() {
+        noticesMs = clock.now();
+        for (NoticeSnapshot s : latestNotices.values())
+            noticeShapes.put(s.feed, Overlays.noticeShapes(s, noticesMs));
+        redrawNotices();
+    }
+
+    /** Draw the notices in the view, of the sources switched on. */
+    private void redrawNotices() {
+        if (!running)
+            return;
+        try {
+            List<Overlays.NoticeShapes> on = new ArrayList<>();
+            for (Map.Entry<Feed, Overlays.NoticeShapes> n : noticeShapes.entrySet())
+                if (feedsOn.contains(n.getKey()))
+                    on.add(n.getValue());
+            layers.notices(Overlays.notices(on, viewBounds(), map.resolution()));
+        } catch (RuntimeException ex) {
+            log.e("notice draw failed", ex);
         }
     }
 
@@ -444,8 +481,8 @@ public final class TfrSession implements TfrApp.Host {
             pane.updateGps(latestGps);
         if (latestAir != null)
             pane.updateAirspace(latestAir);
-        if (latestNotices != null)
-            pane.updateNotices(latestNotices);
+        for (NoticeSnapshot s : latestNotices.values())
+            pane.updateNotices(s);
         if (!pane.isVisible()) {
             pane.showPage(Pages.PAGE_HOME);
             pane.show(new PaneHost.Visibility() {
@@ -474,8 +511,8 @@ public final class TfrSession implements TfrApp.Host {
         e.tfr.refreshNow();
         e.nas.refreshNow();
         e.gps.refreshNow();
-        if (e.notices != null)
-            e.notices.refreshNow();
+        for (NoticeEngine n : e.notices)
+            n.refreshNow();
     }
 
     @Override
@@ -510,15 +547,19 @@ public final class TfrSession implements TfrApp.Host {
     }
 
     @Override
-    public boolean noticesOnMap() {
-        return noticesVisible;
+    public boolean feedOn(Feed f) {
+        return feedsOn.contains(f);
     }
 
+    /** Off the map; its list is still kept up to date, for when it is switched on. */
     @Override
-    public void setNoticesOnMap(boolean on) {
-        noticesVisible = on;
-        settings.putBoolean(Prefs.NOTICES_VISIBLE, on);
-        redraw();
+    public void setFeedOn(Feed f, boolean on) {
+        if (on)
+            feedsOn.add(f);
+        else
+            feedsOn.remove(f);
+        settings.putBoolean(Prefs.notices(f), on);
+        redrawNotices();
     }
 
     @Override
@@ -561,6 +602,7 @@ public final class TfrSession implements TfrApp.Host {
         if (running)
             layers.labelsVisible(on);
         redraw();
+        redrawNotices();
     }
 
     @Override

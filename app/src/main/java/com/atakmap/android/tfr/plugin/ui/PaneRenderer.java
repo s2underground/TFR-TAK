@@ -481,6 +481,10 @@ final class PaneRenderer {
         row.addView(col, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(button(x.button));
+        if (x.act != null) {
+            row.setClickable(true);
+            onTap(row, "layer", x.act);
+        }
         return spaced(row, 4);
     }
 

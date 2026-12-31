@@ -6,15 +6,17 @@ import com.atakmap.android.tfr.plugin.core.port.MapLayers;
 
 import java.util.List;
 
-/** The plugin's three ATAK map groups behind the core's MapLayers port. */
+/** The plugin's four ATAK map groups behind the core's MapLayers port. */
 public final class AtakLayers implements MapLayers {
 
     private final MapLayer tfrs;
+    private final MapLayer notices;
     private final ShapeGroup airspace;
     private final ShapeGroup gps;
 
-    public AtakLayers(MapLayer tfrs, ShapeGroup airspace, ShapeGroup gps) {
+    public AtakLayers(MapLayer tfrs, MapLayer notices, ShapeGroup airspace, ShapeGroup gps) {
         this.tfrs = tfrs;
+        this.notices = notices;
         this.airspace = airspace;
         this.gps = gps;
     }
@@ -25,8 +27,14 @@ public final class AtakLayers implements MapLayers {
     }
 
     @Override
+    public void notices(Overlays.TfrMap map) {
+        notices.apply(map);
+    }
+
+    @Override
     public void labelsVisible(boolean on) {
         tfrs.setLabelsVisible(on);
+        notices.setLabelsVisible(on);
     }
 
     @Override
@@ -42,6 +50,7 @@ public final class AtakLayers implements MapLayers {
     /** Removes the groups from the map (the plugin's stop). */
     public void dispose() {
         tfrs.dispose();
+        notices.dispose();
         airspace.dispose();
         gps.dispose();
     }

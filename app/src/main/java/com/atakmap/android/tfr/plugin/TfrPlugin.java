@@ -24,16 +24,20 @@ import com.atakmap.android.tfr.plugin.core.app.TfrSession;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceStore;
 import com.atakmap.android.tfr.plugin.core.engine.GpsMonitor;
 import com.atakmap.android.tfr.plugin.core.engine.NasMonitor;
-import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngine;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngines;
+import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
+import com.atakmap.android.tfr.plugin.core.region.Atlas;
+import com.atakmap.android.tfr.plugin.core.region.Regions;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.jvm.ArcGisClient;
 import com.atakmap.android.tfr.plugin.jvm.DailyClient;
 import com.atakmap.android.tfr.plugin.jvm.ExecutorScheduler;
 import com.atakmap.android.tfr.plugin.jvm.HttpFaaClient;
 import com.atakmap.android.tfr.plugin.jvm.NasClient;
-import com.atakmap.android.tfr.plugin.jvm.NoticeClient;
+import com.atakmap.android.tfr.plugin.jvm.NoticeNet;
 import com.atakmap.android.tfr.plugin.jvm.SystemClock;
 import com.atakmap.android.tfr.plugin.ui.AtakPaneHost;
 import com.atakmap.coremap.filesystem.FileSystemUtils;
@@ -49,12 +53,16 @@ import gov.tak.platform.marshal.MarshalManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * TFR-TAK: FAA Temporary Flight Restrictions on the ATAK map, read directly
- * from tfr.faa.gov, plus the FAA's overseas security notices (www.faa.gov),
- * national airspace status, permanent airspace layers (FAA ADDS) and yesterday's worldwide GPS quality (s2underground
- * gps-quality-daily). No server of our own in the loop and nothing about the
+ * from tfr.faa.gov, plus airspace notices from six other publishers (overseas
+ * bans, conflict zones, rocket and firing areas, GPS tests, UK NOTAMs, weather
+ * warnings), national airspace status, permanent airspace layers (FAA ADDS) and
+ * yesterday's worldwide GPS quality (s2underground gps-quality-daily). No server of our own in the loop and nothing about the
  * user is sent; the last data received is cached on the device.
  *
  * <p>Since core refactor step 5b this class only builds the ATAK side of
@@ -73,7 +81,9 @@ public final class TfrPlugin implements IPlugin {
     private volatile TfrSession session;
     private MainThread main;
     private AtakLayers layers;
-    private ExecutorScheduler nasSched, airSched, gpsSched, noticeSched;
+    private ExecutorScheduler nasSched, airSched, gpsSched;
+    /** One for each source of airspace notices, so a slow one holds up no other. */
+    private final List<Scheduler> noticeScheds = new ArrayList<>();
     private MapEventDispatcher.MapEventDispatchListener clickListener;
 
     /** Called on the GL thread; the session hops to main and waits for the map to settle. */
@@ -121,7 +131,8 @@ public final class TfrPlugin implements IPlugin {
             uiService.addToolbarItem(toolbarItem);
 
         String icon = iconUri();
-        layers = new AtakLayers(new MapLayer(mapView, icon),
+        layers = new AtakLayers(new MapLayer(mapView, Overlays.GROUP_TFR, icon),
+                new MapLayer(mapView, Overlays.GROUP_NOTICES, icon),
                 new ShapeGroup(mapView, Overlays.GROUP_AIRSPACE, icon),
                 new ShapeGroup(mapView, Overlays.GROUP_GPS, icon));
         main = new MainThread();
@@ -177,10 +188,22 @@ public final class TfrPlugin implements IPlugin {
             }
         }, new File(cache, "gps"));
 
-        // Overseas security notices: the FAA's page on www.faa.gov.
-        noticeSched = new ExecutorScheduler();
-        NoticeMonitor notices = new NoticeMonitor(noticeSched, new NoticeClient(version()),
-                new File(cache, "notices"));
+        // Airspace notices other than TFRs, each source from its own publisher.
+        Atlas atlas = new Atlas(new Regions.Opener() {
+            @Override
+            public InputStream open() throws IOException {
+                return pluginContext.getAssets().open("regions.bin");
+            }
+        });
+        List<NoticeEngine> notices = NoticeEngines.all(new NoticeNet(version()),
+                new NoticeEngines.Schedulers() {
+                    @Override
+                    public Scheduler next() {
+                        Scheduler s = new ExecutorScheduler();
+                        noticeScheds.add(s);
+                        return s;
+                    }
+                }, atlas, new File(cache, "notices"));
 
         session = new TfrSession(new TfrSession.Engines(engine, nas, air, gps, notices),
                 new TfrSession.Ports(
@@ -255,10 +278,9 @@ public final class TfrPlugin implements IPlugin {
             gpsSched.shutdown();
             gpsSched = null;
         }
-        if (noticeSched != null) {
-            noticeSched.shutdown();
-            noticeSched = null;
-        }
+        for (Scheduler s : noticeScheds)
+            s.shutdown();
+        noticeScheds.clear();
         if (airSched != null) {
             airSched.shutdown();
             airSched = null;

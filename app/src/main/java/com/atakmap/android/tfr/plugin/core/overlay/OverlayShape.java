@@ -36,6 +36,8 @@ public final class OverlayShape {
     public final double extentM;
     /** Polygon/polyline points as {lat, lon} (null for circles). */
     private final double[][] points;
+    /** {@link #signature}, once worked out: big outlines are compared often. */
+    private String signature;
 
     private OverlayShape(Kind kind, String id, String owner, String title,
             Style style, double radiusM, double heightM, String label,
@@ -102,14 +104,17 @@ public final class OverlayShape {
      * host can leave an unchanged shape alone.
      */
     public String signature() {
+        if (signature != null)
+            return signature;
         long h = 17;
         for (int i = 0; i < pointCount(); i++) {
             h = h * 31 + Double.doubleToLongBits(points[i][0]);
             h = h * 31 + Double.doubleToLongBits(points[i][1]);
         }
-        return kind + "|" + pointCount() + "|" + h + "|" + radiusM + "|"
+        signature = kind + "|" + pointCount() + "|" + h + "|" + radiusM + "|"
                 + style.strokeArgb + "|" + style.fillArgb + "|" + style.width
                 + "|" + style.line + "|" + heightM + "|" + label + "|" + title
                 + "|" + owner;
+        return signature;
     }
 }

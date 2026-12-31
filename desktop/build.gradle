@@ -70,6 +70,13 @@ run {
         args '--demo', file('../app/src/test/resources').absolutePath
 }
 
+// The region outlines and their licence note, from the ATAK plugin's assets.
+processResources {
+    from('../app/src/main/assets') {
+        include 'regions.*'
+    }
+}
+
 test {
     // the plugin's own goldens run in its build, not here
     exclude '**/GoldenSnapshotTest*'

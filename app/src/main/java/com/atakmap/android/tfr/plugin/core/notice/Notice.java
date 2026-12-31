@@ -67,6 +67,8 @@ public final class Notice {
     public final double ceilingFt;
     /** Closed outlines to draw. */
     public final List<List<LatLon>> areas;
+    /** Box around all {@link #areas}, for a quick look before a slow one; NaN if none. */
+    public final double south, west, north, east;
     /** How {@link #areas} relate to what the notice says. */
     public final Fit fit;
     /** The region drawn, if it was named and not given by coordinates: "Kabul FIR (OAKX)". */
@@ -117,6 +119,18 @@ public final class Notice {
         for (List<LatLon> r : d.areas)
             a.add(Collections.unmodifiableList(new ArrayList<>(r)));
         areas = Collections.unmodifiableList(a);
+        double[] b = { Double.NaN, Double.NaN, Double.NaN, Double.NaN };
+        for (List<LatLon> r : areas)
+            for (LatLon p : r) {
+                b[0] = Double.isNaN(b[0]) ? p.lat : Math.min(b[0], p.lat);
+                b[1] = Double.isNaN(b[1]) ? p.lon : Math.min(b[1], p.lon);
+                b[2] = Double.isNaN(b[2]) ? p.lat : Math.max(b[2], p.lat);
+                b[3] = Double.isNaN(b[3]) ? p.lon : Math.max(b[3], p.lon);
+            }
+        south = b[0];
+        west = b[1];
+        north = b[2];
+        east = b[3];
         fit = areas.isEmpty() ? Fit.NONE : d.fit;
         region = d.region;
         text = d.text;
