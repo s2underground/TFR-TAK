@@ -1,0 +1,17 @@
+regions.bin: outlines of flight information regions, countries (with 12 NM of
+sea) and seas, built by tools/regions/build_regions.py. Approximate: for
+showing where a notice applies, not for navigation.
+
+Sources, simplified and combined:
+- Federal Aviation Administration, Boundary_Airspace (U.S. government work,
+  public domain): the FAA's own and neighbouring flight information regions.
+- VATSIM VAT-Spy Data Project, Boundaries.geojson and VATSpy.dat,
+  https://github.com/vatsimnetwork/vatspy-data-project, CC BY-SA 4.0: the other
+  flight information regions. Made for flight simulation.
+- Natural Earth 1:10m countries and marine areas, https://www.naturalearthdata.com,
+  public domain. Country limits follow the U.S. view.
+
+Because of the VATSIM data, regions.bin is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License,
+https://creativecommons.org/licenses/by-sa/4.0/. This applies to that file only,
+not to the plugin's code.
