@@ -3,11 +3,14 @@ package com.atakmap.android.tfr.plugin.desktop;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import com.atakmap.android.tfr.plugin.core.app.Prefs;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayLabel;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
+import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Log;
 import com.atakmap.android.tfr.plugin.core.port.Settings;
@@ -95,10 +98,9 @@ public class DesktopWorkflowTest {
         waitForAllTfrs();
         int[] counts = onEdt(() -> new int[] { d.map.tfrShapes().size(),
                 d.map.tfrLabels().size(), d.map.gpsShapes().size() });
-        // the plugin's session golden draws 31 shapes and 25 labels for this list;
-        // the overseas notices add their 2 outlines (Cuba, the Pacific)
-        assertEquals(31 + 2, counts[0]);
-        assertEquals(25 + 2, counts[1]);
+        // the plugin's session golden draws 31 shapes and 25 labels for this list
+        assertEquals(31, counts[0]);
+        assertEquals(25, counts[1]);
         assertEquals("GPS squares are off until switched on", 0, counts[2]);
 
         // the pane opens on Home with the national status
@@ -169,16 +171,52 @@ public class DesktopWorkflowTest {
             d.session.setMapVisible(false);
             return null;
         });
-        assertEquals("only the overseas notices are left", 2,
-                (int) onEdt(() -> d.map.tfrShapes().size()));
-        assertEquals(Boolean.FALSE, settings.values.get(Prefs.MAP_VISIBLE));
-        onEdt(() -> {
-            d.session.setNoticesOnMap(false);
-            return null;
-        });
         assertTrue(onEdt(() -> d.map.tfrShapes().isEmpty()));
-        assertEquals(Boolean.FALSE, settings.values.get(Prefs.NOTICES_VISIBLE));
+        assertEquals(Boolean.FALSE, settings.values.get(Prefs.MAP_VISIBLE));
         assertNoErrors();
+    }
+
+    /** Each source: drawn where its notices are, a click opens one, its own switch takes it off. */
+    @Test
+    public void everyNoticeSourceReachesTheMapAndHasItsSwitch() throws Exception {
+        double[][] at = { { 20, -75 }, { 48, 31 }, { 33, -121 }, { 31, -98 }, { 52, -1 },
+                { 43, -116 } };
+        assertEquals(Feed.values().length, at.length);
+        for (Feed f : Feed.values()) {
+            double[] p = at[f.ordinal()];
+            onEdt(() -> {
+                d.map.goTo(p[0], p[1], 5);
+                return null;
+            });
+            waitFor(f + " on the map", () -> drawn(f) != null);
+            OverlayShape s = onEdt(() -> drawn(f));
+            assertEquals(Overlays.Tap.NOTICE, Overlays.tapKind(s.id));
+            onEdt(() -> {
+                d.map.tapped.accept(s.id);
+                return null;
+            });
+            assertEquals(Pages.PAGE_NOTAMS, (int) onEdt(() -> d.panes.pane().page()));
+            String detail = onEdt(() -> texts(d.panes.pane().component()));
+            String ref = Overlays.tapOwner(s.id);
+            assertTrue(ref + "\n" + detail, detail.contains("Show on map"));
+
+            onEdt(() -> {
+                d.session.setFeedOn(f, false);
+                return null;
+            });
+            assertNull(f.name(), onEdt(() -> drawn(f)));
+            assertEquals(Boolean.FALSE, settings.values.get(Prefs.notices(f)));
+        }
+        assertTrue(onEdt(() -> d.map.noticeShapes().isEmpty()));
+        assertTrue(onEdt(() -> d.map.noticeLabels().isEmpty()));
+        assertNoErrors();
+    }
+
+    private OverlayShape drawn(Feed f) {
+        for (OverlayShape s : d.map.noticeShapes())
+            if (s.id.contains("-" + f.name() + ":"))
+                return s;
+        return null;
     }
 
     @Test
@@ -240,7 +278,7 @@ public class DesktopWorkflowTest {
 
     /** The list comes in parts as details arrive: wait for the whole of it. */
     private void waitForAllTfrs() throws Exception {
-        waitFor("all 31 TFR shapes and 2 notices on the map", () -> d.map.tfrShapes().size() >= 33);
+        waitFor("all 31 TFR shapes on the map", () -> d.map.tfrShapes().size() >= 31);
     }
 
     private void assertNoErrors() {

@@ -6,13 +6,18 @@
 ##### Nov 2-3: TFRs, map, pane
 
 === start (saved switches: none; no position)
-requests: air page 8, gps latest 1, nas airports 1, nas list 16, tfr detail 54, tfr list 1
+requests: air page 10, gps latest 1, nas airports 1, nas list 16, tfr detail 54, tfr list 1
 setting tfrtak.securityOnly -> false
 setting tfrtak.showEnded -> false
 setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
 setting tfrtak.noticesVisible -> true
+setting tfrtak.notices.EUROPE -> true
+setting tfrtak.notices.RANGES -> true
+setting tfrtak.notices.GPS_TESTS -> true
+setting tfrtak.notices.UK -> true
+setting tfrtak.notices.WEATHER -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true
@@ -22,6 +27,8 @@ setting tfrtak.air.UAS_GRID -> false
 setting tfrtak.air.UAS_NATSEC -> false
 setting tfrtak.air.STADIUMS -> false
 setting tfrtak.air.CLASS_BCD -> false
+setting tfrtak.air.ADIZ -> true
+setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
 TFR labels on
 draw TFRs: 0 shapes, 0 labels
@@ -43,6 +50,9 @@ map view?
 draw airspace: 8 shapes
   (these 2 lines x2)
 map view?
+draw airspace: 10 shapes
+  (these 2 lines x2)
+map view?
 draw GPS: 0 shapes
   (these 2 lines x2)
 draw TFRs: 0 shapes, 0 labels  (x2)
@@ -59,7 +69,7 @@ pane built: onMap=true labels=true securityOnly=false showEnded=false gpsLayer=f
 pane <- TFRs: 54 items, new []
 pane <- NAS: 20 airport events, 0 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 3 layers, 16 features
+pane <- airspace: 4 layers, 20 features
 pane page TFR-TAK
 pane shown
 draw TFRs: 50 shapes, 43 labels
@@ -68,7 +78,7 @@ pane <- TFRs: 54 items, new []
 === map moves 5 times in 0.25 s (one look at the view)
 requests: none
 map view?  (x2)
-draw airspace: 8 shapes
+draw airspace: 10 shapes
 map view?
 draw GPS: 0 shapes
 
@@ -109,44 +119,44 @@ draw GPS: 0 shapes
 requests: air page 2
 save tfrtak.air.RESTRICTED = true
 map view?  (x2)
-draw airspace: 8 shapes
+draw airspace: 10 shapes
 map view?
 draw GPS: 0 shapes
 map view?
-draw airspace: 8 shapes
-pane <- airspace: 3 layers, 16 features
-  (these 3 lines x2)
-map view?
 draw airspace: 10 shapes
 pane <- airspace: 4 layers, 20 features
+  (these 3 lines x2)
+map view?
+draw airspace: 12 shapes
+pane <- airspace: 5 layers, 24 features
   (these 3 lines x2)
 
 === drone grid on (asks for the view's tiles)
 requests: air box 2
 save tfrtak.air.UAS_GRID = true
 map view?  (x2)
-draw airspace: 10 shapes
+draw airspace: 12 shapes
 map view?
 draw GPS: 0 shapes
 map view?
-draw airspace: 10 shapes
-pane <- airspace: 5 layers, 20 features
+draw airspace: 12 shapes
+pane <- airspace: 6 layers, 24 features
   (these 3 lines x2)
+map view?
+draw airspace: 14 shapes
+pane <- airspace: 6 layers, 26 features
+
+=== restricted areas off, airspace refresh
+requests: air page 10
+save tfrtak.air.RESTRICTED = false
+map view?  (x2)
+draw airspace: 14 shapes
+map view?
+draw GPS: 0 shapes
 map view?
 draw airspace: 12 shapes
 pane <- airspace: 5 layers, 22 features
-
-=== restricted areas off, airspace refresh
-requests: air page 8
-save tfrtak.air.RESTRICTED = false
-map view?  (x2)
-draw airspace: 12 shapes
-map view?
-draw GPS: 0 shapes
-map view?
-draw airspace: 10 shapes
-pane <- airspace: 4 layers, 18 features
-  (these 3 lines x10)
+  (these 3 lines x12)
 
 === map moved to the Baltic (degraded GPS squares in view)
 requests: none
@@ -156,7 +166,7 @@ map view?
 draw GPS: 61 shapes
 map view?
 draw airspace: 0 shapes
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 
 === map taps: a TFR, an airspace area, a GPS square, others
 requests: none
@@ -164,19 +174,19 @@ requests: none
 pane <- TFRs: 54 items, new []
 pane <- NAS: 20 airport events, 0 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 pane TFR detail 6/4333
 > tap tfrtak-air-PROHIBITED-0-1-0~0
 pane <- TFRs: 54 items, new []
 pane <- NAS: 20 airport events, 0 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 pane airspace detail tfrtak-air-PROHIBITED-0-1-0
 > tap tfrtak-gps-105_46
 pane <- TFRs: 54 items, new []
 pane <- NAS: 20 airport events, 0 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 pane page GPS
 > tap some-other-item
 > tap null
@@ -220,7 +230,7 @@ requests: none
 pane <- TFRs: 55 items, new []
 pane <- NAS: 20 airport events, 0 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 pane page TFR-TAK
 pane shown
 draw TFRs: 53 shapes, 46 labels
@@ -234,7 +244,7 @@ map view?
 log: GPS draw failed (java.lang.IllegalStateException: no resolution)
 map view?
 log: airspace draw failed (java.lang.IllegalStateException: no resolution)
-pane <- airspace: 4 layers, 16 features
+pane <- airspace: 5 layers, 20 features
 
 === no pane possible
 requests: none
@@ -253,13 +263,18 @@ saved settings {tfrtak.air.RESTRICTED=false, tfrtak.air.UAS_GRID=true, tfrtak.co
 ##### Nov 13 evening: national airspace alerts, restart offline
 
 === start, 18 NM from YUL
-requests: air page 8, gps latest 1, nas airports 1, nas list 10, nas text 5, tfr detail 55, tfr list 1
+requests: air page 10, gps latest 1, nas airports 1, nas list 10, nas text 5, tfr detail 55, tfr list 1
 setting tfrtak.securityOnly -> false
 setting tfrtak.showEnded -> false
 setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
 setting tfrtak.noticesVisible -> true
+setting tfrtak.notices.EUROPE -> true
+setting tfrtak.notices.RANGES -> true
+setting tfrtak.notices.GPS_TESTS -> true
+setting tfrtak.notices.UK -> true
+setting tfrtak.notices.WEATHER -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true
@@ -269,6 +284,8 @@ setting tfrtak.air.UAS_GRID -> false
 setting tfrtak.air.UAS_NATSEC -> false
 setting tfrtak.air.STADIUMS -> false
 setting tfrtak.air.CLASS_BCD -> false
+setting tfrtak.air.ADIZ -> true
+setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
 TFR labels on
 draw TFRs: 0 shapes, 0 labels
@@ -290,6 +307,9 @@ map view?
 draw airspace: 8 shapes
   (these 2 lines x2)
 map view?
+draw airspace: 10 shapes
+  (these 2 lines x2)
+map view?
 draw GPS: 0 shapes
   (these 2 lines x2)
 draw TFRs: 0 shapes, 0 labels  (x3)
@@ -305,7 +325,7 @@ pane built: onMap=true labels=true securityOnly=false showEnded=false gpsLayer=f
 pane <- TFRs: 55 items, new []
 pane <- NAS: 20 airport events, 3 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 3 layers, 16 features
+pane <- airspace: 4 layers, 20 features
 pane page TFR-TAK
 pane shown
 draw TFRs: 31 shapes, 25 labels
@@ -341,6 +361,11 @@ setting tfrtak.mapVisible -> true
 setting tfrtak.labelsVisible -> true
 setting tfrtak.gpsLayer -> false
 setting tfrtak.noticesVisible -> true
+setting tfrtak.notices.EUROPE -> true
+setting tfrtak.notices.RANGES -> true
+setting tfrtak.notices.GPS_TESTS -> true
+setting tfrtak.notices.UK -> true
+setting tfrtak.notices.WEATHER -> true
 setting tfrtak.air.PROHIBITED -> true
 setting tfrtak.air.SPECIAL_RULES -> true
 setting tfrtak.air.DEFENSE -> true
@@ -350,6 +375,8 @@ setting tfrtak.air.UAS_GRID -> false
 setting tfrtak.air.UAS_NATSEC -> false
 setting tfrtak.air.STADIUMS -> false
 setting tfrtak.air.CLASS_BCD -> false
+setting tfrtak.air.ADIZ -> true
+setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
 TFR labels on
 draw TFRs: 31 shapes, 25 labels
@@ -361,7 +388,7 @@ setting tfrtak.alertNm -> 50
 map view?
 draw airspace: 0 shapes
 map view?
-draw airspace: 8 shapes
+draw airspace: 10 shapes
 map view?
 draw GPS: 0 shapes
 draw TFRs: 31 shapes, 25 labels  (x3)
@@ -369,7 +396,7 @@ pane built: onMap=true labels=true securityOnly=false showEnded=false gpsLayer=f
 pane <- TFRs: 55 items, new []
 pane <- NAS: 13 airport events, 3 national
 pane <- GPS: 2026-11-12
-pane <- airspace: 3 layers, 16 features
+pane <- airspace: 4 layers, 20 features
 pane page TFR-TAK
 pane shown
 draw TFRs: 31 shapes, 25 labels

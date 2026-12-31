@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -11,6 +12,7 @@ import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.app.Prefs;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayLabel;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.port.Log;
 import com.atakmap.android.tfr.plugin.core.port.Settings;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
@@ -109,7 +111,7 @@ public class TakxWorkflowTest {
     public void tfrsReachTheGlobeAndThePaneOpens() throws Exception {
         // the layers go on the globe at start, out of TAK-X's layer list
         assertEquals(Arrays.asList(Overlays.GROUP_GPS, Overlays.GROUP_AIRSPACE,
-                Overlays.GROUP_TFR, "TFR labels (TFR-TAK)"), onEdt(() -> g.layerNames()));
+                Overlays.GROUP_NOTICES, Overlays.GROUP_TFR, "TFR labels (TFR-TAK)"), onEdt(() -> g.layerNames()));
         // the pane is docked once and opened, like TAK-X's own panels
         assertEquals(1, (int) onEdt(() -> space.calls("addComponent").size()));
         assertSame(host.panes.panel, onEdt(() -> space.calls("showComponent").get(0).args[0]));
@@ -118,10 +120,9 @@ public class TakxWorkflowTest {
         waitForAllTfrs();
         int[] counts = onEdt(() -> new int[] { host.map.tfr.size(),
                 host.map.tfrLabels().size(), host.map.gps.size() });
-        // the plugin's session golden draws 31 shapes and 25 labels for this list;
-        // the overseas notices add their 2 outlines (Cuba, the Pacific)
-        assertEquals(31 + 2, counts[0]);
-        assertEquals(25 + 2, counts[1]);
+        // the plugin's session golden draws 31 shapes and 25 labels for this list
+        assertEquals(31, counts[0]);
+        assertEquals(25, counts[1]);
         assertEquals("GPS squares are off until switched on", 0, counts[2]);
 
         waitFor("the national ground stop in the pane",
@@ -164,6 +165,35 @@ public class TakxWorkflowTest {
         String detail = onEdt(() -> texts(host.panes.pane().component()));
         assertTrue(detail, detail.contains("FDC " + Overlays.tapOwner(id)));
         assertNoErrors();
+    }
+
+    /** Notices reach the globe, a click opens one, and its source's switch takes it off. */
+    @Test
+    public void clickingANoticeOnTheGlobeOpensItsText() throws Exception {
+        g.visible = Sector.fromDegrees(17.0, 23.0, -80.0, -70.0);
+        g.eyeLat = 20;
+        g.eyeLon = -75;
+        g.eyeAlt = 1_500_000;
+        waitFor("the Cuba closure on the globe", () -> notice("OVERSEAS:A0062/26") != null);
+        Renderable r = onEdt(() -> notice("OVERSEAS:A0062/26"));
+        assertTrue(inside((SurfacePolygon) r, new LatLon(19.906, -75.207)));
+        onEdt(() -> g.fire(SelectEvent.LEFT_CLICK, r));
+        assertEquals(Pages.PAGE_NOTAMS, (int) onEdt(() -> host.panes.pane().page()));
+        String detail = onEdt(() -> texts(host.panes.pane().component()));
+        assertTrue(detail, detail.contains("KICZ A0062/26"));
+        onEdt(() -> {
+            host.session.setFeedOn(Feed.OVERSEAS, false);
+            return null;
+        });
+        assertNull(onEdt(() -> notice("OVERSEAS:A0062/26")));
+        assertNoErrors();
+    }
+
+    private Renderable notice(String key) {
+        for (Renderable r : host.map.notices.layer.getRenderables())
+            if (r instanceof SurfacePolygon && String.valueOf(TakxMap.idOf(r)).contains(key))
+                return r;
+        return null;
     }
 
     @Test
@@ -267,7 +297,7 @@ public class TakxWorkflowTest {
 
     /** The list comes in parts as details arrive: wait for the whole of it. */
     private void waitForAllTfrs() throws Exception {
-        waitFor("all 31 TFR shapes and 2 notices on the globe", () -> host.map.tfr.size() >= 33);
+        waitFor("all 31 TFR shapes on the globe", () -> host.map.tfr.size() >= 31);
     }
 
     private void assertNoErrors() {

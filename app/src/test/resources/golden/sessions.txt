@@ -1474,6 +1474,8 @@ snapshot 0 now=2026-11-02T12:30:00Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
 snapshot 1 now=2026-11-02T12:30:00Z (no change)
 snapshot 2 now=2026-11-02T12:30:00Z
@@ -1486,6 +1488,8 @@ snapshot 2 now=2026-11-02T12:30:00Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
 snapshot 3 now=2026-11-02T12:30:00Z (no change)
@@ -1499,6 +1503,8 @@ snapshot 4 now=2026-11-02T12:30:00Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1518,6 +1524,8 @@ snapshot 6 now=2026-11-02T12:30:01Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1532,6 +1540,8 @@ snapshot 7 now=2026-11-02T12:30:01Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1546,6 +1556,8 @@ snapshot 8 now=2026-11-02T12:30:01Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1563,6 +1575,8 @@ snapshot 9 now=2026-11-02T12:30:02Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1582,6 +1596,8 @@ snapshot 10 now=2026-11-02T12:30:03Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1627,6 +1643,8 @@ snapshot 39 now=2026-11-09T13:30:04Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1647,6 +1665,8 @@ snapshot 41 now=2026-11-09T13:30:05Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1662,6 +1682,8 @@ snapshot 43 now=2026-11-09T13:30:05Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1684,6 +1706,8 @@ snapshot 45 now=2026-11-09T14:01:06Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
 snapshot 46 now=2026-11-09T14:01:06Z (no change)
@@ -1698,6 +1722,8 @@ snapshot 48 now=2026-11-09T14:01:06Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
 cache [defense/ok.txt, defense/s0-p0.geojson, defense/s0-p1.geojson, defense/s1-p0.geojson, defense/s1-p1.geojson, prohibited/ok.txt, prohibited/s0-p0.geojson, prohibited/s0-p1.geojson, uas_grid/155_-308-1793622601000.geojson, uas_grid/155_-309-1793622601000.geojson]
@@ -1718,6 +1744,8 @@ snapshot 0 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features UAS_GRID:
 snapshot 1 now=2026-11-09T16:01:07Z
@@ -1730,6 +1758,8 @@ snapshot 1 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features UAS_GRID:
@@ -1743,6 +1773,8 @@ snapshot 2 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features UAS_GRID:
@@ -1756,6 +1788,8 @@ snapshot 3 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1770,6 +1804,8 @@ snapshot 4 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1784,6 +1820,8 @@ snapshot 5 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1
@@ -1798,6 +1836,8 @@ snapshot 6 now=2026-11-09T16:01:07Z
   UAS_NATSEC on=false count=-1 ok=0 error=null note=""
   STADIUMS on=false count=-1 ok=0 error=null note=""
   CLASS_BCD on=false count=-1 ok=0 error=null note=""
+  ADIZ on=false count=-1 ok=0 error=null note=""
+  FIR on=false count=-1 ok=0 error=null note=""
   ARTCC on=false count=-1 ok=0 error=null note=""
   features PROHIBITED: tfrtak-air-PROHIBITED-0-0-0 tfrtak-air-PROHIBITED-0-0-1 tfrtak-air-PROHIBITED-0-1-0 tfrtak-air-PROHIBITED-0-1-1
   features DEFENSE: tfrtak-air-DEFENSE-0-0-0 tfrtak-air-DEFENSE-0-0-1 tfrtak-air-DEFENSE-0-1-0 tfrtak-air-DEFENSE-0-1-1 tfrtak-air-DEFENSE-1-0-0 tfrtak-air-DEFENSE-1-0-1 tfrtak-air-DEFENSE-1-1-0 tfrtak-air-DEFENSE-1-1-1

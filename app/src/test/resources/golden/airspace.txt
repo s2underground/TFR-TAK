@@ -1,7 +1,7 @@
 # TFR-TAK 1.2 golden: FAA airspace layers (SYNTHETIC pages) and their map shapes
 
 === layers
-[10]
+[12]
   0: PROHIBITED
   1: SPECIAL_RULES
   2: DEFENSE
@@ -11,7 +11,9 @@
   6: UAS_NATSEC
   7: STADIUMS
   8: CLASS_BCD
-  9: ARTCC
+  9: ADIZ
+  10: FIR
+  11: ARTCC
 PROHIBITED tiled=false
 SPECIAL_RULES tiled=false
 DEFENSE tiled=false
@@ -21,6 +23,8 @@ UAS_GRID tiled=true
 UAS_NATSEC tiled=false
 STADIUMS tiled=false
 CLASS_BCD tiled=false
+ADIZ tiled=false
+FIR tiled=false
 ARTCC tiled=false
 
 === page PROHIBITED-0-0
