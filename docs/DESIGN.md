@@ -228,7 +228,9 @@ is shown in the pane, never thrown into ATAK). The open tab is remembered
 
 `core/airspace/AirLayer` lists the layers, their FAA ADDS ArcGIS services
 (`services6.arcgis.com/ssFJjBXIUyZDrSYZ`), query, fields, colours and line
-style. `AirFeature` parses one GeoJSON page (outer rings only; stadium
+style. `AirFeature` parses one GeoJSON page (outer rings only, but all rings
+of the air defense zones and flight regions, whose second ring is the part
+across 180 degrees; stadium
 points become 3 NM circles; limits shown as published: SFC, FL, ft
 AGL/MSL, -9998 = unlimited). `core/engine/AirspaceStore` downloads whole layers
 in pages of 2,000 when switched on, all-or-nothing, saves the raw pages
@@ -304,14 +306,87 @@ tfr.faa.gov had no trace of it (its list of 60 TFRs, Dec 30, 02:35Z).
   notices longer than 30 days) in case it was replaced in place; gone from
   the page for two looks = dropped. Offline copy: `tools/tfrtak/notices/
   notices.json` (texts, parsed again at start).
-- Drawn in the TFR group (`core/present/NoticePlan`): solid, dashed until
-  in force, off the map when it ends. "TFR shapes" and "Security & VIP"
-  don't affect them; they have their own switch (`tfrtak.noticesVisible`,
-  on by default). Labels follow the "Labels" switch.
-- No notifications yet: a new notice is marked NEW on the home page for a
-  week.
-- Known limits: 22 of the 24 notices of Dec 30 name a country or flight
-  information region in words, or give only part of an outline (Haiti), so
-  they are listed but not drawn. The notice covers only the airspace its
-  text names inside the outline (Cuba's outline reaches over the sea).
-  The page is updated by hand, so it can lag the NOTAM system.
+- Drawn by `core/present/NoticePlan`: see the next section.
+- The page is updated by hand, so it can lag the NOTAM system.
+
+## Airspace notices from six sources (1.2, Dec 31, 2026)
+
+S2's scope: every airspace notice there is usable data for, each source
+updating by itself and with its own switch, "the end user won't know, what
+they won't know". So two rules: a source that is off, old, incomplete or
+silent is said to be, and what is not covered is listed on the page.
+
+`core/notice/Feed` lists the sources with their intervals; `NoticeEngines`
+builds one engine for each, so a host can't forget one.
+
+| Feed | Data | Reader | Looks every | OLD after |
+|---|---|---|---|---|
+| OVERSEAS | FAA page + a PDF per notice | `NoticeList`, `NoticeParser` | 15 min | 1 h |
+| EUROPE | EASA CZIB list (JSON) + a PDF per bulletin | `ZoneBulletins` | 1 h | 6 h |
+| RANGES | NGA daily memorandums, 5 text files | `SeaWarnings` | 1 h | 6 h |
+| GPS_TESTS | Coast Guard schedule, 1 PDF | `GpsTests` | 3 h | 24 h |
+| UK | NATS bulletin, 1 XML file (2 MB) | `UkNotams` | 1 h | 6 h |
+| WEATHER | aviationweather.gov, 4 GeoJSON files | `WeatherWarnings` | 15 min | 1 h |
+
+- `NoticeMonitor` + `Desks` handle a list with a document per notice
+  (OVERSEAS, EUROPE); `FeedMonitor` + `Readers` whole files. A file that
+  fails keeps its last copy and is named; retry after 5 min. Each part is
+  saved with the time it was read, and shown from there after a restart.
+- `NoticeRows.health`: WAITING, OK, NO DATA (never read), INCOMPLETE (a
+  part never read), OLD (table above) and NOT UPDATED (it answers, but the
+  publisher's own date is too old: NGA 60 h, UK 12 h). Anything but OK is
+  on the source's row, and on the home page if the source is on.
+- NGA: its JSON service has answered 503 since Dec 18, 2026. The daily
+  memorandums (`/apology_objects/DailyMem*.txt`) stay up with it and hold
+  the same warnings. Only warnings about rockets, debris, missiles, gunnery
+  and the like are taken; cables, buoys and drilling rigs aren't.
+- UK: only NOTAMs with Q codes for airspace, warnings and GPS. An outline
+  in the text is used if it is complete; else the NOTAM's own circle, or
+  the regions it names.
+- GPS tests: the schedule has misprints (longitude 197 for 97). A centre
+  that is not near the place it names is corrected if one digit too many or
+  two swapped digits explain it, and the notice says so.
+- Weather: each G-AIRMET outline is for one time; it counts until the next
+  one, 3 hours later. "No content" (HTTP 204) means none in force; an empty answer
+  is an error.
+
+Areas from words (`core/region/`): 22 of the FAA's 24 notices name regions
+("the Tehran FIR (OIIX)", "Haiti south of 191000N ... and within 17NM of
+...", "within 160NM of the boundaries with the Dnipro FIR").
+
+- `regions.bin` (built by tools/regions/build_regions.py) holds outlines of
+  flight information regions, countries with 12 NM of sea, seas and land;
+  sources and licence in `regions.txt` beside it.
+- `AreaReader` finds the regions and limits a text names. Whole regions use
+  the bundled outlines; limits (north of, between, within, overwater) are
+  worked out on a grid (`Mask`) and traced. `Fit` says how sure it is:
+  COORDINATES, REGION, LIMITS, PART ("it covers only part of that") or
+  NONE; the notice's page puts that in words. If coordinates are given but
+  don't make an outline, the whole region is drawn, never half an area.
+- Checked by hand: every FAA notice of Dec 30 has places it must and must
+  not cover in `AreaReaderTest`; the EASA ones in `FeedReadTest`. (That
+  found a notice for five regions drawn over one: "in the Kuwait flight
+  information region ..." had been read as the country.)
+- Texts are cut at 10,000 letters for this, so no input can hang it.
+
+Map: own group "Airspace notices (TFR-TAK)". `NoticePlan` draws what is in
+view, largest first (skip under 4 px, at most 700), redrawn as the map
+moves and every minute; areas wider than 600 km are flat (a wall around a
+country hides the map). Solid = in force, dashed = to come, dotted =
+possibly withdrawn. Labels that would lie on each other become one with a
+line for each notice, three at most and a count.
+
+Not used, and why:
+
+- Canada: NAV CANADA's terms forbid automated use of its NOTAM site.
+- FAA NOTAM API, SUA schedules: need a key. NOTAM Search refuses automated
+  clients. So U.S. NOTAMs other than TFRs (D NOTAMs) are not in the plugin.
+- Australia: needs a login. Other countries were not searched one by one;
+  no other open, machine-readable list turned up.
+
+No notifications yet: a new notice is marked NEW on the home page for a
+week.
+
+Regular expressions: Android uses ICU, not the JVM's engine. All 89
+patterns gave the same 753,590 matches in ICU 74 and on the JVM over the
+recorded files (Dec 31).

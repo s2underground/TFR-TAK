@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.json.JSONObject;
@@ -17,7 +18,7 @@ import java.nio.charset.StandardCharsets;
  * FAA airspace GeoJSON pages. SYNTHETIC: the real pages captured for 1.2 were
  * lost with the old chat sandbox, and the FAA host can't be reached from this
  * build machine. These hand-made pages use the FAA ADDS field names the
- * parser reads; real-page fixtures are to be captured and added later.
+ * parser reads. Only the ADIZ and FIR pages are real ones.
  */
 public class AirFeatureTest {
 
@@ -36,6 +37,33 @@ public class AirFeatureTest {
     static String polygon(String props) {
         return "{\"type\":\"Feature\",\"properties\":" + props
                 + ",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":" + SQUARE + "}}";
+    }
+
+    /** The FAA's own pages of Dec 31, 2026: every line of both layers is kept. */
+    @Test
+    public void realDefenseZonesAndFlightRegions() throws Exception {
+        assertTrue(AirLayer.ADIZ.defaultOn);
+        assertFalse(AirLayer.FIR.defaultOn);
+        AirFeature.Page p = AirFeature.parse(Fixtures.read("/fixtures/airspace/2026-12-31/ADIZ.json"),
+                AirLayer.ADIZ, "ADIZ-0-0");
+        assertFalse(p.more);
+        assertEquals(13, p.features.size());
+        int rings = 0;
+        java.util.Set<String> names = new java.util.TreeSet<>();
+        for (AirFeature f : p.features) {
+            names.add(f.name);
+            rings += f.rings.size();
+        }
+        assertEquals("Alaska's second ring is its part across 180\u00b0", 14, rings);
+        assertEquals("[ALASKA ADIZ, CANADA ADIZ, CANADA ADIZ PACIFIC COAST, CONTIGUOUS U.S. ADIZ,"
+                + " CUBA OUTER ADIZ, GUAM ADIZ INNER BOUNDARY, GUAM ADIZ OUTER BOUNDARY,"
+                + " HAWAII ADIZ INNER BOUNDARY, HAWAII ADIZ OUTER BOUNDARY, PHILIPPINE ADIZ]",
+                names.toString());
+        p = AirFeature.parse(Fixtures.read("/fixtures/airspace/2026-12-31/FIR.json"), AirLayer.FIR,
+                "FIR-0-0");
+        assertEquals(44, p.features.size());
+        for (AirFeature f : p.features)
+            assertTrue(f.name, f.kind.contains("light information region"));
     }
 
     @Test

@@ -11,10 +11,12 @@ stops and other Command Center events, and airport ground stops, delay
 programs and closures (nasstatus.faa.gov, www.fly.faa.gov). Since 1.2 it
 also shows GPS interference reported by aircraft, worldwide (S2Underground
 gps-quality-daily), the FAA's permanent airspace as map layers (FAA
-ADDS), and the FAA's overseas security notices: bans and warnings for
-U.S. operators in other countries' airspace, such as Cuba, which are not
-TFRs and are never in the TFR list (www.faa.gov). No server of our own is involved and nothing about the user is
-sent. It is meant for
+ADDS), and airspace notices that are not TFRs and are never in the TFR
+list, from six sources: the FAA's overseas security notices (bans and
+warnings for U.S. operators, such as Cuba), European conflict zone
+bulletins, rocket, missile and firing areas at sea, planned GPS jamming
+tests, the UK's airspace NOTAMs and aviation weather warnings. No server
+of our own is involved and nothing about the user is sent. It is meant for
 people on the ground (incident and disaster response, drone operators,
 prepared citizens) who want to know when an airspace closure goes into
 effect near them; pilots should keep using their aviation apps.
@@ -37,19 +39,31 @@ effect near them; pilots should keep using their aviation apps.
   first) and Text-only (collapsed); "Security & VIP only" filter; full
   NOTAM text, every area's altitudes and schedule, and "Show on map"
 - Tap a TFR on the map to open its details
-- NOTAMs page (1.2): the FAA's overseas security notices, prohibitions
-  first, newest on top, with full text. Those that give their area as
-  coordinates are drawn on the map (red = prohibition, orange =
-  advisory); an area only described in words ("the Libya flight
-  information region") is listed, not drawn. Own map switch, on by
-  default; saved for offline use
+- NOTAMs page (1.2): six sources of airspace notices, each updating by
+  itself, with its own switch (all on by default), list, full texts and
+  map areas:
+    - Overseas security notices (FAA): every 15 minutes
+    - European conflict zone bulletins (EASA): hourly
+    - Rocket, missile and firing areas (NGA warnings to ships): hourly
+    - GPS jamming tests (U.S. Coast Guard schedule): every 3 hours
+    - UK airspace NOTAMs (NATS, next 7 days): hourly
+    - Aviation weather warnings (NOAA: SIGMETs worldwide; U.S. AIRMETs
+      and center advisories): every 15 minutes
+  The page also lists what is nearest to you, and says what is NOT in
+  the plugin. An area given in words ("the Tehran flight information
+  region") is drawn from bundled outlines and marked approximate; one
+  that covers only part of a region says so; a notice whose area can't
+  be read is listed with its text and a note. A source that is off, old,
+  incomplete or not answering says so there and on the home page. Saved
+  for offline use
 - GPS page (1.2): stoplight for 150 NM around you from yesterday's
   aircraft reports, hours with degraded GPS, nearby degraded squares, and
   a worldwide map layer of degraded squares
 - Map layers (1.2): prohibited areas, DC SFRA and special rules areas,
-  national defense and security areas (on by default); restricted areas,
-  MOAs, drone ceilings near airports, national security drone
-  restrictions, stadiums, Class B/C/D and ATC centers (off). Saved on the
+  national defense and security areas, air defense zones (on by default);
+  restricted areas, MOAs, drone ceilings near airports, national security
+  drone restrictions, stadiums, Class B/C/D, flight information regions
+  and ATC centers (off). Saved on the
   device, refreshed weekly; tap an area for its limits and schedule
 - Airspace page: national Command Center events (e.g. the Nov 13, 2026
   nationwide ground stop) with the advisory text, and airport events
@@ -99,8 +113,8 @@ STATUS
 
 1.2 (rebuilt Dec 2026, not released yet): home page with an alert strip
 and big buttons, on-screen back button, bigger MAP buttons; GPS page and
-worldwide GPS interference layer; FAA airspace map layers; offline copy
-of the airspace status. The original 1.2 source was lost with a chat
+worldwide GPS interference layer; FAA airspace map layers; six sources of
+airspace notices besides TFRs; offline copy of the airspace status. The original 1.2 source was lost with a chat
 sandbox; this is a clean rebuild from the 1.2 test build. See
 docs/REBUILD-1.2.md.
 1.1 (Nov 13, 2026): national airspace status (Airspace tab: nationwide
@@ -142,8 +156,12 @@ _________________________________________________________________
 PORTS REQUIRED
 
 Outbound HTTPS (443) to tfr.faa.gov, nasstatus.faa.gov,
-www.fly.faa.gov, www.faa.gov (overseas notices), services6.arcgis.com (FAA ADDS airspace layers) and
-raw.githubusercontent.com (the daily GPS file) only.
+www.fly.faa.gov, www.faa.gov (overseas notices), www.easa.europa.eu
+(European conflict zones), msi.nga.mil (rocket, missile and firing
+areas), navcen.uscg.gov (GPS jamming tests), pibs.nats.co.uk (UK NOTAMs),
+aviationweather.gov (weather warnings), services6.arcgis.com (FAA ADDS
+airspace layers) and raw.githubusercontent.com (the daily GPS file) only.
+All together about 10 MB a day when the plugin runs all day.
 
 _________________________________________________________________
 EQUIPMENT REQUIRED
@@ -171,8 +189,10 @@ tfr.faa.gov runs only on request:
 
     ./gradlew testCivDebugUnitTest -Ptfr.live=true
 
-The overseas notices are tested on the FAA's page and all 24 of its
-notices as they were on Dec 30, 2026 (fixtures/notices/).
+The live run also reads all six notice sources from their publishers and
+prints what it found. Otherwise they are tested on files recorded on Dec
+30 and 31, 2026 (fixtures/notices/; the UK NOTAMs there are made up in
+the real form).
 
 _________________________________________________________________
 DEVELOPER NOTES
@@ -182,4 +202,13 @@ https://tfr.faa.gov/download/detail_<n>_<nnnn>.xml (per TFR). These are
 the FAA's public website endpoints; if they change, only jvm/ and
 core/TfrListParser / core/TfrXmlParser need updating. Overseas notices:
 https://www.faa.gov/air_traffic/publications/us_restrictions and the PDFs
-it links (core/notice/, see docs/DESIGN.md).
+it links. The other notice sources' addresses are in jvm/ZoneClient and
+jvm/FeedClient, one reader each in core/notice/ (see docs/DESIGN.md).
+
+Third-party data in the plugin: app/src/main/assets/regions.bin (outlines
+of flight information regions, countries and seas), built by
+tools/regions/build_regions.py from FAA data, the VATSIM VAT-Spy Data
+Project (CC BY-SA 4.0) and Natural Earth. Because of the VATSIM data that
+one file is under CC BY-SA 4.0; see app/src/main/assets/regions.txt.
+European conflict zone bulletins are (c) European Union Aviation Safety
+Agency.

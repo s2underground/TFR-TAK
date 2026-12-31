@@ -772,9 +772,9 @@ public final class Pages {
                 + "flight region outlines are approximate."));
 
         s.add(Text.section("WHAT IS NOT HERE"));
-        s.add(new NotamCard("Other countries' own NOTAMs (Canada's and Mexico's too): only the "
-                + "United Kingdom publishes its list openly. And U.S. NOTAMs such as ATC and "
-                + "navaid outages or airport closures.",
+        s.add(new NotamCard("Other countries' own NOTAMs (Canada's and Mexico's too), except the "
+                + "United Kingdom's: their lists are not open to apps like this one. And U.S. "
+                + "NOTAMs such as ATC and navaid outages or airport closures.",
                 "The U.S. ones come from the FAA's NOTAM service, which "
                 + "needs a free key of your own (email NOTAMS@faa.gov for a client ID and "
                 + "secret). Entering one here is planned for a coming version."));
