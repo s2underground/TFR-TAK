@@ -1,5 +1,7 @@
 package com.atakmap.android.tfr.plugin.golden;
 
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.app.Frame;
 import com.atakmap.android.tfr.plugin.core.app.Outcome;
@@ -62,6 +64,7 @@ public class PaneModelTest {
             r.self = s.self;
             r.where = s.where;
             r.collapsed.addAll(s.collapsed);
+            r.feedsOff.addAll(s.feedsOff);
             app = new TfrApp(r, s.onMap, s.labels, s.secOnly, s.ended, s.gpsLayer);
             if (s.tfr != null) {
                 app.update(s.tfr);
@@ -79,8 +82,8 @@ public class PaneModelTest {
                 app.updateAirspace(s.air);
                 render(false);
             }
-            if (s.notices != null) {
-                app.updateNotices(s.notices);
+            for (NoticeSnapshot n : s.notices) {
+                app.updateNotices(n);
                 render(false);
             }
             showPage(Pages.PAGE_HOME);
@@ -154,6 +157,17 @@ public class PaneModelTest {
         @Override
         public void back() {
             apply(app.back());
+        }
+
+        @Override
+        public void tapFeed(Feed f) {
+            for (Item it : shown.items())
+                if (it instanceof LayerRow && ((LayerRow) it).act != null
+                        && ((LayerRow) it).act.feed() == f) {
+                    tap("layer", ((LayerRow) it).act);
+                    return;
+                }
+            throw new AssertionError("no row for " + f);
         }
 
         @Override

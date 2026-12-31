@@ -158,7 +158,11 @@ public final class AirFeature {
         }
     }
 
-    /** Outer rings only: holes are not drawn (outlines are what matter here). */
+    /**
+     * Outer rings only: holes are not drawn (outlines are what matter here).
+     * But the boundary layers' second rings are not holes: the server gives
+     * the part across 180° that way.
+     */
     private static List<List<LatLon>> rings(JSONObject g, AirLayer layer) {
         List<List<LatLon>> out = new ArrayList<>();
         if (g == null) {
@@ -175,9 +179,12 @@ public final class AirFeature {
                 out.add(circle(p, STADIUM_RADIUS_M, 48));
             }
         } else if ("Polygon".equals(type)) {
-            List<LatLon> r = ring(c.optJSONArray(0));
-            if (r != null) {
-                out.add(r);
+            boolean all = layer == AirLayer.ADIZ || layer == AirLayer.FIR;
+            for (int i = 0; i < (all ? Math.min(c.length(), 500) : 1); i++) {
+                List<LatLon> r = ring(c.optJSONArray(i));
+                if (r != null) {
+                    out.add(r);
+                }
             }
         } else if ("MultiPolygon".equals(type)) {
             for (int i = 0; i < c.length() && i < 500; i++) {
@@ -263,6 +270,18 @@ public final class AirFeature {
                 stroke = "C".equals(cls) ? 0xFFC25BB8 : 0xFF4F8FD9;
                 break;
             }
+            case ADIZ:
+                add(d, "Country", s(p, "COUNTRY"));
+                d.add("To fly in or through it: a flight plan, two-way radio and a "
+                        + "transponder with altitude reporting, or you may be intercepted "
+                        + "(U.S.: 14 CFR part 99).");
+                kind = "Air defense identification zone";
+                break;
+            case FIR:
+                add(d, "Region", s(p, "IDENT"));
+                add(d, "Country", s(p, "COUNTRY"));
+                kind = "Flight information region";
+                break;
             case ARTCC:
                 if (!s(p, "IDENT").isEmpty()) {
                     d.add("Center: " + s(p, "IDENT"));

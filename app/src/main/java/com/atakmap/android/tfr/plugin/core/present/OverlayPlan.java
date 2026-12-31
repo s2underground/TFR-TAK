@@ -89,7 +89,7 @@ public final class OverlayPlan {
                     : l.line == AirLayer.Line.DOTTED ? MapPlan.Line.DOTTED
                     : MapPlan.Line.SOLID;
             double weight = l == AirLayer.UAS_GRID ? 1.0
-                    : (l == AirLayer.ARTCC || l == AirLayer.MOA_W_A) ? 1.5
+                    : (l == AirLayer.ARTCC || l == AirLayer.MOA_W_A || l == AirLayer.FIR) ? 1.5
                     : 2.5;
             for (AirFeature f : fs) {
                 if (out.size() >= MAX_AIR_SHAPES) {

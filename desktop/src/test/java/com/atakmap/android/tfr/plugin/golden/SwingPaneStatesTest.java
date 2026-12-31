@@ -1,5 +1,7 @@
 package com.atakmap.android.tfr.plugin.golden;
 
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -68,6 +70,7 @@ public class SwingPaneStatesTest {
             r.self = s.self;
             r.where = s.where;
             r.collapsed.addAll(s.collapsed);
+            r.feedsOff.addAll(s.feedsOff);
             p = new SwingPane(r, new Clock() {
                 @Override
                 public long now() {
@@ -93,8 +96,8 @@ public class SwingPaneStatesTest {
                 p.updateGps(s.gps);
             if (s.air != null)
                 p.updateAirspace(s.air);
-            if (s.notices != null)
-                p.updateNotices(s.notices);
+            for (NoticeSnapshot n : s.notices)
+                p.updateNotices(n);
             p.showPage(Pages.PAGE_HOME);
             r.failSelf = s.failSelf;
             if (s.nav != null)
@@ -125,6 +128,18 @@ public class SwingPaneStatesTest {
         @Override
         public void back() {
             p.back();
+        }
+
+        @Override
+        public void tapFeed(Feed f) {
+            List<Act> acts = new ArrayList<>();
+            taps(p.component(), acts);
+            for (Act a : acts)
+                if (a.kind == Act.Kind.FEED && a.feed() == f) {
+                    p.tap(a);
+                    return;
+                }
+            fail("no row for " + f);
         }
 
         @Override

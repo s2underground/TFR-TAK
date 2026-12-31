@@ -39,8 +39,8 @@ public class NoticeMonitorTest {
     private NoticeMonitor start(File dir) {
         if (s.now < Fixtures.utc("2026-12-30T02:35"))
             s.now = Fixtures.utc("2026-12-30T02:35");
-        NoticeMonitor m = new NoticeMonitor(s, site, dir);
-        m.setListener(new NoticeMonitor.Listener() {
+        NoticeMonitor m = new NoticeMonitor(Desks.FAA, NoticeFixtures.atlas(), s, site, dir);
+        m.setListener(new NoticeEngine.Listener() {
             @Override
             public void onNotices(NoticeSnapshot n) {
                 out.add(n);
@@ -91,15 +91,16 @@ public class NoticeMonitorTest {
         File dir = tmp.newFolder();
         start(dir);
         s.advance(MIN);
-        assertTrue(new File(dir, NoticeMonitor.FILE).isFile());
+        assertTrue(new File(dir, "notices.json").isFile());
 
         out.clear();
         site.down = true;
         s.shutdown();
         TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
         s2.now = s.now + 2 * HOUR;
-        NoticeMonitor m = new NoticeMonitor(s2, site, dir);
-        m.setListener(new NoticeMonitor.Listener() {
+        NoticeMonitor m = new NoticeMonitor(Desks.FAA, NoticeFixtures.atlas(), s2, site,
+                dir);
+        m.setListener(new NoticeEngine.Listener() {
             @Override
             public void onNotices(NoticeSnapshot n) {
                 out.add(n);
@@ -110,7 +111,7 @@ public class NoticeMonitorTest {
         NoticeSnapshot n = last();
         assertTrue(n.fromCache);
         assertTrue(n.stale(s2.now));
-        assertEquals("Overseas notices: HTTP 503", n.error);
+        assertEquals("FAA list: HTTP 503", n.error);
         assertEquals(24, n.items.size());
         assertEquals(1, n.find(CUBA).notice.areas.size());
         assertEquals(Schedule.State.ACTIVE, n.find(CUBA).notice.stateAt(s2.now));
@@ -128,7 +129,7 @@ public class NoticeMonitorTest {
         for (String t : new String[] { "", "{", "[]", "{\"okMs\":1}", "{\"okMs\":1,\"notices\":[1,"
                 + "null,{\"id\":\"x\"},{\"id\":\"A0062/26\",\"path\":\"http://evil/x.pdf\"}]}" }) {
             File dir = tmp.newFolder();
-            AtomicFiles.write(new File(dir, NoticeMonitor.FILE),
+            AtomicFiles.write(new File(dir, "notices.json"),
                     t.getBytes(StandardCharsets.UTF_8));
             out.clear();
             NoticeMonitor m = start(dir);
@@ -166,7 +167,7 @@ public class NoticeMonitorTest {
         assertEquals("Could not be read: HTTP 503", cuba.error);
         assertFalse(cuba.notice.isRead());
         // still listed, as in force
-        assertEquals("Cuba", cuba.notice.country);
+        assertEquals("Cuba", cuba.notice.place);
         assertEquals(Notice.Kind.PROHIBITION, cuba.notice.kind);
         assertEquals(Schedule.State.ACTIVE, cuba.notice.stateAt(s.now));
 

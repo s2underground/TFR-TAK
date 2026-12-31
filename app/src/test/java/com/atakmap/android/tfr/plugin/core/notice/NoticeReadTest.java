@@ -178,8 +178,8 @@ public class NoticeReadTest {
     // ---- wording the FAA may use ----
 
     private static Notice text(String body) throws IOException {
-        return NoticeParser.parse(new NoticeList.Link("A0099/26", "Cuba", "t", null),
-                "KICZ A0099/26 SECURITY PROHIBITION\n" + body);
+        return NoticeParser.parse(new NoticeList.Link("A0099/26", "Cuba", "t", null, ""),
+                "KICZ A0099/26 SECURITY PROHIBITION\n" + body, NoticeFixtures.areas());
     }
 
     private static final String SQUARE = "2000N07500W TO 2000N07400W TO 2100N07400W TO 2100N07500W";
@@ -231,7 +231,8 @@ public class NoticeReadTest {
         String t = PdfText.extract(NoticeFixtures.pdf("x/KICZ_NOTAM_A0062_26_CUBA.pdf"));
         for (String s : new String[] { t, "", "KICZ" })
             try {
-                NoticeParser.parse(new NoticeList.Link("A0061/26", "Cuba", "t", null), s);
+                NoticeParser.parse(new NoticeList.Link("A0061/26", "Cuba", "t", null, ""), s,
+                        NoticeFixtures.areas());
                 fail();
             } catch (IOException expected) {
                 // shown as not readable

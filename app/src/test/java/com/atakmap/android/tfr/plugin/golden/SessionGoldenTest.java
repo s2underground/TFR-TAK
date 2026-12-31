@@ -391,8 +391,9 @@ public class SessionGoldenTest {
         LatLon self;
         boolean canShow = true, failResolution;
         double[] view = { 38.85, -77.1, 38.95, -76.95 };
+        double mpp = 60;
         FakePane pane;
-        Overlays.TfrMap lastTfrs;
+        Overlays.TfrMap lastTfrs, lastNotices;
         List<OverlayShape> lastAir, lastGps;
 
         Host(VirtualScheduler v) {
@@ -492,7 +493,7 @@ public class SessionGoldenTest {
         public double resolution() {
             if (failResolution)
                 throw new IllegalStateException("no resolution");
-            return 60;
+            return mpp;
         }
 
         @Override
@@ -517,6 +518,14 @@ public class SessionGoldenTest {
         public void tfrs(Overlays.TfrMap map) {
             lastTfrs = map;
             log("draw TFRs: " + map.shapes.size() + " shapes, " + map.labels.size() + " labels");
+        }
+
+        @Override
+        public void notices(Overlays.TfrMap map) {
+            lastNotices = map;
+            if (!map.shapes.isEmpty())
+                log("map notices: " + map.shapes.size() + " shapes, " + map.labels.size()
+                        + " labels");
         }
 
         @Override
@@ -604,7 +613,7 @@ public class SessionGoldenTest {
 
         @Override
         public void updateNotices(NoticeSnapshot s) {
-            h.log("pane <- overseas notices: " + s.items.size());
+            h.log("pane <- " + s.feed + ": " + s.items.size());
         }
 
         @Override

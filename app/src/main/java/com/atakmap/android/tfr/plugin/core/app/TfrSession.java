@@ -421,7 +421,7 @@ public final class TfrSession implements TfrApp.Host {
 
     /** Draw the notices in the view, of the sources switched on. */
     private void redrawNotices() {
-        if (!running)
+        if (!running || e.notices.isEmpty())
             return;
         try {
             List<Overlays.NoticeShapes> on = new ArrayList<>();

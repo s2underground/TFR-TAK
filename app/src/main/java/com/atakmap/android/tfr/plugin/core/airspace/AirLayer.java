@@ -61,6 +61,15 @@ public enum AirLayer {
                             + "UPPER_CODE,LOWER_DESC,LOWER_VAL,LOWER_UOM,LOWER_CODE,"
                             + "WKHR_RMK",
                     0.001)),
+    /** Of the U.S. and its neighbours, as the FAA publishes them. */
+    ADIZ("Air defense zones (ADIZ)", Group.AIRSPACE, true,
+            0xFFC25BB8, 0, Line.DOTTED,
+            src("Boundary_Airspace", "TYPE_CODE%3D%27ADIZ%27",
+                    "NAME,IDENT,TYPE_CODE,COUNTRY,REMARKS", 0.005)),
+    FIR("Flight regions (FIRs), U.S. and Pacific", Group.AIRSPACE, false,
+            0xFF6FA8A0, 0, Line.DASHED,
+            src("Boundary_Airspace", "TYPE_CODE%3D%27FIR%27",
+                    "NAME,IDENT,TYPE_CODE,COUNTRY,REMARKS", 0.01)),
     ARTCC("ATC centers (ARTCCs)", Group.AIRSPACE, false,
             0xFF8D96A1, 0, Line.DASHED,
             src("Boundary_Airspace", "LOCAL_TYPE%3D%27ARTCC_L%27",

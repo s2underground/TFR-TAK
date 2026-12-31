@@ -1,5 +1,7 @@
 package com.atakmap.android.tfr.plugin.golden;
 
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import static org.junit.Assert.assertEquals;
 
 import android.graphics.Bitmap;
@@ -83,6 +85,7 @@ public class PaneSnapshotTest {
         r.self = s.self;
         r.where = s.where;
         r.collapsed.addAll(s.collapsed);
+        r.feedsOff.addAll(s.feedsOff);
         TfrPane p = new TfrPane(RuntimeEnvironment.getApplication(), r, new SystemClock(),
                 s.onMap, s.labels, s.secOnly, s.ended, s.gpsLayer);
         if (s.tfr != null)
@@ -93,8 +96,8 @@ public class PaneSnapshotTest {
             p.updateGps(s.gps);
         if (s.air != null)
             p.updateAirspace(s.air);
-        if (s.notices != null)
-            p.updateNotices(s.notices);
+        for (NoticeSnapshot n : s.notices)
+            p.updateNotices(n);
         p.showPage(TfrPane.PAGE_HOME);
         r.failSelf = s.failSelf;
         if (s.nav != null)
@@ -128,6 +131,11 @@ public class PaneSnapshotTest {
             @Override
             public void back() {
                 p.back();
+            }
+
+            @Override
+            public void tapFeed(Feed f) {
+                clickRow(p, f.ordinal()); // the sources come first on the page
             }
 
             @Override

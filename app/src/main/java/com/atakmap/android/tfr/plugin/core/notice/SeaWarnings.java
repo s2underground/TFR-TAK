@@ -193,7 +193,9 @@ public final class SeaWarnings {
         if (m.find()) {
             d.hours = m.group(1) + "\u2013" + m.group(2).toLowerCase(Locale.US).replace("z", "Z")
                     + (m.group(3) == null ? "" : m.group(3).toLowerCase(Locale.US)
-                            .replace("z", "Z").replace(" to ", "\u2013")) + " daily";
+                            .replace("z", "Z").replace(" to ", "\u2013"))
+                    + (everyDay(what.substring(what.indexOf("DAILY", m.start()) + 5)) ? " daily"
+                            : " on some days: see the text");
             if (m.group(4) != null) {
                 String mon = m.group(5);
                 if (mon == null) {
@@ -205,6 +207,16 @@ public final class SeaWarnings {
                     d.fromMs = last(m.group(4) + m.group(1), mon, null, latest);
             }
         }
+    }
+
+    private static final Pattern WHERE = Pattern.compile("\\bIN AREAS?\\b|\\bWITHIN\\b|\\bBY\\b");
+    private static final Pattern SOME_DAYS = Pattern.compile("\\bEVERY\\b|\\bEXCEPT\\b|\\d,|\\bAND \\d");
+
+    /** "02 THRU 29 JAN 27", but not "01, 08 AND 15 JAN" or "EVERY WEDNESDAY". */
+    private static boolean everyDay(String after) {
+        Matcher m = WHERE.matcher(after);
+        String days = m.find() ? after.substring(0, m.start()) : after;
+        return !SOME_DAYS.matcher(days).find();
     }
 
     private static final long DAY = 24 * 3600_000L;

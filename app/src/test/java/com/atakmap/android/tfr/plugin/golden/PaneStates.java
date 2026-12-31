@@ -8,14 +8,17 @@ import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.GpsSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.NasSnapshot;
-import com.atakmap.android.tfr.plugin.core.engine.NoticeMonitor;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngine;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeEngines;
 import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
+import com.atakmap.android.tfr.plugin.core.engine.Scheduler;
 import com.atakmap.android.tfr.plugin.core.engine.PaneFixtures;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.nas.National;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.notice.NoticeFixtures;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
@@ -42,6 +45,7 @@ final class PaneStates {
     static final long MIN = 60_000L, HOUR = 3_600_000L, DAY = 24 * HOUR;
     static final LatLon DC = GoldenSnapshotTest.DC, LA = GoldenSnapshotTest.LA;
     static final LatLon GUANTANAMO = new LatLon(19.9065, -75.2071);
+    static final LatLon LONDON = new LatLon(51.507, -0.128);
     static final LatLon KALININGRAD = new LatLon(54.71, 20.51);
 
     private PaneStates() {
@@ -55,7 +59,10 @@ final class PaneStates {
         NasSnapshot nas, nasFailing, nasSaved, nasNever, nasNoAdvisories;
         GpsSnapshot gps, gpsOld, gpsFailing;
         AirspaceSnapshot air;
-        NoticeSnapshot notices;
+        /** The FAA's overseas notices alone, Dec 30 02:35Z. */
+        NoticeSnapshot[] notices;
+        /** Every source, Dec 31 01:00Z; then with UK never read, others old or failing. */
+        NoticeSnapshot[] all, troubled;
         String airUid;
     }
 
@@ -121,18 +128,46 @@ final class PaneStates {
         in.air = new AirspaceSnapshot(anow, st, features);
         in.airUid = features.get(AirLayer.PROHIBITED).get(0).uid;
 
-        s = new VirtualScheduler(Fixtures.utc("2026-12-30T02:35"));
-        NoticeMonitor m = new NoticeMonitor(s, new NoticeFixtures.Site(), null);
-        m.setListener(new NoticeMonitor.Listener() {
-            @Override
-            public void onNotices(NoticeSnapshot n) {
-                in.notices = n;
-            }
-        });
-        m.start();
-        s.advance(60_000L);
-        m.stop();
+        NoticeFixtures.All src = new NoticeFixtures.All();
+        in.notices = new NoticeSnapshot[] {
+                run(src, "2026-12-30T02:35", 0).get(Feed.OVERSEAS) };
+        in.all = array(run(src, "2026-12-31T01:00", 0));
+        src.down.add(Feed.UK);
+        in.troubled = array(run(src, "2026-12-31T01:00", 4 * HOUR));
         return in;
+    }
+
+    private static NoticeSnapshot[] array(Map<Feed, NoticeSnapshot> m) {
+        return m.values().toArray(new NoticeSnapshot[0]);
+    }
+
+    /** Every source's engine at a time; then all but GPS and Europe down for a while. */
+    private static Map<Feed, NoticeSnapshot> run(NoticeFixtures.All src, String at, long down) {
+        final Map<Feed, NoticeSnapshot> out = new EnumMap<>(Feed.class);
+        final VirtualScheduler s = new VirtualScheduler(Fixtures.utc(at));
+        List<NoticeEngine> engines = NoticeEngines.all(src, new NoticeEngines.Schedulers() {
+            @Override
+            public Scheduler next() {
+                return s;
+            }
+        }, NoticeFixtures.atlas(), null);
+        for (NoticeEngine e : engines) {
+            e.setListener(new NoticeEngine.Listener() {
+                @Override
+                public void onNotices(NoticeSnapshot n) {
+                    out.put(n.feed, n);
+                }
+            });
+            e.start();
+        }
+        s.advance(MIN);
+        if (down > 0) {
+            src.down.addAll(EnumSet.of(Feed.OVERSEAS, Feed.RANGES, Feed.WEATHER));
+            s.advance(down);
+        }
+        for (NoticeEngine e : engines)
+            e.stop();
+        return out;
     }
 
     static File mkdir(File f) {
@@ -148,7 +183,8 @@ final class PaneStates {
         final List<String> log = new ArrayList<>();
         final Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         LatLon self, where;
-        boolean failSelf, notices = true;
+        boolean failSelf;
+        final Set<Feed> feedsOff = EnumSet.noneOf(Feed.class);
 
         @Override
         public void refresh() {
@@ -229,14 +265,17 @@ final class PaneStates {
         }
 
         @Override
-        public boolean noticesOnMap() {
-            return notices;
+        public boolean feedOn(Feed f) {
+            return !feedsOff.contains(f);
         }
 
         @Override
-        public void setNoticesOnMap(boolean on) {
-            log.add("setNoticesOnMap " + on);
-            notices = on;
+        public void setFeedOn(Feed f, boolean on) {
+            log.add("setFeedOn " + f + " " + on);
+            if (on)
+                feedsOff.remove(f);
+            else
+                feedsOff.add(f);
         }
 
         @Override
@@ -260,7 +299,10 @@ final class PaneStates {
 
         void showAirDetail(String uid);
 
-        void showNotice(String id);
+        void showNotice(String key);
+
+        /** Taps a source's row on the NOTAMs page. */
+        void tapFeed(Feed f);
 
         void back();
 
@@ -281,7 +323,8 @@ final class PaneStates {
         NasSnapshot nas;
         GpsSnapshot gps;
         AirspaceSnapshot air;
-        NoticeSnapshot notices;
+        NoticeSnapshot[] notices = {};
+        Set<Feed> feedsOff = EnumSet.noneOf(Feed.class);
         String zone = "UTC";
         Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         Nav nav;
@@ -304,8 +347,24 @@ final class PaneStates {
             return this;
         }
 
-        State notices(NoticeSnapshot n) {
+        State notices(NoticeSnapshot... n) {
             notices = n;
+            return this;
+        }
+
+        State off(Feed f, Feed... more) {
+            feedsOff = EnumSet.of(f, more);
+            return this;
+        }
+
+        State feed(final Feed f) {
+            nav = new Nav() {
+                @Override
+                public void go(Driver p) {
+                    p.showPage(Pages.PAGE_NOTAMS);
+                    p.tapFeed(f);
+                }
+            };
             return this;
         }
 
@@ -453,24 +512,60 @@ final class PaneStates {
                 });
         s.failSelf = true;
         l.add(s);
-        l.add(new State("home, overseas notices").at(GUANTANAMO).notices(in.notices)
+        l.add(new State("home, overseas notices only").at(GUANTANAMO).notices(in.notices)
                 .page(Pages.PAGE_HOME));
-        l.add(new State("notams, overseas notices, at Guantanamo").at(GUANTANAMO)
+        l.add(new State("notams, overseas notices only, at Guantanamo").at(GUANTANAMO)
                 .notices(in.notices).page(Pages.PAGE_NOTAMS));
+        l.add(new State("overseas list, at Guantanamo").at(GUANTANAMO).notices(in.notices)
+                .feed(Feed.OVERSEAS));
         l.add(new State("overseas notice detail: Cuba").at(GUANTANAMO).notices(in.notices)
-                .nav(notice(NoticeFixtures.CUBA)));
-        l.add(new State("overseas notice detail: area only in words").at(GUANTANAMO)
-                .notices(in.notices).nav(notice("A0053/26")));
+                .nav(notice("OVERSEAS:" + NoticeFixtures.CUBA)));
+        l.add(new State("overseas notice detail: area in words").at(GUANTANAMO)
+                .notices(in.notices).nav(notice("OVERSEAS:A0053/26")));
         l.add(new State("overseas notice detail: no longer on the page").at(GUANTANAMO)
-                .notices(in.notices).nav(notice("A0001/26")));
+                .notices(in.notices).nav(notice("OVERSEAS:A0001/26")));
+        l.add(new State("home, every notice source, at DC").at(DC).notices(in.all));
+        l.add(new State("home, notice sources old or failing, two off").at(LONDON)
+                .notices(in.troubled).off(Feed.WEATHER, Feed.EUROPE));
+        l.add(new State("home, every notice source off").at(DC).notices(in.all)
+                .off(Feed.OVERSEAS, Feed.values()));
+        l.add(new State("notams, every source, at London").at(LONDON).notices(in.all)
+                .page(Pages.PAGE_NOTAMS));
+        l.add(new State("notams, sources old or failing, two off").at(LONDON)
+                .notices(in.troubled).off(Feed.WEATHER, Feed.EUROPE).page(Pages.PAGE_NOTAMS));
+        l.add(new State("conflict zones list").at(LONDON).notices(in.all).feed(Feed.EUROPE));
+        l.add(new State("rocket and firing areas, no position").notices(in.all)
+                .feed(Feed.RANGES));
+        l.add(new State("UK list, at London").at(LONDON).notices(in.all).feed(Feed.UK));
+        l.add(new State("UK list, never read").at(LONDON).notices(in.troubled).feed(Feed.UK));
+        l.add(new State("weather list, old, switched off").at(DC).notices(in.troubled)
+                .off(Feed.WEATHER).feed(Feed.WEATHER));
+        l.add(new State("gps page with the planned tests").at(LA).data(null, null, in.gps, null)
+                .notices(in.all).page(Pages.PAGE_GPS));
+        l.add(new State("notice detail from a list, then back").at(LONDON).notices(in.all)
+                .nav(new Nav() {
+                    @Override
+                    public void go(Driver p) {
+                        p.showPage(Pages.PAGE_NOTAMS);
+                        p.tapFeed(Feed.EUROPE);
+                        p.showNotice("EUROPE:20587");
+                        p.back();
+                    }
+                }));
+        l.add(new State("conflict zone detail").at(LONDON).notices(in.all)
+                .nav(notice("EUROPE:20587")));
+        l.add(new State("launch area detail, with its times").at(LA).notices(in.all)
+                .nav(notice("RANGES:NAVAREA XII 916/26")));
+        l.add(new State("UK detail, source switched off").at(LONDON).notices(in.all)
+                .off(Feed.UK).nav(notice("UK:EGGN J9002/26")));
         return l;
     }
 
-    private static Nav notice(final String id) {
+    private static Nav notice(final String key) {
         return new Nav() {
             @Override
             public void go(Driver p) {
-                p.showNotice(id);
+                p.showNotice(key);
             }
         };
     }

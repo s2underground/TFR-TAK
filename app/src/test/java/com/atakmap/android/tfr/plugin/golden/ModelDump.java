@@ -157,7 +157,8 @@ final class ModelDump {
             b.append(String.format(Locale.US, "layer fill=%s stroke=%s ",
                     ViewDump.argb(r.fillArgb), ViewDump.argb(r.strokeArgb)))
                     .append(q(r.title)).append(' ').append(q(r.sub)).append(' ')
-                    .append(r.subTone).append("\n  ").append(button(r.button)).append('\n');
+                    .append(r.subTone).append(r.act == null ? "" : " tap=" + r.act)
+                    .append("\n  ").append(button(r.button)).append('\n');
         } else if (i instanceof NotamCard) {
             NotamCard c = (NotamCard) i;
             b.append("notam-card ").append(q(c.text)).append("\n  how ").append(q(c.how))
