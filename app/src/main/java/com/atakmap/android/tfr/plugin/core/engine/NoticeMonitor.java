@@ -4,10 +4,12 @@ import com.atakmap.android.tfr.plugin.core.Schedule;
 import com.atakmap.android.tfr.plugin.core.json.JSONArray;
 import com.atakmap.android.tfr.plugin.core.json.JSONException;
 import com.atakmap.android.tfr.plugin.core.json.JSONObject;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.notice.Notice;
 import com.atakmap.android.tfr.plugin.core.notice.NoticeList;
-import com.atakmap.android.tfr.plugin.core.notice.NoticeParser;
 import com.atakmap.android.tfr.plugin.core.notice.PdfText;
+import com.atakmap.android.tfr.plugin.core.region.AreaReader;
+import com.atakmap.android.tfr.plugin.core.region.Atlas;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,32 +22,51 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Keeps the FAA's overseas security notices (KICZ NOTAMs: "U.S. operators may
- * not fly in Cuban airspace...") up to date, on its own thread. They are not
- * TFRs, so tfr.faa.gov never lists them; the FAA posts them on its
- * "Prohibitions, Restrictions and Notices" page, each as a PDF.
+ * Keeps notices up to date that are published as a list with one PDF each: the
+ * FAA's overseas security notices (KICZ NOTAMs: "U.S. operators may not fly in
+ * Cuban airspace...", which tfr.faa.gov never lists) and EASA's conflict zone
+ * bulletins. A {@link Desk} knows how to read each.
  *
- * <p>The page is read every {@link #POLL_MS}. A notice's PDF is read when it is
- * new or its link changed, and again now and then in case the FAA replaced
- * the file under the same name. A notice that has left the page for two
- * looks is dropped. What was read is saved, and shown as a saved copy at the
- * next start until the page answers.
+ * <p>The list is read every {@link Feed#pollMs}. A notice's PDF is read when it
+ * is new or its entry changed, and again now and then in case it was replaced
+ * under the same name. A notice that has left the list for two looks is
+ * dropped. What was read is saved, and shown as a saved copy at the next
+ * start until the source answers.
  */
-public final class NoticeMonitor {
+public final class NoticeMonitor implements NoticeEngine {
 
     public interface Source {
-        /** The FAA's page. */
+        /** The list. */
         byte[] page() throws IOException;
 
-        /** A notice's PDF: a path {@link NoticeList#isPath} accepts. */
+        /** A notice's PDF, by the path in its list entry. */
         byte[] pdf(String path) throws IOException;
     }
 
-    public interface Listener {
-        void onNotices(NoticeSnapshot s);
+    /** How to read one publisher's notices. */
+    public interface Desk {
+        Feed feed();
+
+        /** Name of the saved copy. */
+        String file();
+
+        /** Whether this can be one of its ids. */
+        boolean isId(String id);
+
+        /** Sorts newer notices after older ones. */
+        String order(String id);
+
+        List<NoticeList.Link> list(byte[] page) throws IOException;
+
+        /** An entry as saved on the device; its path is checked again. */
+        NoticeList.Link saved(String id, String country, String title, String path,
+                String stamp);
+
+        Notice unread(NoticeList.Link l);
+
+        Notice parse(NoticeList.Link l, String text, AreaReader regions) throws IOException;
     }
 
-    public static final long POLL_MS = 15 * 60_000L;
     /** After a failure. */
     public static final long RETRY_MS = 5 * 60_000L;
     /** Between two PDF requests. */
@@ -58,7 +79,6 @@ public final class NoticeMonitor {
     /** A PDF that failed this many times running is tried less often. */
     static final int FAST_TRIES = 3;
     static final int MISSING_POLLS_TO_REMOVE = 2;
-    static final String FILE = "notices.json";
     static final int MAX_FILE = 4 * 1024 * 1024;
 
     private static final class Entry {
@@ -73,6 +93,8 @@ public final class NoticeMonitor {
         int missing;
     }
 
+    private final Desk desk;
+    private final Atlas atlas;
     private final Scheduler sched;
     private final Source src;
     private final File dir;
@@ -89,16 +111,25 @@ public final class NoticeMonitor {
     private long lastPollMs = -1;
 
     /** @param cacheDir offline copy, or null for none */
-    public NoticeMonitor(Scheduler sched, Source src, File cacheDir) {
+    public NoticeMonitor(Desk desk, Atlas atlas, Scheduler sched, Source src, File cacheDir) {
+        this.desk = desk;
+        this.atlas = atlas;
         this.sched = sched;
         this.src = src;
         this.dir = cacheDir;
     }
 
+    @Override
+    public Feed feed() {
+        return desk.feed();
+    }
+
+    @Override
     public void setListener(Listener l) {
         listener = l;
     }
 
+    @Override
     public void start() {
         stopped = false;
         sched.execute(new Runnable() {
@@ -110,7 +141,7 @@ public final class NoticeMonitor {
         });
     }
 
-    /** Manual refresh; ignored within 30 s of the last look. */
+    @Override
     public void refreshNow() {
         sched.execute(new Runnable() {
             @Override
@@ -122,6 +153,7 @@ public final class NoticeMonitor {
         });
     }
 
+    @Override
     public void stop() {
         stopped = true;
     }
@@ -133,7 +165,7 @@ public final class NoticeMonitor {
         lastPollMs = sched.now();
         boolean ok = true;
         try {
-            List<NoticeList.Link> links = NoticeList.parse(src.page());
+            List<NoticeList.Link> links = desk.list(src.page());
             if (stopped)
                 return;
             merge(links);
@@ -142,7 +174,7 @@ public final class NoticeMonitor {
             fromCache = false;
             publish();
         } catch (IOException | RuntimeException e) {
-            error = "Overseas notices: " + describe(e);
+            error = desk.feed().publisher + " list: " + describe(e);
             ok = false;
         }
         if (stopped)
@@ -159,7 +191,7 @@ public final class NoticeMonitor {
             public void run() {
                 poll(g);
             }
-        }, ok ? POLL_MS : RETRY_MS);
+        }, ok ? desk.feed().pollMs : RETRY_MS);
     }
 
     /** Takes over the page's list: its order, new notices, and the ones that left. */
@@ -169,7 +201,7 @@ public final class NoticeMonitor {
             Entry e = entries.get(l.id);
             if (e == null) {
                 e = new Entry();
-                e.notice = NoticeParser.unread(l);
+                e.notice = desk.unread(l);
             } else if (!same(e.link, l)) {
                 e.readMs = 0;
                 e.fails = 0;
@@ -187,6 +219,7 @@ public final class NoticeMonitor {
 
     private static boolean same(NoticeList.Link a, NoticeList.Link b) {
         return a.title.equals(b.title) && a.country.equals(b.country)
+                && a.stamp.equals(b.stamp)
                 && (a.path == null ? b.path == null : a.path.equals(b.path));
     }
 
@@ -199,7 +232,7 @@ public final class NoticeMonitor {
         Collections.sort(due, new Comparator<Entry>() {
             @Override
             public int compare(Entry a, Entry b) {
-                return order(b.link.id).compareTo(order(a.link.id));
+                return desk.order(b.link.id).compareTo(desk.order(a.link.id));
             }
         });
         boolean ok = true;
@@ -212,9 +245,9 @@ public final class NoticeMonitor {
                 return ok;
             try {
                 if (e.link.path == null)
-                    throw new IOException("the FAA page has no PDF for it");
+                    throw new IOException("the list has no PDF for it");
                 String text = PdfText.extract(src.pdf(e.link.path));
-                e.notice = NoticeParser.parse(e.link, text);
+                e.notice = desk.parse(e.link, text, atlas.reader());
                 e.text = text;
                 e.readMs = sched.now();
                 e.error = null;
@@ -244,11 +277,6 @@ public final class NoticeMonitor {
         return now - e.readMs >= (brief ? REREAD_SHORT_MS : REREAD_LONG_MS);
     }
 
-    /** "26/0062/A": sorts by year, then number. */
-    private static String order(String id) {
-        return id.substring(6) + "/" + id.substring(1, 5) + "/" + id.charAt(0);
-    }
-
     private void publish() {
         Listener l = listener;
         if (l == null || stopped)
@@ -256,7 +284,11 @@ public final class NoticeMonitor {
         List<NoticeSnapshot.Item> items = new ArrayList<>();
         for (Entry e : entries.values())
             items.add(new NoticeSnapshot.Item(e.notice, e.error, e.missing > 0));
-        l.onNotices(new NoticeSnapshot(sched.now(), items, okMs, error, fromCache));
+        String problem = error == null && atlas.failed()
+                ? "The built-in region outlines could not be read: areas given in words are "
+                        + "not drawn." : error;
+        l.onNotices(new NoticeSnapshot(desk.feed(), sched.now(), items, okMs, 0, problem,
+                fromCache));
     }
 
     // ---- offline copy (engine thread) ----
@@ -273,6 +305,8 @@ public final class NoticeMonitor {
                 o.put("title", e.link.title);
                 if (e.link.path != null)
                     o.put("path", e.link.path);
+                if (!e.link.stamp.isEmpty())
+                    o.put("stamp", e.link.stamp);
                 if (e.text != null) {
                     o.put("text", e.text);
                     o.put("readMs", e.readMs);
@@ -282,7 +316,7 @@ public final class NoticeMonitor {
             JSONObject all = new JSONObject();
             all.put("okMs", okMs);
             all.put("notices", a);
-            AtomicFiles.write(new File(dir, FILE), all.toString().getBytes(
+            AtomicFiles.write(new File(dir, desk.file()), all.toString().getBytes(
                     StandardCharsets.UTF_8));
         } catch (IOException | JSONException | RuntimeException e) {
             // A full or read-only disk only loses the offline copy.
@@ -293,7 +327,7 @@ public final class NoticeMonitor {
     private void load() {
         if (dir == null)
             return;
-        File f = new File(dir, FILE);
+        File f = new File(dir, desk.file());
         try {
             byte[] b = AtomicFiles.read(f, MAX_FILE);
             if (b == null)
@@ -308,21 +342,21 @@ public final class NoticeMonitor {
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.optJSONObject(i);
                 String id = o == null ? null : o.optString("id");
-                if (!Notice.isId(id))
+                if (!desk.isId(id))
                     continue;
                 String path = o.optString("path", null);
                 Entry e = new Entry();
-                e.link = NoticeList.saved(id, o.optString("country"), o.optString("title"),
-                        path);
-                e.notice = NoticeParser.unread(e.link);
+                e.link = desk.saved(id, o.optString("country"), o.optString("title"), path,
+                        o.optString("stamp"));
+                e.notice = desk.unread(e.link);
                 String text = o.optString("text", null);
                 if (text != null) {
                     try {
-                        e.notice = NoticeParser.parse(e.link, text);
+                        e.notice = desk.parse(e.link, text, atlas.reader());
                         e.text = text;
                         e.readMs = o.optLong("readMs", 0);
                     } catch (IOException x) {
-                        // read it again from the FAA
+                        // read it again from its publisher
                     }
                 }
                 m.put(id, e);

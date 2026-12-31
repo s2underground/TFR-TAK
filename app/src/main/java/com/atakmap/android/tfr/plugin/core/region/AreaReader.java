@@ -142,15 +142,17 @@ public final class AreaReader {
 
     // ---- reading ----------------------------------------------------------
 
+    /** "(OAKX)", "(OSTT FIR)", "(FIR OYSC)", "(BAHRAIN FIR - OBBB)", "FIR OAKX". */
     private static final Pattern CODE = Pattern.compile(
-            "\\(?\\b(?:FIR )?\\(?([A-Z]{4})(?: FIR| UIR)?\\)");
+            "\\b([A-Z]{4})(?: FIR| UIR)? ?\\)|\\bFIR ([A-Z]{4})\\b");
     private static final Pattern WITHIN = Pattern.compile(
             "\\bWITHIN (\\d{1,3}) ?(NM|NAUTICAL MILES?|KM|KILOMETERS?|MILES?)\\b(?: \\(\\w+\\))? (?:OF|FROM)\\b");
     private static final String P = "(\\d{6}|\\d{4})([NS]) ?[,/]? ?(\\d{7}|\\d{5})([EW])\\b";
     private static final Pattern POINT_AFTER = Pattern.compile("^ ?(?:POINT |THE POINT )?" + P);
     private static final Pattern SIDE = Pattern.compile(
-            "\\b(NORTH|SOUTH|EAST|WEST) OF (?:LATITUDE |LONGITUDE )?(?:N|S|E|W)?"
-                    + "(\\d{4,7}|\\d{2,3})(?: DEG(?:REES)?)? ?([NSEW])\\b");
+            "\\b(NORTH|SOUTH|EAST|WEST) OF (?:LATITUDE |LONGITUDE )?"
+                    + "(\\d{4,7}|\\d{1,3})(?: ?\\u00b0| DEG(?:REES)?)? ?"
+                    + "([NSEW])(?:ORTH|OUTH|AST|EST)?\\b");
     private static final Pattern MERIDIANS = Pattern.compile("\\bBETWEEN (?:LONGITUDES? )?"
             + "(\\d{5,7}) ?([EW]) AND (\\d{5,7}) ?([EW])\\b");
     private static final Pattern PARALLELS = Pattern.compile("\\bBETWEEN (?:LATITUDES? )?"
@@ -159,7 +161,7 @@ public final class AreaReader {
             + " BORDER AND (?:LONGITUDE )?(\\d{5,7}) ?([EW])\\b");
     private static final Pattern PARTLY = Pattern.compile(
             "\\b(?:SPECIFIED|CERTAIN) (?:AREAS?|PORTIONS?|PARTS?)\\b|\\bPORTIONS? OF\\b|\\bPARTS? OF\\b"
-                    + "|\\bEXCEPT\\b|\\bEXCLUDING\\b|\\bRADIAL\\b|\\bAIRWAYS?\\b|\\bTRIANGLE\\b");
+                    + "|\\bEXCEPT\\b|\\bPROVINCES?\\b|\\bEXCLUDING\\b|\\bRADIAL\\b|\\bAIRWAYS?\\b|\\bTRIANGLE\\b");
     private static final Pattern OVERWATER = Pattern.compile(
             "\\bOVER ?WATER ?(?:AREAS?|AIRSPACE)?|\\bINTERNATIONAL WATERS\\b");
     private static final Pattern NUMBERS = Pattern.compile(
@@ -226,8 +228,17 @@ public final class AreaReader {
         Matcher over = OVERWATER.matcher(s);
         boolean water = over.find();
         List<Region> waters = seas(s);
+        Region inside = null;
         if (base.isEmpty() && !toBoundary)
             base = land(s);
+        else if (!base.isEmpty()) {
+            // "FIR KHARTOUM (HSSS) OVER THE TERRITORY OF SUDAN",
+            // "MALI AIRSPACE, FIR NIAMEY (DRRR) AND FIR DAKAR (GOOO)"
+            List<Region> c = land(s);
+            Matcher o = OVER_LAND.matcher(s);
+            if (c.size() == 1 && (base.size() > 1 || o.find()))
+                inside = c.get(0);
+        }
 
         // limits by latitude and longitude
         double[] box = { -90, -180, 90, 180 };
@@ -282,7 +293,7 @@ public final class AreaReader {
             return waters.isEmpty() ? null : whole(waters, Fit.PART);
         boolean partly = PARTLY.matcher(rest).find();
         boolean unread = NUMBERS.matcher(rest).find();
-        boolean cut = limited || toBoundary || centre != null || water;
+        boolean cut = limited || toBoundary || centre != null || water || inside != null;
         if (!cut)
             return whole(base, partly || unread ? Fit.PART : Fit.REGION);
 
@@ -307,6 +318,8 @@ public final class AreaReader {
         else
             for (Region b : base)
                 r.or(r.blank().add(b));
+        if (inside != null)
+            r.and(r.blank().add(inside));
         Mask all = r.copy();
         if (water) {
             if (regions.land() != null)
@@ -340,8 +353,10 @@ public final class AreaReader {
         if (o.isEmpty()) // the words and the outlines disagree: show the region they name
             return base.isEmpty() ? null : whole(base, Fit.PART);
         // "PORTION" is explained by limits that were read; numbers left over are not.
-        return new Area(unread ? Fit.PART : Fit.LIMITS, split(o), name(!base.isEmpty() ? base
-                : toBoundary ? near : waters));
+        boolean part = unread || partly && inside != null && !limited;
+        return new Area(part ? Fit.PART : Fit.LIMITS, split(o), inside != null
+                ? name(java.util.Collections.singletonList(inside)) : name(!base.isEmpty() ? base
+                        : toBoundary ? near : waters));
     }
 
     // ---- names ------------------------------------------------------------
@@ -351,7 +366,7 @@ public final class AreaReader {
         List<Region> out = new ArrayList<>();
         Matcher m = CODE.matcher(s);
         while (m.find())
-            add(out, regions.fir(m.group(1)));
+            add(out, regions.fir(m.group(1) != null ? m.group(1) : m.group(2)));
         if (out.isEmpty() && firName != null) {
             m = firName.matcher(s);
             while (m.find())
@@ -363,6 +378,8 @@ public final class AreaReader {
     private static final Pattern OF_LAND = Pattern.compile("\\b(?:TERRITORY AND AIRSPACE OF"
             + "|TERRITORY OF|AIRSPACE OF|AIRSPACE OVER|AIRSPACE ABOVE|OVER|WITHIN|IN)"
             + " (?:THE )?");
+    private static final Pattern OVER_LAND = Pattern.compile("\\bOVER THE TERRITORY OF\\b");
+    private static final Pattern LAND_AIRSPACE = Pattern.compile("^ AIRSPACE\\b");
     private static final Pattern MORE_LAND = Pattern.compile("^(?:,|,? AND|/) ?(?:THE )?");
 
     /** The countries named after "territory and airspace of", "in", "over"... */
@@ -384,6 +401,12 @@ public final class AreaReader {
                     break;
                 c.region(at + more.end(), s.length());
             }
+        }
+        if (out.isEmpty()) { // "MALI AIRSPACE"
+            Matcher c = country.matcher(s);
+            while (c.find())
+                if (LAND_AIRSPACE.matcher(s.substring(c.end())).find())
+                    add(out, countries.get(c.group(1)));
         }
         return out;
     }

@@ -34,8 +34,11 @@ public final class NoticeList {
         public final String title;
         /** Path of its PDF on www.faa.gov (not URL-encoded), or null if it isn't one we may read. */
         public final String path;
+        /** When its publisher last changed it, as given; empty if it doesn't say. */
+        public final String stamp;
 
-        Link(String id, String country, String title, String path) {
+        Link(String id, String country, String title, String path, String stamp) {
+            this.stamp = stamp;
             this.id = id;
             this.country = country;
             this.title = title;
@@ -48,7 +51,7 @@ public final class NoticeList {
 
     /** A link as saved on the device; its path is checked again. */
     public static Link saved(String id, String country, String title, String path) {
-        return new Link(id, country, title, isPath(path) ? path : null);
+        return new Link(id, country, title, isPath(path) ? path : null, "");
     }
 
     private static final Pattern HREF = Pattern.compile("\\bhref\\s{0,9}=\\s{0,9}\"([^\"]*)\"",
@@ -117,7 +120,7 @@ public final class NoticeList {
             }
             String id = n.group(1).toUpperCase(java.util.Locale.US) + "/" + n.group(2);
             if (seen.add(id))
-                out.add(new Link(id, country.length() > 60 ? "" : country, title, path(href)));
+                out.add(new Link(id, country.length() > 60 ? "" : country, title, path(href), ""));
         }
         if (out.isEmpty())
             throw new IOException("no notices found on the FAA page (has it changed?)");

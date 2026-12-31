@@ -1,14 +1,14 @@
 package com.atakmap.android.tfr.plugin.core.notice;
 
-import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.Schedule;
+import com.atakmap.android.tfr.plugin.core.region.AreaReader;
+import com.atakmap.android.tfr.plugin.core.region.AreaReader.Fit;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -17,10 +17,9 @@ import java.util.regex.Pattern;
 
 /**
  * Reads an overseas security notice's text: what kind it is, when it is in
- * force, its altitudes, and any area it gives as coordinates. Conservative:
- * what can't be read with certainty is left out and said so in
- * {@link Notice#warnings}, never guessed, and an area described in words ("the
- * Havana flight information region") is not drawn.
+ * force, its altitudes, and its area: the coordinates it gives, else the
+ * region its words name ({@link AreaReader}). What can't be read with
+ * certainty is said so in {@link Notice#warnings}, never guessed.
  */
 public final class NoticeParser {
 
@@ -29,8 +28,15 @@ public final class NoticeParser {
 
     /** A notice from the FAA page that has not been read yet. */
     public static Notice unread(NoticeList.Link l) {
-        return new Notice(l.id, l.country, l.title, kind(l.title), 0, 0, "", Double.NaN,
-                Collections.<List<LatLon>>emptyList(), "", Collections.<String>emptyList());
+        return draft(l).build();
+    }
+
+    private static Notice.Draft draft(NoticeList.Link l) {
+        Notice.Draft d = new Notice.Draft(Feed.OVERSEAS, l.id, "KICZ " + l.id);
+        d.place = l.country;
+        d.title = l.title;
+        d.kind = kind(l.title);
+        return d;
     }
 
     /**
@@ -38,7 +44,8 @@ public final class NoticeParser {
      *
      * @throws IOException if the text is not this notice (or none at all)
      */
-    public static Notice parse(NoticeList.Link l, String pdfText) throws IOException {
+    public static Notice parse(NoticeList.Link l, String pdfText, AreaReader regions)
+            throws IOException {
         String text = tidy(pdfText);
         String flat = text.replaceAll("\\s+", " ").toUpperCase(Locale.US);
         Matcher id = ID.matcher(flat);
@@ -47,32 +54,42 @@ public final class NoticeParser {
         if (!id.group(1).equals(l.id))
             throw new IOException("the FAA's file is another notice (" + id.group(1) + ")");
 
-        List<String> warn = new ArrayList<>();
+        Notice.Draft d = draft(l);
+        d.text = text;
+        d.kind = kind(flat);
         if (text.indexOf('\uFFFD') >= 0)
-            warn.add("Some characters could not be read.");
-        long from = 0, to = 0;
-        String vertical = "";
-        double ceiling = Double.NaN;
+            d.warnings.add("Some characters could not be read.");
         Matcher last = null, m = TIMES.matcher(flat);
         while (m.find()) {
             last = TIMES.matcher(flat);
             last.find(m.start());
         }
         if (last != null) {
-            vertical = altitude(last.group(1)) + "\u2013" + altitude(last.group(2));
-            ceiling = feet(last.group(2));
-            from = time(last, 3);
-            to = last.group(9).startsWith("PERM") ? Schedule.FOREVER : time(last, 10);
-            if (to > 0 && from > 0 && to <= from)
-                from = to = 0;
+            d.vertical = altitude(last.group(1)) + "\u2013" + altitude(last.group(2));
+            d.ceilingFt = feet(last.group(2));
+            d.fromMs = time(last, 3);
+            d.toMs = last.group(9).startsWith("PERM") ? Schedule.FOREVER : time(last, 10);
+            if (d.toMs > 0 && d.fromMs > 0 && d.toMs <= d.fromMs)
+                d.fromMs = d.toMs = 0;
         }
-        if (from <= 0 || to <= 0)
-            warn.add("Its times could not be read, so it is shown as in force.");
+        if (d.fromMs <= 0 || d.toMs <= 0)
+            d.warnings.add("Its times could not be read, so it is shown as in force.");
 
-        List<List<LatLon>> areas = new ArrayList<>();
-        areas(flat, areas, warn);
-        return new Notice(l.id, l.country, l.title, kind(flat), from, to, vertical, ceiling,
-                areas, text, warn);
+        areas(flat, d.areas, d.warnings);
+        if (!d.areas.isEmpty())
+            d.fit = Fit.COORDINATES;
+        else
+            named(d, regions.read(flat, l.country));
+        return d.build();
+    }
+
+    /** Takes over an area found from the words. */
+    static void named(Notice.Draft d, AreaReader.Area a) {
+        d.areas.addAll(a.outlines);
+        d.fit = a.fit;
+        d.region = a.name;
+        if (a.fit == Fit.NONE)
+            d.warnings.add("No area could be read from it, so nothing is drawn: read the text.");
     }
 
     private static final Pattern ID = Pattern.compile("\\bKICZ ([A-Z]\\d{4}/\\d{2})\\b");
@@ -212,92 +229,29 @@ public final class NoticeParser {
             end = m.end();
         }
         if (any && !ok) {
-            // Half an area would be worse than none.
+            // Half an area would be worse than the whole region it is in.
             out.clear();
-            warn.add("It has coordinates that don't make a simple outline, so nothing is drawn.");
+            warn.add("It has coordinates that don't make a simple outline.");
         }
     }
 
     /** Adds the outline from start to end if it is one; false if it isn't. */
     private static boolean finish(String flat, int start, int end, List<LatLon> ring,
             List<List<LatLon>> out) {
-        if (ring.contains(null))
-            return false;
         boolean closed = CLOSED.matcher(flat.substring(end,
-                Math.min(flat.length(), end + 80))).find();
-        if (ring.size() > 1 && ring.get(0).equals(ring.get(ring.size() - 1))) {
-            closed = true;
-            ring.remove(ring.size() - 1);
-        }
+                Math.min(flat.length(), end + 80))).find()
+                || ring.size() > 1 && ring.get(0) != null
+                        && ring.get(0).equals(ring.get(ring.size() - 1));
         String before = flat.substring(Math.max(0, start - 80), start);
-        if (!closed || ring.size() < 3 || NOT_INSIDE.matcher(before).find()
-                || crosses(ring))
+        if (!closed || NOT_INSIDE.matcher(before).find())
             return false;
-        double w = 180, e = -180;
-        for (LatLon p : ring) {
-            w = Math.min(w, p.lon);
-            e = Math.max(e, p.lon);
-        }
-        if (e - w > 180)
-            return false; // across the date line: not drawn
-        out.add(edges(ring));
-        return true;
+        List<List<LatLon>> r = Outlines.ring(ring);
+        out.addAll(r);
+        return !r.isEmpty();
     }
 
     private static LatLon point(Matcher m) {
-        double lat = angle(m.group(1), 2), lon = angle(m.group(3), 3);
-        if (Double.isNaN(lat) || Double.isNaN(lon) || lat > 90 || lon > 180)
-            return null;
-        return new LatLon(m.group(2).equals("S") ? -lat : lat,
-                m.group(4).equals("W") ? -lon : lon);
-    }
-
-    /** DDMM[SS] or DDDMM[SS] in degrees; NaN if minutes or seconds are 60 or more. */
-    private static double angle(String s, int degDigits) {
-        int d = Integer.parseInt(s.substring(0, degDigits));
-        int min = Integer.parseInt(s.substring(degDigits, degDigits + 2));
-        int sec = s.length() > degDigits + 2 ? Integer.parseInt(s.substring(degDigits + 2)) : 0;
-        return min > 59 || sec > 59 ? Double.NaN : d + min / 60.0 + sec / 3600.0;
-    }
-
-    /** Whether two edges of the outline cross (then the corners are out of order or misread). */
-    private static boolean crosses(List<LatLon> r) {
-        int n = r.size();
-        for (int i = 0; i < n; i++)
-            for (int j = i + 1; j < n; j++) {
-                if (j == i + 1 || i == 0 && j == n - 1)
-                    continue;
-                LatLon a = r.get(i), b = r.get((i + 1) % n), c = r.get(j), d = r.get((j + 1) % n);
-                if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0)
-                    return true;
-            }
-        return false;
-    }
-
-    private static double side(LatLon a, LatLon b, LatLon p) {
-        return Math.signum((b.lon - a.lon) * (p.lat - a.lat) - (b.lat - a.lat) * (p.lon - a.lon));
-    }
-
-    static final double STEP_M = 20_000;
-
-    /**
-     * The outline with long edges split so they draw true on any map: along
-     * the parallel between two corners at the same latitude (as airspace
-     * limits run), else the shortest line.
-     */
-    static List<LatLon> edges(List<LatLon> ring) {
-        List<LatLon> out = new ArrayList<>();
-        for (int i = 0; i < ring.size(); i++) {
-            LatLon a = ring.get(i), b = ring.get((i + 1) % ring.size());
-            out.add(a);
-            double d = Geo.distance(a, b);
-            int n = (int) Math.min(2000, Math.ceil(d / STEP_M));
-            boolean parallel = Math.abs(a.lat - b.lat) < 1e-9;
-            double az = Geo.azimuth(a, b);
-            for (int k = 1; k < n; k++)
-                out.add(parallel ? new LatLon(a.lat, a.lon + (b.lon - a.lon) * k / n)
-                        : Geo.destination(a, az, d * k / n));
-        }
-        return out;
+        return Outlines.point(Outlines.angle(m.group(1), 2), m.group(2),
+                Outlines.angle(m.group(3), 3), m.group(4));
     }
 }
