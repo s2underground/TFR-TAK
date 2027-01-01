@@ -289,6 +289,27 @@ public final class Boundary {
         return off > within ? off : distanceTo(ring, p);
     }
 
+    /** Metres to the nearest corner: on a sphere first, then exactly for the nearest few. */
+    static double nearestVertex(List<LatLon> ring, LatLon p) {
+        int n = ring.size();
+        double[] h = new double[n];
+        double min = Double.MAX_VALUE, lat = Math.toRadians(p.lat), cos = Math.cos(lat);
+        for (int i = 0; i < n; i++) {
+            LatLon q = ring.get(i);
+            double up = Math.sin((Math.toRadians(q.lat) - lat) / 2);
+            double side = Math.sin(Math.toRadians(q.lon - p.lon) / 2);
+            // the haversine: grows with the distance, about as its square
+            h[i] = up * up + cos * Math.cos(Math.toRadians(q.lat)) * side * side;
+            min = Math.min(min, h[i]);
+        }
+        double best = Double.MAX_VALUE;
+        // The Earth is less than 0.6% off a sphere, in distance; so twice that, squared.
+        for (int i = 0; i < n; i++)
+            if (h[i] <= min * 1.025)
+                best = Math.min(best, Geo.distance(p, ring.get(i)));
+        return best;
+    }
+
     /**
      * Distance (m) from p to the area: 0 inside, else to the nearest edge.
      * Far away (over 50 km) it is the geodesic distance to the nearest
@@ -299,9 +320,7 @@ public final class Boundary {
     public static double distanceTo(List<LatLon> ring, LatLon p) {
         if (contains(ring, p))
             return 0;
-        double nearestVertex = Double.MAX_VALUE;
-        for (LatLon q : ring)
-            nearestVertex = Math.min(nearestVertex, Geo.distance(p, q));
+        double nearestVertex = nearestVertex(ring, p);
         double best = nearestVertex;
         int n = ring.size();
         if (nearestVertex > 50000) {

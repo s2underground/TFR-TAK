@@ -57,14 +57,17 @@ public final class Alerts {
     }
 
     /**
-     * Notification ids: base + 0-999 new TFRs, + 500 national, + 600-899 airports,
-     * + 1000-1999 new notices, + 2000 several new notices of one source.
+     * Notification ids, apart from each other so that none replaces one of another
+     * sort: base + 0-499 new TFRs, + 500 national, + 600-899 airports, + 900 several
+     * new notices of one source, + 1000-9999 new notices.
      */
     public static final int NOTIFY_BASE = 0x7F70;
     /** More new notices of a source than this at once are one notification. */
     static final int MAX_EACH = 3;
     /** How long something new waits to be read, or for a position. */
     static final long GIVE_UP_MS = 6 * 3600_000L;
+    /** An airport nearer than this is where you are. */
+    private static final double HERE_M = 200;
     /** A notice that comes back after less than this is not new. */
     static final long FORGET_MS = 7 * 24 * 3600_000L;
 
@@ -75,13 +78,7 @@ public final class Alerts {
     private final Set<String> alertedAirports = new HashSet<>();
     private boolean nasFirst = true;
 
-    /** The notices of a source seen so far, and when last. */
-    private static final class Seen {
-        final Map<String, Long> ids = new HashMap<>();
-        /** All of the source was read once: what comes now is new. */
-        boolean complete;
-    }
-
+    
     /** Something new that not everyone has been told about. */
     private static final class Fresh {
         final Topic topic;
@@ -97,7 +94,8 @@ public final class Alerts {
         }
     }
 
-    private final Map<Feed, Seen> seen = new EnumMap<>(Feed.class);
+    /** The notices of a source seen so far, and when last. */
+    private final Map<Feed, Map<String, Long>> seen = new EnumMap<>(Feed.class);
     private final Map<String, Fresh> fresh = new LinkedHashMap<>();
 
     public Alerts(PositionSource position, Notifier out, Watch watch) {
@@ -116,15 +114,13 @@ public final class Alerts {
 
     /** A source's notices: notes which are new since the last look. */
     public void notices(NoticeSnapshot s) {
-        Seen had = seen.get(s.feed);
+        Map<String, Long> had = seen.get(s.feed);
         if (had == null)
-            seen.put(s.feed, had = new Seen());
+            seen.put(s.feed, had = new HashMap<>());
         for (NoticeSnapshot.Item it : s.items)
-            if (had.ids.put(it.notice.id, s.nowMs) == null && had.complete && !s.fromCache)
+            if (had.put(it.notice.id, s.nowMs) == null && !it.first && !s.fromCache)
                 add(Topic.of(s.feed), it.notice.id, s.nowMs);
-        // A source is read in parts: until each was read once, nothing tells new from old.
-        had.complete |= s.okMs > 0;
-        for (Iterator<Long> i = had.ids.values().iterator(); i.hasNext();)
+        for (Iterator<Long> i = had.values().iterator(); i.hasNext();)
             if (s.nowMs - i.next() > FORGET_MS)
                 i.remove();
     }
@@ -190,14 +186,14 @@ public final class Alerts {
     private void post(Topic t, List<Post> l) {
         if (t == Topic.TFR) {
             for (Post p : l)
-                out.post(NOTIFY_BASE + Math.abs(p.id.hashCode() % 1000), true,
+                out.post(NOTIFY_BASE + Math.abs(p.id.hashCode() % 500), true,
                         "New TFR: " + p.what.kind + ", " + p.where.text(),
                         p.what.text + p.where.also());
             return;
         }
         if (l.size() <= MAX_EACH) {
             for (Post p : l)
-                out.post(NOTIFY_BASE + 1000 + Math.abs((t + ":" + p.id).hashCode() % 1000),
+                out.post(NOTIFY_BASE + 1000 + Math.abs((t + ":" + p.id).hashCode() % 9000),
                         p.what.red, "New notice: " + p.what.kind + ", " + p.where.text(),
                         p.what.text + p.where.also());
             return;
@@ -212,7 +208,7 @@ public final class Alerts {
                         .append(p.where.text());
             }
         }
-        out.post(NOTIFY_BASE + 2000 + t.ordinal(), red, l.size() + " new: " + t.title,
+        out.post(NOTIFY_BASE + 900 + t.ordinal(), red, l.size() + " new: " + t.title,
                 b + "; and " + (l.size() - MAX_EACH) + " more. Open TFR-TAK to see them.");
     }
 
@@ -240,6 +236,7 @@ public final class Alerts {
         String text() {
             return Double.isNaN(fromYou) ? zoneText()
                     : fromYou <= 0 ? "you are inside it"
+                    : fromYou < HERE_M ? "at your position"
                     : Format.distance(fromYou) + " from you";
         }
 

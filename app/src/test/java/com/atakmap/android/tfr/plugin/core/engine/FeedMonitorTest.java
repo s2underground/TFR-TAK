@@ -113,6 +113,43 @@ public class FeedMonitorTest {
         assertEquals(Health.OK, NoticeRows.health(last(), s.now));
     }
 
+    private static int first(NoticeSnapshot n) {
+        int c = 0;
+        for (NoticeSnapshot.Item it : n.items)
+            if (it.first)
+                c++;
+        return c;
+    }
+
+    /** What tells an old notice from a new one: each file's first reading on this device. */
+    @Test
+    public void whatWasThereAtTheFirstReadingIsMarked() throws Exception {
+        File dir = tmp.newFolder();
+        down.add(3);
+        FeedMonitor m = start(Readers.ranges(), s, dir);
+        s.advance(MIN);
+        int n = last().items.size();
+        assertEquals(n, first(last()));
+        down.clear(); // a file that failed at first: all of it is old news too
+        s.advance(10 * MIN);
+        assertEquals(42, last().items.size());
+        assertEquals(42, first(last()));
+        s.advance(10 * HOUR);
+        assertEquals(42, first(last()));
+        m.stop();
+
+        // after a restart the saved copy tells, and nothing in it or after it is "first"
+        TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
+        s2.now = s.now + HOUR;
+        out.clear();
+        start(Readers.ranges(), s2, dir);
+        s2.advance(MIN);
+        assertTrue(out.get(0).fromCache);
+        assertFalse(last().fromCache);
+        assertEquals(42, last().items.size());
+        assertEquals(0, first(last()));
+    }
+
     @Test
     public void aPartNeverReadIsMissedOutLoud() throws Exception {
         down.add(1);

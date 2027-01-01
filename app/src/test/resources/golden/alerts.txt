@@ -162,7 +162,7 @@ nas 2026-11-14T01:20:09Z airportsOk=2026-11-14T00:09:13Z newNational=0
 -- start
 tfr 2026-11-02T12:50:14Z new=[6/4857, 6/4688, 6/4687, 6/4390]
   ask position
-  notify base+599 red "New TFR: Air show / sports, 433 NM from you" | "Safford, ARIZONA · FDC 6/4390 · starts Nov 6 1930Z (19:30 UTC)"
+  notify base+99 red "New TFR: Air show / sports, 433 NM from you" | "Safford, ARIZONA · FDC 6/4390 · starts Nov 6 1930Z (19:30 UTC)"
 nas 2026-11-13T21:30:13Z airportsOk=2026-11-13T21:30:00Z newNational=0
   ask position
 nas 2026-11-13T21:35:24Z airportsOk=2026-11-13T21:35:13Z newNational=0
@@ -511,7 +511,7 @@ nas 2026-11-13T22:58:16Z airportsOk=2026-11-13T22:58:06Z newNational=0
 nas 2026-11-13T23:03:27Z airportsOk=2026-11-13T23:03:16Z newNational=1
   notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
   ask position
-  notify base+620 red "Ground stop: YUL, 0.0 NM from you" | "Flights to YUL held at departure · other"
+  notify base+620 red "Ground stop: YUL, at your position" | "Flights to YUL held at departure · other"
 nas 2026-11-13T23:08:46Z airportsOk=2026-11-13T23:03:16Z newNational=0
   ask position
 nas 2026-11-13T23:11:06Z airportsOk=2026-11-13T23:03:16Z newNational=0

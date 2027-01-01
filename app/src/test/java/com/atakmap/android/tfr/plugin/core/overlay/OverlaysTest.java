@@ -16,6 +16,7 @@ import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
 import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
 import com.atakmap.android.tfr.plugin.golden.GoldenSnapshotTest;
 
 import org.junit.Test;
@@ -203,6 +204,72 @@ public class OverlaysTest {
         assertEquals(0, circle.pointCount());
         assertEquals(250, circle.radiusM, 0);
         assertFalse(OverlayShape.outline("o", pts, false, "t", st).isClosed());
+    }
+
+    private static Zone zone(String id, double lat, double lon, int nm) {
+        return new Zone(id, "Zone " + id, new LatLon(lat, lon), nm, true);
+    }
+
+    @Test
+    public void aZoneIsALineAroundIt() {
+        Zone z = zone("z3", 19.9065, -75.2071, 50);
+        Overlays.TfrMap map = Overlays.zones(Arrays.asList(z, zone("z4", 0, 0, 10)
+                .alerting(false)));
+        assertEquals(2, map.shapes.size());
+        assertEquals(2, map.labels.size());
+        OverlayShape s = map.shapes.get(0);
+        assertEquals("tfrtak-zone-z3~1", s.id);
+        assertEquals(Overlays.Tap.ZONE, Overlays.tapKind(s.id));
+        assertEquals("z3", Overlays.tapOwner(s.id));
+        assertTrue("hides nothing, and taps go through it", s.style.noFill());
+        assertTrue(s.isClosed() && !s.extruded());
+        for (int i = 0; i < s.pointCount(); i++)
+            assertEquals(50 * 1852, com.atakmap.android.tfr.plugin.core.Geo.distance(z.at,
+                    new LatLon(s.lat(i), s.lon(i))), 200);
+        assertNotEquals("grey when it does not alert", s.style.strokeArgb,
+                map.shapes.get(1).style.strokeArgb);
+        OverlayLabel l = map.labels.get(0);
+        assertEquals("Zone z3", l.text);
+        assertEquals(19.9065 + 50 / 60.0, l.lat, 0.01);
+        assertEquals(Arrays.asList(s.id), l.shapeIds);
+        double[] b = Overlays.zoneBox(z);
+        assertTrue(b[0] <= l.south + 0.01 && b[1] <= l.west + 0.01 && b[2] >= l.north - 0.01
+                && b[3] >= l.east - 0.01);
+        assertTrue(Overlays.zones(new ArrayList<Zone>()).shapes.isEmpty());
+    }
+
+    /** In two parts across 180 degrees, and whole near a pole. */
+    @Test
+    public void zonesAtTheEdgesOfTheMap() {
+        Zone z = zone("z1", 52, 179.5, 100);
+        Overlays.TfrMap map = Overlays.zones(Arrays.asList(z));
+        assertEquals(2, map.shapes.size());
+        assertEquals(1, map.labels.size());
+        assertEquals(2, map.labels.get(0).shapeIds.size());
+        assertTrue("named on its larger part", map.labels.get(0).lon > 0);
+        for (OverlayShape s : map.shapes) {
+            assertEquals("z1", Overlays.tapOwner(s.id));
+            double w = 180, e = -180;
+            for (int i = 0; i < s.pointCount(); i++) {
+                w = Math.min(w, s.lon(i));
+                e = Math.max(e, s.lon(i));
+            }
+            assertTrue("no line across the whole map: " + w + " to " + e, e - w < 6);
+        }
+        double[] b = Overlays.zoneBox(z);
+        assertTrue("west " + b[1] + ", east " + b[3], b[1] > 170 && b[3] < -170);
+
+        for (double lat : new double[] { 90, 89.5, -90, 85, -88 })
+            for (double lon : new double[] { -180, 0, 90, 180 })
+                for (int nm : new int[] { 10, 200 }) {
+                    map = Overlays.zones(Arrays.asList(zone("z2", lat, lon, nm)));
+                    for (OverlayShape s : map.shapes)
+                        for (int i = 0; i < s.pointCount(); i++)
+                            assertTrue(lat + "," + lon + " " + nm + ": " + s.lat(i) + ","
+                                    + s.lon(i), new LatLon(s.lat(i), s.lon(i)).isValid());
+                    for (double v : Overlays.zoneBox(zone("z2", lat, lon, nm)))
+                        assertTrue(v >= -180 && v <= 180);
+                }
     }
 
     @Test

@@ -17,11 +17,17 @@ public final class NoticeSnapshot {
         public final String error;
         /** No longer listed at the last look; dropped after the next. */
         public final boolean possiblyWithdrawn;
+        /**
+         * It was there when its list or file was read for the first time on this
+         * device: it may have been published long before.
+         */
+        public final boolean first;
 
-        Item(Notice notice, String error, boolean possiblyWithdrawn) {
+        Item(Notice notice, String error, boolean possiblyWithdrawn, boolean first) {
             this.notice = notice;
             this.error = error;
             this.possiblyWithdrawn = possiblyWithdrawn;
+            this.first = first;
         }
     }
 

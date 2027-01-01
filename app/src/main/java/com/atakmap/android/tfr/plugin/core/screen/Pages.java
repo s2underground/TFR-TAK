@@ -642,9 +642,9 @@ public final class Pages {
             s.add(new Toggle(t.title + (off ? " (source is off)" : ""), q.alertsTo(t), !off,
                     Act.alertTo(t, !q.alertsTo(t))));
         }
-        s.add(Text.dim("You are alerted once to each new one, while TFR-TAK is running; what was "
-                + "published while it was not, at its next start. What is there already when you "
-                + "add a zone is on its page. National events alert wherever you are. Weather "
+        s.add(Text.dim("You are alerted once to each new one while TFR-TAK is running. TFRs and "
+                + "notices published while it was not alert at its next start. What is there "
+                + "already when you add a zone is on its page. National events alert wherever you are. Weather "
                 + "warnings are off at first, as most are published again every hour."));
     }
 

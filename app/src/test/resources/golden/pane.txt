@@ -94,7 +94,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views bcaf0861
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views bcaf0861
 tap "Near you: NO POSITION YET": onPage 6 => page 6 NEAR YOU | "10 NM" | views f45d2437
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 122215b7
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 91c10349
@@ -214,7 +214,7 @@ tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f77
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views b9dfeacd
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ee805d2e
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fc5ccf1
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 7e8f1d3e
@@ -333,7 +333,7 @@ tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "Near you: NO POSITION YET": onPage 6 => page 6 NEAR YOU | "10 NM" | views b6c1be6d
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ee805d2e
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fc5ccf1
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "TFRs: 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 4ed2ba3c
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 9bd46cd9
@@ -452,7 +452,7 @@ tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c59
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views bc2f801d
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ee805d2e
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fc5ccf1
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "TFRs: 0 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views d809c07f
 tap "OFF": setMapVisible true => page 0 TFR-TAK | "TFR NEAR" | views 4b490e2b
@@ -571,7 +571,7 @@ tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views e6ecf866
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f1bfab94
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 81df4ff7
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (26 h 1 min ago)" | views 896cc34a
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views d9380a67
@@ -672,7 +672,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 5c4d10ac
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 5c4d10ac
 tap "Near you: LOADING…": onPage 6 => page 6 NEAR YOU | "10 NM" | views 509747c4
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 3b37c9da
@@ -4588,7 +4588,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views fa2370f1
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views fa2370f1
 tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views 0fc0d2d8
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 2561d706
@@ -5065,7 +5065,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
 tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views c02b783b
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 48c24e34
@@ -5168,7 +5168,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views ccc40ab0
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views ccc40ab0
 tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views af4037ac
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ce18f86f
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 200165b8
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 0b43d5e8
@@ -5270,7 +5270,7 @@ Scroll fill bg=#FF111316
 tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 6fac39f3
 tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 6fac39f3
 tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views cc643c08
-tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 7fe3b078
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 08827c8f
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 3fc6b8c8
@@ -6598,7 +6598,7 @@ tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f77
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "Near you: 2 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views a8cec177
-tap "Alert zones: 2 ZONES · 4 NOW": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e672dca7
+tap "Alert zones: 2 ZONES · 4 NOW": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 65024750
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
 tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 01cb4aac
@@ -6791,7 +6791,7 @@ tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | view
 tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views 6ab10d44
 tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views a414c4e9
 tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views 2c41c353
-tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views baf115f4
+tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 16a0a3ba
 tap "GPS quality near you": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views cd2f3785
 
 ##### 61. near you, no position
@@ -6846,7 +6846,7 @@ tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | view
 tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views fd4b4ef6
 tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views b6c1be6d
 tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views d6e82033
-tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ee805d2e
+tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fc5ccf1
 
 ##### 62. alert zones, none yet
 Scroll fill bg=#FF111316
@@ -6889,14 +6889,14 @@ Scroll fill bg=#FF111316
       H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
         T "Aviation weather warnings" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
-      T "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "You are alerted once to each new one while TFR-TAK is running. TFRs and notices published while it was not alert at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
 tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
-tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
-tap "+  Add a zone at the map's center": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0b52cada
-tap "ON": setAlertsTo TFR false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f44ad71c
-tap "ON": setAlertsTo NATIONAL false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 8e74d97f
-tap "ON": setAlertsTo AIRPORT false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 7b1c889e
+tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
+tap "+  Add a zone at the map's center": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views ac82b6b0
+tap "ON": setAlertsTo TFR false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 5b1266cf
+tap "ON": setAlertsTo NATIONAL false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views c0f77428
+tap "ON": setAlertsTo AIRPORT false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 0ced6076
 
 ##### 63. alert zones, three, UK off
 Scroll fill bg=#FF111316
@@ -6976,20 +6976,20 @@ Scroll fill bg=#FF111316
       H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
         T "Aviation weather warnings" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
-      T "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "You are alerted once to each new one while TFR-TAK is running. TFRs and notices published while it was not alert at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
 tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 6f096ae3
-tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fb2491e
+tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views c1fc9415
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
-tap "+  Add a zone at the map's center": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 4fb2491e
+tap "+  Add a zone at the map's center": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views c1fc9415
 tap "Guantanamo": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views 51cb0f1c
-tap "Alerts for Guantanamo, on": setZoneAlerts z1 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 5bb70de5
+tap "Alerts for Guantanamo, on": setZoneAlerts z1 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f0932557
 tap "London": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views 236fd320
-tap "Alerts for London, off": setZoneAlerts z2 true => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 32246479
+tap "Alerts for London, off": setZoneAlerts z2 true => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 74208e88
 tap "Zone 3": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views 632795a9
-tap "Alerts for Zone 3, on": setZoneAlerts z7 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 6df193b3
+tap "Alerts for Zone 3, on": setZoneAlerts z7 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 323fb67d
 
 ##### 64. alert zone: Guantanamo, from DC
 Scroll fill bg=#FF111316
@@ -7045,12 +7045,12 @@ Scroll fill bg=#FF111316
           T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Cuba on the map"
       T "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 43ed3baf
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 3dee1d21
 tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views ba64ab74
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
-tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 43ed3baf
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 3dee1d21
 tap "Show on map": zoomTo 19.07317,-76.09818,20.73983,-74.31602 => page 7 ALERT ZONES | "‹  Alert zones" | views ba64ab74
 tap "Within 10 nautical miles": setZoneNm z1 10 => page 7 ALERT ZONES | "‹  Alert zones" | views e24ca7c6
 tap "Within 25 nautical miles": setZoneNm z1 25 => page 7 ALERT ZONES | "‹  Alert zones" | views 131b7ad7
@@ -7111,12 +7111,12 @@ Scroll fill bg=#FF111316
           T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map"
       T "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 799c6704
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e4c616a0
 tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views 76952312
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
-tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 799c6704
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e4c616a0
 tap "Show on map": zoomTo 38.48103,-77.57505,39.31437,-76.49795 => page 7 ALERT ZONES | "‹  Alert zones" | views 76952312
 tap "Within 10 nautical miles": setZoneNm z7 10 => page 7 ALERT ZONES | "‹  Alert zones" | views 8782aaa6
 tap "Within 25 nautical miles": setZoneNm z7 25 => page 7 ALERT ZONES | "‹  Alert zones" | views 76952312
@@ -7137,6 +7137,6 @@ Scroll fill bg=#FF111316
         T "‹  Alert zones" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
       T "This zone was deleted." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 1e554bd5
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 008f414a
 tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views fb93f6d9
-tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 1e554bd5
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 008f414a

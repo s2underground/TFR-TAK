@@ -221,7 +221,7 @@ where = 33.225032,-83.791667, self = 33.225032,-83.791667
 requests: nas airports 5, nas list 80, tfr detail 4, tfr list 1
 draw TFRs: 50 shapes, 43 labels  (x10)
 draw TFRs: 56 shapes, 49 labels
-notify base+287 red "New TFR: Hazard / disaster, 0.0 NM from you" | "8NM SW MONTICELLO, GEORGIA · FDC 6/4857 · starts Nov 3 1500Z (15:00 UTC)"
+notify base+287 red "New TFR: Hazard / disaster, at your position" | "8NM SW MONTICELLO, GEORGIA · FDC 6/4857 · starts Nov 3 1500Z (15:00 UTC)"
 draw TFRs: 56 shapes, 49 labels
 
 === pane refresh button (pane closed)

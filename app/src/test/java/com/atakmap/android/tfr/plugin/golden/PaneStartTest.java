@@ -8,7 +8,9 @@ import static org.junit.Assert.fail;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -16,6 +18,8 @@ import android.os.Looper;
 import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -55,6 +59,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLog;
 
 import java.io.File;
@@ -318,6 +323,91 @@ public class PaneStartTest {
             check("offline " + Pages.title(p));
         }
         s2.stop();
+    }
+
+    /** An alert zone with the real dialog: called off, OK, and renamed from the keyboard. */
+    @Test
+    public void anAlertZoneIsNamedInADialog() throws Exception {
+        name("zone");
+        TfrSession s = start(Fixtures.utc("2026-11-02T12:30"), tmp.newFolder(), false);
+        pass(60 * SEC);
+        assertTrue(s.showPane());
+        panes.pane.showPage(Pages.PAGE_ZONES);
+        check("no zones yet");
+
+        tap(titled("+  Add a zone at the map's center"), "add a zone");
+        AlertDialog d = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Zone 1", nameField(d).getText().toString());
+        d.getButton(DialogInterface.BUTTON_NEGATIVE).performClick();
+        check("called off");
+        assertTrue(s.zones().isEmpty());
+
+        tap(titled("+  Add a zone at the map's center"), "add a zone again");
+        d = ShadowAlertDialog.getLatestAlertDialog();
+        d.cancel(); // the back key, or a tap beside it
+        check("called off with the back key");
+        assertTrue(s.zones().isEmpty());
+
+        tap(titled("+  Add a zone at the map's center"), "add a zone once more");
+        d = ShadowAlertDialog.getLatestAlertDialog();
+        nameField(d).setText("Flood \u2013 Asheville");
+        d.getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+        check("its page");
+        assertEquals(1, s.zones().size());
+        assertEquals("Flood \u2013 Asheville", s.zones().get(0).name);
+        assertNotNull(titled("Move to map center"));
+
+        tap(titled("Rename"), "rename");
+        d = ShadowAlertDialog.getLatestAlertDialog();
+        nameField(d).setText("Helene");
+        nameField(d).onEditorAction(EditorInfo.IME_ACTION_DONE);
+        check("renamed");
+        assertFalse(d.isShowing());
+        assertEquals("Helene", s.zones().get(0).name);
+        tap(titled("200 NM"), "larger");
+        assertEquals(200, s.zones().get(0).nm);
+
+        // kept on the device
+        s.stop();
+        main.cancelAll();
+        TfrSession s2 = start(v.now + MIN, tmp.newFolder(), false);
+        assertEquals(s.zones().toString(), s2.zones().toString());
+        pass(60 * SEC);
+        assertTrue(s2.showPane());
+        panes.pane.showZone(s2.zones().get(0).id);
+        check("after a restart");
+        tap(titled("Delete"), "delete?");
+        assertEquals(1, s2.zones().size());
+        tap(titled("Keep it"), "keep it");
+        tap(titled("Delete"), "delete again");
+        tap(titled("Delete this zone"), "deleted");
+        assertTrue(s2.zones().isEmpty());
+        s2.stop();
+    }
+
+    private static EditText nameField(View in) {
+        if (in instanceof EditText)
+            return (EditText) in;
+        if (in instanceof ViewGroup)
+            for (int i = 0; i < ((ViewGroup) in).getChildCount(); i++) {
+                EditText e = nameField(((ViewGroup) in).getChildAt(i));
+                if (e != null)
+                    return e;
+            }
+        return null;
+    }
+
+    private static EditText nameField(AlertDialog d) {
+        assertTrue(d != null && d.isShowing());
+        return nameField(d.getWindow().getDecorView());
+    }
+
+    /** The button that says this. */
+    private View titled(String text) {
+        for (View view : clickables())
+            if (view instanceof TextView && text.contentEquals(((TextView) view).getText()))
+                return view;
+        throw new AssertionError("no button " + text);
     }
 
     /** A phone held upright: the narrowest pane the plugin is likely to get. */

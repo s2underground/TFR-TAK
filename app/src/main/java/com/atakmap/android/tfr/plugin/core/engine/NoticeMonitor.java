@@ -88,6 +88,8 @@ public final class NoticeMonitor implements NoticeEngine {
         String text;
         long readMs;
         String error;
+        /** Listed when the list was first read. */
+        boolean first;
         int fails;
         long failMs;
         int missing;
@@ -202,6 +204,7 @@ public final class NoticeMonitor implements NoticeEngine {
             if (e == null) {
                 e = new Entry();
                 e.notice = desk.unread(l);
+                e.first = okMs <= 0;
             } else if (!same(e.link, l)) {
                 e.readMs = 0;
                 e.fails = 0;
@@ -283,7 +286,7 @@ public final class NoticeMonitor implements NoticeEngine {
             return;
         List<NoticeSnapshot.Item> items = new ArrayList<>();
         for (Entry e : entries.values())
-            items.add(new NoticeSnapshot.Item(e.notice, e.error, e.missing > 0));
+            items.add(new NoticeSnapshot.Item(e.notice, e.error, e.missing > 0, e.first));
         String problem = error == null && atlas.failed()
                 ? "The built-in region outlines could not be read: areas given in words are "
                         + "not drawn." : error;

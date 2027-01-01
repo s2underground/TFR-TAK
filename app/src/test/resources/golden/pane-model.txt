@@ -28,7 +28,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model e41e5e46
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model e41e5e46
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model ca5e3c18
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model eb972951
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 378899ff
@@ -70,7 +70,7 @@ tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA statu
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 5ee40a2d
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ece1b66a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model aa71b2ca
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model ed6fd40f
@@ -112,7 +112,7 @@ tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA statu
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model fb1b6abb
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ece1b66a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model aa71b2ca
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 4b2d0d69
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 83e9f723
@@ -154,7 +154,7 @@ tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA statu
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 93186e95
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ece1b66a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model aa71b2ca
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 19233e86
 tap "TFR shapes" TOGGLE_MAP: setMapVisible true => page 0 TFR-TAK | tiles | model 283eb291
@@ -196,7 +196,7 @@ tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · 
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model a6803e60
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 8a78562f
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 8a3fff93
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model c9d9b998
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 189dfcab
@@ -232,7 +232,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 0b67ec5b
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 0b67ec5b
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 437539ba
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 41e07a92
@@ -1539,7 +1539,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 002664d5
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 002664d5
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 2480a5eb
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 7be3cd5c
@@ -1720,7 +1720,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 0246cda5
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 0246cda5
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 3eda3d39
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model e8ba5728
@@ -1757,7 +1757,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model a1aa0de2
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model a1aa0de2
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model f9310570
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 4d7e45fe
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 51b4accf
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 69c7e471
@@ -1793,7 +1793,7 @@ text "For awareness only. Not for navigation or flight planning. The NOTAM and a
 tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 9b82d489
 tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 9b82d489
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 88d2a676
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f6a1a606
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 2a68939b
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 0475b10a
@@ -2300,7 +2300,7 @@ tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA statu
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model d1ac2c87
-tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 62b8edc6
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model d51efee2
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
 tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 96507062
@@ -2341,7 +2341,7 @@ tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | 
 tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: - => page 6 NEAR YOU | buttons pad=0 | model f1de5cf9
 tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 6 NEAR YOU | choices | model 5ee40a2d
 tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model b54c249e
-tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ece1b66a
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model aa71b2ca
 tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model d634f852
 
 ##### 59. near you, at London, 200 NM, every source
@@ -2385,7 +2385,7 @@ tap "Show Unmanned aircraft on the map" ZOOM 52.24168,-1.51356,52.25832,-1.48644
 tap "Missile, gun or rocket firing" NOTICE UK:EGGN H9004/26: - => page 6 NEAR YOU | buttons pad=0 | model 45f8fd48
 tap "Show Missile, gun or rocket firing on the map" ZOOM 50.91667,-4.08333,51.08333,-3.91667: zoomTo 50.91667,-4.08333,51.08333,-3.91667 => page 6 NEAR YOU | choices | model 00b085cf
 tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model 908fe23d
-tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 4c9ad9d9
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 34ffa577
 tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 0186c4f0
 
 ##### 60. near you, sources old or failing, two off
@@ -2413,7 +2413,7 @@ tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | cho
 tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model db8cee1e
 tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 610edc99
 tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model 2678f046
-tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 30a9ea39
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1ece471d
 tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 45928b13
 
 ##### 61. near you, no position
@@ -2443,7 +2443,7 @@ tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | cho
 tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model fb1b6abb
 tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 1b020a4a
 tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model f0ab016f
-tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ece1b66a
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model aa71b2ca
 tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model b8f3a4fc
 
 ##### 62. alert zones, none yet
@@ -2461,15 +2461,15 @@ toggle "Rocket, missile and firing areas" on -> ALERT_TO RANGES off
 toggle "GPS jamming tests" on -> ALERT_TO GPS_TESTS off
 toggle "UK airspace NOTAMs" on -> ALERT_TO UK off
 toggle "Aviation weather warnings" off -> ALERT_TO WEATHER on
-text "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
+text "You are alerted once to each new one while TFR-TAK is running. TFRs and notices published while it was not alert at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
 tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 0246cda5
-tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
-tap "+  Add a zone at the map's center" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f95e251a
-tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model dfe6649d
-tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 9fdc3181
-tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model dea65021
-tap "Overseas security notices" ALERT_TO OVERSEAS off: setAlertsTo OVERSEAS false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 30d6fac7
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
+tap "+  Add a zone at the map's center" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e7a9757
+tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 000529f1
+tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 95296f3e
+tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6a5c05b7
+tap "Overseas security notices" ALERT_TO OVERSEAS off: setAlertsTo OVERSEAS false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 3a32e685
 
 ##### 63. alert zones, three, UK off
 header back "ALERT ZONES" "1401Z" DIM
@@ -2497,21 +2497,21 @@ toggle "Rocket, missile and firing areas" on -> ALERT_TO RANGES off
 toggle "GPS jamming tests" on -> ALERT_TO GPS_TESTS off
 toggle "UK airspace NOTAMs (source is off)" on disabled -> ALERT_TO UK off
 toggle "Aviation weather warnings" off -> ALERT_TO WEATHER on
-text "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
+text "You are alerted once to each new one while TFR-TAK is running. TFRs and notices published while it was not alert at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
 tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 508d4aca
-tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1183aa06
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 492266fd
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
-tap "+  Add a zone at the map's center" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1183aa06
-tap "Alerts for Guantanamo, on" ZONE_ALERTS z1 off: setZoneAlerts z1 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 10c4d7c7
-tap "Alerts for London, off" ZONE_ALERTS z2 on: setZoneAlerts z2 true => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 17692c9d
-tap "Alerts for Zone 3, on" ZONE_ALERTS z7 off: setZoneAlerts z7 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 134750de
-tap "Zones on the map" ZONES_ON_MAP off: setZonesOnMap false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1242b0f0
-tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 5c40713f
-tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 142abe40
-tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model a489058d
+tap "+  Add a zone at the map's center" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 492266fd
+tap "Alerts for Guantanamo, on" ZONE_ALERTS z1 off: setZoneAlerts z1 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 10d56938
+tap "Alerts for London, off" ZONE_ALERTS z2 on: setZoneAlerts z2 true => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model bc972d15
+tap "Alerts for Zone 3, on" ZONE_ALERTS z7 off: setZoneAlerts z7 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fc90c738
+tap "Zones on the map" ZONES_ON_MAP off: setZonesOnMap false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 6e35eda3
+tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 0d3c8e7f
+tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 4981dddd
+tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model cf639469
 
 ##### 64. alert zone: Guantanamo, from DC
 header back "ALERT ZONES" "1401Z" DIM
@@ -2539,12 +2539,12 @@ tfr "Cuba" "ACTIVE until Dec 30, 2026 1900Z (19:00 UTC)" STOP "Prohibition · SF
   button "MAP" min=72 desc="Show Cuba on the map" -> ZOOM 18.58000,-76.82806,21.96833,-73.33333
 text "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 4a01eac9
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 54afa8e1
 tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model f787e4e0
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
-tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 4a01eac9
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 54afa8e1
 tap "Show on map" ZOOM 19.07317,-76.09818,20.73983,-74.31602: zoomTo 19.07317,-76.09818,20.73983,-74.31602 => page 7 ALERT ZONES | buttons pad=0 | model f787e4e0
 tap "Within 10 nautical miles" ZONE_NM z1 10: setZoneNm z1 10 => page 7 ALERT ZONES | buttons pad=0 | model a8233695
 tap "Within 25 nautical miles" ZONE_NM z1 25: setZoneNm z1 25 => page 7 ALERT ZONES | buttons pad=0 | model 87ad8430
@@ -2582,12 +2582,12 @@ tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" 
   button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
 text "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model b5a11d8e
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 142f0afa
 tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model cfd23145
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
-tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model b5a11d8e
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 142f0afa
 tap "Show on map" ZOOM 38.48103,-77.57505,39.31437,-76.49795: zoomTo 38.48103,-77.57505,39.31437,-76.49795 => page 7 ALERT ZONES | buttons pad=0 | model cfd23145
 tap "Within 10 nautical miles" ZONE_NM z7 10: setZoneNm z7 10 => page 7 ALERT ZONES | buttons pad=0 | model 8c3a4c4c
 tap "Within 25 nautical miles" ZONE_NM z7 25: setZoneNm z7 25 => page 7 ALERT ZONES | buttons pad=0 | model cfd23145
@@ -2605,6 +2605,6 @@ buttons pad=0
   button "‹  Alert zones" -> BACK
 text "This zone was deleted." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model bebe7399
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 0dc718f9
 tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model 20953fdd
-tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model bebe7399
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 0dc718f9

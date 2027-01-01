@@ -8,7 +8,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Keeps notices up to date that come as whole files: the NGA's daily
@@ -48,6 +50,8 @@ public final class FeedMonitor implements NoticeEngine {
 
     private static final class Part {
         List<Notice> notices;
+        /** What was in it when it was first read. */
+        final Set<String> first = new HashSet<>();
         long okMs, madeMs;
         String error;
     }
@@ -132,6 +136,9 @@ public final class FeedMonitor implements NoticeEngine {
                 byte[] file = src.part(i);
                 long now = sched.now();
                 List<Notice> n = reader.read(i, file, now);
+                if (p.okMs <= 0)
+                    for (Notice x : n)
+                        p.first.add(x.id);
                 p.notices = n;
                 p.madeMs = reader.madeMs(i, file, now);
                 p.okMs = now;
@@ -174,7 +181,7 @@ public final class FeedMonitor implements NoticeEngine {
                 why = p.error;
             }
             for (Notice n : p.notices == null ? Collections.<Notice>emptyList() : p.notices)
-                items.add(new NoticeSnapshot.Item(n, null, false));
+                items.add(new NoticeSnapshot.Item(n, null, false, p.first.contains(n.id)));
         }
         String error = null;
         if (!failed.isEmpty()) {
