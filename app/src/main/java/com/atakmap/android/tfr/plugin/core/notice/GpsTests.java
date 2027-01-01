@@ -102,7 +102,7 @@ public final class GpsTests {
         }
         if (Integer.parseInt(m.group(10)) != (int) Math.abs(lat)
                 || Integer.parseInt(m.group(14)) != (int) Math.abs(lon)) {
-            d.warnings.add("The schedule prints the centre as " + at + ", which is not near "
+            d.warnings.add("The schedule prints the center as " + at + ", which is not near "
                     + d.place + ". It is drawn with that slip corrected, at "
                     + String.format(Locale.US, "%.2f, %.2f", lat, lon) + ".");
         }

@@ -89,7 +89,8 @@ public class TakxMapTest {
         assertTrue(m.attach());
         assertTrue("only once", m.attach());
         assertEquals(Arrays.asList(Overlays.GROUP_GPS, Overlays.GROUP_AIRSPACE,
-                Overlays.GROUP_NOTICES, Overlays.GROUP_TFR, "TFR labels (TFR-TAK)"), g.layerNames());
+                Overlays.GROUP_NOTICES, Overlays.GROUP_TFR, Overlays.GROUP_ZONES,
+                "TFR labels (TFR-TAK)"), g.layerNames());
         for (Fakes.Call c : g.globe.calls("addLayer"))
             assertSame("not in TAK-X's layer list", LayerGroup.UNLISTED_OVERLAY, c.args[1]);
         assertEquals(1, m.air.size());
@@ -116,7 +117,7 @@ public class TakxMapTest {
         assertTrue(g.listeners.isEmpty());
 
         assertTrue(m.attach());
-        assertEquals(5, g.layers.size());
+        assertEquals(6, g.layers.size());
         assertEquals(1, g.listeners.size());
     }
 

@@ -15,6 +15,7 @@ import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Log;
 import com.atakmap.android.tfr.plugin.core.port.Settings;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 import com.atakmap.android.tfr.plugin.host.DemoSources;
 import com.atakmap.android.tfr.plugin.host.EngineSet;
 import com.atakmap.android.tfr.plugin.host.FixedPosition;
@@ -212,6 +213,77 @@ public class DesktopWorkflowTest {
         assertNoErrors();
     }
 
+    /** An alert zone: named in the dialog, drawn, clicked, renamed, moved, sized and deleted. */
+    @Test
+    public void anAlertZoneIsMadeChangedAndDeleted() throws Exception {
+        waitForAllTfrs();
+        List<String> asked = new ArrayList<>();
+        String[] typed = { null };
+        onEdt(() -> {
+            d.panes.prompt = (over, question, text) -> {
+                asked.add(question + " [" + text + "]");
+                return typed[0];
+            };
+            d.map.goTo(19.9065, -75.2071, 7);
+            d.session.newZone(); // called off
+            return null;
+        });
+        assertTrue(onEdt(() -> d.map.zoneShapes().isEmpty()));
+        assertNull(settings.values.get(Prefs.ZONES));
+
+        typed[0] = "  Guantanamo ";
+        onEdt(() -> {
+            d.session.newZone();
+            return null;
+        });
+        assertEquals("[Name this alert zone [Zone 1], Name this alert zone [Zone 1]]",
+                asked.toString());
+        assertEquals(1, (int) onEdt(() -> d.map.zoneShapes().size()));
+        assertEquals("Guantanamo", onEdt(() -> d.map.zoneLabels().get(0).text));
+        assertTrue(onEdt(() -> d.panes.showing()));
+        assertEquals(Pages.PAGE_ZONES, (int) onEdt(() -> d.panes.pane().page()));
+        waitFor("the Cuba closure on the zone's page",
+                () -> texts(d.panes.pane().component()).contains("KICZ A0062/26"));
+
+        waitFor("the closure on the map", () -> drawn(Feed.OVERSEAS) != null);
+
+        // a click on its line opens its page; one inside it goes to what is under it
+        double north = onEdt(() -> d.map.zoneLabels().get(0).lat);
+        String line = onEdt(() -> d.map.shapeAt((int) Math.round(d.map.x(-75.2071)),
+                (int) Math.round(d.map.y(north))));
+        assertEquals(Overlays.Tap.ZONE, Overlays.tapKind(line));
+        String in = onEdt(() -> d.map.shapeAt((int) Math.round(d.map.x(-75.2071)),
+                (int) Math.round(d.map.y(19.9065))));
+        assertEquals(in, Overlays.Tap.NOTICE, Overlays.tapKind(in));
+        onEdt(() -> {
+            d.panes.pane().showPage(Pages.PAGE_HOME);
+            d.map.tapped.accept(line);
+            return null;
+        });
+        String id = Overlays.tapOwner(line);
+        assertTrue(onEdt(() -> texts(d.panes.pane().component())).contains("Guantanamo"));
+
+        typed[0] = "GTMO";
+        onEdt(() -> {
+            d.session.renameZone(id);
+            d.session.setZoneNm(id, 100);
+            d.map.goTo(25, -80, 7);
+            d.session.moveZone(id);
+            return null;
+        });
+        assertEquals("GTMO", onEdt(() -> d.map.zoneLabels().get(0).text));
+        assertEquals(25 + 100 / 60.0, onEdt(() -> d.map.zoneLabels().get(0).lat), 0.02);
+        assertEquals(onEdt(() -> Zones.write(d.session.zones())),
+                settings.values.get(Prefs.ZONES));
+        onEdt(() -> {
+            d.session.deleteZone(id);
+            return null;
+        });
+        assertTrue(onEdt(() -> d.map.zoneShapes().isEmpty()));
+        assertTrue(onEdt(() -> d.map.zoneLabels().isEmpty()));
+        assertNoErrors();
+    }
+
     private OverlayShape drawn(Feed f) {
         for (OverlayShape s : d.map.noticeShapes())
             if (s.id.contains("-" + f.name() + ":"))
@@ -361,6 +433,11 @@ public class DesktopWorkflowTest {
         public synchronized int getInt(String key, int def) {
             Object v = values.get(key);
             return v instanceof Integer ? (Integer) v : def;
+        }
+
+        @Override
+        public synchronized void putInt(String key, int value) {
+            values.put(key, value);
         }
     }
 }

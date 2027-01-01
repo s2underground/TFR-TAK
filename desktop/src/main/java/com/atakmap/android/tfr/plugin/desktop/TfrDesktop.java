@@ -235,7 +235,7 @@ public final class TfrDesktop {
         view.add(item("Whole world", null, () -> d.map.goTo(20, 0, 1)));
         bar.add(view);
         JMenu pos = new JMenu("Position");
-        pos.add(item("Set at the map's centre", null, () -> {
+        pos.add(item("Set at the map's center", null, () -> {
             LatLon c = d.map.center();
             setPosition(d, prefs, c);
         }));

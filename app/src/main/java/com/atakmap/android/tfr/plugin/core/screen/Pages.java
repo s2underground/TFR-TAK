@@ -616,7 +616,7 @@ public final class Pages {
         s.add(Text.dim("Get the same alerts for a place you are not at, such as a disaster area. "
                 + "Move the map over it, then add a zone: you can name, move and resize it."));
         if (zones.size() < Zones.MAX)
-            s.add(new Buttons(4, Button.of("+  Add a zone at the map's centre", false,
+            s.add(new Buttons(4, Button.of("+  Add a zone at the map's center", false,
                     Act.of(Act.Kind.ZONE_NEW))));
         else
             s.add(Text.warn("There is room for " + Zones.MAX + " zones: delete one to add "
@@ -667,7 +667,7 @@ public final class Pages {
                 Button.of("Keep it", false, Act.zone(Act.Kind.ZONE_KEEP, z.id)))
                 : new Buttons(4,
                         Button.of("Rename", false, Act.zone(Act.Kind.ZONE_RENAME, z.id)),
-                        Button.of("Move to map centre", false,
+                        Button.of("Move to map center", false,
                                 Act.zone(Act.Kind.ZONE_MOVE, z.id)),
                         Button.of("Delete", false, Act.zoneDelete(z.id, false))));
         s.add(new Toggle("Alerts for this zone", z.alerts, true,

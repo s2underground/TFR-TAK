@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.atakmap.android.tfr.plugin.core.app.Prefs;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 
 import java.util.prefs.Preferences;
 
@@ -34,9 +35,9 @@ public class JavaPrefsSettingsTest {
         assertTrue(s.getBoolean(Prefs.LABELS_VISIBLE, true));
         s.putBoolean(Prefs.LABELS_VISIBLE, false);
         assertFalse(s.getBoolean(Prefs.LABELS_VISIBLE, true));
-        assertEquals(Prefs.DEFAULT_ALERT_NM, s.getInt(Prefs.ALERT_NM, Prefs.DEFAULT_ALERT_NM));
+        assertEquals(Zones.DEFAULT_NM, s.getInt(Prefs.ALERT_NM, Zones.DEFAULT_NM));
         s.putInt(Prefs.ALERT_NM, 25);
-        assertEquals(25, s.getInt(Prefs.ALERT_NM, Prefs.DEFAULT_ALERT_NM));
+        assertEquals(25, s.getInt(Prefs.ALERT_NM, Zones.DEFAULT_NM));
         s.putString(Prefs.COLLAPSED + "x", "1");
         assertEquals("1", new JavaPrefsSettings(node).getString(Prefs.COLLAPSED + "x", null));
         s.putString(Prefs.COLLAPSED + "x", null);

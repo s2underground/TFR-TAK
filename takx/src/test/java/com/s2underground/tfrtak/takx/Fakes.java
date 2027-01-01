@@ -85,6 +85,8 @@ final class Fakes {
             return 0L;
         if (r == double.class)
             return 0.0;
+        if (r == List.class)
+            return new ArrayList<>();
         if (r == java.util.Optional.class)
             return java.util.Optional.empty();
         return null;

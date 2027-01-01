@@ -111,7 +111,8 @@ public class TakxWorkflowTest {
     public void tfrsReachTheGlobeAndThePaneOpens() throws Exception {
         // the layers go on the globe at start, out of TAK-X's layer list
         assertEquals(Arrays.asList(Overlays.GROUP_GPS, Overlays.GROUP_AIRSPACE,
-                Overlays.GROUP_NOTICES, Overlays.GROUP_TFR, "TFR labels (TFR-TAK)"), onEdt(() -> g.layerNames()));
+                Overlays.GROUP_NOTICES, Overlays.GROUP_TFR, Overlays.GROUP_ZONES,
+                "TFR labels (TFR-TAK)"), onEdt(() -> g.layerNames()));
         // the pane is docked once and opened, like TAK-X's own panels
         assertEquals(1, (int) onEdt(() -> space.calls("addComponent").size()));
         assertSame(host.panes.panel, onEdt(() -> space.calls("showComponent").get(0).args[0]));
@@ -186,6 +187,48 @@ public class TakxWorkflowTest {
             return null;
         });
         assertNull(onEdt(() -> notice("OVERSEAS:A0062/26")));
+        assertNoErrors();
+    }
+
+    /** An alert zone: named in the dialog, a line on the globe, clicked, and deleted. */
+    @Test
+    public void anAlertZoneIsMadeOnTheGlobe() throws Exception {
+        waitForAllTfrs();
+        g.visible = Sector.fromDegrees(17.0, 23.0, -80.0, -70.0);
+        g.eyeLat = 19.9065;
+        g.eyeLon = -75.2071;
+        g.eyeAlt = 1_500_000;
+        int labels = onEdt(() -> {
+            host.panes.prompt = (over, question, text) -> null; // called off
+            host.session.newZone();
+            return host.map.labelsShown();
+        });
+        assertEquals(0, (int) onEdt(() -> host.map.zones.size()));
+        onEdt(() -> {
+            host.panes.prompt = (over, question, text) -> "Guantanamo";
+            host.session.newZone();
+            return null;
+        });
+        assertEquals(1, (int) onEdt(() -> host.map.zones.size()));
+        assertEquals(labels + 1, (int) onEdt(() -> host.map.labelsShown()));
+        assertEquals(Pages.PAGE_ZONES, (int) onEdt(() -> host.panes.pane().page()));
+        waitFor("the Cuba closure on the zone's page",
+                () -> texts(host.panes.pane().component()).contains("KICZ A0062/26"));
+
+        Renderable r = onEdt(() -> host.map.zones.layer.getRenderables().iterator().next());
+        assertEquals(Overlays.Tap.ZONE, Overlays.tapKind(TakxMap.idOf(r)));
+        onEdt(() -> {
+            host.panes.pane().showPage(Pages.PAGE_HOME);
+            g.fire(SelectEvent.LEFT_CLICK, r);
+            return null;
+        });
+        assertEquals(Pages.PAGE_ZONES, (int) onEdt(() -> host.panes.pane().page()));
+        onEdt(() -> {
+            host.session.deleteZone(Overlays.tapOwner(TakxMap.idOf(r)));
+            return null;
+        });
+        assertEquals(0, (int) onEdt(() -> host.map.zones.size()));
+        assertEquals(labels, (int) onEdt(() -> host.map.labelsShown()));
         assertNoErrors();
     }
 
@@ -380,6 +423,11 @@ public class TakxWorkflowTest {
         public synchronized int getInt(String key, int def) {
             Object v = values.get(key);
             return v instanceof Integer ? (Integer) v : def;
+        }
+
+        @Override
+        public synchronized void putInt(String key, int value) {
+            values.put(key, value);
         }
     }
 }
