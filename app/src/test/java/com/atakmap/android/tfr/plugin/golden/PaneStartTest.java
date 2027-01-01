@@ -40,6 +40,7 @@ import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
+import com.atakmap.android.tfr.plugin.ui.AtakPaneHost;
 import com.atakmap.android.tfr.plugin.ui.TfrPane;
 import com.atakmap.coremap.log.Log;
 
@@ -101,7 +102,8 @@ public class PaneStartTest {
     static final int TAPS_PER_KIND = 12;
     static final int MAX_DRAW_PX = 8000;
     static final int[] PAGES = { Pages.PAGE_HOME, Pages.PAGE_AIRSPACE, Pages.PAGE_TFRS,
-            Pages.PAGE_GPS, Pages.PAGE_NOTAMS, Pages.PAGE_LAYERS };
+            Pages.PAGE_GPS, Pages.PAGE_NOTAMS, Pages.PAGE_LAYERS, Pages.PAGE_NEAR,
+            Pages.PAGE_ZONES };
     /** A view over the Baltic, where the Nov 12 GPS file has degraded squares. */
     static final double[] BALTIC = { 53.5, 18.0, 56.0, 23.0 };
 
@@ -449,6 +451,11 @@ public class PaneStartTest {
                 }
 
                 @Override
+                public void showZone(String id) {
+                    c.showZone(id);
+                }
+
+                @Override
                 public boolean isVisible() {
                     return visible;
                 }
@@ -469,6 +476,12 @@ public class PaneStartTest {
                     visible = false;
                 }
             };
+        }
+
+        /** The real one: a dialog in ATAK's activity. */
+        @Override
+        public void ask(String question, String text, Answer a) {
+            new AtakPaneHost(pluginContext, window.getContext(), null, h).ask(question, text, a);
         }
 
         /** The user closes the side pane (ATAK reports it on the main thread). */

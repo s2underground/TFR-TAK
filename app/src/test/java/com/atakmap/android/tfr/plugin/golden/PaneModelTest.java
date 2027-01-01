@@ -61,10 +61,7 @@ public class PaneModelTest {
 
         ModelPane(State s, PaneStates.Rec r) {
             zone = TimeZone.getTimeZone(s.zone);
-            r.self = s.self;
-            r.where = s.where;
-            r.collapsed.addAll(s.collapsed);
-            r.feedsOff.addAll(s.feedsOff);
+            r.take(s);
             app = new TfrApp(r, s.onMap, s.labels, s.secOnly, s.ended, s.gpsLayer);
             if (s.tfr != null) {
                 app.update(s.tfr);
@@ -152,6 +149,11 @@ public class PaneModelTest {
         @Override
         public void showNotice(String id) {
             apply(app.showNotice(id));
+        }
+
+        @Override
+        public void showZone(String id) {
+            apply(app.showZone(id));
         }
 
         @Override

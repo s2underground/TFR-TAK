@@ -53,6 +53,7 @@ public final class JavaPrefsSettings implements Settings {
         return node.getInt(key, def);
     }
 
+    @Override
     public void putInt(String key, int value) {
         node.putInt(key, value);
         flush();

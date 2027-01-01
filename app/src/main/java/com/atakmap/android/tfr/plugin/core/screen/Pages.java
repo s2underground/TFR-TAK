@@ -1,5 +1,6 @@
 package com.atakmap.android.tfr.plugin.core.screen;
 
+import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.airspace.AirFeature;
 import com.atakmap.android.tfr.plugin.core.Schedule;
@@ -20,8 +21,12 @@ import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.GpsRows;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
+import com.atakmap.android.tfr.plugin.core.present.NearRows;
 import com.atakmap.android.tfr.plugin.core.present.NoticeRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -40,11 +45,9 @@ import java.util.Map;
 public final class Pages {
 
     public static final int PAGE_HOME = 0, PAGE_AIRSPACE = 1, PAGE_TFRS = 2,
-            PAGE_GPS = 3, PAGE_NOTAMS = 4, PAGE_LAYERS = 5;
+            PAGE_GPS = 3, PAGE_NOTAMS = 4, PAGE_LAYERS = 5, PAGE_NEAR = 6, PAGE_ZONES = 7;
     static final String[] TITLES = { Overlays.GROUP_TFR, "AIRSPACE", "TFRS", "GPS",
-            "NOTAMS", "MAP LAYERS" };
-    /** "Near" on the home page: active TFRs within 50 NM. */
-    public static final int NEAR_NM = 50;
+            "NOTAMS", "MAP LAYERS", "NEAR YOU", "ALERT ZONES" };
 
     /** Everything the pages show, apart from what the host is asked. */
     public static final class State {
@@ -57,6 +60,10 @@ public final class Pages {
         public boolean onMap, labels, securityOnly, showEnded, gpsLayer;
         /** On the NOTAMs page: the source whose list is open; null for the overview. */
         public Feed feed;
+        /** On the alert zones page: the zone that is open, by id; null for the list of them. */
+        public String zone;
+        /** On a zone's page: "Delete" was tapped once. */
+        public boolean deleting;
         /** Detail page: a TFR id, an airport event, an airspace uid or a notice key; else none. */
         public String detailTfr;
         public AirportEvent detailAirport;
@@ -138,9 +145,13 @@ public final class Pages {
         b.append(st.page).append(st.detailTfr).append(st.detailAir)
                 .append(st.detailAirport == null ? "" : st.detailAirport.key())
                 .append(st.onMap).append(st.labels).append(st.securityOnly)
-                .append(st.showEnded).append(st.gpsLayer).append(st.detailNotice).append(st.feed).append('|');
-        if (st.page == PAGE_HOME || st.page == PAGE_NOTAMS || st.page == PAGE_GPS)
+                .append(st.showEnded).append(st.gpsLayer).append(st.detailNotice).append(st.feed)
+                .append(st.zone).append(st.deleting).append('|');
+        if (st.page == PAGE_HOME || st.page == PAGE_NOTAMS || st.page == PAGE_GPS
+                || st.page == PAGE_NEAR || st.page == PAGE_ZONES)
             b.append(noticeSig());
+        if (st.page == PAGE_HOME || st.page == PAGE_NEAR || st.page == PAGE_ZONES)
+            b.append(placeSig());
         if (st.inDetail())
             return b.append(snap == null ? 0 : snap.nowMs / Tuning.TICK_MS)
                     .append(nas == null ? 0 : nas.nowMs)
@@ -196,6 +207,24 @@ public final class Pages {
         return b.append('|').toString();
     }
 
+    /** Changes with the places looked at and what is around them (the notices aside). */
+    private String placeSig() {
+        StringBuilder b = new StringBuilder();
+        b.append(q.nearNm()).append(q.nearAlerts()).append(q.zones()).append(q.zonesOnMap());
+        for (Topic t : Topic.values())
+            b.append(q.alertsTo(t) ? '+' : '-');
+        if (st.snap != null) {
+            int h = st.snap.items.size();
+            for (Snapshot.Item it : st.snap.items)
+                h = h * 31 + it.id().hashCode() + (it.tfr == null ? 0 : it.tfr.text.hashCode())
+                        + (it.possiblyCancelled ? 1 : 0);
+            b.append(h).append(Rows.statusIsWarning(st.snap));
+        }
+        if (st.nas != null)
+            b.append('/').append(st.nas.airportsOkMs);
+        return b.append(gpsSig()).append('|').toString();
+    }
+
     /** The newest time any data has: how the notices' states are judged. */
     private long now() {
         long t = st.snap == null ? 0 : st.snap.nowMs;
@@ -247,6 +276,10 @@ public final class Pages {
             gpsPage(s);
         else if (st.page == PAGE_LAYERS)
             layersPage(s);
+        else if (st.page == PAGE_NEAR)
+            nearPage(s);
+        else if (st.page == PAGE_ZONES)
+            zonesPage(s);
         else
             notamPage(s);
         s.add(footer());
@@ -269,7 +302,11 @@ public final class Pages {
 
     // ---- Home page -------------------------------------------------------------
 
-    /** Active TFRs within 50 NM of self; -1 if no TFR list or no position. */
+    private double nearM() {
+        return q.nearNm() * Geo.METERS_PER_NM;
+    }
+
+    /** Active TFRs near you; -1 if no TFR list or no position. */
     private int nearTfrs() {
         LatLon self = q.self();
         if (st.snap == null || self == null)
@@ -277,7 +314,7 @@ public final class Pages {
         int near = 0;
         for (Rows.Row r : Rows.build(st.snap, new Rows.Filter(false, false), self, f))
             if (r.statusColor == Rows.ACTIVE_COLOR && r.distanceM >= 0
-                    && r.distanceM <= NEAR_NM * 1852.0)
+                    && r.distanceM <= nearM())
                 near++;
         return near;
     }
@@ -317,7 +354,7 @@ public final class Pages {
         // Alert strip
         int near = nearTfrs();
         Tiles.Tile t1 = new Tiles.Tile("TFR NEAR", near < 0 ? "—" : String.valueOf(near),
-                near >= 0 ? "IN " + NEAR_NM + " NM"
+                near >= 0 ? "IN " + q.nearNm() + " NM"
                         : snap == null ? "…" : snap.items.size() + " US",
                 near > 0 ? Tone.STOP : Tone.TEXT);
         boolean nat = nas != null && nas.severeNational();
@@ -339,6 +376,7 @@ public final class Pages {
 
         // Big buttons
         s.add(Text.section("TOOLS"));
+        s.add(new BigButtons(0, nearButton(), zonesButton()));
         String airStatus = nas == null ? "CHECKING…"
                 : (nat ? "NAT GS · " : gs > 0 ? gs + " GS · " : "") + gdp
                         + " GDP · "
@@ -355,7 +393,7 @@ public final class Pages {
         String gpsStatus = area != null
                 ? GpsRows.headline(area).toUpperCase(Locale.US)
                 : gps != null && gps.error != null ? "NO DATA" : "LOADING…";
-        s.add(new BigButtons(0,
+        s.add(new BigButtons(6,
                 new BigButtons.Big("Airspace", airStatus, airTag, airTone,
                         Act.page(PAGE_AIRSPACE)),
                 new BigButtons.Big("TFRs", tfrStatus,
@@ -397,6 +435,49 @@ public final class Pages {
         return b.toString();
     }
 
+    private NearRows.Count around(LatLon at, int nm) {
+        return NearRows.count(at, nm * Geo.METERS_PER_NM, st.snap, feedsOn(), st.nas, now());
+    }
+
+    /** "3 NOW · 1 LATER": an airport's stop or delay is now. */
+    private static String counted(NearRows.Count c) {
+        return c.now + c.airports + " NOW" + (c.later > 0 ? " · " + c.later + " LATER" : "");
+    }
+
+    private static Tone tone(NearRows.Count c) {
+        return c.severe || c.stopped ? Tone.STOP : c.now + c.airports > 0 ? Tone.CAUTION
+                : Tone.GO;
+    }
+
+    private BigButtons.Big nearButton() {
+        LatLon self = q.self();
+        if (self == null || st.snap == null && st.notices.isEmpty())
+            return new BigButtons.Big("Near you", self == null ? "NO POSITION YET" : "LOADING…",
+                    self == null ? "—" : "…", Tone.DIM, Act.page(PAGE_NEAR));
+        NearRows.Count c = around(self, q.nearNm());
+        return new BigButtons.Big("Near you", counted(c) + " · " + q.nearNm() + " NM",
+                c.now + c.airports > 0 ? "NEAR" : "OK", tone(c), Act.page(PAGE_NEAR));
+    }
+
+    private BigButtons.Big zonesButton() {
+        List<Zone> zones = q.zones();
+        if (zones.isEmpty())
+            return new BigButtons.Big("Alert zones", "WATCH ANOTHER PLACE", "NONE", Tone.DIM,
+                    Act.page(PAGE_ZONES));
+        NearRows.Count all = new NearRows.Count();
+        for (Zone z : zones) {
+            NearRows.Count c = around(z.at, z.nm);
+            all.now += c.now;
+            all.later += c.later;
+            all.airports += c.airports;
+            all.severe |= c.severe;
+            all.stopped |= c.stopped;
+        }
+        return new BigButtons.Big("Alert zones", zones.size() + (zones.size() == 1 ? " ZONE · "
+                : " ZONES · ") + counted(all), all.now + all.airports > 0 ? "NOW" : "OK",
+                tone(all), Act.page(PAGE_ZONES));
+    }
+
     private BigButtons.Big noticesButton() {
         List<NoticeSnapshot> on = feedsOn();
         int bad = 0, force = 0;
@@ -412,7 +493,7 @@ public final class Pages {
         }
         int near = 0;
         boolean severe = false;
-        for (NoticeRows.Row r : NoticeRows.near(on, q.self(), NEAR_NM * 1852.0, now(), f))
+        for (NoticeRows.Row r : NoticeRows.near(on, q.self(), nearM(), now(), f))
             if (r.state == Schedule.State.ACTIVE) {
                 near++;
                 severe |= r.notice.kind.severe;
@@ -445,6 +526,163 @@ public final class Pages {
     private Toggle gpsToggle() {
         return new Toggle("GPS interference (worldwide)", st.gpsLayer, true,
                 Act.of(Act.Kind.TOGGLE_GPS));
+    }
+
+    // ---- Near you, and the alert zones -------------------------------------------------
+
+    private static Choices sizes(int nm, String zone) {
+        int[] all = Zones.sizes();
+        Button[] b = new Button[all.length];
+        for (int i = 0; i < b.length; i++)
+            b[i] = Button.of(all[i] + " NM", all[i] == nm, zone == null ? Act.nearNm(all[i])
+                    : Act.zoneNm(zone, all[i])).described("Within " + all[i]
+                            + " nautical miles");
+        return new Choices(b);
+    }
+
+    private void nearPage(Screen s) {
+        LatLon self = q.self();
+        s.add(sizes(q.nearNm(), null));
+        if (self == null)
+            s.add(Text.dim("No position yet: this page fills in once it is known."));
+        else
+            around(s, self, q.nearNm());
+        s.add(Text.section("ALERTS"));
+        s.add(new Toggle("Alert me to new ones near me", q.nearAlerts(), true,
+                Act.nearAlerts(!q.nearAlerts())));
+        int zones = q.zones().size();
+        s.add(new Link("Alert zones, and what to alert to", zones == 0 ? "›"
+                : zones + (zones == 1 ? " ZONE  ›" : " ZONES  ›"), Act.page(PAGE_ZONES)));
+        DailyGrid.Area area = GpsRows.area(st.gps, q.where());
+        s.add(new Link("GPS quality near you", (area == null ? "NO DATA"
+                : GpsRows.level(area).word) + "  ›", Act.page(PAGE_GPS)));
+    }
+
+    /** What is around a place, from every source, and what may be missing from it. */
+    private void around(Screen s, LatLon at, int nm) {
+        List<NoticeSnapshot> on = feedsOn();
+        NearRows.Near n = NearRows.list(at, nm * Geo.METERS_PER_NM, st.snap, on, st.nas, now(),
+                f);
+        s.add(Text.section("IN FORCE NOW · WITHIN " + nm + " NM · " + n.now.size()));
+        if (n.now.isEmpty())
+            s.add(Text.dim(st.snap == null && on.isEmpty() ? "Reading the sources…"
+                    : "None published that these sources have."));
+        entries(s, n.now);
+        if (!n.later.isEmpty()) {
+            s.add(Text.section("STILL TO COME · " + n.later.size()));
+            entries(s, n.later);
+        }
+        if (!n.airports.isEmpty()) {
+            s.add(Text.section("AIRPORTS · " + n.airports.size()));
+            for (NasRows.AirportRow r : n.airports)
+                s.add(airportRow(r));
+        }
+        String bad = badFeeds();
+        if (st.snap == null || Rows.statusIsWarning(st.snap))
+            bad = "TFRs" + (bad.isEmpty() ? "" : ", " + bad);
+        if (!bad.isEmpty())
+            s.add(Text.warn("Out of date or missing: " + bad + "."));
+        StringBuilder off = new StringBuilder();
+        for (Feed x : Feed.values())
+            if (!q.feedOn(x))
+                off.append(off.length() == 0 ? "" : ", ").append(x.title);
+        if (off.length() > 0)
+            s.add(Text.warn("Switched off, so not in this list: " + off + "."));
+        int lost = NearRows.unplaced(st.snap, on, now());
+        if (lost > 0)
+            s.add(Text.dim((lost == 1 ? "1 TFR or notice gives"
+                    : lost + " TFRs and notices give") + " no area that can be drawn, so how "
+                    + "far away " + (lost == 1 ? "it is" : "they are") + " isn't known. Find "
+                    + (lost == 1 ? "it" : "them") + " under TFRs and NOTAMs."));
+    }
+
+    private void entries(Screen s, List<NearRows.Entry> l) {
+        int shown = 0;
+        for (NearRows.Entry e : l) {
+            if (shown++ == MAX_ROWS) {
+                s.add(more(l.size() - MAX_ROWS));
+                break;
+            }
+            s.add(e.tfr != null ? tfrRow(e.tfr) : noticeRow(e.notice));
+        }
+    }
+
+    private void zonesPage(Screen s) {
+        if (st.zone != null) {
+            zonePage(s);
+            return;
+        }
+        List<Zone> zones = q.zones();
+        s.add(Text.dim("Get the same alerts for a place you are not at, such as a disaster area. "
+                + "Move the map over it, then add a zone: you can name, move and resize it."));
+        if (zones.size() < Zones.MAX)
+            s.add(new Buttons(4, Button.of("+  Add a zone at the map's centre", false,
+                    Act.of(Act.Kind.ZONE_NEW))));
+        else
+            s.add(Text.warn("There is room for " + Zones.MAX + " zones: delete one to add "
+                    + "another."));
+        if (!zones.isEmpty()) {
+            s.add(Text.section("YOUR ZONES · " + zones.size()));
+            for (Zone z : zones) {
+                int c = Overlays.zoneColor(z);
+                NearRows.Count n = around(z.at, z.nm);
+                s.add(new LayerRow(0x40000000 | c & 0xFFFFFF, c, z.name, z.nm + " NM · "
+                        + counted(n), n.now + n.airports > 0 ? Tone.CAUTION : Tone.DIM2,
+                        Button.of(z.alerts ? "ON" : "OFF", z.alerts,
+                                Act.zoneAlerts(z.id, !z.alerts)).described("Alerts for " + z.name
+                                        + (z.alerts ? ", on" : ", off")).minWidth(72),
+                        Act.zone(Act.Kind.ZONE, z.id)));
+            }
+            s.add(new Toggle("Zones on the map", q.zonesOnMap(), true,
+                    Act.zonesOnMap(!q.zonesOnMap())));
+        }
+        s.add(Text.section("ALERT ME TO · NEAR YOU AND IN YOUR ZONES"));
+        for (Topic t : Topic.values()) {
+            boolean off = t.feed != null && !q.feedOn(t.feed);
+            s.add(new Toggle(t.title + (off ? " (source is off)" : ""), q.alertsTo(t), !off,
+                    Act.alertTo(t, !q.alertsTo(t))));
+        }
+        s.add(Text.dim("You are alerted once to each new one, while TFR-TAK is running; what was "
+                + "published while it was not, at its next start. What is there already when you "
+                + "add a zone is on its page. National events alert wherever you are. Weather "
+                + "warnings are off at first, as most are published again every hour."));
+    }
+
+    private void zonePage(Screen s) {
+        Zone z = Zones.find(q.zones(), st.zone);
+        Button back = Button.of("‹  Alert zones", false, Act.of(Act.Kind.BACK));
+        if (z == null) {
+            s.add(new Buttons(0, back));
+            s.add(Text.dim("This zone was deleted."));
+            return;
+        }
+        double[] b = Overlays.zoneBox(z);
+        s.add(new Buttons(0, back, Button.of("Show on map", false,
+                Act.zoom(b[0], b[1], b[2], b[3]))));
+        s.add(Text.of(z.name, 17, Tone.TEXT, Font.BOLD).padded(10, 2));
+        s.add(Text.of(Format.place(z.at), 13, Tone.DIM2, Font.MONO).padded(0, 4));
+        s.add(sizes(z.nm, z.id));
+        s.add(st.deleting ? new Buttons(4,
+                Button.of("Delete this zone", true, Act.zoneDelete(z.id, true)),
+                Button.of("Keep it", false, Act.zone(Act.Kind.ZONE_KEEP, z.id)))
+                : new Buttons(4,
+                        Button.of("Rename", false, Act.zone(Act.Kind.ZONE_RENAME, z.id)),
+                        Button.of("Move to map centre", false,
+                                Act.zone(Act.Kind.ZONE_MOVE, z.id)),
+                        Button.of("Delete", false, Act.zoneDelete(z.id, false))));
+        s.add(new Toggle("Alerts for this zone", z.alerts, true,
+                Act.zoneAlerts(z.id, !z.alerts)));
+        around(s, z.at, z.nm);
+    }
+
+    /** What a detail page goes back to. */
+    private String backTo(String usual) {
+        if (st.page == PAGE_NEAR)
+            return "Near you";
+        if (st.page != PAGE_ZONES)
+            return usual;
+        Zone z = st.zone == null ? null : Zones.find(q.zones(), st.zone);
+        return z == null ? "Alert zones" : z.name;
     }
 
     // ---- Airspace page -----------------------------------------------------------
@@ -502,7 +740,7 @@ public final class Pages {
 
     private void airportDetail(Screen s) {
         AirportEvent e = st.detailAirport;
-        Button back = Button.of("‹  Airspace", false, Act.of(Act.Kind.BACK));
+        Button back = Button.of("‹  " + backTo("Airspace"), false, Act.of(Act.Kind.BACK));
         s.add(Double.isNaN(e.lat) ? new Buttons(0, back)
                 : new Buttons(0, back, Button.of("Show on map", false, Act.pan(e.lat, e.lon))));
         s.add(Text.detail(NasRows.detail(e, st.detailAirportDist, f)));
@@ -567,7 +805,7 @@ public final class Pages {
 
     private void tfrDetail(Screen s) {
         Snapshot snap = st.snap;
-        Button back = Button.of("‹  TFRs", false, Act.of(Act.Kind.BACK));
+        Button back = Button.of("‹  " + backTo("TFRs"), false, Act.of(Act.Kind.BACK));
         Snapshot.Item it = snap == null ? null : snap.find(st.detailTfr);
         s.add(it != null && it.tfr != null && it.tfr.hasOutline()
                 ? new Buttons(0, back,
@@ -842,15 +1080,23 @@ public final class Pages {
         int shown = 0;
         for (NoticeRows.Row r : rows) {
             if (shown++ == max) {
-                s.add(Text.dim((rows.size() - max) + " more not listed here: all are on the map, "
-                        + "tap one there to read it."));
+                s.add(more(rows.size() - max));
                 break;
             }
-            boolean active = r.state == Schedule.State.ACTIVE;
-            s.add(new TfrRow(r.title, r.status, active && r.notice.kind.severe ? Tone.STOP
-                    : Tone.CAUTION, r.subtitle, r.notes, r.distance, r.notice.kind.color, active,
-                    noticeMap(r.notice, "MAP"), Act.notice(r.notice.key())));
+            s.add(noticeRow(r));
         }
+    }
+
+    private static Text more(int n) {
+        return Text.dim(n + " more not listed here: all are on the map, tap one there to read "
+                + "it.");
+    }
+
+    private static TfrRow noticeRow(NoticeRows.Row r) {
+        boolean active = r.state == Schedule.State.ACTIVE;
+        return new TfrRow(r.title, r.status, active && r.notice.kind.severe ? Tone.STOP
+                : Tone.CAUTION, r.subtitle, r.notes, r.distance, r.notice.kind.color, active,
+                noticeMap(r.notice, "MAP"), Act.notice(r.notice.key()));
     }
 
     /** A button that zooms to the notice's areas; null if it has none. */
@@ -887,7 +1133,7 @@ public final class Pages {
         NoticeSnapshot n = feed == null ? null : st.notices.get(feed);
         NoticeSnapshot.Item it = n == null ? null
                 : n.find(st.detailNotice.substring(feed.name().length() + 1));
-        Button back = Button.of("‹  " + (st.feed == null ? "NOTAMs" : st.feed.tab), false,
+        Button back = Button.of("‹  " + backTo(st.feed == null ? "NOTAMs" : st.feed.tab), false,
                 Act.of(Act.Kind.BACK));
         Button map = it == null ? null : noticeMap(it.notice, "Show on map");
         s.add(map == null ? new Buttons(0, back) : new Buttons(0, back, map));

@@ -4,6 +4,7 @@ import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.nas.AirportEvent;
 import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
 
 import java.util.Locale;
 
@@ -44,7 +45,30 @@ public final class Act {
         /** Switch an airspace layer on ({@link #on}) or off. */
         LAYER,
         /** Download the airspace layers that are on again now. */
-        UPDATE_AIRSPACE
+        UPDATE_AIRSPACE,
+        /** What counts as near you: {@link #nm}. */
+        NEAR_NM,
+        /** Alerts for what is new near you on ({@link #on}) or off. */
+        NEAR_ALERTS,
+        /** Alerts for a kind of thing ({@link #topic()}) on ({@link #on}) or off. */
+        ALERT_TO,
+        /** Show the alert zones on the map ({@link #on}) or not. */
+        ZONES_ON_MAP,
+        /** Make an alert zone at the map's centre. */
+        ZONE_NEW,
+        /** Open an alert zone's page ({@link #id}); so for the rest. */
+        ZONE,
+        ZONE_RENAME,
+        /** Put it at the map's centre. */
+        ZONE_MOVE,
+        /** Its radius: {@link #nm}. */
+        ZONE_NM,
+        /** Its alerts on ({@link #on}) or off. */
+        ZONE_ALERTS,
+        /** Delete it: asks first, unless {@link #on}. */
+        ZONE_DELETE,
+        /** Don't delete it after all. */
+        ZONE_KEEP
     }
 
     public final Kind kind;
@@ -58,11 +82,26 @@ public final class Act {
     public final double distanceM;
     public final double lat, lon;
     public final double south, west, north, east;
+    /** NEAR_NM, ZONE_NM: nautical miles. */
+    public final int nm;
+
+    private Act(Kind kind, String id, boolean on, int nm) {
+        this.kind = kind;
+        this.id = id;
+        this.on = on;
+        this.nm = nm;
+        page = -1;
+        box = null;
+        layer = null;
+        airport = null;
+        distanceM = lat = lon = south = west = north = east = Double.NaN;
+    }
 
     private Act(Kind kind, int page, String id, Rows.Box box, AirLayer layer, boolean on,
             AirportEvent airport, double distanceM, double lat, double lon, double south,
             double west, double north, double east) {
         this.kind = kind;
+        this.nm = 0;
         this.page = page;
         this.id = id;
         this.box = box;
@@ -150,6 +189,44 @@ public final class Act {
                 Double.NaN, south, west, north, east);
     }
 
+    public static Act nearNm(int nm) {
+        return new Act(Kind.NEAR_NM, null, false, nm);
+    }
+
+    public static Act nearAlerts(boolean on) {
+        return new Act(Kind.NEAR_ALERTS, null, on, 0);
+    }
+
+    public static Act alertTo(Topic t, boolean on) {
+        return new Act(Kind.ALERT_TO, t.name(), on, 0);
+    }
+
+    /** What an ALERT_TO is about. */
+    public Topic topic() {
+        return Topic.of(id);
+    }
+
+    public static Act zonesOnMap(boolean on) {
+        return new Act(Kind.ZONES_ON_MAP, null, on, 0);
+    }
+
+    /** ZONE, ZONE_RENAME, ZONE_MOVE or ZONE_KEEP. */
+    public static Act zone(Kind k, String id) {
+        return new Act(k, id, false, 0);
+    }
+
+    public static Act zoneNm(String id, int nm) {
+        return new Act(Kind.ZONE_NM, id, false, nm);
+    }
+
+    public static Act zoneAlerts(String id, boolean on) {
+        return new Act(Kind.ZONE_ALERTS, id, on, 0);
+    }
+
+    public static Act zoneDelete(String id, boolean sure) {
+        return new Act(Kind.ZONE_DELETE, id, sure, 0);
+    }
+
     @Override
     public String toString() {
         switch (kind) {
@@ -159,7 +236,23 @@ public final class Act {
             case GO_TO:
             case NOTICE:
             case FEED:
+            case ZONE:
+            case ZONE_RENAME:
+            case ZONE_MOVE:
+            case ZONE_KEEP:
                 return kind + " " + id;
+            case NEAR_NM:
+                return "NEAR_NM " + nm;
+            case ZONE_NM:
+                return "ZONE_NM " + id + " " + nm;
+            case NEAR_ALERTS:
+            case ZONES_ON_MAP:
+                return kind + (on ? " on" : " off");
+            case ALERT_TO:
+            case ZONE_ALERTS:
+                return kind + " " + id + (on ? " on" : " off");
+            case ZONE_DELETE:
+                return "ZONE_DELETE " + id + (on ? " sure" : "");
             case FEED_ON_MAP:
                 return "FEED_ON_MAP " + id + (on ? " on" : " off");
             case SECTION:

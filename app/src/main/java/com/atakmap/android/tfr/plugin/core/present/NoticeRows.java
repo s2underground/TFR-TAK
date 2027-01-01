@@ -174,7 +174,8 @@ public final class NoticeRows {
                 distance);
     }
 
-    static String name(Notice n) {
+    /** "Cuba", or its number if its place is not known. */
+    public static String name(Notice n) {
         return n.place.isEmpty() ? n.ref : n.place;
     }
 
@@ -182,11 +183,10 @@ public final class NoticeRows {
      * Metres to the nearest outline (0 inside); NaN if none or no position.
      * Beyond {@code within} it may be any number larger than that.
      */
-    static double distance(Notice n, LatLon self, double within) {
+    public static double distance(Notice n, LatLon self, double within) {
         if (self == null || !n.hasOutline())
             return Double.NaN;
-        // A box further than that north or south can hold nothing nearer.
-        double off = Math.max(n.south - self.lat, self.lat - n.north) * 110_500;
+        double off = Boundary.atLeast(n.south, n.west, n.north, n.east, self);
         if (off > within)
             return off;
         double best = Double.NaN;

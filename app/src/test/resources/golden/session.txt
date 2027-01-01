@@ -30,13 +30,26 @@ setting tfrtak.air.CLASS_BCD -> false
 setting tfrtak.air.ADIZ -> true
 setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
+setting tfrtak.alertNm -> 50
+setting tfrtak.nearAlerts -> true
+setting tfrtak.alertTo.TFR -> true
+setting tfrtak.alertTo.NATIONAL -> true
+setting tfrtak.alertTo.AIRPORT -> true
+setting tfrtak.alertTo.OVERSEAS -> true
+setting tfrtak.alertTo.EUROPE -> true
+setting tfrtak.alertTo.RANGES -> true
+setting tfrtak.alertTo.GPS_TESTS -> true
+setting tfrtak.alertTo.UK -> true
+setting tfrtak.alertTo.WEATHER -> false
+setting tfrtak.zones -> ''
+setting tfrtak.zonesVisible -> true
 TFR labels on
+draw zones: 0 shapes, 0 labels
 draw TFRs: 0 shapes, 0 labels
 map view?  (x2)
 draw airspace: 0 shapes
 map view?
 draw GPS: 0 shapes
-setting tfrtak.alertNm -> 50
 map view?
 draw airspace: 0 shapes
   (these 2 lines x2)
@@ -206,19 +219,13 @@ where = 33.225032,-83.791667, self = 33.225032,-83.791667
 
 === user closes the pane; Nov 3 list arrives (new TFR at your position)
 requests: nas airports 5, nas list 80, tfr detail 4, tfr list 1
-draw TFRs: 50 shapes, 43 labels
-setting tfrtak.alertNm -> 50
-draw TFRs: 50 shapes, 43 labels
-  (these 3 lines x4)
-draw TFRs: 50 shapes, 43 labels  (x2)
+draw TFRs: 50 shapes, 43 labels  (x10)
 draw TFRs: 56 shapes, 49 labels
-setting tfrtak.alertNm -> 50
 notify base+287 red "New TFR: Hazard / disaster, 0.0 NM from you" | "8NM SW MONTICELLO, GEORGIA · FDC 6/4857 · starts Nov 3 1500Z (15:00 UTC)"
 draw TFRs: 56 shapes, 49 labels
 
 === pane refresh button (pane closed)
 requests: gps latest 1, tfr list 1
-setting tfrtak.alertNm -> 50
 draw TFRs: 56 shapes, 49 labels
 map view?
 draw GPS: 61 shapes
@@ -287,13 +294,26 @@ setting tfrtak.air.CLASS_BCD -> false
 setting tfrtak.air.ADIZ -> true
 setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
+setting tfrtak.alertNm -> 50
+setting tfrtak.nearAlerts -> true
+setting tfrtak.alertTo.TFR -> true
+setting tfrtak.alertTo.NATIONAL -> true
+setting tfrtak.alertTo.AIRPORT -> true
+setting tfrtak.alertTo.OVERSEAS -> true
+setting tfrtak.alertTo.EUROPE -> true
+setting tfrtak.alertTo.RANGES -> true
+setting tfrtak.alertTo.GPS_TESTS -> true
+setting tfrtak.alertTo.UK -> true
+setting tfrtak.alertTo.WEATHER -> false
+setting tfrtak.zones -> ''
+setting tfrtak.zonesVisible -> true
 TFR labels on
+draw zones: 0 shapes, 0 labels
 draw TFRs: 0 shapes, 0 labels
 map view?  (x2)
 draw airspace: 0 shapes
 map view?
 draw GPS: 0 shapes
-setting tfrtak.alertNm -> 50
 map view?
 draw airspace: 0 shapes
   (these 2 lines x2)
@@ -338,13 +358,11 @@ pane <- TFRs: 55 items, new []
   (these 2 lines x4)
 pane <- NAS: 13 airport events, 3 national
 notify base+500 red "NATIONAL: NATIONWIDE GROUND STOP" | "FAA Command Center advisory 120 · planned to 0400Z"
-setting tfrtak.alertNm -> 50
 notify base+620 red "Ground stop: YUL, 18 NM from you" | "Flights to YUL held at departure · other"
 draw TFRs: 31 shapes, 25 labels
 pane <- TFRs: 55 items, new []
   (these 2 lines x5)
 pane <- NAS: 13 airport events, 3 national
-setting tfrtak.alertNm -> 50
 draw TFRs: 31 shapes, 25 labels
 pane <- TFRs: 55 items, new []
   (these 2 lines x8)
@@ -378,13 +396,26 @@ setting tfrtak.air.CLASS_BCD -> false
 setting tfrtak.air.ADIZ -> true
 setting tfrtak.air.FIR -> false
 setting tfrtak.air.ARTCC -> false
+setting tfrtak.alertNm -> 50
+setting tfrtak.nearAlerts -> true
+setting tfrtak.alertTo.TFR -> true
+setting tfrtak.alertTo.NATIONAL -> true
+setting tfrtak.alertTo.AIRPORT -> true
+setting tfrtak.alertTo.OVERSEAS -> true
+setting tfrtak.alertTo.EUROPE -> true
+setting tfrtak.alertTo.RANGES -> true
+setting tfrtak.alertTo.GPS_TESTS -> true
+setting tfrtak.alertTo.UK -> true
+setting tfrtak.alertTo.WEATHER -> false
+setting tfrtak.zones -> ''
+setting tfrtak.zonesVisible -> true
 TFR labels on
+draw zones: 0 shapes, 0 labels
 draw TFRs: 31 shapes, 25 labels
 map view?  (x2)
 draw airspace: 0 shapes
 map view?
 draw GPS: 0 shapes
-setting tfrtak.alertNm -> 50
 map view?
 draw airspace: 0 shapes
 map view?

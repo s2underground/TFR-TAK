@@ -35,10 +35,10 @@ import javax.swing.JPanel;
 
 /**
  * The desktop map: a plain latitude/longitude grid on Web Mercator (no map
- * imagery, so it works with no network at all) with TFR-TAK's three map
+ * imagery, so it works with no network at all) with TFR-TAK's map
  * groups drawn from the core's overlay model, the same shapes, colours and
  * line kinds the ATAK layer draws: GPS squares at the bottom, FAA airspace
- * above them, TFRs on top, then the TFR labels (shown once a TFR's box
+ * above them, TFRs and the alert zones on top, then the labels (shown once a TFR's box
  * spans {@link OverlayLabel#minSpanDp} on screen, as on ATAK) and your
  * position. Drag to pan, wheel or +/- to zoom, click a shape for its
  * details.
@@ -65,6 +65,8 @@ final class MapPanel extends JPanel implements MapLayers {
     private List<OverlayLabel> tfrLabels = Collections.emptyList();
     private List<OverlayShape> noticeShapes = Collections.emptyList();
     private List<OverlayLabel> noticeLabels = Collections.emptyList();
+    private List<OverlayShape> zoneShapes = Collections.emptyList();
+    private List<OverlayLabel> zoneLabels = Collections.emptyList();
     private List<OverlayShape> air = Collections.emptyList();
     private List<OverlayShape> gps = Collections.emptyList();
     private boolean labels = true;
@@ -201,6 +203,21 @@ final class MapPanel extends JPanel implements MapLayers {
         noticeShapes = new ArrayList<>(map.shapes);
         noticeLabels = new ArrayList<>(map.labels);
         repaint();
+    }
+
+    @Override
+    public void zones(Overlays.TfrMap map) {
+        zoneShapes = new ArrayList<>(map.shapes);
+        zoneLabels = new ArrayList<>(map.labels);
+        repaint();
+    }
+
+    List<OverlayShape> zoneShapes() {
+        return zoneShapes;
+    }
+
+    List<OverlayLabel> zoneLabels() {
+        return zoneLabels;
     }
 
     List<OverlayShape> noticeShapes() {
@@ -461,7 +478,9 @@ final class MapPanel extends JPanel implements MapLayers {
 
     /** The map id of the shape a click at (x, y) is about, or null. */
     String shapeAt(int x, int y) {
-        String id = hit(tfrShapes, x, y);
+        String id = hit(zoneShapes, x, y); // only their lines
+        if (id == null)
+            id = hit(tfrShapes, x, y);
         if (id == null)
             id = hit(noticeShapes, x, y);
         if (id == null)
@@ -482,7 +501,8 @@ final class MapPanel extends JPanel implements MapLayers {
             boolean in;
             double area;
             if (sh.isClosed()) {
-                in = p.contains(x, y) || nearLine(sh, p, x, y);
+                // as on ATAK: inside counts only where it is filled
+                in = !sh.style.noFill() && p.contains(x, y) || nearLine(sh, p, x, y);
                 java.awt.geom.Rectangle2D b = p.getBounds2D();
                 area = b.getWidth() * b.getHeight();
             } else {
@@ -525,7 +545,7 @@ final class MapPanel extends JPanel implements MapLayers {
         String id = shapeAt(e.getX(), e.getY());
         if (id == null)
             return null;
-        for (List<OverlayShape> l : List.of(tfrShapes, noticeShapes, air, gps))
+        for (List<OverlayShape> l : List.of(zoneShapes, tfrShapes, noticeShapes, air, gps))
             for (OverlayShape sh : l)
                 if (sh.id.equals(id))
                     return sh.title;
@@ -554,11 +574,16 @@ final class MapPanel extends JPanel implements MapLayers {
                 shape(g, sh);
             for (OverlayShape sh : tfrShapes)
                 shape(g, sh);
+            for (OverlayShape sh : zoneShapes)
+                shape(g, sh);
             if (labels) {
                 for (OverlayLabel l : noticeLabels)
                     if (labelShown(l))
                         label(g, l);
                 for (OverlayLabel l : tfrLabels)
+                    if (labelShown(l))
+                        label(g, l);
+                for (OverlayLabel l : zoneLabels)
                     if (labelShown(l))
                         label(g, l);
             }

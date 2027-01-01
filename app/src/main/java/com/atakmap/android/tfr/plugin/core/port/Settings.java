@@ -16,4 +16,6 @@ public interface Settings {
     void putBoolean(String key, boolean value);
 
     int getInt(String key, int def);
+
+    void putInt(String key, int value);
 }

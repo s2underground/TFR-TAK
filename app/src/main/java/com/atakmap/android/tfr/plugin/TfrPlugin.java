@@ -133,6 +133,7 @@ public final class TfrPlugin implements IPlugin {
         String icon = iconUri();
         layers = new AtakLayers(new MapLayer(mapView, Overlays.GROUP_TFR, icon),
                 new MapLayer(mapView, Overlays.GROUP_NOTICES, icon),
+                new MapLayer(mapView, Overlays.GROUP_ZONES, icon),
                 new ShapeGroup(mapView, Overlays.GROUP_AIRSPACE, icon),
                 new ShapeGroup(mapView, Overlays.GROUP_GPS, icon));
         main = new MainThread();
@@ -211,7 +212,8 @@ public final class TfrPlugin implements IPlugin {
                                 .getSharedPrefs()),
                         new AtakPosition(mapView), new AtakNotifier(), clock, main,
                         new AtakMap(mapView), layers,
-                        new AtakPaneHost(pluginContext, mapView == null ? null : uiService,
+                        new AtakPaneHost(pluginContext, mapView == null ? null
+                                : mapView.getContext(), mapView == null ? null : uiService,
                                 clock),
                         new AtakLog(TAG)));
 

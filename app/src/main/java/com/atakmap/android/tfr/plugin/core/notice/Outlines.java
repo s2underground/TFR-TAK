@@ -6,8 +6,8 @@ import com.atakmap.android.tfr.plugin.core.LatLon;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Outlines from a notice's own corners and circles. */
-final class Outlines {
+/** Outlines from a notice's own corners and circles; and the circles of alert zones. */
+public final class Outlines {
 
     private static final double STEP_M = 20_000;
     private static final double EPS = 1e-6;
@@ -165,7 +165,7 @@ final class Outlines {
     }
 
     /** A circle, in two parts across the date line; empty if it can't be drawn. */
-    static List<List<LatLon>> circle(LatLon c, double nm) {
+    public static List<List<LatLon>> circle(LatLon c, double nm) {
         if (c == null || !c.isValid() || !(nm > 0) || nm > 2000)
             return NONE;
         List<LatLon> out = new ArrayList<>();

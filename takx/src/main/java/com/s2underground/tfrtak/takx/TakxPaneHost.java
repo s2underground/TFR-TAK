@@ -11,6 +11,7 @@ import com.atakmap.android.tfr.plugin.core.port.Log;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
 import com.atakmap.android.tfr.plugin.swing.SwingPane;
 import com.atakmap.android.tfr.plugin.swing.SwingTheme;
+import com.atakmap.android.tfr.plugin.swing.TextPrompt;
 
 import gov.takx.api.ui.ComponentPosition;
 import gov.takx.api.ui.IUISpaceManager;
@@ -44,6 +45,7 @@ final class TakxPaneHost implements PaneHost {
     private SwingPane pane;
     private boolean added, showing;
     private PaneHost.Visibility listener;
+    TextPrompt prompt = TextPrompt.DIALOG;
     /** The user opened the panel from TAK-X (its toolbar button). */
     Runnable reopened = () -> { };
 
@@ -92,6 +94,11 @@ final class TakxPaneHost implements PaneHost {
             added = true;
         }
         return new Docked(pane);
+    }
+
+    @Override
+    public void ask(String question, String text, PaneHost.Answer a) {
+        a.text(prompt.ask(panel, question, text));
     }
 
     SwingPane pane() {
@@ -190,6 +197,11 @@ final class TakxPaneHost implements PaneHost {
         @Override
         public void showNotice(String id) {
             p.showNotice(id);
+        }
+
+        @Override
+        public void showZone(String id) {
+            p.showZone(id);
         }
 
         @Override

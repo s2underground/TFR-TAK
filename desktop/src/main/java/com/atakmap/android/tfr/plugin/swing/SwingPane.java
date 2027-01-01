@@ -178,6 +178,11 @@ public final class SwingPane {
         apply(app.showNotice(id));
     }
 
+    /** An alert zone: clicked on the map, or just made. */
+    public void showZone(String id) {
+        apply(app.showZone(id));
+    }
+
     /** Back from a detail page, else to Home; false if already home. */
     public boolean back() {
         Outcome o = app.back();

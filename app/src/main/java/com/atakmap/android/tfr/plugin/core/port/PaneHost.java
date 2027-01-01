@@ -24,6 +24,17 @@ public interface PaneHost {
     Pane create(TfrApp.Host host, boolean onMap, boolean labels, boolean securityOnly,
             boolean showEnded, boolean gpsLayer);
 
+    /**
+     * Asks the user for a line of text (a zone's name), with {@code text} filled
+     * in. The answer comes later, on the UI thread: null if they called it off.
+     */
+    void ask(String question, String text, Answer a);
+
+    /** What the user typed. */
+    interface Answer {
+        void text(String typed);
+    }
+
     /** One built pane. */
     interface Pane {
         void update(Snapshot s);
@@ -44,6 +55,9 @@ public interface PaneHost {
 
         /** A notice's page ("OVERSEAS:A0062/26"). */
         void showNotice(String key);
+
+        /** An alert zone's page. */
+        void showZone(String id);
 
         /** On screen now. */
         boolean isVisible();

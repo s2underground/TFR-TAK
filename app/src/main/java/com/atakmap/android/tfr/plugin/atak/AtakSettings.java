@@ -37,4 +37,9 @@ public final class AtakSettings implements Settings {
     public int getInt(String key, int def) {
         return prefs.getInt(key, def);
     }
+
+    @Override
+    public void putInt(String key, int value) {
+        prefs.edit().putInt(key, value).apply();
+    }
 }

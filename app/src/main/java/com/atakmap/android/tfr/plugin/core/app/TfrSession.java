@@ -1,5 +1,6 @@
 package com.atakmap.android.tfr.plugin.core.app;
 
+import com.atakmap.android.tfr.plugin.core.Geo;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.TfrArea;
 import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
@@ -15,6 +16,7 @@ import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.engine.TfrEngine;
 import com.atakmap.android.tfr.plugin.core.engine.Tuning;
 import com.atakmap.android.tfr.plugin.core.notice.Feed;
+import com.atakmap.android.tfr.plugin.core.notice.Outlines;
 import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
@@ -29,6 +31,9 @@ import com.atakmap.android.tfr.plugin.core.port.UiThread;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -129,6 +134,11 @@ public final class TfrSession implements TfrApp.Host {
     private boolean securityOnly, showEnded, mapVisible, labelsVisible, gpsLayer;
     private final Set<Feed> feedsOn = EnumSet.noneOf(Feed.class);
     private final Set<AirLayer> airOn = EnumSet.noneOf(AirLayer.class);
+    /** How far out "near you" goes; what is alerted to; the alert zones. */
+    private int nearNm = Zones.DEFAULT_NM;
+    private boolean nearAlerts, zonesVisible;
+    private final Set<Topic> alertsTo = EnumSet.noneOf(Topic.class);
+    private List<Zone> zones = new ArrayList<>();
     private PaneHost.Pane pane;
     /** Pane on screen (from its visibility callbacks). */
     private boolean paneOpen;
@@ -153,7 +163,27 @@ public final class TfrSession implements TfrApp.Host {
         this.layers = p.layers;
         this.panes = p.panes;
         this.log = p.log;
-        this.alerts = new Alerts(p.position, p.settings, p.notifier);
+        this.alerts = new Alerts(p.position, p.notifier, new Alerts.Watch() {
+            @Override
+            public double nearM() {
+                return nearAlerts ? nearNm * Geo.METERS_PER_NM : 0;
+            }
+
+            @Override
+            public List<Zone> zones() {
+                return zones;
+            }
+
+            @Override
+            public boolean on(Topic t) {
+                return alertsTo.contains(t) && (t.feed == null || feedsOn.contains(t.feed));
+            }
+
+            @Override
+            public boolean securityOnly() {
+                return securityOnly;
+            }
+        });
     }
 
     // ---- lifecycle ------------------------------------------------------
@@ -172,8 +202,18 @@ public final class TfrSession implements TfrApp.Host {
         for (AirLayer l : AirLayer.values())
             if (settings.getBoolean(Prefs.AIR + l.name(), l.defaultOn))
                 airOn.add(l);
+        // 0 or less meant "no alerts" in 1.1's setting, which had no switch of its own.
+        int nm = settings.getInt(Prefs.ALERT_NM, Zones.DEFAULT_NM);
+        nearNm = Zones.size(nm);
+        nearAlerts = settings.getBoolean(Prefs.NEAR_ALERTS, nm > 0);
+        for (Topic t : Topic.values())
+            if (settings.getBoolean(Prefs.ALERT_TO + t.name(), t.onAtFirst))
+                alertsTo.add(t);
+        zones = Zones.read(settings.getString(Prefs.ZONES, ""));
+        zonesVisible = settings.getBoolean(Prefs.ZONES_VISIBLE, true);
         layers.labelsVisible(labelsVisible);
         running = true;
+        redrawZones();
 
         e.tfr.setListener(new TfrEngine.Listener() {
             @Override
@@ -287,8 +327,17 @@ public final class TfrSession implements TfrApp.Host {
         // showPane() hands it the latest snapshot when it opens.
         if (pane != null && pane.isVisible())
             pane.update(s);
-        if (!s.newIds.isEmpty())
-            alerts.newTfrs(s, securityOnly, new Format(clock.zone()));
+        alerts.tfrs(s);
+        lookForAlerts();
+    }
+
+    /** Tells the user what is new near them or in their zones. */
+    private void lookForAlerts() {
+        try {
+            alerts.look(latest, latestNotices, clock.now(), new Format(clock.zone()));
+        } catch (RuntimeException ex) {
+            log.e("alert failed", ex);
+        }
     }
 
     private void onNasMain(NasSnapshot s) {
@@ -332,6 +381,8 @@ public final class TfrSession implements TfrApp.Host {
         redrawNotices();
         if (pane != null && paneOpen)
             pane.updateNotices(s);
+        alerts.notices(s);
+        lookForAlerts();
     }
 
     // ---- map ------------------------------------------------------------
@@ -365,6 +416,10 @@ public final class TfrSession implements TfrApp.Host {
             case NOTICE:
                 if (showPane())
                     pane.showNotice(Overlays.tapOwner(uid));
+                break;
+            case ZONE:
+                if (showPane())
+                    pane.showZone(Overlays.tapOwner(uid));
                 break;
             case TFR:
                 if (showPane())
@@ -431,6 +486,16 @@ public final class TfrSession implements TfrApp.Host {
             layers.notices(Overlays.notices(on, viewBounds(), map.resolution()));
         } catch (RuntimeException ex) {
             log.e("notice draw failed", ex);
+        }
+    }
+
+    private void redrawZones() {
+        if (!running)
+            return;
+        try {
+            layers.zones(Overlays.zones(zonesVisible ? zones : Collections.<Zone>emptyList()));
+        } catch (RuntimeException ex) {
+            log.e("zone draw failed", ex);
         }
     }
 
@@ -560,6 +625,165 @@ public final class TfrSession implements TfrApp.Host {
             feedsOn.remove(f);
         settings.putBoolean(Prefs.notices(f), on);
         redrawNotices();
+    }
+
+    // ---- near you, and the alert zones -----------------------------------------
+
+    @Override
+    public int nearNm() {
+        return nearNm;
+    }
+
+    @Override
+    public void setNearNm(int nm) {
+        nearNm = Zones.size(nm);
+        settings.putInt(Prefs.ALERT_NM, nearNm);
+    }
+
+    @Override
+    public boolean nearAlerts() {
+        return nearAlerts;
+    }
+
+    @Override
+    public void setNearAlerts(boolean on) {
+        nearAlerts = on;
+        settings.putBoolean(Prefs.NEAR_ALERTS, on);
+    }
+
+    @Override
+    public boolean alertsTo(Topic t) {
+        return alertsTo.contains(t);
+    }
+
+    @Override
+    public void setAlertsTo(Topic t, boolean on) {
+        if (on)
+            alertsTo.add(t);
+        else
+            alertsTo.remove(t);
+        settings.putBoolean(Prefs.ALERT_TO + t.name(), on);
+    }
+
+    @Override
+    public List<Zone> zones() {
+        return Collections.unmodifiableList(zones);
+    }
+
+    @Override
+    public boolean zonesOnMap() {
+        return zonesVisible;
+    }
+
+    @Override
+    public void setZonesOnMap(boolean on) {
+        zonesVisible = on;
+        settings.putBoolean(Prefs.ZONES_VISIBLE, on);
+        redrawZones();
+    }
+
+    @Override
+    public void newZone() {
+        final LatLon at = map.center();
+        if (!running || at == null || !at.isValid() || zones.size() >= Zones.MAX)
+            return;
+        final String name = Zones.nextName(zones);
+        panes.ask("Name this alert zone", name, new PaneHost.Answer() {
+            @Override
+            public void text(String typed) {
+                if (typed == null || !running || zones.size() >= Zones.MAX)
+                    return;
+                String n = Zones.name(typed);
+                Zone z = new Zone(Zones.nextId(zones), n.isEmpty() ? name : n, at,
+                        Zones.DEFAULT_NM, true);
+                List<Zone> l = new ArrayList<>(zones);
+                l.add(z);
+                keep(l);
+                show(z);
+                openZone(z.id);
+            }
+        });
+    }
+
+    @Override
+    public void renameZone(final String id) {
+        Zone z = Zones.find(zones, id);
+        if (z == null)
+            return;
+        panes.ask("Rename this alert zone", z.name, new PaneHost.Answer() {
+            @Override
+            public void text(String typed) {
+                Zone z = Zones.find(zones, id);
+                String n = Zones.name(typed);
+                if (z == null || n.isEmpty() || !running)
+                    return;
+                replace(z.named(n));
+                openZone(id);
+            }
+        });
+    }
+
+    @Override
+    public void moveZone(String id) {
+        Zone z = Zones.find(zones, id);
+        LatLon at = map.center();
+        if (z != null && at != null && at.isValid())
+            replace(z.at(at));
+    }
+
+    @Override
+    public void setZoneNm(String id, int nm) {
+        Zone z = Zones.find(zones, id);
+        if (z == null)
+            return;
+        replace(z.sized(Zones.size(nm)));
+        show(Zones.find(zones, id));
+    }
+
+    @Override
+    public void setZoneAlerts(String id, boolean on) {
+        Zone z = Zones.find(zones, id);
+        if (z != null)
+            replace(z.alerting(on));
+    }
+
+    @Override
+    public void deleteZone(String id) {
+        List<Zone> l = new ArrayList<>(zones);
+        l.remove(Zones.find(zones, id));
+        keep(l);
+    }
+
+    private void replace(Zone z) {
+        List<Zone> l = new ArrayList<>(zones);
+        for (int i = 0; i < l.size(); i++)
+            if (l.get(i).id.equals(z.id))
+                l.set(i, z);
+        keep(l);
+    }
+
+    private void keep(List<Zone> l) {
+        zones = l;
+        settings.putString(Prefs.ZONES, Zones.write(l));
+        redrawZones();
+    }
+
+    private void openZone(String id) {
+        if (showPane())
+            pane.showZone(id);
+    }
+
+    /** Zooms out to a zone just made or resized, if it reaches beyond the view. */
+    private void show(Zone z) {
+        double[] v = viewBounds(), b = Overlays.zoneBox(z);
+        if (v == null || b[1] > b[3] || b[0] >= v[0] && b[1] >= v[1] && b[2] <= v[2]
+                && b[3] <= v[3])
+            return;
+        List<LatLon> ring = new ArrayList<>();
+        for (List<LatLon> part : Outlines.circle(z.at, z.nm))
+            ring.addAll(part);
+        if (!ring.isEmpty())
+            map.fit(ring);
     }
 
     @Override

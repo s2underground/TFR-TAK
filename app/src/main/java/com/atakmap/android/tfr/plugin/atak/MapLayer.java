@@ -20,8 +20,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Draws the TFR or the notice layer of the overlay model ({@link Overlays#tfrs},
- * {@link Overlays#notices}) as ATAK polylines in a map group of the plugin's own.
+ * Draws the TFR, the notice or the zone layer of the overlay model ({@link Overlays#tfrs},
+ * {@link Overlays#notices}, {@link Overlays#zones}) as ATAK polylines in a map group of the plugin's own.
  * Items are local only: never saved by ATAK, never sent over CoT, not
  * editable; they are redrawn from the cache when ATAK starts. Only shapes
  * whose signature changed are touched. The group is registered with ATAK's
@@ -198,8 +198,9 @@ public final class MapLayer {
         for (int i = 0; i < pts.length; i++)
             pts[i] = new GeoPoint(s.lat(i), s.lon(i));
         p.setPoints(pts);
+        // Not filled: a tap inside it goes to what lies there.
         p.setStyle(Polyline.STYLE_CLOSED_MASK | Shape.STYLE_STROKE_MASK
-                | Shape.STYLE_FILLED_MASK);
+                | (s.style.noFill() ? 0 : Shape.STYLE_FILLED_MASK));
         p.setStrokeColor(s.style.strokeArgb);
         p.setFillColor(s.style.fillArgb);
         p.setStrokeWeight(s.style.width);

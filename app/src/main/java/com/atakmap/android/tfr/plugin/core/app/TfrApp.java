@@ -15,6 +15,7 @@ import com.atakmap.android.tfr.plugin.core.screen.NationalBar;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
 import com.atakmap.android.tfr.plugin.core.screen.PaneQuery;
 import com.atakmap.android.tfr.plugin.core.screen.Screen;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
 
 import java.util.List;
 import java.util.TimeZone;
@@ -68,6 +69,30 @@ public final class TfrApp {
 
         /** Download the airspace layers that are on again now. */
         void refreshAirspace();
+
+        /** How far out "near you" goes. */
+        void setNearNm(int nm);
+
+        void setNearAlerts(boolean on);
+
+        void setAlertsTo(Topic t, boolean on);
+
+        void setZonesOnMap(boolean on);
+
+        /** Make an alert zone at the map's centre: asks its name, then opens its page. */
+        void newZone();
+
+        /** Asks a zone's new name, then opens its page again. */
+        void renameZone(String id);
+
+        /** Put a zone at the map's centre. */
+        void moveZone(String id);
+
+        void setZoneNm(String id, int nm);
+
+        void setZoneAlerts(String id, boolean on);
+
+        void deleteZone(String id);
     }
 
     private final Host host;
@@ -113,12 +138,14 @@ public final class TfrApp {
     }
 
     public Outcome showPage(int p) {
-        st.page = p >= Pages.PAGE_HOME && p <= Pages.PAGE_LAYERS ? p : Pages.PAGE_HOME;
+        st.page = p >= Pages.PAGE_HOME && p <= Pages.PAGE_ZONES ? p : Pages.PAGE_HOME;
         st.detailTfr = null;
         st.detailAirport = null;
         st.detailAir = null;
         st.detailNotice = null;
         st.feed = null;
+        st.zone = null;
+        st.deleting = false;
         host.onPage(st.page);
         return Outcome.NEW_PAGE;
     }
@@ -153,6 +180,18 @@ public final class TfrApp {
         return Outcome.NEW_PAGE;
     }
 
+    /** An alert zone's page. */
+    public Outcome showZone(String id) {
+        showPage(Pages.PAGE_ZONES);
+        st.zone = id;
+        return Outcome.NEW_PAGE;
+    }
+
+    /** On a list of what is around a place: what is opened from it goes back to it. */
+    private boolean inPlaceList() {
+        return st.page == Pages.PAGE_NEAR || st.page == Pages.PAGE_ZONES;
+    }
+
     /** Back from a detail page, else to Home; not handled if already home. */
     public Outcome back() {
         if (st.inDetail()) {
@@ -164,6 +203,8 @@ public final class TfrApp {
         }
         if (st.feed != null)
             return showPage(Pages.PAGE_NOTAMS);
+        if (st.zone != null)
+            return showPage(Pages.PAGE_ZONES);
         if (st.page == Pages.PAGE_HOME)
             return Outcome.NOT_HANDLED;
         return showPage(Pages.PAGE_HOME);
@@ -199,7 +240,10 @@ public final class TfrApp {
             case FEED:
                 return showFeed(a.feed());
             case NOTICE:
-                return showNotice(a.id);
+                if (!inPlaceList())
+                    return showNotice(a.id);
+                st.detailNotice = a.id;
+                return Outcome.NEW_PAGE;
             case FILTER_ALL:
                 st.securityOnly = false;
                 host.setSecurityOnly(false);
@@ -216,7 +260,10 @@ public final class TfrApp {
                 host.setCollapsed(a.box, a.on);
                 return Outcome.REDRAW;
             case DETAIL:
-                return showDetail(a.id);
+                if (!inPlaceList())
+                    return showDetail(a.id);
+                st.detailTfr = a.id;
+                return Outcome.NEW_PAGE;
             case GO_TO:
                 host.goTo(a.id);
                 return Outcome.NONE;
@@ -237,6 +284,45 @@ public final class TfrApp {
             case UPDATE_AIRSPACE:
                 host.refreshAirspace();
                 return Outcome.NONE;
+            case NEAR_NM:
+                host.setNearNm(a.nm);
+                return Outcome.REDRAW;
+            case NEAR_ALERTS:
+                host.setNearAlerts(a.on);
+                return Outcome.REDRAW;
+            case ALERT_TO:
+                host.setAlertsTo(a.topic(), a.on);
+                return Outcome.REDRAW;
+            case ZONES_ON_MAP:
+                host.setZonesOnMap(a.on);
+                return Outcome.REDRAW;
+            case ZONE_NEW:
+                host.newZone();
+                return Outcome.NONE;
+            case ZONE:
+                return showZone(a.id);
+            case ZONE_RENAME:
+                host.renameZone(a.id);
+                return Outcome.NONE;
+            case ZONE_MOVE:
+                host.moveZone(a.id);
+                return Outcome.REDRAW;
+            case ZONE_NM:
+                host.setZoneNm(a.id, a.nm);
+                return Outcome.REDRAW;
+            case ZONE_ALERTS:
+                host.setZoneAlerts(a.id, a.on);
+                return Outcome.REDRAW;
+            case ZONE_DELETE:
+                if (!a.on) {
+                    st.deleting = true;
+                    return Outcome.REDRAW;
+                }
+                host.deleteZone(a.id);
+                return showPage(Pages.PAGE_ZONES);
+            case ZONE_KEEP:
+                st.deleting = false;
+                return Outcome.REDRAW;
             default:
                 throw new IllegalStateException("unhandled " + a);
         }

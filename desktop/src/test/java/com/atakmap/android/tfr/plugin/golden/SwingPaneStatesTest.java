@@ -67,10 +67,7 @@ public class SwingPaneStatesTest {
 
         Drv(State s, PaneStates.Rec r) {
             final TimeZone zone = TimeZone.getTimeZone(s.zone);
-            r.self = s.self;
-            r.where = s.where;
-            r.collapsed.addAll(s.collapsed);
-            r.feedsOff.addAll(s.feedsOff);
+            r.take(s);
             p = new SwingPane(r, new Clock() {
                 @Override
                 public long now() {
@@ -123,6 +120,11 @@ public class SwingPaneStatesTest {
         @Override
         public void showNotice(String id) {
             p.showNotice(id);
+        }
+
+        @Override
+        public void showZone(String id) {
+            p.showZone(id);
         }
 
         @Override

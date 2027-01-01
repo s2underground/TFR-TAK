@@ -82,10 +82,7 @@ public class PaneSnapshotTest {
     /** Builds the pane the way TfrPlugin does, then navigates. */
     static TfrPane build(State s, PaneStates.Rec r) {
         TimeZone.setDefault(TimeZone.getTimeZone(s.zone));
-        r.self = s.self;
-        r.where = s.where;
-        r.collapsed.addAll(s.collapsed);
-        r.feedsOff.addAll(s.feedsOff);
+        r.take(s);
         TfrPane p = new TfrPane(RuntimeEnvironment.getApplication(), r, new SystemClock(),
                 s.onMap, s.labels, s.secOnly, s.ended, s.gpsLayer);
         if (s.tfr != null)
@@ -126,6 +123,11 @@ public class PaneSnapshotTest {
             @Override
             public void showNotice(String id) {
                 p.showNotice(id);
+            }
+
+            @Override
+            public void showZone(String id) {
+                p.showZone(id);
             }
 
             @Override

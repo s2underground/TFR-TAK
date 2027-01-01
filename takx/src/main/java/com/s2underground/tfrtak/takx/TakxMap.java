@@ -51,12 +51,12 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * The TAK-X globe for the core: its three map groups and the TFR labels as
+ * The TAK-X globe for the core: its map groups and their labels as
  * WorldWind layers, the view, and clicks on TFR-TAK's shapes.
  *
  * <ul>
- * <li>GPS squares, FAA airspace and TFRs are surface shapes in three
- * layers, in that order (TFRs on top), with the colours, fills, widths and
+ * <li>GPS squares, FAA airspace, notices, TFRs and alert zones are surface shapes
+ * in a layer each, in that order (TFRs over the rest, but for the zones' lines), with the colours, fills, widths and
  * line kinds of the overlay model, as ATAK draws them seen from above.
  * Larger TFR areas are drawn first, so a click on the DC rings picks the
  * inner one.</li>
@@ -86,6 +86,7 @@ final class TakxMap implements MapControl, MapLayers {
     final Group air = new Group(Overlays.GROUP_AIRSPACE);
     final Group notices = new Group(Overlays.GROUP_NOTICES);
     final Group tfr = new Group(Overlays.GROUP_TFR);
+    final Group zones = new Group(Overlays.GROUP_ZONES);
     final RenderableLayer labelLayer = new RenderableLayer();
     private final AnnotationAttributes labelStyle = new AnnotationAttributes();
     private final List<IRaptorLayer> added = new ArrayList<>();
@@ -94,6 +95,7 @@ final class TakxMap implements MapControl, MapLayers {
     private final SelectListener clicks = this::selected;
     private List<OverlayLabel> labels = Collections.emptyList();
     private List<OverlayLabel> noticeLabels = Collections.emptyList();
+    private List<OverlayLabel> zoneLabels = Collections.emptyList();
     private final Map<String, GlobeAnnotation> labelViews = new HashMap<>();
     private boolean labelsOn = true;
     private String lastView;
@@ -131,7 +133,7 @@ final class TakxMap implements MapControl, MapLayers {
             return false;
         try {
             for (RenderableLayer l : new RenderableLayer[] { gps.layer, air.layer,
-                    notices.layer, tfr.layer, labelLayer })
+                    notices.layer, tfr.layer, zones.layer, labelLayer })
                 added.add(g.addLayer(l, LayerGroup.UNLISTED_OVERLAY));
             window = windowOf(g);
             if (window != null)
@@ -231,6 +233,14 @@ final class TakxMap implements MapControl, MapLayers {
     public void notices(Overlays.TfrMap map) {
         notices.set(map.shapes); // the core has the largest first already
         noticeLabels = new ArrayList<>(map.labels);
+        updateLabels();
+        redraw();
+    }
+
+    @Override
+    public void zones(Overlays.TfrMap map) {
+        zones.set(map.shapes);
+        zoneLabels = new ArrayList<>(map.labels);
         updateLabels();
         redraw();
     }
@@ -358,6 +368,7 @@ final class TakxMap implements MapControl, MapLayers {
         Map<String, GlobeAnnotation> keep = new HashMap<>();
         List<OverlayLabel> all = new ArrayList<>(noticeLabels);
         all.addAll(labels);
+        all.addAll(zoneLabels);
         for (OverlayLabel l : all) {
             GlobeAnnotation a = labelViews.get(l.id + "|" + l.signature());
             if (a == null) {

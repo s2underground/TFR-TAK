@@ -6,9 +6,11 @@ import com.atakmap.android.tfr.plugin.core.airspace.AirLayer;
 import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.gps.DailyGrid;
+import com.atakmap.android.tfr.plugin.core.notice.Outlines;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
 import com.atakmap.android.tfr.plugin.core.present.NoticePlan;
 import com.atakmap.android.tfr.plugin.core.present.OverlayPlan;
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,6 +35,7 @@ public final class Overlays {
     public static final String GROUP_AIRSPACE = "FAA airspace (TFR-TAK)";
     public static final String GROUP_GPS = "GPS quality (TFR-TAK)";
     public static final String GROUP_NOTICES = "Airspace notices (TFR-TAK)";
+    public static final String GROUP_ZONES = "Alert zones (TFR-TAK)";
 
     /** Line width of a TFR area. */
     public static final double TFR_WIDTH = 3.0;
@@ -43,7 +46,7 @@ public final class Overlays {
 
     /** What a tapped map item is. */
     public enum Tap {
-        TFR, NOTICE, AIRSPACE, GPS, NONE
+        TFR, NOTICE, AIRSPACE, GPS, ZONE, NONE
     }
 
     private Overlays() {
@@ -107,6 +110,74 @@ public final class Overlays {
         return new TfrMap(shapes, labels(NoticePlan.labels(plan, mpp)));
     }
 
+    private static final String ZONE_PREFIX = "tfrtak-zone-";
+    /** A zone's circle: a colour no notice has; grey when its alerts are off. */
+    private static final int ZONE_COLOR = 0xFF69F0AE, ZONE_OFF_COLOR = 0xFF9E9E9E;
+    private static final double ZONE_WIDTH = 2;
+
+    /**
+     * The alert zones: a circle each, not filled, so that it hides nothing and a
+     * tap inside it still opens what is there; its name at its northern edge.
+     */
+    public static TfrMap zones(Collection<Zone> zones) {
+        List<OverlayShape> shapes = new ArrayList<>();
+        List<OverlayLabel> labels = new ArrayList<>();
+        for (Zone z : zones) {
+            List<List<LatLon>> parts = Outlines.circle(z.at, z.nm);
+            List<String> ids = new ArrayList<>();
+            List<LatLon> first = null;
+            double width = -1;
+            for (List<LatLon> p : parts) {
+                String id = ZONE_PREFIX + z.id + "~" + (ids.size() + 1);
+                ids.add(id);
+                shapes.add(OverlayShape.area(id, z.id, points(p), true,
+                        "Alert zone " + z.name, new Style(zoneColor(z), 0, ZONE_WIDTH, Style.Line.SOLID), Double.NaN, z.name,
+                        2.8 * z.nm * 1852));
+                double[] b = box(p);
+                if (b[3] - b[1] > width) { // across 180 degrees: named on its larger part
+                    width = b[3] - b[1];
+                    first = p;
+                }
+            }
+            if (first == null)
+                continue;
+            double[] b = box(first);
+            LatLon top = first.get(0);
+            for (LatLon p : first)
+                if (p.lat > top.lat)
+                    top = p;
+            labels.add(new OverlayLabel(ZONE_PREFIX + z.id + "-label", z.name, top.lat, top.lon,
+                    b[0], b[1], b[2], b[3], ids, LABEL_MIN_DP));
+        }
+        return new TfrMap(shapes, labels);
+    }
+
+    public static int zoneColor(Zone z) {
+        return z.alerts ? ZONE_COLOR : ZONE_OFF_COLOR;
+    }
+
+    /** {south, west, north, east} of a zone; west above east across 180 degrees. */
+    public static double[] zoneBox(Zone z) {
+        double up = z.nm / 60.0;
+        double side = Math.min(179.9, up / Math.max(0.01,
+                Math.cos(Math.toRadians(Math.min(89, Math.abs(z.at.lat) + up)))));
+        double w = z.at.lon - side, e = z.at.lon + side;
+        return new double[] { Math.max(-90, z.at.lat - up), w < -180 ? w + 360 : w,
+                Math.min(90, z.at.lat + up), e > 180 ? e - 360 : e };
+    }
+
+    /** {south, west, north, east} */
+    private static double[] box(List<LatLon> ring) {
+        double[] b = { 90, 180, -90, -180 };
+        for (LatLon p : ring) {
+            b[0] = Math.min(b[0], p.lat);
+            b[1] = Math.min(b[1], p.lon);
+            b[2] = Math.max(b[2], p.lat);
+            b[3] = Math.max(b[3], p.lon);
+        }
+        return b;
+    }
+
     private static TfrMap map(List<MapPlan.Shape> plan) {
         List<OverlayShape> shapes = new ArrayList<>();
         for (MapPlan.Shape sh : plan)
@@ -166,6 +237,8 @@ public final class Overlays {
             return Tap.AIRSPACE;
         if (id.startsWith(OverlayPlan.GPS_PREFIX))
             return Tap.GPS;
+        if (id.startsWith(ZONE_PREFIX))
+            return Tap.ZONE;
         if (NoticePlan.keyOf(id) != null)
             return Tap.NOTICE;
         return MapPlan.idOf(id) != null ? Tap.TFR : Tap.NONE;
@@ -173,7 +246,8 @@ public final class Overlays {
 
     /**
      * What a tap on it opens: the TFR's NOTAM id, the notice's key, the airspace
-     * feature's id, or null (GPS squares open the GPS page; anything else, nothing).
+     * feature's id, the zone's id, or null (GPS squares open the GPS page;
+     * anything else, nothing).
      */
     public static String tapOwner(String id) {
         switch (tapKind(id)) {
@@ -183,6 +257,9 @@ public final class Overlays {
                 return NoticePlan.keyOf(id);
             case AIRSPACE:
                 return OverlayPlan.airOwner(id);
+            case ZONE:
+                int end = id.lastIndexOf('~');
+                return end < 0 ? null : id.substring(ZONE_PREFIX.length(), end);
             default:
                 return null;
         }

@@ -393,7 +393,10 @@ public class SessionGoldenTest {
         double[] view = { 38.85, -77.1, 38.95, -76.95 };
         double mpp = 60;
         FakePane pane;
-        Overlays.TfrMap lastTfrs, lastNotices;
+        Overlays.TfrMap lastTfrs, lastNotices, lastZones;
+        /** What the user types when asked; null: they call it off. */
+        String typed;
+        LatLon center = new LatLon(38.9, -77.05);
         List<OverlayShape> lastAir, lastGps;
 
         Host(VirtualScheduler v) {
@@ -433,13 +436,23 @@ public class SessionGoldenTest {
         }
 
         @Override
+        public void putInt(String key, int value) {
+            saved.put(key, value);
+            log("save " + key + " = " + value);
+        }
+
+        @Override
         public String getString(String key, String def) {
-            throw new AssertionError("the session keeps no strings: " + key);
+            Object o = saved.get(key);
+            String r = o == null ? def : (String) o;
+            log("setting " + key + " -> '" + r + "'");
+            return r;
         }
 
         @Override
         public void putString(String key, String value) {
-            throw new AssertionError("the session keeps no strings: " + key);
+            saved.put(key, value);
+            log("save " + key + " = " + value);
         }
 
         // PositionSource (asked often; not logged)
@@ -498,7 +511,7 @@ public class SessionGoldenTest {
 
         @Override
         public LatLon center() {
-            return new LatLon(38.9, -77.05);
+            return center;
         }
 
         @Override
@@ -526,6 +539,13 @@ public class SessionGoldenTest {
             if (!map.shapes.isEmpty())
                 log("map notices: " + map.shapes.size() + " shapes, " + map.labels.size()
                         + " labels");
+        }
+
+        @Override
+        public void zones(Overlays.TfrMap map) {
+            lastZones = map;
+            log("draw zones: " + map.shapes.size() + " shapes, " + map.labels.size()
+                    + " labels");
         }
 
         @Override
@@ -561,6 +581,12 @@ public class SessionGoldenTest {
                     + securityOnly + " showEnded=" + showEnded + " gpsLayer=" + gpsLayer);
             pane = new FakePane(this);
             return pane;
+        }
+
+        @Override
+        public void ask(String question, String text, Answer a) {
+            log("ask '" + question + "' [" + text + "]: " + typed);
+            a.text(typed);
         }
 
         // Log
@@ -634,6 +660,11 @@ public class SessionGoldenTest {
         @Override
         public void showNotice(String id) {
             h.log("pane notice detail " + id);
+        }
+
+        @Override
+        public void showZone(String id) {
+            h.log("pane zone " + id);
         }
 
         @Override

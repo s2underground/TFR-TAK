@@ -10,6 +10,7 @@ import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.port.Log;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
 import com.atakmap.android.tfr.plugin.swing.SwingPane;
+import com.atakmap.android.tfr.plugin.swing.TextPrompt;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -30,6 +31,7 @@ final class DockPaneHost implements PaneHost {
     final JPanel dock = new JPanel(new BorderLayout());
     private SwingPane pane;
     private PaneHost.Visibility listener;
+    TextPrompt prompt = TextPrompt.DIALOG;
 
     DockPaneHost(Clock clock, Log log) {
         this.clock = clock;
@@ -51,6 +53,11 @@ final class DockPaneHost implements PaneHost {
         dock.removeAll();
         dock.add(pane.component(), BorderLayout.CENTER);
         return new Docked(pane);
+    }
+
+    @Override
+    public void ask(String question, String text, PaneHost.Answer a) {
+        a.text(prompt.ask(dock, question, text));
     }
 
     /** The pane built last, or null. */
@@ -131,6 +138,11 @@ final class DockPaneHost implements PaneHost {
         @Override
         public void showNotice(String id) {
             p.showNotice(id);
+        }
+
+        @Override
+        public void showZone(String id) {
+            p.showZone(id);
         }
 
         @Override

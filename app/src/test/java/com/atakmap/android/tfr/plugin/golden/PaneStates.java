@@ -24,9 +24,13 @@ import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.NasRows;
 import com.atakmap.android.tfr.plugin.core.present.Rows;
 import com.atakmap.android.tfr.plugin.core.screen.Pages;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -185,6 +189,106 @@ final class PaneStates {
         LatLon self, where;
         boolean failSelf;
         final Set<Feed> feedsOff = EnumSet.noneOf(Feed.class);
+        int nearNm = 50;
+        boolean nearAlerts = true, zonesOnMap = true;
+        final Set<Topic> alertsOff = EnumSet.of(Topic.WEATHER);
+        final List<Zone> zones = new ArrayList<>();
+
+        /** Takes over what a state sets. */
+        void take(State s) {
+            self = s.self;
+            where = s.where;
+            collapsed.addAll(s.collapsed);
+            feedsOff.addAll(s.feedsOff);
+            nearNm = s.nearNm;
+            zones.addAll(s.zones);
+        }
+
+        @Override
+        public int nearNm() {
+            return nearNm;
+        }
+
+        @Override
+        public boolean nearAlerts() {
+            return nearAlerts;
+        }
+
+        @Override
+        public boolean alertsTo(Topic t) {
+            return !alertsOff.contains(t);
+        }
+
+        @Override
+        public List<Zone> zones() {
+            return zones;
+        }
+
+        @Override
+        public boolean zonesOnMap() {
+            return zonesOnMap;
+        }
+
+        @Override
+        public void setNearNm(int nm) {
+            log.add("setNearNm " + nm);
+            nearNm = nm;
+        }
+
+        @Override
+        public void setNearAlerts(boolean on) {
+            log.add("setNearAlerts " + on);
+            nearAlerts = on;
+        }
+
+        @Override
+        public void setAlertsTo(Topic t, boolean on) {
+            log.add("setAlertsTo " + t + " " + on);
+            if (on)
+                alertsOff.remove(t);
+            else
+                alertsOff.add(t);
+        }
+
+        @Override
+        public void setZonesOnMap(boolean on) {
+            log.add("setZonesOnMap " + on);
+            zonesOnMap = on;
+        }
+
+        @Override
+        public void newZone() {
+            log.add("newZone");
+        }
+
+        @Override
+        public void renameZone(String id) {
+            log.add("renameZone " + id);
+        }
+
+        @Override
+        public void moveZone(String id) {
+            log.add("moveZone " + id);
+        }
+
+        @Override
+        public void setZoneNm(String id, int nm) {
+            log.add("setZoneNm " + id + " " + nm);
+            zones.set(zones.indexOf(Zones.find(zones, id)), Zones.find(zones, id).sized(nm));
+        }
+
+        @Override
+        public void setZoneAlerts(String id, boolean on) {
+            log.add("setZoneAlerts " + id + " " + on);
+            zones.set(zones.indexOf(Zones.find(zones, id)),
+                    Zones.find(zones, id).alerting(on));
+        }
+
+        @Override
+        public void deleteZone(String id) {
+            log.add("deleteZone " + id);
+            zones.remove(Zones.find(zones, id));
+        }
 
         @Override
         public void refresh() {
@@ -301,6 +405,8 @@ final class PaneStates {
 
         void showNotice(String key);
 
+        void showZone(String id);
+
         /** Taps a source's row on the NOTAMs page. */
         void tapFeed(Feed f);
 
@@ -326,6 +432,8 @@ final class PaneStates {
         NoticeSnapshot[] notices = {};
         Set<Feed> feedsOff = EnumSet.noneOf(Feed.class);
         String zone = "UTC";
+        int nearNm = 50;
+        List<Zone> zones = new ArrayList<>();
         Set<Rows.Box> collapsed = EnumSet.noneOf(Rows.Box.class);
         Nav nav;
 
@@ -354,6 +462,16 @@ final class PaneStates {
 
         State off(Feed f, Feed... more) {
             feedsOff = EnumSet.of(f, more);
+            return this;
+        }
+
+        State within(int nm) {
+            nearNm = nm;
+            return this;
+        }
+
+        State zones(Zone... z) {
+            zones.addAll(Arrays.asList(z));
             return this;
         }
 
@@ -558,7 +676,44 @@ final class PaneStates {
                 .nav(notice("RANGES:NAVAREA XII 916/26")));
         l.add(new State("UK detail, source switched off").at(LONDON).notices(in.all)
                 .off(Feed.UK).nav(notice("UK:EGGN J9002/26")));
+
+        l.add(new State("home with alert zones, at DC").at(DC).data(in.tfr, in.nas, in.gps, in.air)
+                .notices(in.all).zones(ZONE_CUBA, ZONE_LONDON));
+        l.add(new State("near you, at DC").at(DC).data(in.tfr, in.nas, in.gps, null)
+                .page(Pages.PAGE_NEAR));
+        l.add(new State("near you, at London, 200 NM, every source").at(LONDON).within(200)
+                .data(null, in.nas, null, null).notices(in.all).page(Pages.PAGE_NEAR));
+        l.add(new State("near you, sources old or failing, two off").at(LONDON).within(25)
+                .data(in.tfrStale, null, null, null).notices(in.troubled)
+                .off(Feed.WEATHER, Feed.EUROPE).page(Pages.PAGE_NEAR));
+        l.add(new State("near you, no position").data(in.tfr, in.nas, null, null)
+                .notices(in.all).page(Pages.PAGE_NEAR));
+        l.add(new State("alert zones, none yet").at(DC).notices(in.all)
+                .page(Pages.PAGE_ZONES));
+        l.add(new State("alert zones, three, UK off").at(DC).data(in.tfr, in.nas, null, null)
+                .notices(in.all).off(Feed.UK).zones(ZONE_CUBA, ZONE_LONDON, ZONE_DC)
+                .page(Pages.PAGE_ZONES));
+        l.add(new State("alert zone: Guantanamo, from DC").at(DC)
+                .data(in.tfr, in.nas, null, null).notices(in.notices).zones(ZONE_CUBA)
+                .nav(zone("z1")));
+        l.add(new State("alert zone: DC, no position").data(in.tfr, in.nas, null, null)
+                .zones(ZONE_DC).nav(zone("z7")));
+        l.add(new State("alert zone: deleted meanwhile").at(DC).data(in.tfr, null, null, null)
+                .zones(ZONE_DC).nav(zone("z9")));
         return l;
+    }
+
+    static final Zone ZONE_CUBA = new Zone("z1", "Guantanamo", GUANTANAMO, 50, true);
+    static final Zone ZONE_LONDON = new Zone("z2", "London", LONDON, 200, false);
+    static final Zone ZONE_DC = new Zone("z7", "Zone 3", DC, 25, true);
+
+    private static Nav zone(final String id) {
+        return new Nav() {
+            @Override
+            public void go(Driver p) {
+                p.showZone(id);
+            }
+        };
     }
 
     private static Nav notice(final String key) {

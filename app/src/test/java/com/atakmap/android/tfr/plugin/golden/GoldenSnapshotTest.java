@@ -2,6 +2,10 @@ package com.atakmap.android.tfr.plugin.golden;
 
 import static org.junit.Assert.assertEquals;
 
+import com.atakmap.android.tfr.plugin.core.watch.Zone;
+import com.atakmap.android.tfr.plugin.core.watch.Topic;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
+import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.NotamId;
@@ -31,7 +35,6 @@ import com.atakmap.android.tfr.plugin.core.overlay.OverlayShape;
 import com.atakmap.android.tfr.plugin.core.overlay.Overlays;
 import com.atakmap.android.tfr.plugin.core.port.Notifier;
 import com.atakmap.android.tfr.plugin.core.port.PositionSource;
-import com.atakmap.android.tfr.plugin.core.port.Settings;
 import com.atakmap.android.tfr.plugin.core.present.Format;
 import com.atakmap.android.tfr.plugin.core.present.GpsRows;
 import com.atakmap.android.tfr.plugin.core.present.MapPlan;
@@ -1255,8 +1258,7 @@ public class GoldenSnapshotTest {
      * 1.2's notifications (core/app/Alerts since refactor step 5) on the TFR
      * and NAS sessions above, fed the way TfrPlugin feeds them: TFR snapshots
      * with new ids, NAS snapshots not read from the saved copy, one Alerts
-     * per plugin start. Every question to the host is logged, so the order
-     * 1.2 asked for the position and the alert distance stays pinned.
+     * per plugin start.
      */
     String alertsText() throws Exception {
         StringBuilder b = new StringBuilder();
@@ -1292,11 +1294,13 @@ public class GoldenSnapshotTest {
             for (int run = 0; run < 2; run++) {
                 b.append("-- ").append(run == 0 ? "start" : "restart offline").append('\n');
                 Alerts a = new Alerts(host, host, host);
+                host.securityOnly = (Boolean) w[3];
                 for (Snapshot s : tfr.get(run))
                     if (!s.newIds.isEmpty()) {
                         b.append("tfr ").append(Golden.iso(s.nowMs)).append(" new=")
                                 .append(s.newIds).append('\n');
-                        a.newTfrs(s, (Boolean) w[3], f);
+                        a.tfrs(s);
+                        a.look(s, Collections.<Feed, NoticeSnapshot>emptyMap(), s.nowMs, f);
                     }
                 for (NasSnapshot s : nas.get(run))
                     if (!s.fromCache) {
@@ -1346,11 +1350,12 @@ public class GoldenSnapshotTest {
         return null;
     }
 
-    /** The host's side of Alerts: logs every question and notification. */
-    static final class HostLog implements PositionSource, Settings, Notifier {
+    /** The host's side of Alerts: logs every question for the position, and notification. */
+    static final class HostLog implements PositionSource, Alerts.Watch, Notifier {
         final StringBuilder b;
         final LatLon self;
         final Map<String, Integer> ints = new HashMap<>();
+        boolean securityOnly;
 
         HostLog(StringBuilder b, LatLon self) {
             this.b = b;
@@ -1364,10 +1369,24 @@ public class GoldenSnapshotTest {
         }
 
         @Override
-        public int getInt(String key, int def) {
-            b.append("  ask ").append(key).append('\n');
-            Integer v = ints.get(key);
-            return v == null ? def : v;
+        public double nearM() {
+            Integer v = ints.get(Prefs.ALERT_NM);
+            return (v == null ? 50 : v) * 1852.0;
+        }
+
+        @Override
+        public List<Zone> zones() {
+            return Collections.emptyList();
+        }
+
+        @Override
+        public boolean on(Topic t) {
+            return true;
+        }
+
+        @Override
+        public boolean securityOnly() {
+            return securityOnly;
         }
 
         @Override
@@ -1375,26 +1394,6 @@ public class GoldenSnapshotTest {
             b.append("  notify base+").append(id - Alerts.NOTIFY_BASE)
                     .append(red ? " red " : " yellow ").append(Dump.of(title)).append(" | ")
                     .append(Dump.of(message)).append('\n');
-        }
-
-        @Override
-        public String getString(String key, String def) {
-            throw new AssertionError("Alerts reads only the alert distance");
-        }
-
-        @Override
-        public void putString(String key, String value) {
-            throw new AssertionError("Alerts saves nothing");
-        }
-
-        @Override
-        public boolean getBoolean(String key, boolean def) {
-            throw new AssertionError("Alerts reads only the alert distance");
-        }
-
-        @Override
-        public void putBoolean(String key, boolean value) {
-            throw new AssertionError("Alerts saves nothing");
         }
     }
 

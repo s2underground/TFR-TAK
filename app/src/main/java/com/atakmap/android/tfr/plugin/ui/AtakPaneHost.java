@@ -1,6 +1,14 @@
 package com.atakmap.android.tfr.plugin.ui;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import com.atakmap.android.tfr.plugin.core.app.TfrApp;
 import com.atakmap.android.tfr.plugin.core.engine.AirspaceSnapshot;
@@ -10,6 +18,7 @@ import com.atakmap.android.tfr.plugin.core.engine.NoticeSnapshot;
 import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
+import com.atakmap.android.tfr.plugin.core.watch.Zones;
 
 import gov.tak.api.ui.IHostUIService;
 import gov.tak.api.ui.PaneBuilder;
@@ -18,12 +27,15 @@ import gov.tak.api.ui.PaneBuilder;
 public final class AtakPaneHost implements PaneHost {
 
     private final Context pluginContext;
+    /** ATAK's own activity: a dialog can only be shown in it. */
+    private final Context atak;
     private final IHostUIService ui;
     private final Clock clock;
 
     /** ui null: ATAK gave no UI service, so no pane can be shown. */
-    public AtakPaneHost(Context pluginContext, IHostUIService ui, Clock clock) {
+    public AtakPaneHost(Context pluginContext, Context atak, IHostUIService ui, Clock clock) {
         this.pluginContext = pluginContext;
+        this.atak = atak;
         this.ui = ui;
         this.clock = clock;
     }
@@ -45,6 +57,51 @@ public final class AtakPaneHost implements PaneHost {
                 .setMetaValue(gov.tak.api.ui.Pane.PREFERRED_HEIGHT_RATIO, 0.6D)
                 .build();
         return new Side(c, p);
+    }
+
+    @Override
+    public void ask(String question, String text, final PaneHost.Answer a) {
+        final EditText field = new EditText(atak);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        field.setSingleLine(true);
+        field.setFilters(new InputFilter[] { new InputFilter.LengthFilter(Zones.MAX_NAME) });
+        field.setText(text);
+        field.setSelectAllOnFocus(true);
+        final AlertDialog d = new AlertDialog.Builder(atak)
+                .setTitle(question)
+                .setView(field)
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        a.text(field.getText().toString());
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        a.text(null);
+                    }
+                })
+                .create();
+        d.setOnCancelListener(new DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialog) {
+                a.text(null);
+            }
+        });
+        // The keyboard's own "done" is OK too.
+        field.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        field.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int action, KeyEvent e) {
+                if (action != EditorInfo.IME_ACTION_DONE)
+                    return false;
+                d.dismiss();
+                a.text(field.getText().toString());
+                return true;
+            }
+        });
+        d.show();
     }
 
     private final class Side implements PaneHost.Pane {
@@ -99,6 +156,11 @@ public final class AtakPaneHost implements PaneHost {
         @Override
         public void showNotice(String id) {
             c.showNotice(id);
+        }
+
+        @Override
+        public void showZone(String id) {
+            c.showZone(id);
         }
 
         @Override

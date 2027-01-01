@@ -162,6 +162,25 @@ public final class Geo {
         return Math.hypot(ax + t * dx, ay + t * dy);
     }
 
+    /**
+     * The point of the segment a-b (straight in latitude and longitude, as maps
+     * draw it) nearest to p, or close to it: good for a distance from far away.
+     */
+    static LatLon nearestOnSegment(LatLon p, LatLon a, LatLon b) {
+        double ax = dLon(a.lon, p.lon), dx = dLon(b.lon, a.lon), dy = b.lat - a.lat;
+        // The scale of longitude where it matters: between p and the edge.
+        double k = Math.cos(Math.toRadians(p.lat));
+        double t = 0;
+        for (int i = 0; i < 3; i++) {
+            double x = ax * k, y = a.lat - p.lat, ex = dx * k;
+            double len2 = ex * ex + dy * dy;
+            t = len2 == 0 ? 0 : Math.max(0, Math.min(1, -(x * ex + y * dy) / len2));
+            k = Math.cos(Math.toRadians((p.lat + a.lat + t * dy) / 2));
+        }
+        double lon = a.lon + t * dx;
+        return new LatLon(a.lat + t * dy, lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon);
+    }
+
     /** Longitude difference a - b wrapped to [-180, 180). */
     static double dLon(double a, double b) {
         double d = a - b;

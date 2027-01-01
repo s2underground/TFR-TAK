@@ -30,6 +30,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: NO POSITION YET"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "—" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "NO POSITION YET" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -76,15 +91,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views d21e1e7b
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views d21e1e7b
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views bcaf0861
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views bcaf0861
+tap "Near you: NO POSITION YET": onPage 6 => page 6 NEAR YOU | "10 NM" | views f45d2437
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 122215b7
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views bbb6057f
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 27aa26f4
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views d687b544
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 178a657e
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views c04d1f7e
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 91c10349
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views bf56732a
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 3669bb63
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 27aa26f4
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -132,6 +147,21 @@ Scroll fill bg=#FF111316
           T "YESTERDAY" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 1 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "1 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: NAT GS · 4 GDP · 10 DLY"
           View lp=Mx6 bg={rect fill=#FFD9615A r=4}
           V lp=MxW pad=20,16,20,20
@@ -178,18 +208,18 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "6 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 79044615
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 79044615
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views f07f8211
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views f07f8211
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views b9dfeacd
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f55ea50c
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
-tap "GPS: NO DEGRADED GPS REPORTED NEAR YOU": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views e3b65695
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 357ec045
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views fa00f3cf
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views bc5318c3
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 1ab6c88d
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 7e8f1d3e
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 9046cdf5
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 8865d8cd
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 357ec045
 
 ##### 3. home, all loaded, no position
@@ -236,6 +266,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: NO POSITION YET"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "—" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "NO POSITION YET" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: NAT GS · 4 GDP · 10 DLY"
           View lp=Mx6 bg={rect fill=#FFD9615A r=4}
           V lp=MxW pad=20,16,20,20
@@ -282,18 +327,18 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "6 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 56854ee6
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 56854ee6
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views e94aa0bc
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views e94aa0bc
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "Near you: NO POSITION YET": onPage 6 => page 6 NEAR YOU | "10 NM" | views b6c1be6d
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f55ea50c
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "TFRs: 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 4ed2ba3c
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 0bd746db
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4d476184
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 26daa95d
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views ce5bc379
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views db8e5f86
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 9bd46cd9
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 145ff252
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views bd41d758
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4d476184
 
 ##### 4. home, at Kaliningrad, TFR shapes off, GPS squares on
@@ -340,6 +385,21 @@ Scroll fill bg=#FF111316
           T "YESTERDAY" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 0 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FF5FB37A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "OK" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF5FB37A r=4}
+            T "0 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: NAT GS · 4 GDP · 10 DLY"
           View lp=Mx6 bg={rect fill=#FFD9615A r=4}
           V lp=MxW pad=20,16,20,20
@@ -386,18 +446,18 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "6 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 4d5d5d75
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 4d5d5d75
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 65d5d494
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 65d5d494
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
+tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views bc2f801d
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f55ea50c
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "TFRs: 0 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views d809c07f
-tap "GPS: 37 HIGH, 33 MEDIUM SQUARES": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 2301cb5d
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 357ec045
-tap "OFF": setMapVisible true => page 0 TFR-TAK | "TFR NEAR" | views 68893cb7
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 7a73f0d0
-tap "ON": setGpsLayer false => page 0 TFR-TAK | "TFR NEAR" | views 319be4be
+tap "OFF": setMapVisible true => page 0 TFR-TAK | "TFR NEAR" | views 4b490e2b
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views dbad35ec
+tap "ON": setGpsLayer false => page 0 TFR-TAK | "TFR NEAR" | views ae598e87
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 357ec045
 
 ##### 5. home, everything failing or stale
@@ -444,6 +504,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 1 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "1 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: NAT GS · 4 GDP · 10 DLY"
           View lp=Mx6 bg={rect fill=#FFD9615A r=4}
           V lp=MxW pad=20,16,20,20
@@ -490,18 +565,18 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views d3a4ca5b
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views d3a4ca5b
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views c04a7d1c
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views c04a7d1c
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
+tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views e6ecf866
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 457d54c6
 tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "STALE · FAA status 2 h 1 min ago" | views c4f03254
 tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (26 h 1 min ago)" | views 896cc34a
-tap "GPS: NO DATA": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 6146d377
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 561c7172
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 9658e19f
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 1c3e6381
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 8ebec409
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views d9380a67
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 0e14dedf
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views a5e62d0f
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 561c7172
 
 ##### 6. home, GPS only
@@ -533,6 +608,21 @@ Scroll fill bg=#FF111316
           T "YESTERDAY" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: LOADING…"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "…" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "LOADING…" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -579,15 +669,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 6e5083ed
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 6e5083ed
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 5c4d10ac
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 5c4d10ac
+tap "Near you: LOADING…": onPage 6 => page 6 NEAR YOU | "10 NM" | views 509747c4
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: NO DEGRADED GPS REPORTED NEAR YOU": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 87e7093b
-tap "NOTAMs: LOADING…": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views e57a8ee7
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views f172f4c3
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 266bb285
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 924d8214
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 3b37c9da
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 9ead662d
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views a4491d3e
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views e57a8ee7
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -766,7 +856,7 @@ Scroll fill bg=#FF111316
           T "wind" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW
         T "2,122 NM" size=24 color=#FFE6E9ED font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 79044615
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f07f8211
 tap "Refresh": refresh => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "EWR": - => page 1 AIRSPACE | "‹  Airspace" | views b4b80a33
 tap "TEB": - => page 1 AIRSPACE | "‹  Airspace" | views 3848573c
@@ -948,7 +1038,7 @@ Scroll fill bg=#FF111316
           T "EQ:FAA (equipment)" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW
         T "" size=24 color=#FFE6E9ED font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a2f5e903
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f88d8451
 tap "Refresh": refresh => page 1 AIRSPACE | "SAVED COPY · FAA status 1 min ago" | views a04294f1
 tap "BDL": - => page 1 AIRSPACE | "‹  Airspace" | views 4dc847d8
 tap "LAS": - => page 1 AIRSPACE | "‹  Airspace" | views 9dfe1e2d
@@ -972,7 +1062,7 @@ Scroll fill bg=#FF111316
       T "Command Center advisories not received yet." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "AIRPORTS · NEAREST FIRST · 0" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 73535ce1
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 4bcb9320
 tap "Refresh": refresh => page 1 AIRSPACE | "No answer from the FAA yet" | views 0a60b3f2
 
 ##### 10. airspace, advisories not read yet
@@ -1130,7 +1220,7 @@ Scroll fill bg=#FF111316
           T "wind" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW
         T "2,122 NM" size=24 color=#FFE6E9ED font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a918b14b
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views fa98e3f6
 tap "Refresh": refresh => page 1 AIRSPACE | "STALE · FAA status 1 min ago" | views c15cf61c
 tap "EWR": - => page 1 AIRSPACE | "‹  Airspace" | views 2511b525
 tap "TEB": - => page 1 AIRSPACE | "‹  Airspace" | views 78bafc90
@@ -1152,7 +1242,7 @@ Scroll fill bg=#FF111316
       T "Checking…" size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "AIRPORTS · NEAREST FIRST · 0" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a4607107
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 31485398
 tap "Refresh": refresh => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 
 ##### 12. airport detail, first airport from DC
@@ -1690,7 +1780,7 @@ Scroll fill bg=#FF111316
           T "No map graphic in the FAA data. Read the NOTAM text." size=24 color=#FFD9A441 font=sans lp=MxW
         V grav=0x800015 lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 79044615
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f07f8211
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
@@ -2013,7 +2103,7 @@ Scroll fill bg=#FF111316
           T "No map graphic in the FAA data. Read the NOTAM text." size=24 color=#FFD9A441 font=sans lp=MxW
         V grav=0x800015 lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f9a1fd79
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 6cc24c41
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1904d79a
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
@@ -2241,7 +2331,7 @@ Scroll fill bg=#FF111316
           T "No map graphic in the FAA data. Read the NOTAM text." size=24 color=#FFD9A441 font=sans lp=MxW
         V grav=0x800015 lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a4607107
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 31485398
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views c8363bf4
 tap "ALL TYPES": setSecurityOnly false => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views c8363bf4
 tap "SECURITY & VIP": setSecurityOnly true => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 3acf1f01
@@ -2694,7 +2784,7 @@ Scroll fill bg=#FF111316
           T "No map graphic in the FAA data. Read the NOTAM text." size=24 color=#FFD9A441 font=sans lp=MxW
         V grav=0x800015 lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views acb06642
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 53b28354
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (26 h 1 min ago)" | views 2995d268
 tap "ALL TYPES": setSecurityOnly false => page 2 TFRS | "FAA data as of 1400Z (26 h 1 min ago)" | views 2995d268
 tap "SECURITY & VIP": setSecurityOnly true => page 2 TFRS | "FAA data as of 1400Z (26 h 1 min ago)" | views f8f6562c
@@ -2727,7 +2817,7 @@ Scroll fill bg=#FF111316
         T "+ ENDED" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
       T "The FAA lists no TFRs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 29cd7e8e
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 189513d5
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views cd66c346
 tap "ALL TYPES": setSecurityOnly false => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views cd66c346
 tap "SECURITY & VIP": setSecurityOnly true => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 61c9db87
@@ -2760,7 +2850,7 @@ Scroll fill bg=#FF111316
     V lp=MxW pad=0,8,0,0
       T "Starting…" size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 3c1334f8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views de478997
 tap "Refresh": refresh => page 2 TFRS | "Starting…" | views ba9d1fde
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
@@ -3022,7 +3112,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 1a39d095
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 3b74c656
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views bbf22332
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views c5972f35
@@ -3106,7 +3196,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 6e5083ed
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 5c4d10ac
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 87e7093b
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 54267b4f
 tap "GPS jamming tests": onPage 4 => page 4 GPS TESTS | "‹  All sources" | views a59c4d86
@@ -3185,7 +3275,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views d21e1e7b
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views bcaf0861
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views e300e5b3
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 354856da
 tap "GPS jamming tests": onPage 4 => page 4 GPS TESTS | "‹  All sources" | views a59c4d86
@@ -3264,7 +3354,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 2dade27c
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views fe46405c
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 8e11886a
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 1d0a3906
 tap "GPS jamming tests": onPage 4 => page 4 GPS TESTS | "‹  All sources" | views a59c4d86
@@ -3435,7 +3525,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views c06500f9
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views db7f7064
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views c0918a97
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 5328c292
 tap "HIGH": panTo 54.75,20.75 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views c0918a97
@@ -3518,7 +3608,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a4607107
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 31485398
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 3c61807a
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 5220b327
 tap "GPS jamming tests": onPage 4 => page 4 GPS TESTS | "‹  All sources" | views a59c4d86
@@ -3595,7 +3685,7 @@ Scroll fill bg=#FF111316
         T "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures." size=28 color=#FFE6E9ED font=sans lp=MxW
         T "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,16,0,0
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views fc453492
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 90381b39
 tap "Refresh": refresh => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 357ec045
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
@@ -3714,7 +3804,7 @@ Scroll fill bg=#FF111316
         T "Update now" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
       T "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f83ab580
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 1a2fe195
 tap "Refresh": refresh => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views e98a4638
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
@@ -3814,7 +3904,7 @@ Scroll fill bg=#FF111316
         T "Update now" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
       T "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views a4607107
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 31485398
 tap "Refresh": refresh => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 tap "OFF": setAirLayer PROHIBITED true => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 tap "OFF": setAirLayer SPECIAL_RULES true => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
@@ -4357,7 +4447,7 @@ Scroll fill bg=#FF111316
           T "No map graphic in the FAA data. Read the NOTAM text." size=24 color=#FFD9A441 font=sans lp=MxW
         V grav=0x800015 lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views fc453492
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 90381b39
 tap "Refresh": refresh => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
 tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
@@ -4434,6 +4524,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 1 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "1 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -4480,15 +4585,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views b71ec78f
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views b71ec78f
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views fa2370f1
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views fa2370f1
+tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views 0fc0d2d8
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 3c61807a
-tap "NOTAMs: 1 NEAR · 24 IN FORCE": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 728e6183
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 58cbb791
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 8a666f2c
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views f14e55f0
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 2561d706
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views c8d64f68
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 64a9fd43
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 728e6183
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -4563,7 +4668,7 @@ Scroll fill bg=#FF111316
         T "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures." size=28 color=#FFE6E9ED font=sans lp=MxW
         T "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,16,0,0
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views b71ec78f
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views fa2370f1
 tap "Refresh": refresh => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 728e6183
 tap "Overseas security notices": onPage 4 => page 4 OVERSEAS | "‹  All sources" | views 4d0d295f
 tap "Overseas security notices, on": setFeedOn OVERSEAS false => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 1111a05a
@@ -4896,6 +5001,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 1 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FFD9A441 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+            T "1 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -4942,15 +5062,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 75748a38
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 75748a38
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
+tap "Near you: 1 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views c02b783b
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 72101ffb
-tap "NOTAMs: 1 NEAR · 211 IN FORCE": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4935daec
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 961b0242
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 0cc5008b
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 760ddf43
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 48c24e34
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views 65d82d1b
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views c5685a64
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4935daec
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -4983,6 +5103,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 0 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FF5FB37A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "OK" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF5FB37A r=4}
+            T "0 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -5030,15 +5165,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 853c2cde
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 853c2cde
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views ccc40ab0
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views ccc40ab0
+tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views af4037ac
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 3c4791b3
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views afd5cf69
-tap "NOTAMs: 0 NEAR · 2 SOURCES OLD": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views e9d812fa
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views ab5f123d
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views a7bd02c4
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 58e9bc70
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 0b43d5e8
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views ef6b905d
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 83b473bf
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views e9d812fa
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -5071,6 +5206,21 @@ Scroll fill bg=#FF111316
           T "…" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
       T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
       H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 0 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FF5FB37A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "OK" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF5FB37A r=4}
+            T "0 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: WATCH ANOTHER PLACE"
+          View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NONE" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF8D96A1 r=4}
+            T "WATCH ANOTHER PLACE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
         V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: CHECKING…"
           View lp=Mx6 bg={rect fill=#FF8D96A1 r=4}
           V lp=MxW pad=20,16,20,20
@@ -5117,15 +5267,15 @@ Scroll fill bg=#FF111316
         T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
         T "0 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views f7f4a372
-tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views f7f4a372
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views 6fac39f3
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views 6fac39f3
+tap "Near you: 0 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views cc643c08
+tap "Alert zones: WATCH ANOTHER PLACE": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views fadde69c
 tap "Airspace: CHECKING…": onPage 1 => page 1 AIRSPACE | "Checking FAA airspace status…" | views 4c86a93f
 tap "TFRs: LOADING…": onPage 2 => page 2 TFRS | "Starting…" | views 6a4e18c6
-tap "GPS: LOADING…": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views a3d7c87d
-tap "NOTAMs: ALL SOURCES OFF": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4c9e3c26
-tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views a605bda7
-tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views f88f9762
-tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 2a87b902
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 3fc6b8c8
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views b5408508
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 58b07e5f
 tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 4c9e3c26
 tap "Airspace layers": onPage 5 => page 5 MAP LAYERS | "Permanent and long-term airspace from the FAA, drawn for the area on s…" | views f35da6ad
 
@@ -5242,7 +5392,7 @@ Scroll fill bg=#FF111316
         T "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures." size=28 color=#FFE6E9ED font=sans lp=MxW
         T "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,16,0,0
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 9b1989a6
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views e1c3636f
 tap "Refresh": refresh => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 1eff1e38
 tap "Overseas security notices": onPage 4 => page 4 OVERSEAS | "‹  All sources" | views c5aa4798
 tap "Overseas security notices, on": setFeedOn OVERSEAS false => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 37dcf0ee
@@ -5317,7 +5467,7 @@ Scroll fill bg=#FF111316
         T "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures." size=28 color=#FFE6E9ED font=sans lp=MxW
         T "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,16,0,0
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 853c2cde
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views ccc40ab0
 tap "Refresh": refresh => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views e9d812fa
 tap "Overseas security notices": onPage 4 => page 4 OVERSEAS | "‹  All sources" | views 8c8b0bef
 tap "Overseas security notices, on": setFeedOn OVERSEAS false => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 527c0df2
@@ -6091,7 +6241,7 @@ Scroll fill bg=#FF111316
       T "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views ad5f3b0c
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views f5b62b33
 tap "Refresh": refresh => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views 43696cb0
 tap "OFF": setGpsLayer true => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views fe77a49f
 tap "GPS jamming tests": onPage 4 => page 4 GPS TESTS | "‹  All sources" | views e5b8ae1d
@@ -6311,9 +6461,9 @@ Scroll fill bg=#FF111316
         T "Show on map" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
       T "NAVAREA XII 916/26 · Rocket or space debris\nNorth Pacific, California\nRocket, missile and firing areas (NGA), not a TFR\nEffective: Jan 4, 2027 0011Z (00:11 UTC)\nEnds: Jan 10, 2027 0431Z (04:31 UTC)\nActive times:\n  Jan 4 0011Z to Jan 4 0454Z\n  Jan 4 2357Z to Jan 5 0440Z\n  Jan 5 2343Z to Jan 6 0426Z\n  Jan 6 2329Z to Jan 7 0412Z\n  Jan 7 2315Z to Jan 8 0358Z\n  Jan 8 2302Z to Jan 9 0345Z\n  Jan 9 2248Z to Jan 10 0331Z\nNot in force yet\nOn the map: the coordinates it gives.\n\nNOTICE TEXT (the authority; the map is only a depiction):\n\nNORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:\n   A. 040011Z TO 040434Z JAN 27, ALTERNATE\n      042357Z TO 050420Z, 052343Z TO 060406Z,\n      062329Z TO 070352Z, 072315Z TO 080338Z,\n      082302Z TO 090325Z AND 092248Z TO\n      100311Z JAN 27 IN AREA BOUND BY\n      32-05.00N 119-08.00W, 32-30.00N 119-18.00W,\n      33-15.00N 119-38.00W, 34-12.00N 120-06.00W,\n      34-31.00N 120-18.00W, 34-40.00N 120-38.00W,\n      34-36.00N 120-39.00W, 34-27.00N 120-37.00W,\n      34-19.00N 120-34.00W, 32-05.00N 119-09.00W.\n   B. 040011Z TO 040435Z JAN, ALTERNATE\n      042357Z TO 050421Z, 052343Z TO 060407Z,\n      062329Z TO 070353Z, 072315Z TO 080339Z,\n      082302Z TO 090326Z AND 092248Z TO\n      100312Z JAN 27 IN AREA BOUND BY\n      30-46.00N 118-15.00W, 31-23.00N 118-47.00W,\n      30-26.00N 118-31.00W, 29-35.00N 118-12.00W,\n      29-52.00N 117-54.00W, 29-48.00N 117-39.00W.\n   C. 040011Z TO 040454Z JAN, ALTERNATE\n      042357Z TO 050440Z, 052343Z TO 060426Z,\n      062329Z TO 070412Z, 072315Z TO 080358Z,\n      082302Z TO 090345Z AND 092248Z TO\n      100331Z JAN 27 IN AREA BOUND BY\n      29-02.00N 117-59.00W, 29-15.00N 118-02.00W,\n      29-24.00N 118-08.00W, 29-35.00N 118-12.00W,\n      29-52.00N 117-54.00W, 29-48.00N 117-39.00W,\n      29-36.00N 117-16.00W, 28-50.00N 117-19.00W,\n      28-15.00N 117-19.00W, 28-16.00N 117-21.00W,\n      28-50.00N 117-49.00W.\n2. CANCEL NAVAREA XII 907/26.\n3. CANCEL THIS MSG 100431Z JAN 27.\n\nSource: msi.nga.mil" size=28 color=#FFE6E9ED font=sans selectable lp=MxW pad=0,20,0,0 clickable
       T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
-tap "Back": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 84b43e2e
+tap "Back": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 9bc3bc44
 tap "Refresh": refresh => page 4 NOTAMS | "‹  NOTAMs" | views 040894b4
-tap "‹  NOTAMs": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 84b43e2e
+tap "‹  NOTAMs": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 9bc3bc44
 tap "Show on map": zoomTo 28.25,-120.65,34.66667,-117.26667 => page 4 NOTAMS | "‹  NOTAMs" | views 040894b4
 
 ##### 56. UK detail, source switched off
@@ -6336,3 +6486,657 @@ tap "Back": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 60e20
 tap "Refresh": refresh => page 4 NOTAMS | "‹  NOTAMs" | views f35e14bf
 tap "‹  NOTAMs": - => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views 60e20edb
 tap "Show on map": zoomTo 56.75053,-5.45711,57.24946,-4.54289 => page 4 NOTAMS | "‹  NOTAMs" | views f35e14bf
+
+##### 57. home with alert zones, at DC
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} GONE clickable onClick desc="Back"
+      T "TFR-TAK" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z · FAA 1 min ago" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW pad=0,12,0,0
+        V lp=0xW weight=1 margin=0,0,8,0 pad=16,16,16,16 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+          T "TFR NEAR" size=20 color=#FF8D96A1 font=sans-bold ls=0.1 lp=MxW
+          T "1" size=40 color=#FFD9615A font=mono-bold lp=MxW
+          T "IN 50 NM" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 pad=16,16,16,16 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+          T "GND STOP" size=20 color=#FF8D96A1 font=sans-bold ls=0.1 lp=MxW
+          T "ALL" size=40 color=#FFD9615A font=mono-bold lp=MxW
+          T "NATIONWIDE" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 pad=16,16,16,16 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+          T "DELAY PGM" size=20 color=#FF8D96A1 font=sans-bold ls=0.1 lp=MxW
+          T "4" size=40 color=#FFD9A441 font=mono-bold lp=MxW
+          T "AIRPORTS" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
+        V lp=0xM weight=1 pad=16,16,16,16 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+          T "GPS" size=20 color=#FF8D96A1 font=sans-bold ls=0.1 lp=MxW
+          T "OK" size=40 color=#FF5FB37A font=mono-bold lp=MxW
+          T "YESTERDAY" size=20 color=#FF8D96A1 font=mono-bold maxLines=1 lp=MxW
+      T "TOOLS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H lp=MxW
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Near you: 2 NOW · 50 NM"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Near you" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "2 NOW · 50 NM" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alert zones: 2 ZONES · 4 NOW"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Alert zones" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NOW" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "2 ZONES · 4 NOW" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Airspace: NAT GS · 4 GDP · 10 DLY"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "Airspace" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "STOP" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "NAT GS · 4 GDP · 10 DLY" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="TFRs: 1 NEAR · 55 US"
+          View lp=Mx6 bg={rect fill=#FFD9615A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "TFRs" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+            T "1 NEAR · 55 US" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      H lp=MxW pad=0,12,0,0
+        V lp=0xW weight=1 margin=0,0,8,0 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="GPS: NO DEGRADED GPS REPORTED NEAR YOU"
+          View lp=Mx6 bg={rect fill=#FF5FB37A r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "GPS" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "GOOD" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FF5FB37A r=4}
+            T "NO DEGRADED GPS REPORTED NEAR YOU" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+        V lp=0xM weight=1 minH=208 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="NOTAMs: 1 NEAR · 211 IN FORCE"
+          View lp=Mx6 bg={rect fill=#FFD9A441 r=4}
+          V lp=MxW pad=20,16,20,20
+            H grav=0x800013 lp=MxW
+              T "NOTAMs" size=34 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+              T "NEAR" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+            T "1 NEAR · 211 IN FORCE" size=22 color=#FFC3CAD2 font=mono-bold maxLines=1 ellipsize=END lp=MxW pad=0,56,0,0
+      T "ON THE MAP" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "TFR shapes" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Labels" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "GPS interference (worldwide)" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Airspace notices" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "6 OF 6 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Airspace layers" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "6 ON  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": - => page 0 TFR-TAK | "TFR NEAR" | views c7cca427
+tap "Refresh": refresh => page 0 TFR-TAK | "TFR NEAR" | views c7cca427
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "Near you: 2 NOW · 50 NM": onPage 6 => page 6 NEAR YOU | "10 NM" | views a8cec177
+tap "Alert zones: 2 ZONES · 4 NOW": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e0501ac0
+tap "Airspace: NAT GS · 4 GDP · 10 DLY": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "TFRs: 1 NEAR · 55 US": onPage 2 => page 2 TFRS | "FAA data as of 1400Z (1 min ago)" | views 1acee28f
+tap "ON": setMapVisible false => page 0 TFR-TAK | "TFR NEAR" | views 01cb4aac
+tap "ON": setLabelsVisible false => page 0 TFR-TAK | "TFR NEAR" | views d079f8d8
+tap "OFF": setGpsLayer true => page 0 TFR-TAK | "TFR NEAR" | views 67aca30d
+tap "Airspace notices": onPage 4 => page 4 NOTAMS | "SOURCES · TAP ONE FOR ITS LIST" | views d88eca43
+
+##### 58. near you, at DC
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "NEAR YOU" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 200 nautical miles"
+      T "IN FORCE NOW · WITHIN 50 NM · 1" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFE53935} clickable onClick
+        V lp=0xW weight=1
+          T "Security · WASHINGTON, DC., WASHINGTON, D.C." size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "ACTIVE (no published end)" size=24 color=#FFD9615A font=mono-bold lp=MxW
+          T "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "inside" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map"
+      T "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "ALERTS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alert me to new ones near me" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Alert zones, and what to alert to" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "GPS quality near you" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "GOOD  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 7a1044e1
+tap "Refresh": refresh => page 6 NEAR YOU | "10 NM" | views b9dfeacd
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | views 369974e4
+tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views d145222f
+tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views b9dfeacd
+tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views 0d5a23bd
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C.": - => page 6 NEAR YOU | "‹  Near you" | views 4ec590d3
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map": goTo 4/9383 => page 6 NEAR YOU | "10 NM" | views b9dfeacd
+
+##### 59. near you, at London, 200 NM, every source
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "NEAR YOU" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "2130Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 200 nautical miles"
+      T "IN FORCE NOW · WITHIN 200 NM · 3" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFEF5350} clickable onClick
+        V lp=0xW weight=1
+          T "Temporary restricted area" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "ACTIVE until Jan 5, 2027 1800Z (18:00 UTC)" size=24 color=#FFD9615A font=mono-bold lp=MxW
+          T "Airspace restriction · SFC–2,500 ft MSL · EGGN J9001/26" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "inside" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Temporary restricted area on the map"
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFFFB300} clickable onClick
+        V lp=0xW weight=1
+          T "Unmanned aircraft" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "IN FORCE until Jan 28, 2027 1642Z (16:42 UTC) · SR–SS" size=24 color=#FFD9A441 font=mono-bold lp=MxW
+          T "Airspace warning · SFC–1,600 ft MSL · EGGN H9003/26" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "67 NM" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Unmanned aircraft on the map"
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFEC407A} clickable onClick
+        V lp=0xW weight=1
+          T "Missile, gun or rocket firing" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "ACTIVE until Jan 10, 2027 2359Z (23:59 UTC)" size=24 color=#FFD9615A font=mono-bold lp=MxW
+          T "Missile or gunnery area · SFC–10,000 ft MSL · EGGN H9004/26" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "145 NM" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Missile, gun or rocket firing on the map"
+      T "Out of date or missing: TFRs." size=26 color=#FFD9A441 font=sans lp=MxW pad=0,4,0,4
+      T "2 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "ALERTS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alert me to new ones near me" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Alert zones, and what to alert to" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "GPS quality near you" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "NO DATA  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 908f13e2
+tap "Refresh": refresh => page 6 NEAR YOU | "10 NM" | views 6ef35a9b
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 2c70706f
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 2c70706f
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 2c70706f
+tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | views fa0a4f66
+tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views e858175c
+tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views 832da74e
+tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views b63452fc
+tap "Temporary restricted area": - => page 6 NEAR YOU | "‹  Near you" | views ee12bf8a
+tap "Show Temporary restricted area on the map": zoomTo 51.46667,-0.21667,51.53333,-0.11667 => page 6 NEAR YOU | "10 NM" | views 6ef35a9b
+tap "Show Unmanned aircraft on the map": zoomTo 52.24168,-1.51356,52.25832,-1.48644 => page 6 NEAR YOU | "10 NM" | views 6ef35a9b
+tap "Show Missile, gun or rocket firing on the map": zoomTo 50.91667,-4.08333,51.08333,-3.91667 => page 6 NEAR YOU | "10 NM" | views 6ef35a9b
+
+##### 60. near you, sources old or failing, two off
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "NEAR YOU" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1601Z · STALE" size=22 color=#FFD9A441 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 200 nautical miles"
+      T "IN FORCE NOW · WITHIN 25 NM · 0" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      T "None published that these sources have." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "Out of date or missing: TFRs, Overseas security notices, UK airspace NOTAMs." size=26 color=#FFD9A441 font=sans lp=MxW pad=0,4,0,4
+      T "Switched off, so not in this list: European conflict zone bulletins, Aviation weather warnings." size=26 color=#FFD9A441 font=sans lp=MxW pad=0,4,0,4
+      T "16 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "ALERTS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alert me to new ones near me" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Alert zones, and what to alert to" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "GPS quality near you" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "NO DATA  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 34c19e55
+tap "Refresh": refresh => page 6 NEAR YOU | "10 NM" | views 6ab10d44
+tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | views f3eced93
+tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views 6ab10d44
+tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views a414c4e9
+tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views 2c41c353
+tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 1533efd7
+tap "GPS quality near you": onPage 3 => page 3 GPS | "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" | views cd2f3785
+
+##### 61. near you, no position
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "NEAR YOU" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 200 nautical miles"
+      T "No position yet: this page fills in once it is known." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "ALERTS" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alert me to new ones near me" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Alert zones, and what to alert to" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,24,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "GPS quality near you" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "NO DATA  ›" size=24 color=#FFC3CAD2 font=mono-bold lp=WxW
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 95f2fde3
+tap "Refresh": refresh => page 6 NEAR YOU | "10 NM" | views b6c1be6d
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "Within 10 nautical miles": setNearNm 10 => page 6 NEAR YOU | "10 NM" | views 3eafd624
+tap "Within 25 nautical miles": setNearNm 25 => page 6 NEAR YOU | "10 NM" | views fd4b4ef6
+tap "Within 50 nautical miles": setNearNm 50 => page 6 NEAR YOU | "10 NM" | views b6c1be6d
+tap "Within 100 nautical miles": setNearNm 100 => page 6 NEAR YOU | "10 NM" | views d6e82033
+tap "Alert zones, and what to alert to": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views f55ea50c
+
+##### 62. alert zones, none yet
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "ALERT ZONES" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "<clock>" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+    V lp=MxW pad=0,8,0,0
+      T "Get the same alerts for a place you are not at, such as a disaster area. Move the map over it, then add a zone: you can name, move and resize it." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      H lp=MxW pad=0,8,0,0
+        T "+  Add a zone at the map's centre" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "ALERT ME TO · NEAR YOU AND IN YOUR ZONES" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "New TFRs" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "National ground stops and events" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Airport ground stops and closures" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Overseas security notices" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "European conflict zone bulletins" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Rocket, missile and firing areas" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "GPS jamming tests" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "UK airspace NOTAMs" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Aviation weather warnings" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 531cf15a
+tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
+tap "+  Add a zone at the map's centre": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views bf0315d5
+tap "ON": setAlertsTo TFR false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views cc38c07a
+tap "ON": setAlertsTo NATIONAL false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views fab282e3
+tap "ON": setAlertsTo AIRPORT false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views d0b645e9
+
+##### 63. alert zones, three, UK off
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "ALERT ZONES" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      T "Get the same alerts for a place you are not at, such as a disaster area. Move the map over it, then add a zone: you can name, move and resize it." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      H lp=MxW pad=0,8,0,0
+        T "+  Add a zone at the map's centre" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "YOUR ZONES · 3" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=20,12,12,12 minH=104 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        View lp=28x28 margin=0,0,20,0 bg={rect fill=#4069F0AE r=4 stroke=4 #FF69F0AE}
+        V lp=0xW weight=1
+          T "Guantanamo" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "50 NM · 1 NOW" size=22 color=#FFD9A441 font=mono-bold lp=MxW
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Alerts for Guantanamo, on"
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=20,12,12,12 minH=104 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        View lp=28x28 margin=0,0,20,0 bg={rect fill=#409E9E9E r=4 stroke=4 #FF9E9E9E}
+        V lp=0xW weight=1
+          T "London" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "200 NM · 0 NOW" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW
+        T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Alerts for London, off"
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=20,12,12,12 minH=104 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        View lp=28x28 margin=0,0,20,0 bg={rect fill=#4069F0AE r=4 stroke=4 #FF69F0AE}
+        V lp=0xW weight=1
+          T "Zone 3" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "25 NM · 2 NOW" size=22 color=#FFD9A441 font=mono-bold lp=MxW
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Alerts for Zone 3, on"
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Zones on the map" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      T "ALERT ME TO · NEAR YOU AND IN YOUR ZONES" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "New TFRs" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "National ground stops and events" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Airport ground stops and closures" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Overseas security notices" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "European conflict zone bulletins" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Rocket, missile and firing areas" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "GPS jamming tests" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "UK airspace NOTAMs (source is off)" size=28 color=#FF8D96A1 font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} disabled alpha=0.4 clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Aviation weather warnings" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "OFF" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 0 => page 0 TFR-TAK | "TFR NEAR" | views 6f096ae3
+tap "Refresh": refresh => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e71d6f35
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "+  Add a zone at the map's centre": newZone => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views e71d6f35
+tap "Guantanamo": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views 5c82a4f2
+tap "Alerts for Guantanamo, on": setZoneAlerts z1 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views a4a7f8f2
+tap "London": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views b7cdf7f0
+tap "Alerts for London, off": setZoneAlerts z2 true => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 3bad5046
+tap "Zone 3": onPage 7 => page 7 ALERT ZONES | "‹  Alert zones" | views 59da3e76
+tap "Alerts for Zone 3, on": setZoneAlerts z7 false => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views b98a4d0d
+
+##### 64. alert zone: Guantanamo, from DC
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "ALERT ZONES" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW
+        T "‹  Alert zones" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Show on map" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "Guantanamo" size=34 color=#FFE6E9ED font=sans-bold lp=MxW pad=0,20,0,4
+      T "19.907° N, 75.207° W" size=26 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,0,0,8
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 200 nautical miles"
+      H lp=MxW pad=0,8,0,0
+        T "Rename" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Move to map centre" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Delete" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alerts for this zone" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      T "IN FORCE NOW · WITHIN 50 NM · 1" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFE53935} clickable onClick
+        V lp=0xW weight=1
+          T "Cuba" size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "ACTIVE until Dec 30, 2026 1900Z (19:00 UTC)" size=24 color=#FFD9615A font=mono-bold lp=MxW
+          T "Prohibition · SFC–UNL · KICZ A0062/26" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "inside" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Cuba on the map"
+      T "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 292b809b
+tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views e6357b23
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views f7732525
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 292b809b
+tap "Show on map": zoomTo 19.07317,-76.09818,20.73983,-74.31602 => page 7 ALERT ZONES | "‹  Alert zones" | views e6357b23
+tap "Within 10 nautical miles": setZoneNm z1 10 => page 7 ALERT ZONES | "‹  Alert zones" | views 011fa316
+tap "Within 25 nautical miles": setZoneNm z1 25 => page 7 ALERT ZONES | "‹  Alert zones" | views 75898c57
+tap "Cuba": - => page 7 ALERT ZONES | "‹  Guantanamo" | views c5db14a5
+tap "Show Cuba on the map": zoomTo 18.58,-76.82806,21.96833,-73.33333 => page 7 ALERT ZONES | "‹  Alert zones" | views e6357b23
+
+##### 65. alert zone: DC, no position
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "ALERT ZONES" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C1C1D r=8 stroke=2 #FFD9615A} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9615A r=4}
+          T "NATIONAL GROUND STOP" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 111 · SINCE 2053Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "NATION WIDE AIRBORNE HOLDING" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 116 · SINCE 2100Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+      V lp=MxW margin=0,0,0,8 pad=24,20,24,20 bg={rect fill=#FF2C231B r=8 stroke=2 #FFD9A441} clickable onClick
+        H grav=0x800013 lp=MxW
+          T "NATIONAL" size=20 color=#FF111316 font=sans-bold lp=WxW pad=10,4,10,4 bg={rect fill=#FFD9A441 r=4}
+          T "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" size=30 color=#FFE6E9ED font=sans-bold lp=0xW weight=1 pad=16,0,0,0
+        T "ADVZY 108 · SINCE 2030Z  ›" size=22 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,8,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW
+        T "‹  Alert zones" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Show on map" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "Zone 3" size=34 color=#FFE6E9ED font=sans-bold lp=MxW pad=0,20,0,4
+      T "38.898° N, 77.037° W" size=26 color=#FFC3CAD2 font=mono-bold lp=MxW pad=0,0,0,8
+      H lp=MxW pad=0,12,0,4
+        T "10 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 10 nautical miles"
+        T "25 NM" size=22 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick desc="Within 25 nautical miles"
+        T "50 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 50 nautical miles"
+        T "100 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 100 nautical miles"
+        T "200 NM" size=22 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=0xW weight=1 margin=0,0,8,0 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Within 200 nautical miles"
+      H lp=MxW pad=0,8,0,0
+        T "Rename" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Move to map centre" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+        T "Delete" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,8,12,8 minH=96 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138}
+        T "Alerts for this zone" size=28 color=#FFE6E9ED font=sans-bold lp=0xW weight=1
+        T "ON" size=26 color=#FF111316 font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FFE6E9ED r=8} clickable onClick
+      T "IN FORCE NOW · WITHIN 25 NM · 1" size=22 color=#FF8D96A1 font=sans-bold ls=0.15 lp=MxW pad=0,28,0,12
+      H grav=0x800013 lp=MxW margin=0,0,0,8 pad=24,16,20,16 bg={rect fill=#FF16191D r=8 stroke=4 #FFE53935} clickable onClick
+        V lp=0xW weight=1
+          T "Security · WASHINGTON, DC., WASHINGTON, D.C." size=28 color=#FFE6E9ED font=sans-bold lp=MxW
+          T "ACTIVE (no published end)" size=24 color=#FFD9615A font=mono-bold lp=MxW
+          T "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" size=24 color=#FFC3CAD2 font=sans lp=MxW
+        V grav=0x800015 lp=WxW
+          T "inside" size=26 color=#FFE6E9ED font=mono-bold lp=MxW
+          T "MAP" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minWidth=144 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map"
+      T "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 9e7c568d
+tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views 78ce4f99
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "NATIONAL": onPage 1 => page 1 AIRSPACE | "FAA status 1 min ago" | views 477b63b9
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 9e7c568d
+tap "Show on map": zoomTo 38.48103,-77.57505,39.31437,-76.49795 => page 7 ALERT ZONES | "‹  Alert zones" | views 78ce4f99
+tap "Within 10 nautical miles": setZoneNm z7 10 => page 7 ALERT ZONES | "‹  Alert zones" | views ebae9403
+tap "Within 25 nautical miles": setZoneNm z7 25 => page 7 ALERT ZONES | "‹  Alert zones" | views 78ce4f99
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C.": - => page 7 ALERT ZONES | "‹  Zone 3" | views 5a1a2bb3
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map": goTo 4/9383 => page 7 ALERT ZONES | "‹  Alert zones" | views 78ce4f99
+
+##### 66. alert zone: deleted meanwhile
+Scroll fill bg=#FF111316
+  V lp=MxW pad=24,16,24,24
+    H grav=0x800013 lp=MxW
+      T "‹" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 margin=0,0,20,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Back"
+      T "ALERT ZONES" size=36 color=#FFE6E9ED font=sans-bold ls=0.15 lp=WxW
+      T "1401Z" size=22 color=#FF8D96A1 font=mono-bold lp=0xW weight=1 pad=20,0,0,0
+      T "↻" size=40 color=#FFE6E9ED font=sans-bold grav=0x11 lp=88x88 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick desc="Refresh"
+    V lp=MxW pad=0,16,0,0
+    V lp=MxW pad=0,8,0,0
+      H lp=MxW
+        T "‹  Alert zones" size=26 color=#FFE6E9ED font=sans-bold ls=0.06 grav=0x11 minHeight=88 lp=WxW margin=0,4,12,4 pad=24,0,24,0 bg={rect fill=#FF16191D r=8 stroke=2 #FF2B3138} clickable onClick
+      T "This zone was deleted." size=26 color=#FFC3CAD2 font=sans lp=MxW pad=0,8,0,8
+      T "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." size=22 color=#FF8D96A1 font=sans lp=MxW pad=0,32,0,8
+tap "Back": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 17c64fe2
+tap "Refresh": refresh => page 7 ALERT ZONES | "‹  Alert zones" | views fb93f6d9
+tap "‹  Alert zones": onPage 7 => page 7 ALERT ZONES | "Get the same alerts for a place you are not at, such as a disaster are…" | views 17c64fe2

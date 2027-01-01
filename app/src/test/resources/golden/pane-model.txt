@@ -10,6 +10,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "NO POSITION YET" "—" DIM -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -22,15 +25,15 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 76c982c7
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 76c982c7
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model e41e5e46
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model e41e5e46
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model ca5e3c18
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model eb972951
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model ab7c57bb
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model ddcae1ea
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 8ff85450
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model b6afa347
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 49459b8b
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 378899ff
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model ca468451
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 64b651a8
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model ddcae1ea
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -46,6 +49,9 @@ tiles
   tile "GPS" "OK" "YESTERDAY" GO
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "1 NOW · 50 NM" "NEAR" STOP -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
   big "TFRs" "1 NEAR · 55 US" "NEAR" STOP -> PAGE 2
 big-buttons pad=6
@@ -58,18 +64,18 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "6 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model cd97335d
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model cd97335d
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model b4de4326
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model b4de4326
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 5ee40a2d
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fe61331f
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model d634f852
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 28af9b21
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 50db3120
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 8e63b9ac
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 4b2157d7
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model ed6fd40f
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model fd7c57ad
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 9e4f1042
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 28af9b21
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 71c0ef68
 
@@ -85,6 +91,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "NO POSITION YET" "—" DIM -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
   big "TFRs" "55 US" "OK" GO -> PAGE 2
 big-buttons pad=6
@@ -97,18 +106,18 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "6 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 01d5b7f1
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 01d5b7f1
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 23aee37b
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 23aee37b
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model fb1b6abb
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fe61331f
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 4b2d0d69
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 3928f1c1
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model fed7e9b5
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 06739f86
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 581ddd59
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 8b3afb7f
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 83e9f723
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 9cbfd9f2
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model be4b0f09
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model fed7e9b5
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 71c0ef68
 
@@ -124,6 +133,9 @@ tiles
   tile "GPS" "BAD" "YESTERDAY" STOP
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "0 NOW · 50 NM" "OK" GO -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
   big "TFRs" "0 NEAR · 55 US" "OK" GO -> PAGE 2
 big-buttons pad=6
@@ -136,18 +148,18 @@ toggle "GPS interference (worldwide)" on -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "6 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 9fdcd40c
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 9fdcd40c
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model cde27a21
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model cde27a21
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 93186e95
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fe61331f
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 19233e86
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 7186e6ae
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 28af9b21
-tap "TFR shapes" TOGGLE_MAP: setMapVisible true => page 0 TFR-TAK | tiles | model 672157c4
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 1d3de007
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer false => page 0 TFR-TAK | tiles | model 74fa2fae
+tap "TFR shapes" TOGGLE_MAP: setMapVisible true => page 0 TFR-TAK | tiles | model 283eb291
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 9a07a102
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer false => page 0 TFR-TAK | tiles | model 3c54be6e
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 28af9b21
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 71c0ef68
 
@@ -163,6 +175,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "1 NOW · 50 NM" "NEAR" STOP -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
   big "TFRs" "1 NEAR · 55 US" "NEAR" STOP -> PAGE 2
 big-buttons pad=6
@@ -175,18 +190,18 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 5f840035
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 5f840035
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 3b05856f
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 3b05856f
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model a6803e60
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model dd122171
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "STALE · FAA status 2 h 1 min ago" 13 DIM2 SANS pad=4,4 | model 5e2b490c
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model c9d9b998
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 9141e82a
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 31126bbb
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 2b252f1d
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 7d7fc329
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 76fdba44
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 189dfcab
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 4b70da48
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 738f3688
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 31126bbb
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 3b59a367
 
@@ -199,6 +214,9 @@ tiles
   tile "GPS" "OK" "YESTERDAY" GO
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "LOADING…" "…" DIM -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -211,15 +229,15 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model dd7605e1
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model dd7605e1
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 0b67ec5b
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 0b67ec5b
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 437539ba
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 53dec317
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 52bb15b8
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 5ffceafe
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 594d3d30
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 6f3f357b
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 41e07a92
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 48a97fab
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model a9aa2c68
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 52bb15b8
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -261,7 +279,7 @@ airport "SNA" "CLSD" STOP "Closed DLY 0730-1415" "See NOTAM" "1,988 NM" -> AIRPO
 airport "LAX" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605" "See NOTAM" "2,008 NM" -> AIRPORT LAX/CLSD/1779906360000
 airport "SFO" "GDP" CAUTION "Avg 2 h 18, max 11 h 30" "wind" "2,122 NM" -> AIRPORT SFO/GDP/1794595500000
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model cd97335d
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model b4de4326
 tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "EWR" AIRPORT EWR/DEP/1794606600000: - => page 1 AIRSPACE | buttons pad=0 | model 4899b5c2
 tap "TEB" AIRPORT TEB/DEP/1794605220000: - => page 1 AIRSPACE | buttons pad=0 | model fbd68e61
@@ -306,7 +324,7 @@ airport "PHX" "DEP" CAUTION "Departures 30 minutes to 44 minutes, decreasing" "T
 airport "SAN" "DEP" CAUTION "Departures 16 minutes to 30 minutes, increasing" "VOL:Volume" "" -> AIRPORT SAN/DEP/1794601800000
 airport "TEB" "DEP" CAUTION "Departures 1 hour and 31 minutes to 1 hour and 45 minutes, increasing" "EQ:FAA (equipment)" "" -> AIRPORT TEB/DEP/1794605220000
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model a220c409
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e5c6284e
 tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "SAVED COPY · FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a400251e
 tap "BDL" AIRPORT BDL/CLSD/1794605940000: - => page 1 AIRSPACE | buttons pad=0 | model 6496dd81
 tap "LAS" AIRPORT LAS/CLSD/1793215560000: - => page 1 AIRSPACE | buttons pad=0 | model fadb3ee5
@@ -322,7 +340,7 @@ text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
 text "Command Center advisories not received yet." 13 DIM2 SANS pad=4,4
 text "AIRPORTS · NEAREST FIRST · 0" 11 DIM BOLD ls=0.15 pad=14,6
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 943b6a6e
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 3dff0ddc
 tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "No answer from the FAA yet" 13 DIM2 SANS pad=4,4 | model 64dedb08
 
 ##### 10. airspace, advisories not read yet
@@ -352,7 +370,7 @@ airport "SNA" "CLSD" STOP "Closed DLY 0730-1415" "See NOTAM" "1,988 NM" -> AIRPO
 airport "LAX" "CLSD" CAUTION "Closed TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605" "See NOTAM" "2,008 NM" -> AIRPORT LAX/CLSD/1779906360000
 airport "SFO" "GDP" CAUTION "Avg 2 h 18, max 11 h 30" "wind" "2,122 NM" -> AIRPORT SFO/GDP/1794595500000
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 58d444d3
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 6cc58a18
 tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "STALE · FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a32ba2bc
 tap "EWR" AIRPORT EWR/DEP/1794606600000: - => page 1 AIRSPACE | buttons pad=0 | model a9f35955
 tap "TEB" AIRPORT TEB/DEP/1794605220000: - => page 1 AIRSPACE | buttons pad=0 | model 61578a7c
@@ -366,7 +384,7 @@ text "NATIONAL · FAA COMMAND CENTER" 11 DIM BOLD ls=0.15 pad=14,6
 text "Checking…" 13 DIM2 SANS pad=4,4
 text "AIRPORTS · NEAREST FIRST · 0" 11 DIM BOLD ls=0.15 pad=14,6
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 081a0fbf
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model c0834587
 tap "Refresh" REFRESH: refresh => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 2acb3cba
 
 ##### 12. airport detail, first airport from DC
@@ -529,7 +547,7 @@ tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UT
 tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
   note "No map graphic in the FAA data. Read the NOTAM text."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model cd97335d
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model b4de4326
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
@@ -641,7 +659,7 @@ tfr "Security · U.S MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC
 tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UTC)" STOP "SFC–SFC · FDC 6/9978" "" #FFE53935 solid -> DETAIL 6/9978
   note "No map graphic in the FAA data. Read the NOTAM text."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model fd526e9f
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 53f844fc
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 9a6acaab
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
@@ -724,7 +742,7 @@ tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UT
 tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
   note "No map graphic in the FAA data. Read the NOTAM text."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 081a0fbf
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model c0834587
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
 tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 08c98d53
 tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model dad2b8e9
@@ -861,7 +879,7 @@ tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UT
 tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
   note "No map graphic in the FAA data. Read the NOTAM text."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 101dc62b
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e2ad8158
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
 tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 464d53ab
 tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (26 h 1 min ago)" 12 CAUTION MONO pad=6,2 | model 85fc5a37
@@ -887,7 +905,7 @@ choices
   button "+ ENDED" -> FILTER_ENDED
 text "The FAA lists no TFRs." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 9e681747
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 644aae4f
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model e9b2fea0
 tap "ALL TYPES" FILTER_ALL: setSecurityOnly false => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model e9b2fea0
 tap "SECURITY & VIP" FILTER_SECURITY: setSecurityOnly true => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 6ce02d26
@@ -900,7 +918,7 @@ national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" 
 national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
 text "Starting…" 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 74744395
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model f8cb9521
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model cdc6a302
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model cca6b747
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model cca6b747
@@ -1001,7 +1019,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 8107457c
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 1af55fa2
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 9b9925ef
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model a9a31b18
@@ -1034,7 +1052,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model dd7605e1
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 0b67ec5b
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 53dec317
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 951d5631
 tap "GPS jamming tests, on" FEED_ON_MAP GPS_TESTS off: setFeedOn GPS_TESTS false => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 1315a8c8
@@ -1059,7 +1077,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 76c982c7
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e41e5e46
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model a2cc0507
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 2621bd7b
 tap "GPS jamming tests, on" FEED_ON_MAP GPS_TESTS off: setFeedOn GPS_TESTS false => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 812aae7a
@@ -1084,7 +1102,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model cc178a41
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 8ec82163
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model f0ec57ab
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model c3aa72ed
 tap "GPS jamming tests, on" FEED_ON_MAP GPS_TESTS off: setFeedOn GPS_TESTS false => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 6134567e
@@ -1141,7 +1159,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model fc85ed6e
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 06a8d49f
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e1b07013
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 23fc78b1
 tap "here · 50% of 8 · 12-13Z" PAN 54.75000,20.75000: panTo 54.75,20.75 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e1b07013
@@ -1170,7 +1188,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0)." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 081a0fbf
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model c0834587
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 2c4e687e
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 95341643
 tap "GPS jamming tests, on" FEED_ON_MAP GPS_TESTS off: setFeedOn GPS_TESTS false => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model a2ff9bdb
@@ -1201,7 +1219,7 @@ text "WHAT IS NOT HERE" 11 DIM BOLD ls=0.15 pad=14,6
 notam-card "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures."
   how "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 4ea2d5ff
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 1286ef78
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 28af9b21
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
@@ -1248,7 +1266,7 @@ buttons pad=8
   button "Update now" -> UPDATE_AIRSPACE
 text "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 0b434474
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model d286d3da
 tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 71c0ef68
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
@@ -1293,7 +1311,7 @@ buttons pad=8
   button "Update now" -> UPDATE_AIRSPACE
 text "Source: FAA aeronautical data (ADDS), the data behind the FAA's charts. Saved copies are refreshed weekly while switched on. Restricted areas and MOAs are only active at published times or by NOTAM: tap one for its schedule. Drone ceilings: download by area, zoomed in, kept 28 days." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 081a0fbf
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model c0834587
 tap "Refresh" REFRESH: refresh => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 36fa8a48
 tap "Prohibited areas: OFF" LAYER PROHIBITED on: setAirLayer PROHIBITED true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 36fa8a48
 tap "DC SFRA and special rules areas: OFF" LAYER SPECIAL_RULES on: setAirLayer SPECIAL_RULES true => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 36fa8a48
@@ -1462,7 +1480,7 @@ tfr "Security · U.S. MEXICO BORDER, TEXAS" "ACTIVE until Oct 19 2359Z (23:59 UT
 tfr "Special · UNITED STATES" "ACTIVE (no published end)" STOP "SFC–FL999 · FDC 1/5060" "" #FF757575 solid -> DETAIL 1/5060
   note "No map graphic in the FAA data. Read the NOTAM text."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 4ea2d5ff
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 1286ef78
 tap "Refresh" REFRESH: refresh => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
 tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
 tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
@@ -1503,6 +1521,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "1 NOW · 50 NM" "NEAR" STOP -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -1515,15 +1536,15 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model aa184741
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model aa184741
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 002664d5
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 002664d5
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 2480a5eb
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 895badb9
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 252bfa6e
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 0ed49538
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model d2746e2f
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model dca108cc
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 7be3cd5c
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model ef099da8
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model bc496c94
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 252bfa6e
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -1553,7 +1574,7 @@ text "WHAT IS NOT HERE" 11 DIM BOLD ls=0.15 pad=14,6
 notam-card "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures."
   how "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model aa184741
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 002664d5
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 252bfa6e
 tap "Overseas security notices, on" FEED_ON_MAP OVERSEAS off: setFeedOn OVERSEAS false => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 4b602391
 tap "European conflict zone bulletins, on" FEED_ON_MAP EUROPE off: setFeedOn EUROPE false => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model cee792a9
@@ -1681,6 +1702,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "1 NOW · 50 NM" "NEAR" CAUTION -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -1693,15 +1717,15 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model b028ac34
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model b028ac34
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 0246cda5
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 0246cda5
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 3eda3d39
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model e1dcbc91
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 29804a5f
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 42b5cb23
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 85444dd6
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 5d0ce2e7
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model e8ba5728
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 28c63eb4
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model f59d8e10
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 29804a5f
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -1714,6 +1738,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "0 NOW · 50 NM" "OK" GO -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -1727,15 +1754,15 @@ link "Airspace notices" "4 OF 6 ON  ›" -> PAGE 4
 text "Out of date or missing: Overseas security notices, UK airspace NOTAMs." 13 CAUTION SANS pad=2,2
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model e2fb3ff7
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model e2fb3ff7
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model a1aa0de2
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model a1aa0de2
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model f9310570
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model de22709a
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 71205456
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model bdca72c7
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 0aee5e9b
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 333259be
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 0da0793c
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 69c7e471
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 1e7e62a0
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 93053fb5
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model bdca72c7
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -1748,6 +1775,9 @@ tiles
   tile "GPS" "—" "…" DIM
 text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
 big-buttons pad=0
+  big "Near you" "0 NOW · 50 NM" "OK" GO -> PAGE 6
+  big "Alert zones" "WATCH ANOTHER PLACE" "NONE" DIM -> PAGE 7
+big-buttons pad=6
   big "Airspace" "CHECKING…" "…" DIM -> PAGE 1
   big "TFRs" "LOADING…" "…" GO -> PAGE 2
 big-buttons pad=6
@@ -1760,15 +1790,15 @@ toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
 link "Airspace notices" "0 OF 6 ON  ›" -> PAGE 4
 link "Airspace layers" "0 ON  ›" -> PAGE 5
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 9c6e4e4f
-tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 9c6e4e4f
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model 9b82d489
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model 9b82d489
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model 88d2a676
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 10ace3e6
 tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "Checking FAA airspace status…" 13 DIM2 SANS pad=4,4 | model 5e40cdcc
 tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "Starting…" 13 DIM2 SANS pad=4,4 | model 49b02f5c
-tap "GPS" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model c248abc8
-tap "NOTAMs" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model e23cb52f
-tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 8d2a5a3e
-tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 3e774231
-tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 5035463b
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 0475b10a
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 2df85f6f
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model b68bc63d
 tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model e23cb52f
 tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 9f87efd7
 
@@ -1810,7 +1840,7 @@ text "WHAT IS NOT HERE" 11 DIM BOLD ls=0.15 pad=14,6
 notam-card "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures."
   how "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 1d95a352
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model dc96db63
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 1cc2ea25
 tap "Overseas security notices, on" FEED_ON_MAP OVERSEAS off: setFeedOn OVERSEAS false => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 989facbd
 tap "European conflict zone bulletins, on" FEED_ON_MAP EUROPE off: setFeedOn EUROPE false => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model b67a7501
@@ -1848,7 +1878,7 @@ text "WHAT IS NOT HERE" 11 DIM BOLD ls=0.15 pad=14,6
 notam-card "Other countries' own NOTAMs (Canada's and Mexico's too), except the United Kingdom's: their lists are not open to apps like this one. And U.S. NOTAMs such as ATC and navaid outages or airport closures."
   how "The U.S. ones come from the FAA's NOTAM service, which needs a free key of your own (email NOTAMS@faa.gov for a client ID and secret). Entering one here is planned for a coming version."
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e2fb3ff7
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model a1aa0de2
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model bdca72c7
 tap "Overseas security notices, on" FEED_ON_MAP OVERSEAS off: setFeedOn OVERSEAS false => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 612e83fb
 tap "European conflict zone bulletins, off" FEED_ON_MAP EUROPE on: setFeedOn EUROPE true => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model c2917c33
@@ -2131,7 +2161,7 @@ text "HOW THIS WORKS" 11 DIM BOLD ls=0.15 pad=14,6
 text "Aircraft broadcast how accurate their GPS position is (ADS-B). Every day, S2Underground's gps-quality-daily reads the previous day of the whole sky from adsb.lol and marks the squares where aircraft in the air reported position accuracy and integrity below the ADS-B Out minimums for 30 s or more, confirmed by another aircraft within the hour. Parked aircraft, radar rebroadcasts, uncertified receivers and receivers faulty all day are left out. Percent = (bad - 1) / aircraft, as on GPSJam: 2-10% medium, over 10% high. Measured at altitude: on the ground the effect is usually smaller; it can't tell jamming from spoofing or a test." 13 DIM2 SANS pad=4,4
 text "Every device downloads the same file once a day (about 100 KB): nothing about you or your map is sent. Kept on the device for offline use. Contains data from adsb.lol (ODbL 1.0). Processed by S2Underground gps-quality-daily." 13 DIM2 SANS pad=4,4
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model e6be36dd
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 86aa1276
 tap "Refresh" REFRESH: refresh => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 29318993
 tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model a9237d51
 tap "GPS jamming tests, on" FEED_ON_MAP GPS_TESTS off: setFeedOn GPS_TESTS false => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 26839d4a
@@ -2219,9 +2249,9 @@ buttons pad=0
   button "Show on map" -> ZOOM 28.25000,-120.65000,34.66667,-117.26667
 text "NAVAREA XII 916/26 · Rocket or space debris\nNorth Pacific, California\nRocket, missile and firing areas (NGA), not a TFR\nEffective: Jan 4, 2027 0011Z (00:11 UTC)\nEnds: Jan 10, 2027 0431Z (04:31 UTC)\nActive times:\n  Jan 4 0011Z to Jan 4 0454Z\n  Jan 4 2357Z to Jan 5 0440Z\n  Jan 5 2343Z to Jan 6 0426Z\n  Jan 6 2329Z to Jan 7 0412Z\n  Jan 7 2315Z to Jan 8 0358Z\n  Jan 8 2302Z to Jan 9 0345Z\n  Jan 9 2248Z to Jan 10 0331Z\nNot in force yet\nOn the map: the coordinates it gives.\n\nNOTICE TEXT (the authority; the map is only a depiction):\n\nNORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:\n   A. 040011Z TO 040434Z JAN 27, ALTERNATE\n      042357Z TO 050420Z, 052343Z TO 060406Z,\n      062329Z TO 070352Z, 072315Z TO 080338Z,\n      082302Z TO 090325Z AND 092248Z TO\n      100311Z JAN 27 IN AREA BOUND BY\n      32-05.00N 119-08.00W, 32-30.00N 119-18.00W,\n      33-15.00N 119-38.00W, 34-12.00N 120-06.00W,\n      34-31.00N 120-18.00W, 34-40.00N 120-38.00W,\n      34-36.00N 120-39.00W, 34-27.00N 120-37.00W,\n      34-19.00N 120-34.00W, 32-05.00N 119-09.00W.\n   B. 040011Z TO 040435Z JAN, ALTERNATE\n      042357Z TO 050421Z, 052343Z TO 060407Z,\n      062329Z TO 070353Z, 072315Z TO 080339Z,\n      082302Z TO 090326Z AND 092248Z TO\n      100312Z JAN 27 IN AREA BOUND BY\n      30-46.00N 118-15.00W, 31-23.00N 118-47.00W,\n      30-26.00N 118-31.00W, 29-35.00N 118-12.00W,\n      29-52.00N 117-54.00W, 29-48.00N 117-39.00W.\n   C. 040011Z TO 040454Z JAN, ALTERNATE\n      042357Z TO 050440Z, 052343Z TO 060426Z,\n      062329Z TO 070412Z, 072315Z TO 080358Z,\n      082302Z TO 090345Z AND 092248Z TO\n      100331Z JAN 27 IN AREA BOUND BY\n      29-02.00N 117-59.00W, 29-15.00N 118-02.00W,\n      29-24.00N 118-08.00W, 29-35.00N 118-12.00W,\n      29-52.00N 117-54.00W, 29-48.00N 117-39.00W,\n      29-36.00N 117-16.00W, 28-50.00N 117-19.00W,\n      28-15.00N 117-19.00W, 28-16.00N 117-21.00W,\n      28-50.00N 117-49.00W.\n2. CANCEL NAVAREA XII 907/26.\n3. CANCEL THIS MSG 100431Z JAN 27.\n\nSource: msi.nga.mil" 14 TEXT SANS pad=10,0 selectable
 text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
-tap "Back" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 85ea5bc0
+tap "Back" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model cc67bd43
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | buttons pad=0 | model bd1b7598
-tap "‹  NOTAMs" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 85ea5bc0
+tap "‹  NOTAMs" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model cc67bd43
 tap "Show on map" ZOOM 28.25000,-120.65000,34.66667,-117.26667: zoomTo 28.25,-120.65,34.66667,-117.26667 => page 4 NOTAMS | buttons pad=0 | model bd1b7598
 
 ##### 56. UK detail, source switched off
@@ -2236,3 +2266,345 @@ tap "Back" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 
 tap "Refresh" REFRESH: refresh => page 4 NOTAMS | buttons pad=0 | model ab232686
 tap "‹  NOTAMs" BACK: - => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 14b343c7
 tap "Show on map" ZOOM 56.75053,-5.45711,57.24946,-4.54289: zoomTo 56.75053,-5.45711,57.24946,-4.54289 => page 4 NOTAMS | buttons pad=0 | model ab232686
+
+##### 57. home with alert zones, at DC
+header "TFR-TAK" "1401Z · FAA 1 min ago" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+tiles
+  tile "TFR NEAR" "1" "IN 50 NM" STOP
+  tile "GND STOP" "ALL" "NATIONWIDE" STOP
+  tile "DELAY PGM" "4" "AIRPORTS" CAUTION
+  tile "GPS" "OK" "YESTERDAY" GO
+text "TOOLS" 11 DIM BOLD ls=0.15 pad=14,6
+big-buttons pad=0
+  big "Near you" "2 NOW · 50 NM" "NEAR" STOP -> PAGE 6
+  big "Alert zones" "2 ZONES · 4 NOW" "NOW" STOP -> PAGE 7
+big-buttons pad=6
+  big "Airspace" "NAT GS · 4 GDP · 10 DLY" "STOP" STOP -> PAGE 1
+  big "TFRs" "1 NEAR · 55 US" "NEAR" STOP -> PAGE 2
+big-buttons pad=6
+  big "GPS" "NO DEGRADED GPS REPORTED NEAR YOU" "GOOD" GO -> PAGE 3
+  big "NOTAMs" "1 NEAR · 211 IN FORCE" "NEAR" CAUTION -> PAGE 4
+text "ON THE MAP" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "TFR shapes" on -> TOGGLE_MAP
+toggle "Labels" on -> TOGGLE_LABELS
+toggle "GPS interference (worldwide)" off -> TOGGLE_GPS
+link "Airspace notices" "6 OF 6 ON  ›" -> PAGE 4
+link "Airspace layers" "6 ON  ›" -> PAGE 5
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: - => page 0 TFR-TAK | tiles | model fcfe00e9
+tap "Refresh" REFRESH: refresh => page 0 TFR-TAK | tiles | model fcfe00e9
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Near you" PAGE 6: onPage 6 => page 6 NEAR YOU | choices | model d1ac2c87
+tap "Alert zones" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1ade85ba
+tap "Airspace" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "TFRs" PAGE 2: onPage 2 => page 2 TFRS | text "FAA data as of 1400Z (1 min ago)" 12 DIM MONO pad=6,2 | model 515246ed
+tap "TFR shapes" TOGGLE_MAP: setMapVisible false => page 0 TFR-TAK | tiles | model 96507062
+tap "Labels" TOGGLE_LABELS: setLabelsVisible false => page 0 TFR-TAK | tiles | model 3f7f0f8b
+tap "GPS interference (worldwide)" TOGGLE_GPS: setGpsLayer true => page 0 TFR-TAK | tiles | model 303a97cf
+tap "Airspace notices" PAGE 4: onPage 4 => page 4 NOTAMS | text "SOURCES · TAP ONE FOR ITS LIST" 11 DIM BOLD ls=0.15 pad=14,6 | model 4587e740
+tap "Airspace layers" PAGE 5: onPage 5 => page 5 MAP LAYERS | text "Permanent and long-term airspace from the FAA, drawn for the area on scree… | model 71c0ef68
+
+##### 58. near you, at DC
+header back "NEAR YOU" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> NEAR_NM 10
+  button "25 NM" desc="Within 25 nautical miles" -> NEAR_NM 25
+  button "50 NM" selected desc="Within 50 nautical miles" -> NEAR_NM 50
+  button "100 NM" desc="Within 100 nautical miles" -> NEAR_NM 100
+  button "200 NM" desc="Within 200 nautical miles" -> NEAR_NM 200
+text "IN FORCE NOW · WITHIN 50 NM · 1" 11 DIM BOLD ls=0.15 pad=14,6
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "inside" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+text "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
+text "ALERTS" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "Alert me to new ones near me" on -> NEAR_ALERTS off
+link "Alert zones, and what to alert to" "›" -> PAGE 7
+link "GPS quality near you" "GOOD  ›" -> PAGE 3
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 61c18ec5
+tap "Refresh" REFRESH: refresh => page 6 NEAR YOU | choices | model 5ee40a2d
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "Within 10 nautical miles" NEAR_NM 10: setNearNm 10 => page 6 NEAR YOU | choices | model 63b7bf83
+tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | choices | model ed3a2980
+tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model 5ee40a2d
+tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 3aa2ad88
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: - => page 6 NEAR YOU | buttons pad=0 | model f1de5cf9
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 6 NEAR YOU | choices | model 5ee40a2d
+tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model b54c249e
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fe61331f
+tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model d634f852
+
+##### 59. near you, at London, 200 NM, every source
+header back "NEAR YOU" "2130Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> NEAR_NM 10
+  button "25 NM" desc="Within 25 nautical miles" -> NEAR_NM 25
+  button "50 NM" desc="Within 50 nautical miles" -> NEAR_NM 50
+  button "100 NM" desc="Within 100 nautical miles" -> NEAR_NM 100
+  button "200 NM" selected desc="Within 200 nautical miles" -> NEAR_NM 200
+text "IN FORCE NOW · WITHIN 200 NM · 3" 11 DIM BOLD ls=0.15 pad=14,6
+tfr "Temporary restricted area" "ACTIVE until Jan 5, 2027 1800Z (18:00 UTC)" STOP "Airspace restriction · SFC–2,500 ft MSL · EGGN J9001/26" "inside" #FFEF5350 solid -> NOTICE UK:EGGN J9001/26
+  button "MAP" min=72 desc="Show Temporary restricted area on the map" -> ZOOM 51.46667,-0.21667,51.53333,-0.11667
+tfr "Unmanned aircraft" "IN FORCE until Jan 28, 2027 1642Z (16:42 UTC) · SR–SS" CAUTION "Airspace warning · SFC–1,600 ft MSL · EGGN H9003/26" "67 NM" #FFFFB300 solid -> NOTICE UK:EGGN H9003/26
+  button "MAP" min=72 desc="Show Unmanned aircraft on the map" -> ZOOM 52.24168,-1.51356,52.25832,-1.48644
+tfr "Missile, gun or rocket firing" "ACTIVE until Jan 10, 2027 2359Z (23:59 UTC)" STOP "Missile or gunnery area · SFC–10,000 ft MSL · EGGN H9004/26" "145 NM" #FFEC407A solid -> NOTICE UK:EGGN H9004/26
+  button "MAP" min=72 desc="Show Missile, gun or rocket firing on the map" -> ZOOM 50.91667,-4.08333,51.08333,-3.91667
+text "Out of date or missing: TFRs." 13 CAUTION SANS pad=2,2
+text "2 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
+text "ALERTS" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "Alert me to new ones near me" on -> NEAR_ALERTS off
+link "Alert zones, and what to alert to" "›" -> PAGE 7
+link "GPS quality near you" "NO DATA  ›" -> PAGE 3
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model cdfeb883
+tap "Refresh" REFRESH: refresh => page 6 NEAR YOU | choices | model 00b085cf
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 64f474b1
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 64f474b1
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 64f474b1
+tap "Within 10 nautical miles" NEAR_NM 10: setNearNm 10 => page 6 NEAR YOU | choices | model d271c6e2
+tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | choices | model 6b4f2b79
+tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model 7289ebb0
+tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 5b3c313a
+tap "Temporary restricted area" NOTICE UK:EGGN J9001/26: - => page 6 NEAR YOU | buttons pad=0 | model 160b226d
+tap "Show Temporary restricted area on the map" ZOOM 51.46667,-0.21667,51.53333,-0.11667: zoomTo 51.46667,-0.21667,51.53333,-0.11667 => page 6 NEAR YOU | choices | model 00b085cf
+tap "Unmanned aircraft" NOTICE UK:EGGN H9003/26: - => page 6 NEAR YOU | buttons pad=0 | model 367cd51e
+tap "Show Unmanned aircraft on the map" ZOOM 52.24168,-1.51356,52.25832,-1.48644: zoomTo 52.24168,-1.51356,52.25832,-1.48644 => page 6 NEAR YOU | choices | model 00b085cf
+tap "Missile, gun or rocket firing" NOTICE UK:EGGN H9004/26: - => page 6 NEAR YOU | buttons pad=0 | model 45f8fd48
+tap "Show Missile, gun or rocket firing on the map" ZOOM 50.91667,-4.08333,51.08333,-3.91667: zoomTo 50.91667,-4.08333,51.08333,-3.91667 => page 6 NEAR YOU | choices | model 00b085cf
+tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model 908fe23d
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1ebf33c2
+tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 0186c4f0
+
+##### 60. near you, sources old or failing, two off
+header back "NEAR YOU" "1601Z · STALE" CAUTION
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> NEAR_NM 10
+  button "25 NM" selected desc="Within 25 nautical miles" -> NEAR_NM 25
+  button "50 NM" desc="Within 50 nautical miles" -> NEAR_NM 50
+  button "100 NM" desc="Within 100 nautical miles" -> NEAR_NM 100
+  button "200 NM" desc="Within 200 nautical miles" -> NEAR_NM 200
+text "IN FORCE NOW · WITHIN 25 NM · 0" 11 DIM BOLD ls=0.15 pad=14,6
+text "None published that these sources have." 13 DIM2 SANS pad=4,4
+text "Out of date or missing: TFRs, Overseas security notices, UK airspace NOTAMs." 13 CAUTION SANS pad=2,2
+text "Switched off, so not in this list: European conflict zone bulletins, Aviation weather warnings." 13 CAUTION SANS pad=2,2
+text "16 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
+text "ALERTS" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "Alert me to new ones near me" on -> NEAR_ALERTS off
+link "Alert zones, and what to alert to" "›" -> PAGE 7
+link "GPS quality near you" "NO DATA  ›" -> PAGE 3
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 57c1dbcb
+tap "Refresh" REFRESH: refresh => page 6 NEAR YOU | choices | model 45842fb1
+tap "Within 10 nautical miles" NEAR_NM 10: setNearNm 10 => page 6 NEAR YOU | choices | model 5bd8609a
+tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | choices | model 45842fb1
+tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model db8cee1e
+tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 610edc99
+tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model 2678f046
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 40229837
+tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model 45928b13
+
+##### 61. near you, no position
+header back "NEAR YOU" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> NEAR_NM 10
+  button "25 NM" desc="Within 25 nautical miles" -> NEAR_NM 25
+  button "50 NM" selected desc="Within 50 nautical miles" -> NEAR_NM 50
+  button "100 NM" desc="Within 100 nautical miles" -> NEAR_NM 100
+  button "200 NM" desc="Within 200 nautical miles" -> NEAR_NM 200
+text "No position yet: this page fills in once it is known." 13 DIM2 SANS pad=4,4
+text "ALERTS" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "Alert me to new ones near me" on -> NEAR_ALERTS off
+link "Alert zones, and what to alert to" "›" -> PAGE 7
+link "GPS quality near you" "NO DATA  ›" -> PAGE 3
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 30804ef3
+tap "Refresh" REFRESH: refresh => page 6 NEAR YOU | choices | model fb1b6abb
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "Within 10 nautical miles" NEAR_NM 10: setNearNm 10 => page 6 NEAR YOU | choices | model 6456b37f
+tap "Within 25 nautical miles" NEAR_NM 25: setNearNm 25 => page 6 NEAR YOU | choices | model 0380773d
+tap "Within 50 nautical miles" NEAR_NM 50: setNearNm 50 => page 6 NEAR YOU | choices | model fb1b6abb
+tap "Within 100 nautical miles" NEAR_NM 100: setNearNm 100 => page 6 NEAR YOU | choices | model 1b020a4a
+tap "Alert me to new ones near me" NEAR_ALERTS off: setNearAlerts false => page 6 NEAR YOU | choices | model f0ab016f
+tap "Alert zones, and what to alert to" PAGE 7: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model fe61331f
+tap "GPS quality near you" PAGE 3: onPage 3 => page 3 GPS | text "GPS NEAR YOU · 150 NM · YESTERDAY, FROM AIRCRAFT" 11 DIM BOLD ls=0.15 pad=… | model b8f3a4fc
+
+##### 62. alert zones, none yet
+header back "ALERT ZONES" "1200Z" DIM
+text "Get the same alerts for a place you are not at, such as a disaster area. Move the map over it, then add a zone: you can name, move and resize it." 13 DIM2 SANS pad=4,4
+buttons pad=4
+  button "+  Add a zone at the map's centre" -> ZONE_NEW
+text "ALERT ME TO · NEAR YOU AND IN YOUR ZONES" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "New TFRs" on -> ALERT_TO TFR off
+toggle "National ground stops and events" on -> ALERT_TO NATIONAL off
+toggle "Airport ground stops and closures" on -> ALERT_TO AIRPORT off
+toggle "Overseas security notices" on -> ALERT_TO OVERSEAS off
+toggle "European conflict zone bulletins" on -> ALERT_TO EUROPE off
+toggle "Rocket, missile and firing areas" on -> ALERT_TO RANGES off
+toggle "GPS jamming tests" on -> ALERT_TO GPS_TESTS off
+toggle "UK airspace NOTAMs" on -> ALERT_TO UK off
+toggle "Aviation weather warnings" off -> ALERT_TO WEATHER on
+text "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 0246cda5
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
+tap "+  Add a zone at the map's centre" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 129addc3
+tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model ebdbeb57
+tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 90bbcc99
+tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 38ec0663
+tap "Overseas security notices" ALERT_TO OVERSEAS off: setAlertsTo OVERSEAS false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 9f99e4eb
+
+##### 63. alert zones, three, UK off
+header back "ALERT ZONES" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+text "Get the same alerts for a place you are not at, such as a disaster area. Move the map over it, then add a zone: you can name, move and resize it." 13 DIM2 SANS pad=4,4
+buttons pad=4
+  button "+  Add a zone at the map's centre" -> ZONE_NEW
+text "YOUR ZONES · 3" 11 DIM BOLD ls=0.15 pad=14,6
+layer fill=#4069F0AE stroke=#FF69F0AE "Guantanamo" "50 NM · 1 NOW" CAUTION tap=ZONE z1
+  button "ON" selected min=72 desc="Alerts for Guantanamo, on" -> ZONE_ALERTS z1 off
+layer fill=#409E9E9E stroke=#FF9E9E9E "London" "200 NM · 0 NOW" DIM2 tap=ZONE z2
+  button "OFF" min=72 desc="Alerts for London, off" -> ZONE_ALERTS z2 on
+layer fill=#4069F0AE stroke=#FF69F0AE "Zone 3" "25 NM · 2 NOW" CAUTION tap=ZONE z7
+  button "ON" selected min=72 desc="Alerts for Zone 3, on" -> ZONE_ALERTS z7 off
+toggle "Zones on the map" on -> ZONES_ON_MAP off
+text "ALERT ME TO · NEAR YOU AND IN YOUR ZONES" 11 DIM BOLD ls=0.15 pad=14,6
+toggle "New TFRs" on -> ALERT_TO TFR off
+toggle "National ground stops and events" on -> ALERT_TO NATIONAL off
+toggle "Airport ground stops and closures" on -> ALERT_TO AIRPORT off
+toggle "Overseas security notices" on -> ALERT_TO OVERSEAS off
+toggle "European conflict zone bulletins" on -> ALERT_TO EUROPE off
+toggle "Rocket, missile and firing areas" on -> ALERT_TO RANGES off
+toggle "GPS jamming tests" on -> ALERT_TO GPS_TESTS off
+toggle "UK airspace NOTAMs (source is off)" on disabled -> ALERT_TO UK off
+toggle "Aviation weather warnings" off -> ALERT_TO WEATHER on
+text "You are alerted once to each new one, while TFR-TAK is running; what was published while it was not, at its next start. What is there already when you add a zone is on its page. National events alert wherever you are. Weather warnings are off at first, as most are published again every hour." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 0 => page 0 TFR-TAK | tiles | model 508d4aca
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 00b9dde1
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "+  Add a zone at the map's centre" ZONE_NEW: newZone => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 00b9dde1
+tap "Alerts for Guantanamo, on" ZONE_ALERTS z1 off: setZoneAlerts z1 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model baaef247
+tap "Alerts for London, off" ZONE_ALERTS z2 on: setZoneAlerts z2 true => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 54e669f9
+tap "Alerts for Zone 3, on" ZONE_ALERTS z7 off: setZoneAlerts z7 false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model d61404c8
+tap "Zones on the map" ZONES_ON_MAP off: setZonesOnMap false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model c8826a69
+tap "New TFRs" ALERT_TO TFR off: setAlertsTo TFR false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f8e017b0
+tap "National ground stops and events" ALERT_TO NATIONAL off: setAlertsTo NATIONAL false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 7add6fa1
+tap "Airport ground stops and closures" ALERT_TO AIRPORT off: setAlertsTo AIRPORT false => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 51219142
+
+##### 64. alert zone: Guantanamo, from DC
+header back "ALERT ZONES" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Alert zones" -> BACK
+  button "Show on map" -> ZOOM 19.07317,-76.09818,20.73983,-74.31602
+text "Guantanamo" 17 TEXT BOLD pad=10,2
+text "19.907° N, 75.207° W" 13 DIM2 MONO pad=0,4
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> ZONE_NM z1 10
+  button "25 NM" desc="Within 25 nautical miles" -> ZONE_NM z1 25
+  button "50 NM" selected desc="Within 50 nautical miles" -> ZONE_NM z1 50
+  button "100 NM" desc="Within 100 nautical miles" -> ZONE_NM z1 100
+  button "200 NM" desc="Within 200 nautical miles" -> ZONE_NM z1 200
+buttons pad=4
+  button "Rename" -> ZONE_RENAME z1
+  button "Move to map centre" -> ZONE_MOVE z1
+  button "Delete" -> ZONE_DELETE z1
+toggle "Alerts for this zone" on -> ZONE_ALERTS z1 off
+text "IN FORCE NOW · WITHIN 50 NM · 1" 11 DIM BOLD ls=0.15 pad=14,6
+tfr "Cuba" "ACTIVE until Dec 30, 2026 1900Z (19:00 UTC)" STOP "Prohibition · SFC–UNL · KICZ A0062/26" "inside" #FFE53935 solid -> NOTICE OVERSEAS:A0062/26
+  button "MAP" min=72 desc="Show Cuba on the map" -> ZOOM 18.58000,-76.82806,21.96833,-73.33333
+text "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1a70285d
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 72f68eaf
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 1a70285d
+tap "Show on map" ZOOM 19.07317,-76.09818,20.73983,-74.31602: zoomTo 19.07317,-76.09818,20.73983,-74.31602 => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+tap "Within 10 nautical miles" ZONE_NM z1 10: setZoneNm z1 10 => page 7 ALERT ZONES | buttons pad=0 | model db146d09
+tap "Within 25 nautical miles" ZONE_NM z1 25: setZoneNm z1 25 => page 7 ALERT ZONES | buttons pad=0 | model 7f7e75c5
+tap "Within 50 nautical miles" ZONE_NM z1 50: setZoneNm z1 50 => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+tap "Within 100 nautical miles" ZONE_NM z1 100: setZoneNm z1 100 => page 7 ALERT ZONES | buttons pad=0 | model 026c725c
+tap "Rename" ZONE_RENAME z1: renameZone z1 => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+tap "Move to map centre" ZONE_MOVE z1: moveZone z1 => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+tap "Alerts for this zone" ZONE_ALERTS z1 off: setZoneAlerts z1 false => page 7 ALERT ZONES | buttons pad=0 | model 45b90a21
+tap "Cuba" NOTICE OVERSEAS:A0062/26: - => page 7 ALERT ZONES | buttons pad=0 | model 84a9b492
+tap "Show Cuba on the map" ZOOM 18.58000,-76.82806,21.96833,-73.33333: zoomTo 18.58,-76.82806,21.96833,-73.33333 => page 7 ALERT ZONES | buttons pad=0 | model 6f1ea786
+
+##### 65. alert zone: DC, no position
+header back "ALERT ZONES" "1401Z" DIM
+national "NATIONAL GROUND STOP" STOP "ADVZY 111 · SINCE 2053Z  ›" -> PAGE 1
+national "NATION WIDE AIRBORNE HOLDING" CAUTION "ADVZY 116 · SINCE 2100Z  ›" -> PAGE 1
+national "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" CAUTION "ADVZY 108 · SINCE 2030Z  ›" -> PAGE 1
+buttons pad=0
+  button "‹  Alert zones" -> BACK
+  button "Show on map" -> ZOOM 38.48103,-77.57505,39.31437,-76.49795
+text "Zone 3" 17 TEXT BOLD pad=10,2
+text "38.898° N, 77.037° W" 13 DIM2 MONO pad=0,4
+choices
+  button "10 NM" desc="Within 10 nautical miles" -> ZONE_NM z7 10
+  button "25 NM" selected desc="Within 25 nautical miles" -> ZONE_NM z7 25
+  button "50 NM" desc="Within 50 nautical miles" -> ZONE_NM z7 50
+  button "100 NM" desc="Within 100 nautical miles" -> ZONE_NM z7 100
+  button "200 NM" desc="Within 200 nautical miles" -> ZONE_NM z7 200
+buttons pad=4
+  button "Rename" -> ZONE_RENAME z7
+  button "Move to map centre" -> ZONE_MOVE z7
+  button "Delete" -> ZONE_DELETE z7
+toggle "Alerts for this zone" on -> ZONE_ALERTS z7 off
+text "IN FORCE NOW · WITHIN 25 NM · 1" 11 DIM BOLD ls=0.15 pad=14,6
+tfr "Security · WASHINGTON, DC., WASHINGTON, D.C." "ACTIVE (no published end)" STOP "SFC–17,999 ft MSL (2 areas) · FDC 4/9383" "inside" #FFE53935 solid -> DETAIL 4/9383
+  button "MAP" min=72 desc="Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" -> GO_TO 4/9383
+text "15 TFRs and notices give no area that can be drawn, so how far away they are isn't known. Find them under TFRs and NOTAMs." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f9fdd3d3
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+tap "NATIONAL GROUND STOP" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "NATION WIDE AIRBORNE HOLDING" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "ALL AIRPORTS DIVERSION RECOVERY ACTIVATED" PAGE 1: onPage 1 => page 1 AIRSPACE | text "FAA status 1 min ago" 13 DIM2 SANS pad=4,4 | model 3e6e88d4
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model f9fdd3d3
+tap "Show on map" ZOOM 38.48103,-77.57505,39.31437,-76.49795: zoomTo 38.48103,-77.57505,39.31437,-76.49795 => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+tap "Within 10 nautical miles" ZONE_NM z7 10: setZoneNm z7 10 => page 7 ALERT ZONES | buttons pad=0 | model 274f6557
+tap "Within 25 nautical miles" ZONE_NM z7 25: setZoneNm z7 25 => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+tap "Within 50 nautical miles" ZONE_NM z7 50: setZoneNm z7 50 => page 7 ALERT ZONES | buttons pad=0 | model 38e5753f
+tap "Within 100 nautical miles" ZONE_NM z7 100: setZoneNm z7 100 => page 7 ALERT ZONES | buttons pad=0 | model 1a093d66
+tap "Rename" ZONE_RENAME z7: renameZone z7 => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+tap "Move to map centre" ZONE_MOVE z7: moveZone z7 => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+tap "Alerts for this zone" ZONE_ALERTS z7 off: setZoneAlerts z7 false => page 7 ALERT ZONES | buttons pad=0 | model 1482f8a4
+tap "Security · WASHINGTON, DC., WASHINGTON, D.C." DETAIL 4/9383: - => page 7 ALERT ZONES | buttons pad=0 | model d955c3ec
+tap "Show Security · WASHINGTON, DC., WASHINGTON, D.C. on the map" GO_TO 4/9383: goTo 4/9383 => page 7 ALERT ZONES | buttons pad=0 | model efb15e8f
+
+##### 66. alert zone: deleted meanwhile
+header back "ALERT ZONES" "1401Z" DIM
+buttons pad=0
+  button "‹  Alert zones" -> BACK
+text "This zone was deleted." 13 DIM2 SANS pad=4,4
+text "For awareness only. Not for navigation or flight planning. The NOTAM and advisory text is the authority. Verify at tfr.faa.gov, nasstatus.faa.gov or with Flight Service (1-800-WX-BRIEF) before any flight, including drones." 11 DIM SANS pad=16,4
+tap "Back" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 0be6aac5
+tap "Refresh" REFRESH: refresh => page 7 ALERT ZONES | buttons pad=0 | model 20953fdd
+tap "‹  Alert zones" BACK: onPage 7 => page 7 ALERT ZONES | text "Get the same alerts for a place you are not at, such as a disaster area. M… | model 0be6aac5

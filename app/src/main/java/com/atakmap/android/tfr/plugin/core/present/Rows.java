@@ -146,6 +146,33 @@ public final class Rows {
         return rows;
     }
 
+    /** TFRs that touch the circle around a place, those that have ended left out. */
+    public static List<Row> near(Snapshot s, LatLon at, double withinM, Format f) {
+        List<Row> out = new ArrayList<>();
+        if (s == null || at == null)
+            return out;
+        for (Snapshot.Item it : s.items)
+            if (it.tfr != null && it.tfr.stateAt(s.nowMs) != Schedule.State.EXPIRED
+                    && distance(it.tfr, at, withinM) <= withinM)
+                out.add(row(it, s.nowMs, at, f));
+        return out;
+    }
+
+    /**
+     * Metres to a TFR's nearest area (0 inside); NaN if it has no outline.
+     * Beyond {@code within} it may be any number larger than that.
+     */
+    public static double distance(Tfr t, LatLon at, double within) {
+        double best = Double.NaN;
+        for (TfrArea a : t.areas)
+            if (a.hasOutline()) {
+                double d = Boundary.distanceTo(a.outline, at, within);
+                if (Double.isNaN(best) || d < best)
+                    best = d;
+            }
+        return best;
+    }
+
     static Row row(Snapshot.Item it, long now, LatLon self, Format f) {
         List<String> notes = new ArrayList<>();
         Tfr t = it.tfr;
@@ -196,14 +223,8 @@ public final class Rows {
             }
             sub = altitudes(t) + " · FDC " + t.id;
             outline = t.hasOutline();
-            if (self != null && outline) {
-                for (TfrArea a : t.areas)
-                    if (a.hasOutline()) {
-                        double d = Boundary.distanceTo(a.outline, self);
-                        if (Double.isNaN(dist) || d < dist)
-                            dist = d;
-                    }
-            }
+            if (self != null && outline)
+                dist = distance(t, self, Double.MAX_VALUE);
             int undrawn = 0;
             for (TfrArea a : t.areas)
                 if (!a.hasOutline())

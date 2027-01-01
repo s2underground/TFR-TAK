@@ -33,6 +33,8 @@ public final class Boundary {
     static final double MAX_SAG_M = 5.0;
     /** Max length of a straight drawn segment. */
     static final double MAX_EDGE_M = 5000.0;
+    /** An edge longer than this (latitude plus longitude) may pass nearer than its ends do. */
+    private static final double LONG_EDGE_DEG = 0.1;
     /** Arc step limits, degrees. */
     static final double MIN_STEP_DEG = 0.5, MAX_STEP_DEG = 3.0;
 
@@ -255,10 +257,44 @@ public final class Boundary {
     }
 
     /**
+     * No point in the box is nearer to p than this many metres: a quick look
+     * before a slow one.
+     */
+    public static double atLeast(double south, double west, double north, double east,
+            LatLon p) {
+        double up = Math.max(0, Math.max(south - p.lat, p.lat - north)) * 110_500;
+        if (p.lon >= west && p.lon <= east)
+            return up;
+        double gap = Math.min(((west - p.lon) % 360 + 360) % 360,
+                ((p.lon - east) % 360 + 360) % 360);
+        // To the meridian on that side; if that is a quarter of the world away, to the pole.
+        double lat = Math.toRadians(p.lat);
+        return Math.max(up, 6_335_000 * (gap >= 90 ? Math.PI / 2 - Math.abs(lat)
+                : Math.asin(Math.sin(Math.toRadians(gap)) * Math.cos(lat))));
+    }
+
+    /**
+     * {@link #distanceTo} if that is at most {@code within}; else some number
+     * larger than {@code within}.
+     */
+    public static double distanceTo(List<LatLon> ring, LatLon p, double within) {
+        double s = 90, w = 180, n = -90, e = -180;
+        for (LatLon q : ring) {
+            s = Math.min(s, q.lat);
+            n = Math.max(n, q.lat);
+            w = Math.min(w, q.lon);
+            e = Math.max(e, q.lon);
+        }
+        double off = atLeast(s, w, n, e, p);
+        return off > within ? off : distanceTo(ring, p);
+    }
+
+    /**
      * Distance (m) from p to the area: 0 inside, else to the nearest edge.
      * Far away (over 50 km) it is the geodesic distance to the nearest
      * vertex, which on a densified outline (edges of 5 km or less) is within
-     * 2.5 km and avoids the flat approximation's error at long range.
+     * 2.5 km and avoids the flat approximation's error at long range. Longer
+     * edges, as in the outlines of countries, are looked at one by one.
      */
     public static double distanceTo(List<LatLon> ring, LatLon p) {
         if (contains(ring, p))
@@ -266,10 +302,17 @@ public final class Boundary {
         double nearestVertex = Double.MAX_VALUE;
         for (LatLon q : ring)
             nearestVertex = Math.min(nearestVertex, Geo.distance(p, q));
-        if (nearestVertex > 50000)
-            return nearestVertex;
         double best = nearestVertex;
         int n = ring.size();
+        if (nearestVertex > 50000) {
+            // The corners will do, but for edges long enough to come nearer than both ends.
+            for (int i = 0; i < n; i++) {
+                LatLon a = ring.get(i), b = ring.get((i + 1) % n);
+                if (Math.abs(a.lat - b.lat) + Math.abs(Geo.dLon(a.lon, b.lon)) > LONG_EDGE_DEG)
+                    best = Math.min(best, Geo.distance(p, Geo.nearestOnSegment(p, a, b)));
+            }
+            return best;
+        }
         for (int i = 0; i < n; i++)
             best = Math.min(best, Geo.distanceToSegment(p, ring.get(i),
                     ring.get((i + 1) % n)));

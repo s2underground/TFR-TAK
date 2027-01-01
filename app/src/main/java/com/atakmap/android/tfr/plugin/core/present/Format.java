@@ -1,6 +1,7 @@
 package com.atakmap.android.tfr.plugin.core.present;
 
 import com.atakmap.android.tfr.plugin.core.Geo;
+import com.atakmap.android.tfr.plugin.core.LatLon;
 import com.atakmap.android.tfr.plugin.core.Schedule;
 
 import java.text.SimpleDateFormat;
@@ -77,6 +78,12 @@ public final class Format {
         if (nm < 10)
             return String.format(Locale.US, "%.1f NM", nm);
         return String.format(Locale.US, "%,d NM", Math.round(nm));
+    }
+
+    /** "19.907° N, 75.207° W" */
+    public static String place(LatLon p) {
+        return String.format(Locale.US, "%.3f° %s, %.3f° %s", Math.abs(p.lat),
+                p.lat < 0 ? "S" : "N", Math.abs(p.lon), p.lon < 0 ? "W" : "E");
     }
 
     /** "5 min ago", "2 h 3 min ago", "never". */
