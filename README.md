@@ -33,8 +33,16 @@ effect near them; pilots should keep using their aviation apps.
   or between scheduled windows; dotted = dropped from the FAA list
   (possibly cancelled)
 - Home page (1.2): counts of TFRs near you, ground stops, delay programs
-  and GPS quality; big buttons for Airspace, TFRs, GPS and NOTAMs; the
-  map switches (TFR shapes, labels, GPS interference, airspace layers)
+  and GPS quality; big buttons for Near you, Alert zones, Airspace, TFRs,
+  GPS and NOTAMs; the map switches (TFR shapes, labels, GPS interference,
+  airspace layers)
+- Near you (1.2): everything from every source within 10, 25, 50, 100 or
+  200 NM of you in one list: in force now (nearest first), still to come,
+  and airports with a ground stop, closure or delay. Says which source is
+  out of date or switched off, and how much has no area to measure to
+- Alert zones (1.2): up to 20 circles (10 to 200 NM) anywhere on the map,
+  such as a disaster area. Each has its own list and gets the same alerts
+  as your own position. They stay on the device
 - TFRs page: data age and any feed problem at the top; boxes for Active now (nearest first), Upcoming (soonest start
   first) and Text-only (collapsed); "Security & VIP only" filter; full
   NOTAM text, every area's altitudes and schedule, and "Show on map"
@@ -69,9 +77,11 @@ effect near them; pilots should keep using their aviation apps.
   nationwide ground stop) with the advisory text, and airport events
   (ground stops, delay programs, closures, delays), nearest first; a
   national-alert bar on every page
-- Notification when a newly posted TFR is within 50 NM of you, when a
-  national Command Center event is issued, and when an airport within
-  50 NM gets a ground stop or a full closure
+- Notification when a TFR or an airspace notice is newly published within
+  your distance (50 NM at first) or in an alert zone, when an airport
+  there gets a ground stop or a full closure, and, wherever you are, when
+  a national Command Center event is issued. A switch for each source;
+  weather warnings are off at first. What was there already isn't alerted
 - TFRs without a graphic in the FAA data (nationwide security notices,
   some long-term restrictions) are listed as text-only, never guessed
 
@@ -114,7 +124,9 @@ STATUS
 1.2 (rebuilt Dec 2026, not released yet): home page with an alert strip
 and big buttons, on-screen back button, bigger MAP buttons; GPS page and
 worldwide GPS interference layer; FAA airspace map layers; six sources of
-airspace notices besides TFRs; offline copy of the airspace status. The original 1.2 source was lost with a chat
+airspace notices besides TFRs; a "Near you" page; alert zones, and alerts
+for every source; offline copy of the airspace status. Audited Jan 1,
+2027 (docs/AUDIT.md). The original 1.2 source was lost with a chat
 sandbox; this is a clean rebuild from the 1.2 test build. See
 docs/REBUILD-1.2.md.
 1.1 (Nov 13, 2026): national airspace status (Airspace tab: nationwide

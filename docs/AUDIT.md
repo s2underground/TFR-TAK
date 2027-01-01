@@ -171,10 +171,74 @@ classification is by title keywords from the Command Center's own titles
 (new wording could be missed: then it still appears nowhere wrong, just
 not as national); event ends are the FAA's planned times.
 
+## 1.2 audit (Jan 1, 2027)
+
+Scope: everything new since 1.1: the six notice sources (`core/notice`,
+`core/region`, `NoticeMonitor`, `FeedMonitor`), Near you, alert zones and
+alerts (`core/watch`, `NearRows`, `Alerts`), GPS quality, airspace layers,
+the offline copies, the network clients and the map drawing. Done by
+reading the code; by comparing every position and time with an independent
+reader (Python) on that day's live files; with SpotBugs 4.9.3 + FindSecBugs
+1.13; and by timing it. Found and fixed (regression tests in
+`FeedReadTest`, `FeedMonitorTest`, `NoticeMonitorTest`, `AtomicFilesTest`,
+`SafeGetTest`):
+
+| # | Sev | Finding | Fix |
+|---|---|---|---|
+| A1 | High | A sea warning with a period and daily hours, or daily hours of several sorts (live HYDROPAC 3551/26, 3831/26), was shown as not in force outside the first hours read, though it was. | In force from its first day, with the hours and "other times: see the text". |
+| A2 | High | One unexpected error while polling (also out of memory on a big file) ended that source's updates until ATAK was restarted. | The next poll is booked whatever happens; such an error counts as a failed file. |
+| A3 | Med | One unreadable saved notice dropped the source's whole offline copy; an unreadable TFR state file stopped the start. | Only that notice is left out; the state file is moved aside. |
+| A4 | Med | With the device's clock set back, refreshes and re-reads stopped until the clock had caught up. | A time in the future counts as long ago. |
+| A5 | Med | A server that trickles its answer could hold a source's thread for hours (only the gaps between bytes were limited). | 5 minutes at most for one answer, all clients. |
+| A6 | Med | One odd row in the GPS test schedule dropped the whole schedule; two tests with one number became one. | Rows are read one by one, an unreadable one is listed with its text; a second one gets "#2". |
+| A7 | Med | "Within N miles of" a list of positions drew the circle at the first only. | One at each position. |
+| A8 | Med | UK NOTAMs that set up a radio or transponder mandatory zone weren't taken. | Taken, except those that withdraw one. |
+| A9 | Low | A U.S. AIRMET for 1500Z was shown as not in force at 1400Z, while nothing else covered that hour. | In force from 1.5 hours before its time. |
+| A10 | Low | A weather warning without a drawable area said that it covered the area around all its points. | Said only if an area is drawn. |
+| A11 | Low | A write cut off by a power loss lost the saved file, though its `.bak` was there; unreadable copies could pile up. | `.bak` is read; the newest unreadable copy only is kept. |
+| A12 | Low | A crafted PDF could take long or much memory within the size limits. | Limits on drawing commands and font map entries. |
+| A13 | Low | An error while opening the zone name dialog would have reached ATAK. | Caught and logged. |
+
+Checked on the live files of Jan 1, 2027:
+
+| Source | Read | Compared with |
+|---|---|---|
+| TFRs | 50 TFRs, 65 areas: 47 match the FAA's outline, 2 use it (said so), 16 text only | the FAA's own outline |
+| Overseas (FAA) | 24 notices | text and times of all PDFs against pdftotext: same |
+| Europe (EASA) | 17 bulletins | the same |
+| Rockets, missiles, firing (NGA) | 29 warnings | every coordinate on an outline, after A1 and A7 |
+| GPS tests (Coast Guard) | 2 tests, both with a misprinted longitude | read by eye: both put right, and said so |
+| UK NOTAMs (NATS) | 296 of 882 | all ids and times the same; every area within its NOTAM's own circle |
+| Weather (NOAA) | 148 warnings | all ids, times and corners the same |
+
+Verified sound: HTTPS only, fixed hosts checked before connecting and on
+the answer, no redirects, size caps; nothing about the user, the position or
+the zones in any request; no secrets or foreign jars in the repository; no
+Android API above 21 (lint); all 90 patterns match the same in Android's
+regex engine (ICU) and the JVM's; no pattern with nested repeats. Speed with
+all 516 notices (37,713 points) on a desktop JVM: 5 ms a minute, and 0.1 to
+2 ms per map move.
+
+Static analysis: 63 notes, none new to fix. Fortify will again report the
+fixed-host requests (SSRF) and the XML reader, both explained above.
+
+Tests: 313 (ATAK, 2 of them live and run on request), 22 (desktop harness)
+and the TAK-X build pass; lint has no errors.
+
+Accepted:
+- A new version of an EASA bulletin keeps its number, so it isn't alerted
+  as new. Moving into range of something in force already isn't either.
+- Warnings that give only a track line aren't drawn, and say so.
+
+Not covered by automated tests (device checklist): the Near you and Alert
+zones pages on a tablet, the name dialog, a tap on a zone's line, a
+notification from a notice and from a zone, the signed (minified) APK.
+
 ## Known limits (by design, stated in the manual)
 
-- Awareness only, not navigation. Not every restriction is a TFR (no
-  permanent restricted/prohibited areas, DC SFRA/FRZ).
+- Awareness only, not navigation. Since 1.2 permanent airspace and six
+  sources of other notices are in, but not U.S. NOTAMs other than TFRs, nor
+  other countries' NOTAMs besides the UK's (said on the NOTAMs page).
 - 15 TFRs have no geometry anywhere in FAA data: listed text-only.
 - Ceilings in MSL / flight levels are drawn as heights above ground
   (overstates, never understates).

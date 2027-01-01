@@ -15,9 +15,11 @@ Since core refactor step 5b (see `CORE-REFACTOR.md`):
   Their network sources are interfaces (`FaaClient`, `NasMonitor.Source`,
   `AirspaceStore.Source`, `GpsMonitor.Source`). Tested with a virtual-time
   scheduler and fakes serving the fixtures.
-- `core/present/` `Rows`, `NasRows`, `GpsRows`, `MapPlan`, `OverlayPlan`,
-  `Format`: snapshot to pane text and map plans (tested, and locked by the
-  golden snapshots).
+- `core/present/` `Rows`, `NasRows`, `NoticeRows`, `NearRows`, `GpsRows`,
+  `MapPlan`, `NoticePlan`, `OverlayPlan`, `Format`: snapshot to pane text
+  and map plans (tested, and locked by the golden snapshots).
+- `core/watch/` what the user wants to be told about: `Zone`, `Zones`
+  (the list as saved in the settings) and `Topic` (a switch per source).
 - `core/overlay/` the overlay model, the only thing a map host renders:
   `OverlayShape` (TFR areas, airspace outlines, GPS squares; same
   vocabulary as Blast-TAK's core), `OverlayLabel` (TFR labels drawn by the
@@ -31,12 +33,13 @@ Since core refactor step 5b (see `CORE-REFACTOR.md`):
   collapsed sections), and decides when a page needs rebuilding.
 - `core/port/` what the core asks of its host: `Clock` (time and the
   zone shown), `Settings`, `PositionSource`, `Notifier`, `UiThread`,
-  `MapControl` (view, pan, fit), `MapLayers` (the three map groups),
+  `MapControl` (view, pan, fit), `MapLayers` (the five map groups: TFRs,
+  notices, alert zones, airspace, GPS),
   `PaneHost` (the pane), `Log`.
 - `core/app/` `TfrSession`, one run of the plugin: engines, latest
   snapshots, switches, map drawing, map moves and taps, feeding the pane,
-  alerts, and what the pane's taps ask. `Alerts` (new TFRs, national
-  events and airport closures near you, as notifications), `Prefs`
+  alerts, and what the pane's taps ask. `Alerts` (what is new near you
+  or in an alert zone, as notifications), `Prefs`
   (1.2's setting keys), and `TfrApp`, the pane's controller: open page,
   switches,
   filters, detail pages, what each tap does (through its `Host`: map,
@@ -44,10 +47,10 @@ Since core refactor step 5b (see `CORE-REFACTOR.md`):
   changed) with an `Outcome` (redraw, scroll to top) after each change.
 - `jvm/` plain-Java host code, shared by ATAK and any later desktop or
   TAK-X host: `SystemClock`, `ExecutorScheduler` and the HTTPS clients (`HttpFaaClient`,
-  `NasClient`, `ArcGisClient`, `DailyClient`, all through `SafeGet`: fixed
-  hosts, allowlist checked before connecting and on the response URL,
-  redirects refused, size caps, HTTP 200 required, identifying
-  User-Agent).
+  `NasClient`, `ArcGisClient`, `DailyClient`, `ZoneClient`, `FeedClient`,
+  through `SafeGet`: fixed hosts, allowlist checked before connecting and
+  on the response URL, redirects refused, size caps, 5 minutes at most for
+  one answer, HTTP 200 required, identifying User-Agent).
 - `ui/` `TfrPane` (the Android host of `TfrApp`: feeds it snapshots,
   draws its frames, shows display errors), `PaneRenderer` (draws the
   screen model with Android views, `Theme`) and `AtakPaneHost` (the pane
@@ -136,6 +139,10 @@ Detail: `GET https://tfr.faa.gov/download/detail_6_4199.xml`, root
 | Restart without signal | Last FAA files re-parsed from the device cache; states computed from published times |
 | Cache file unreadable | Moved aside as `.corrupt-<time>`, start fresh; newest 5 kept |
 | Orphan cache files | Swept at start (details of removed TFRs, `.bak`, `.tmp`) |
+| Anything unexpected while polling (out of memory, a bug) | That file counts as failed; every poll chain books its next turn whatever happened |
+| Device clock set back | Times "in the future" count as long ago: refreshes and re-reads go on |
+| Write cut off (power, kill) | The `.bak` copy is read |
+| One saved notice unreadable | Left out; the rest of the saved list stays |
 | Plugin stopped mid-poll | No further requests, writes or snapshots |
 | Regulation code unknown | Category from the list's type word |
 | Data older than 30 min | STALE warning |
@@ -346,8 +353,12 @@ builds one engine for each, so a host can't forget one.
 - GPS tests: the schedule has misprints (longitude 197 for 97). A centre
   that is not near the place it names is corrected if one digit too many or
   two swapped digits explain it, and the notice says so.
-- Weather: each G-AIRMET outline is for one time; it counts until the next
-  one, 3 hours later. "No content" (HTTP 204) means none in force; an empty answer
+- NGA times: a warning with a period **and** daily hours, or with several
+  sorts of daily hours, is in force from its first day with the hours it
+  gives and "and other times: see the text". A radius counts for every
+  position of a list.
+- Weather: each G-AIRMET outline is for one time; it counts from 1.5 hours
+  before (the middle between two) until the next one, 3 hours later. "No content" (HTTP 204) means none in force; an empty answer
   is an error.
 
 Areas from words (`core/region/`): 22 of the FAA's 24 notices name regions
@@ -384,9 +395,49 @@ Not used, and why:
 - Australia: needs a login. Other countries were not searched one by one;
   no other open, machine-readable list turned up.
 
-No notifications yet: a new notice is marked NEW on the home page for a
-week.
+A new notice is marked NEW on the home page for a week, and alerted to
+(next section).
 
-Regular expressions: Android uses ICU, not the JVM's engine. All 89
-patterns gave the same 753,590 matches in ICU 74 and on the JVM over the
-recorded files (Dec 31).
+Regular expressions: Android uses ICU, not the JVM's engine. All 90
+patterns gave the same 930,798 matches in ICU 74 and on the JVM over 413
+recorded and live files and texts (Jan 1, 2027).
+
+## Near you, alert zones and alerts (1.2, Jan 1, 2027)
+
+S2 asked for a "near you" category and for alert zones of the user's own.
+
+**Near you** (`core/present/NearRows`): TFRs, notices of the sources that
+are on, and airports within the alert distance (10, 25, 50, 100 or 200 NM,
+`Prefs.ALERT_NM`, 50 at first) of a place, measured to the nearest edge,
+0 inside. In force first, nearest first; then what is still to come. The
+same list serves an alert zone (around its center) and the counts on the
+home page. What can't be measured (no area) is counted and said, as are
+sources that are old or off: the list must not look complete if it isn't.
+
+**Alert zones** (`core/watch/Zone`, `Zones`): a name, a center, a size from
+the same five, and a switch. At most 20, saved as JSON in the settings
+(`tfrtak.zones`); an unreadable entry is left out, not the list. Made at
+the map's center, as the pane covers the place a finger would tap. Drawn
+unfilled in the group "Alert zones (TFR-TAK)"; only the line takes a tap.
+They never leave the device: every source is read whole for everybody.
+
+**Alerts** (`core/app/Alerts`):
+
+- New = not there when the source was last read. `NoticeSnapshot.Item.first`
+  marks what came with a source's first ever load (also after a file of a
+  source had never been read), and a saved copy never alerts. TFRs: as
+  since 1.0 (`Snapshot.newIds`). So what came out while ATAK was closed is
+  alerted at the next start, and a fresh install is silent.
+- Each new thing is told once for the user and once for the zones at most,
+  with every zone it touches in one notification. It waits up to 6 hours to
+  be read (a TFR without its detail file) or for a position.
+- More than 3 new notices of one source at once are one notification.
+- A notice that is over, has no area, or whose source or topic is off isn't
+  alerted. National events alert wherever the user is.
+- Gone for under 7 days and back = not new (lists flicker).
+- Settings: `tfrtak.nearAlerts`, `tfrtak.alertTo.<topic>`, `tfrtak.zones`,
+  `tfrtak.zonesVisible`. Weather is off at first: a storm gets a new number
+  every hour or so.
+- Not alerted, by choice: moving into range of something in force already,
+  and a new version of an EASA bulletin (it keeps its number). Near you
+  shows both.
