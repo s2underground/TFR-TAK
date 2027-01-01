@@ -110,7 +110,12 @@ public final class TfrEngine {
             public void run() {
                 if (stopped)
                     return;
-                load();
+                try {
+                    load();
+                } catch (RuntimeException | OutOfMemoryError | StackOverflowError e) {
+                    // A damaged copy must not keep the TFRs from being read.
+                    AtomicFiles.quarantine(stateFile, sched.now());
+                }
                 publish();
                 long age = sched.now() - lastListOkMs;
                 schedulePoll(lastListOkMs > 0 && age >= 0
@@ -136,7 +141,7 @@ public final class TfrEngine {
             public void run() {
                 if (stopped || refreshing)
                     return;
-                if (sched.now() - lastAttemptMs < Tuning.MANUAL_MIN_GAP_MS
+                if (Tuning.within(sched.now(), lastAttemptMs, Tuning.MANUAL_MIN_GAP_MS)
                         && problem == null)
                     return;
                 schedulePoll(0);
@@ -173,8 +178,11 @@ public final class TfrEngine {
             public void run() {
                 if (stopped)
                     return;
-                publish();
-                tick();
+                try {
+                    publish();
+                } finally {
+                    tick();
+                }
             }
         }, Tuning.TICK_MS);
     }
@@ -193,11 +201,14 @@ public final class TfrEngine {
             collectAlerts();
         } finally {
             refreshing = false;
-            save();
-            publish();
-            newIds = new ArrayList<>();
-            if (!stopped)
-                schedulePoll(nextDelay());
+            try {
+                save();
+                publish();
+            } finally { // whatever happened: it must not be the last look
+                newIds = new ArrayList<>();
+                if (!stopped)
+                    schedulePoll(nextDelay());
+            }
         }
     }
 
@@ -250,7 +261,7 @@ public final class TfrEngine {
                 previous++;
         long t = sched.now();
         if (previous >= Tuning.SUSPECT_DROP_MIN_PREVIOUS && now * 2 < previous) {
-            if (suspectSinceMs == 0)
+            if (suspectSinceMs == 0 || suspectSinceMs > t)
                 suspectSinceMs = t;
             if (t - suspectSinceMs < Tuning.SUSPECT_DROP_CONFIRM_MS) {
                 failures = 0;
@@ -310,7 +321,7 @@ public final class TfrEngine {
             if (r.tfr == null || r.detailError != null
                     || !r.entry.signature().equals(r.detailSig))
                 needed.add(r);
-            else if (t - r.detailFetchedMs > Tuning.DETAIL_REFRESH_MS)
+            else if (!Tuning.within(t, r.detailFetchedMs, Tuning.DETAIL_REFRESH_MS + 1))
                 refresh.add(r);
         }
         Collections.sort(refresh, new Comparator<Record>() {

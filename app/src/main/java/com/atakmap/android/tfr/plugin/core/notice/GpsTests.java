@@ -35,6 +35,8 @@ public final class GpsTests {
             + "(\\d{1,3}) ?NM\\s*(\\d{1,3}) ?NM\\s*"
             + "(\\d{1,3})[- ](\\d{1,3})[- ](\\d{1,4}) ?([NS])[ ,/]*"
             + "(\\d{1,4})[- ](\\d{1,3})[- ](\\d{1,4}) ?([EW])");
+    private static final Pattern NUMBER = Pattern.compile("GPS ?(\\d{2}) ?- ?(\\d{1,3})");
+    private static final int MAX_TESTS = 500;
     private static final Pattern UPDATED = Pattern.compile(
             "LAST UPDATED? ?:? ?(\\d{1,2})/(\\d{1,2})/(\\d{2,4})");
     private static final String MONTHS = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC";
@@ -46,18 +48,41 @@ public final class GpsTests {
         if (!up.contains("GPS TESTING"))
             throw new IOException("not the GPS test schedule");
         List<Notice> out = new ArrayList<>();
-        Matcher m = ROW.matcher(flat);
-        while (m.find())
-            out.add(test(m));
-        // Rows that don't fit the pattern must not vanish without a word.
-        Matcher g = Pattern.compile("GPS ?\\d{2} ?- ?\\d{1,3}").matcher(flat);
-        int named = 0;
-        while (g.find())
-            named++;
-        if (named > out.size())
-            throw new IOException((named - out.size()) + " of " + named
-                    + " GPS tests could not be read");
+        Map<String, Integer> numbers = new HashMap<>();
+        int read = 0;
+        Matcher g = NUMBER.matcher(flat);
+        boolean more = g.find();
+        while (more && out.size() < MAX_TESTS) {
+            int start = g.start();
+            String number = "GPS " + g.group(1) + "-" + two(g.group(2));
+            more = g.find();
+            // one test at a time: a slip in one must not take the next one's numbers
+            String row = flat.substring(start, more ? g.start() : flat.length()).trim();
+            Integer n = numbers.get(number);
+            numbers.put(number, n == null ? 1 : n + 1);
+            String id = n == null ? number : number + " #" + (n + 1);
+            Matcher m = ROW.matcher(row);
+            if (m.lookingAt()) {
+                out.add(test(m, id, number));
+                read++;
+            } else
+                out.add(unread(row, id, number));
+        }
+        if (read == 0 && !out.isEmpty())
+            throw new IOException("none of the " + out.size() + " GPS tests could be read");
         return out;
+    }
+
+    /** The schedule is typed by hand: a row in another form is listed, not left out. */
+    private static Notice unread(String row, String id, String number) {
+        Notice.Draft d = new Notice.Draft(Feed.GPS_TESTS, id, number);
+        d.kind = Notice.Kind.GPS_TEST;
+        d.place = "Not read: see the text";
+        d.text = "GPS interference test " + number + ", as in the schedule:\n\n"
+                + (row.length() > 300 ? row.substring(0, 300) + "…" : row);
+        d.warnings.add("This line of the schedule is not in the usual form, so its dates and "
+                + "place are not known and nothing is drawn.");
+        return d.build();
     }
 
     /** When the schedule was last updated; 0 if it doesn't say. */
@@ -70,10 +95,9 @@ public final class GpsTests {
                 Integer.parseInt(m.group(2)), 0, 0);
     }
 
-    private static Notice test(Matcher m) {
+    private static Notice test(Matcher m, String id, String number) {
         int year = 2000 + Integer.parseInt(m.group(1));
-        String number = "GPS " + m.group(1) + "-" + two(m.group(2));
-        Notice.Draft d = new Notice.Draft(Feed.GPS_TESTS, number, number);
+        Notice.Draft d = new Notice.Draft(Feed.GPS_TESTS, id, number);
         d.place = m.group(3).trim();
         d.kind = Notice.Kind.GPS_TEST;
         int m1 = month(m.group(5)), m2 = month(m.group(7));
@@ -88,7 +112,7 @@ public final class GpsTests {
         d.text = "GPS interference test " + number + "\nNear: " + d.place + "\nDates: "
                 + m.group(4) + " " + m.group(5) + " to " + m.group(6) + " " + m.group(7) + " "
                 + (m2 < m1 ? year + 1 : year) + "\nGPS may be unreliable or unavailable within "
-                + high + " NM at 10,000 ft and " + low + " NM at 50 ft\nCentre: " + at
+                + high + " NM at 10,000 ft and " + low + " NM at 50 ft\nCenter: " + at
                 + "\n\nThe hours are not in this schedule: a NOTAM gives them shortly before.";
         double[] box = STATES.get(d.place.length() < 2 ? ""
                 : d.place.substring(d.place.length() - 2).toUpperCase(Locale.US));
@@ -121,7 +145,7 @@ public final class GpsTests {
                 ? Integer.parseInt(min) / 60.0 : Double.NaN;
         if (Double.isNaN(part))
             return Double.NaN;
-        // A bad seconds field moves the centre by less than a mile.
+        // A bad seconds field moves the center by less than a mile.
         part += sec.length() <= 2 && Integer.parseInt(sec) < 60
                 ? Integer.parseInt(sec) / 3600.0 : 0;
         int sign = side.equals("S") || side.equals("W") ? -1 : 1;

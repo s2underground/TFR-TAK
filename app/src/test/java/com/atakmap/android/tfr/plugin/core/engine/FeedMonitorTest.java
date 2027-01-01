@@ -36,17 +36,21 @@ public class FeedMonitorTest {
     private final Set<Integer> down = new HashSet<>();
     private final List<Integer> asked = new ArrayList<>();
     private byte[] instead;
+    private int broken = -1;
+    private FeedMonitor m;
 
     private FeedMonitor start(FeedMonitor.Reader r, TfrEngineTest.ManualScheduler on, File dir) {
         final Feed f = r.feed();
         if (on.now < Fixtures.utc("2026-12-31T01:00"))
             on.now = Fixtures.utc("2026-12-31T01:00");
-        FeedMonitor m = new FeedMonitor(r, on, new FeedMonitor.Source() {
+        m = new FeedMonitor(r, on, new FeedMonitor.Source() {
             @Override
             public byte[] part(int part) throws IOException {
                 asked.add(part);
                 if (down.contains(part))
                     throw new IOException("HTTP 503");
+                if (broken == part)
+                    throw new OutOfMemoryError();
                 return instead != null ? instead : NoticeFixtures.part(f, part);
             }
         }, dir);
@@ -148,6 +152,48 @@ public class FeedMonitorTest {
         assertFalse(last().fromCache);
         assertEquals(42, last().items.size());
         assertEquals(0, first(last()));
+    }
+
+    /** Found in the 1.2 audit: an Error would have ended the looking for good. */
+    @Test
+    public void noFailureOfAnyKindIsTheLastLook() throws Exception {
+        broken = 3;
+        start(Readers.ranges(), s, null);
+        s.advance(MIN);
+        assertEquals("[0, 1, 2, 3, 4]", asked.toString());
+        assertTrue(last().error, last().error.contains("OutOfMemoryError"));
+        assertTrue(from(last(), "HYDROARC") > 0);
+        broken = -1;
+        s.advance(5 * MIN);
+        assertNull(last().error);
+
+        // not even one where nothing was expected
+        m.setListener(new NoticeEngine.Listener() {
+            @Override
+            public void onNotices(NoticeSnapshot n) {
+                throw new AssertionError("from outside");
+            }
+        });
+        asked.clear();
+        for (int i = 0; i < 3; i++)
+            try {
+                s.advance(HOUR);
+            } catch (AssertionError expected) {
+                // the real scheduler swallows it
+            }
+        assertTrue(asked.toString(), asked.size() >= 10);
+    }
+
+    /** The clock was set back: "read a moment ago" must not last until then. */
+    @Test
+    public void refreshWorksAfterTheClockWasSetBack() throws Exception {
+        FeedMonitor m = start(Readers.ranges(), s, null);
+        s.advance(MIN);
+        asked.clear();
+        s.now -= 48 * HOUR;
+        m.refreshNow();
+        s.advance(MIN);
+        assertEquals(5, asked.size());
     }
 
     @Test

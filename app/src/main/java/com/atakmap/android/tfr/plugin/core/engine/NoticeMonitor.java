@@ -137,8 +137,11 @@ public final class NoticeMonitor implements NoticeEngine {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                load();
-                poll(++gen);
+                try {
+                    load();
+                } finally {
+                    poll(++gen);
+                }
             }
         });
     }
@@ -148,7 +151,7 @@ public final class NoticeMonitor implements NoticeEngine {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                if (lastPollMs >= 0 && sched.now() - lastPollMs < 30_000L)
+                if (lastPollMs >= 0 && Tuning.within(sched.now(), lastPollMs, 30_000L))
                     return;
                 poll(++gen);
             }
@@ -165,35 +168,46 @@ public final class NoticeMonitor implements NoticeEngine {
         if (stopped || g != gen)
             return;
         lastPollMs = sched.now();
+        boolean ok = false;
+        try {
+            ok = look();
+        } finally { // whatever happened: it must not be the last look
+            if (!stopped)
+                sched.schedule(new Runnable() {
+                    @Override
+                    public void run() {
+                        poll(g);
+                    }
+                }, ok ? desk.feed().pollMs : RETRY_MS);
+        }
+    }
+
+    /** Reads the list and the PDFs that are due; false if any should be retried soon. */
+    private boolean look() {
         boolean ok = true;
         try {
             List<NoticeList.Link> links = desk.list(src.page());
             if (stopped)
-                return;
+                return true;
             merge(links);
             okMs = sched.now();
             error = null;
             fromCache = false;
             publish();
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException | RuntimeException | OutOfMemoryError | StackOverflowError e) {
             error = desk.feed().publisher + " list: " + describe(e);
             ok = false;
         }
         if (stopped)
-            return;
+            return ok;
         if (ok)
             ok = readDue();
         if (stopped)
-            return;
+            return ok;
         if (okMs == lastPollMs || !entries.isEmpty())
             save();
         publish();
-        sched.schedule(new Runnable() {
-            @Override
-            public void run() {
-                poll(g);
-            }
-        }, ok ? desk.feed().pollMs : RETRY_MS);
+        return ok;
     }
 
     /** Takes over the page's list: its order, new notices, and the ones that left. */
@@ -255,7 +269,7 @@ public final class NoticeMonitor implements NoticeEngine {
                 e.readMs = sched.now();
                 e.error = null;
                 e.fails = 0;
-            } catch (IOException | RuntimeException x) {
+            } catch (IOException | RuntimeException | OutOfMemoryError | StackOverflowError x) {
                 e.error = (e.text == null ? "Could not be read: "
                         : "Could not be read again (showing the earlier copy): ") + describe(x);
                 e.failMs = sched.now();
@@ -358,7 +372,7 @@ public final class NoticeMonitor implements NoticeEngine {
                         e.notice = desk.parse(e.link, text, atlas.reader());
                         e.text = text;
                         e.readMs = o.optLong("readMs", 0);
-                    } catch (IOException x) {
+                    } catch (IOException | RuntimeException x) {
                         // read it again from its publisher
                     }
                 }
@@ -370,7 +384,8 @@ public final class NoticeMonitor implements NoticeEngine {
             okMs = at;
             fromCache = true;
             publish();
-        } catch (IOException | JSONException | RuntimeException e) {
+        } catch (IOException | JSONException | RuntimeException | OutOfMemoryError
+                | StackOverflowError e) {
             AtomicFiles.quarantine(f, sched.now());
         }
     }

@@ -185,16 +185,22 @@ public final class SeaWarnings {
         for (String part : LETTER.split(what))
             windows(part, latest, d.windows);
         tidy(d.windows);
-        if (!d.windows.isEmpty()) {
+        m = DAILY.matcher(what);
+        boolean daily = m.find();
+        if (!d.windows.isEmpty() && !daily) {
             d.fromMs = d.windows.get(0)[0];
             return;
         }
-        m = DAILY.matcher(what);
-        if (m.find()) {
+        // "0130Z TO 1430Z DAILY 01 THRU 05, AND 131831Z TO 311829Z DEC": with
+        // only the second part it would look over, or not begun, when it isn't.
+        boolean both = !d.windows.isEmpty();
+        d.windows.clear();
+        if (daily) {
             d.hours = m.group(1) + "\u2013" + m.group(2).toLowerCase(Locale.US).replace("z", "Z")
                     + (m.group(3) == null ? "" : m.group(3).toLowerCase(Locale.US)
                             .replace("z", "Z").replace(" to ", "\u2013"))
-                    + (everyDay(what.substring(what.indexOf("DAILY", m.start()) + 5)) ? " daily"
+                    + (both ? " and other times: see the text"
+                            : everyDay(what.substring(what.indexOf("DAILY", m.start()) + 5)) ? " daily"
                             : " on some days: see the text");
             if (m.group(4) != null) {
                 String mon = m.group(5);
@@ -206,9 +212,12 @@ public final class SeaWarnings {
                 if (mon != null)
                     d.fromMs = last(m.group(4) + m.group(1), mon, null, latest);
             }
-        }
+        } else if (SOME_HOURS.matcher(what).find())
+            d.hours = "at some times: see the text";
     }
 
+    /** Not all day long, but in words: "SUNRISE TO SUNSET DAILY UNTIL 14 JUN". */
+    private static final Pattern SOME_HOURS = Pattern.compile("\\bDAILY\\b|\\bSUNRISE\\b|\\bSUNSET\\b");
     private static final Pattern WHERE = Pattern.compile("\\bIN AREAS?\\b|\\bWITHIN\\b|\\bBY\\b");
     private static final Pattern SOME_DAYS = Pattern.compile("\\bEVERY\\b|\\bEXCEPT\\b|\\d,|\\bAND \\d");
 
@@ -300,10 +309,13 @@ public final class SeaWarnings {
 
     private static final Pattern POINT = Pattern.compile("\\b(\\d{2})-(\\d{2}(?:\\.\\d+)?)([NS])"
             + "[ ,/]{0,2}(\\d{3})-(\\d{2}(?:\\.\\d+)?)([EW])\\b");
+    private static final String LISTED = "[A-Z]\\. \\d{2}-[\\d.]{2,9}[NS][ ,/]{0,2}\\d{3}-[\\d.]{2,9}[EW][.,]? ?";
     private static final Pattern BETWEEN = Pattern.compile("[\\s,;]*(?:(?:AND|TO|THENCE)\\s+)?");
     private static final Pattern RADIUS = Pattern.compile("\\bWITHIN (?:A )?(\\d{1,3}(?:\\.\\d+)?"
             + "|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|FIFTEEN|TWENTY)[ -]"
-            + "(?:NAUTICAL )?MILES? (?:RADIUS )?(?:OF|AROUND|FROM) (?:POSITION )?$");
+            + "(?:NAUTICAL )?MILES? (?:RADIUS )?(?:OF|AROUND|FROM)(?: POSITIONS?)?:? "
+            // "WITHIN THREE MILES OF: A. 13-25.58N 145-09.86E. B. ": for each of them
+            + "(?:(?:" + LISTED + ")*[A-Z]\\. )?$");
     private static final List<String> COUNT = Arrays.asList("", "ONE", "TWO", "THREE", "FOUR",
             "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN");
 
@@ -342,15 +354,19 @@ public final class SeaWarnings {
 
     /** Adds what a group of positions means after these words; false if nothing to draw. */
     private static boolean area(Notice.Draft d, String before, List<LatLon> group) {
-        if (group.size() == 1) {
-            Matcher m = RADIUS.matcher(before);
-            if (!m.find())
-                return false;
+        Matcher m = RADIUS.matcher(before);
+        if (m.find()) {
             String n = m.group(1);
             int word = COUNT.indexOf(n);
             double nm = word > 0 ? word : n.equals("FIFTEEN") ? 15 : n.equals("TWENTY") ? 20
                     : Double.parseDouble(n);
-            return d.areas.addAll(Outlines.circle(group.get(0), nm));
+            boolean all = true;
+            for (LatLon p : group) {
+                List<List<LatLon>> c = Outlines.circle(p, nm);
+                all &= !c.isEmpty();
+                d.areas.addAll(c);
+            }
+            return all;
         }
         int bound = Math.max(before.lastIndexOf("BOUND"), before.lastIndexOf("AREA"));
         int line = Math.max(before.lastIndexOf("TRACKLINE"), before.lastIndexOf("JOINING"));

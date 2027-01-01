@@ -29,7 +29,11 @@ public final class WeatherWarnings {
             "center weather advisories", "AIRMETs" };
     public static final int MAX_BYTES = 6 * 1024 * 1024;
     private static final int MAX_NOTICES = 1500;
-    /** An AIRMET outline is for one time; the next is 3 hours later. */
+    /**
+     * An AIRMET outline is for one time, and the next is for 3 hours later. The
+     * service changes to the next one halfway, so it is in force from then on.
+     * It ends only when the next one is, for who can't get that one.
+     */
     private static final long AIRMET_MS = 3 * 3600_000L;
 
     private WeatherWarnings() {
@@ -140,7 +144,7 @@ public final class WeatherWarnings {
         String name = HAZARDS.get(hazard);
         d.kind = Notice.Kind.AIRMET;
         d.place = name != null ? name : hazard.isEmpty() ? "Weather" : hazard;
-        d.fromMs = at;
+        d.fromMs = at > 0 ? at - AIRMET_MS / 2 : 0;
         d.toMs = at > 0 ? at + AIRMET_MS : 0;
         String low = str(p, "base"), high = str(p, "top");
         if (!low.isEmpty() || !high.isEmpty())
@@ -193,8 +197,9 @@ public final class WeatherWarnings {
         List<List<LatLon>> o = Outlines.ring(p);
         if (o.isEmpty() && !p.isEmpty()) {
             o = Outlines.around(p);
-            d.warnings.add("Its corners don't make a simple outline as listed: the area "
-                    + "around all of them is shown.");
+            if (!o.isEmpty())
+                d.warnings.add("Its corners don't make a simple outline as listed: the area "
+                        + "around all of them is shown.");
         }
         d.areas.addAll(o);
     }

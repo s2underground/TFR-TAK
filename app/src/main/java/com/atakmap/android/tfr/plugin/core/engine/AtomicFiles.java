@@ -38,8 +38,13 @@ public final class AtomicFiles {
             throw new IOException("cannot move cache file into place");
     }
 
-    /** File contents, or null if it doesn't exist. */
+    /**
+     * File contents, or null if it doesn't exist. If the device went off in
+     * the middle of a {@link #write}, the previous version is read.
+     */
     public static byte[] read(File f, int maxBytes) throws IOException {
+        if (!f.isFile())
+            f = new File(f.getParentFile(), f.getName() + ".bak");
         if (!f.isFile())
             return null;
         if (f.length() > maxBytes)
@@ -54,9 +59,13 @@ public final class AtomicFiles {
         }
     }
 
-    /** Move an unreadable file aside so it is kept for diagnosis. */
+    /** Move an unreadable file aside so the newest one is kept for diagnosis. */
     public static void quarantine(File f, long now) {
         if (f.exists()) {
+            String[] names = f.getParentFile() == null ? null : f.getParentFile().list();
+            for (String n : names == null ? new String[0] : names)
+                if (n.startsWith(f.getName() + ".corrupt-"))
+                    delete(new File(f.getParentFile(), n));
             File q = new File(f.getParentFile(), f.getName() + ".corrupt-" + now);
             if (!f.renameTo(q))
                 delete(f);

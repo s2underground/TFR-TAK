@@ -36,4 +36,10 @@ public final class Tuning {
     public static final long STALE_MS = 30 * MIN;
     /** Re-evaluate active/pending states at least this often. */
     public static final long TICK_MS = MIN;
+
+    /** Less than this long ago. A time "in the future" isn't: the clock was put right. */
+    static boolean within(long now, long since, long ms) {
+        long ago = now - since;
+        return ago >= 0 && ago < ms;
+    }
 }

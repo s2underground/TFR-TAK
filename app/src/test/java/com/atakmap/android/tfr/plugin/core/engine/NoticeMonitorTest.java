@@ -8,14 +8,18 @@ import static org.junit.Assert.assertTrue;
 
 import com.atakmap.android.tfr.plugin.core.Fixtures;
 import com.atakmap.android.tfr.plugin.core.Schedule;
+import com.atakmap.android.tfr.plugin.core.notice.Feed;
 import com.atakmap.android.tfr.plugin.core.notice.Notice;
 import com.atakmap.android.tfr.plugin.core.notice.NoticeFixtures;
+import com.atakmap.android.tfr.plugin.core.notice.NoticeList;
+import com.atakmap.android.tfr.plugin.core.region.AreaReader;
 
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -138,6 +142,78 @@ public class NoticeMonitorTest {
             assertTrue(t, last().find(CUBA).notice.isRead());
             m.stop();
         }
+    }
+
+    /** Found in the 1.2 audit: one notice that can't be read must not cost the others. */
+    @Test
+    public void oneBadSavedNoticeDoesNotSpoilTheRest() throws Exception {
+        File dir = tmp.newFolder();
+        start(dir).stop();
+        start(dir);
+        s.advance(MIN);
+        s.shutdown();
+        site.down = true;
+        TfrEngineTest.ManualScheduler s2 = new TfrEngineTest.ManualScheduler();
+        s2.now = s.now + HOUR;
+        NoticeMonitor m = new NoticeMonitor(new NoticeMonitor.Desk() {
+            @Override
+            public Feed feed() {
+                return Desks.FAA.feed();
+            }
+
+            @Override
+            public String file() {
+                return Desks.FAA.file();
+            }
+
+            @Override
+            public boolean isId(String id) {
+                return Desks.FAA.isId(id);
+            }
+
+            @Override
+            public String order(String id) {
+                return Desks.FAA.order(id);
+            }
+
+            @Override
+            public List<NoticeList.Link> list(byte[] page) throws IOException {
+                return Desks.FAA.list(page);
+            }
+
+            @Override
+            public NoticeList.Link saved(String id, String country, String title, String path,
+                    String stamp) {
+                return Desks.FAA.saved(id, country, title, path, stamp);
+            }
+
+            @Override
+            public Notice unread(NoticeList.Link l) {
+                return Desks.FAA.unread(l);
+            }
+
+            @Override
+            public Notice parse(NoticeList.Link l, String text, AreaReader regions)
+                    throws IOException {
+                if (l.id.equals(CUBA))
+                    throw new IllegalStateException("odd");
+                return Desks.FAA.parse(l, text, regions);
+            }
+        }, NoticeFixtures.atlas(), s2, site, dir);
+        out.clear();
+        m.setListener(new NoticeEngine.Listener() {
+            @Override
+            public void onNotices(NoticeSnapshot n) {
+                out.add(n);
+            }
+        });
+        m.start();
+        s2.advance(MIN);
+        assertEquals(24, last().items.size());
+        int read = 0;
+        for (NoticeSnapshot.Item it : last().items)
+            read += it.notice.isRead() ? 1 : 0;
+        assertEquals(23, read);
     }
 
     @Test

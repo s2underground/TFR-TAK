@@ -63,9 +63,12 @@ public final class GpsMonitor {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                load();
-                publish();
-                check(++gen, false);
+                try {
+                    load();
+                    publish();
+                } finally {
+                    check(++gen, false);
+                }
             }
         });
     }
@@ -78,7 +81,7 @@ public final class GpsMonitor {
                 if (stopped) {
                     return;
                 }
-                if (lastTryMs >= 0 && sched.now() - lastTryMs < Tuning.TICK_MS) {
+                if (lastTryMs >= 0 && Tuning.within(sched.now(), lastTryMs, Tuning.TICK_MS)) {
                     return;
                 }
                 check(++gen, true);
@@ -105,6 +108,21 @@ public final class GpsMonitor {
         if (stopped || g != gen) {
             return;
         }
+        try {
+            look(force);
+        } finally { // whatever happened: it must not be the last look
+            if (!stopped) {
+                sched.schedule(new Runnable() {
+                    @Override
+                    public void run() {
+                        check(g, false);
+                    }
+                }, CHECK_MS);
+            }
+        }
+    }
+
+    private void look(boolean force) {
         long now = sched.now();
         if (force || due(grid, now)) {
             lastTryMs = now;
@@ -127,12 +145,6 @@ public final class GpsMonitor {
             }
             publish();
         }
-        sched.schedule(new Runnable() {
-            @Override
-            public void run() {
-                check(g, false);
-            }
-        }, CHECK_MS);
     }
 
     private void load() {

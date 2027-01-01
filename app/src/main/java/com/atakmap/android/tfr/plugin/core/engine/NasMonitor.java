@@ -99,8 +99,11 @@ public final class NasMonitor {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                loadCache();
-                poll(++gen);
+                try {
+                    loadCache();
+                } finally {
+                    poll(++gen);
+                }
             }
         });
     }
@@ -110,7 +113,7 @@ public final class NasMonitor {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                if (lastPollMs >= 0 && sched.now() - lastPollMs < 30_000L)
+                if (lastPollMs >= 0 && Tuning.within(sched.now(), lastPollMs, 30_000L))
                     return;
                 poll(++gen);
             }
@@ -126,11 +129,27 @@ public final class NasMonitor {
         if (stopped || g != gen)
             return;
         lastPollMs = sched.now();
+        boolean ok = false;
+        try {
+            ok = look();
+        } finally { // whatever happened: it must not be the last look
+            if (!stopped)
+                sched.schedule(new Runnable() {
+                    @Override
+                    public void run() {
+                        poll(g);
+                    }
+                }, ok ? POLL_MS : RETRY_MS);
+        }
+    }
+
+    /** One look at both sources; false if it should be repeated soon. */
+    private boolean look() {
         boolean ok = true;
         try {
             byte[] b = src.airportEvents();
             if (stopped)
-                return;
+                return ok;
             airports = AirportEvent.parse(b);
             airportsOkMs = sched.now();
             airportsError = null;
@@ -141,7 +160,7 @@ public final class NasMonitor {
             ok = false;
         }
         if (stopped)
-            return;
+            return ok;
         long now = sched.now();
         int today = Advisory.dateOf(now);
         int yesterday = Advisory.dateOf(now - 24 * 3600_000L);
@@ -191,15 +210,10 @@ public final class NasMonitor {
                 textFails.put(a.key(), fails == null ? 1 : fails + 1);
         }
         if (stopped)
-            return;
+            return ok;
         saveState();
         publish(false);
-        sched.schedule(new Runnable() {
-            @Override
-            public void run() {
-                poll(g);
-            }
-        }, ok ? POLL_MS : RETRY_MS);
+        return ok;
     }
 
     private boolean fetchList(int date) {

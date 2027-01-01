@@ -2,9 +2,7 @@ package com.atakmap.android.tfr.plugin.jvm;
 
 import com.atakmap.android.tfr.plugin.core.engine.FaaClient;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Locale;
@@ -83,25 +81,7 @@ public final class NasClient {
                 throw new IOException("blocked: response from another host");
             if (code != 200)
                 throw new FaaClient.HttpStatusException(code);
-            long len = c.getContentLength();
-            if (len > maxBytes)
-                throw new IOException("response too large");
-            try (InputStream in = c.getInputStream()) {
-                ByteArrayOutputStream out = new ByteArrayOutputStream(
-                        len > 0 ? (int) len : 65536);
-                byte[] buf = new byte[16384];
-                int n;
-                long total = 0;
-                while ((n = in.read(buf)) > 0) {
-                    total += n;
-                    if (total > maxBytes)
-                        throw new IOException("response too large");
-                    out.write(buf, 0, n);
-                }
-                if (len > 0 && total != len)
-                    throw new IOException("response truncated");
-                return out.toByteArray();
-            }
+            return SafeGet.body(c, maxBytes, SafeGet.MAX_MS);
         } finally {
             c.disconnect();
         }

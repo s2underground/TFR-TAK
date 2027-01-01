@@ -89,6 +89,11 @@ public final class UkNotams {
             ABOUT.put(a[i], a[i + 1]);
     }
 
+    /** An emergency one is published as "other" (QAFXX), not as a change. */
+    private static final Pattern MANDATORY = Pattern.compile("(?i)\\bMANDATORY\\s+ZONE\\b");
+    private static final Pattern SWITCHED_OFF = Pattern.compile(
+            "(?i)\\b(?:DEACTIVATED|DEACTIVATION|NOT\\s+ACT(?:IVE)?|WITHDRAWN|SUSPENDED|CANCELLED)\\b");
+
     private static Notice notam(String x, AreaReader regions) {
         String q = tag(x, "Code23"), state = tag(x, "Code45");
         char group = q.isEmpty() ? ' ' : q.charAt(0);
@@ -96,7 +101,10 @@ public final class UkNotams {
         boolean off = state.equals("CD") || state.equals("CN") || state.equals("CC");
         if (off || group != 'R' && group != 'W' && group != 'G' && group != 'A')
             return null;
-        if (group == 'A' && !state.equals("CA") && !state.equals("CS") && !state.equals("LT"))
+        boolean mandatory = group == 'A' && MANDATORY.matcher(tag(x, "ItemE")).find()
+                && !SWITCHED_OFF.matcher(tag(x, "ItemE")).find();
+        if (group == 'A' && !state.equals("CA") && !state.equals("CS") && !state.equals("LT")
+                && !mandatory)
             return null;
         String number = tag(x, "Number");
         String series = tag(x, "Series"), year = tag(x, "Year");
@@ -109,7 +117,8 @@ public final class UkNotams {
         String text = tag(x, "ItemE");
         String about = ABOUT.get(q);
         if (about == null)
-            about = group == 'W' ? "Warning" : group == 'A' ? "Airspace change"
+            about = mandatory ? "Transponder or radio mandatory zone"
+                    : group == 'W' ? "Warning" : group == 'A' ? "Airspace change"
                     : group == 'G' ? "GPS problem" : "Restriction";
         d.place = about;
         d.kind = group == 'G' ? Notice.Kind.GPS_TEST : q.equals("WM") ? Notice.Kind.FIRING

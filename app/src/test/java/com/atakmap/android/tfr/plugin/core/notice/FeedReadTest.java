@@ -161,6 +161,55 @@ public class FeedReadTest {
         assertEquals("0934\u20131014Z daily", find(all, "NAVAREA IV 2033/26").hours);
     }
 
+    private static Notice warning(String body) throws IOException {
+        List<Notice> l = SeaWarnings.parse(("HYDROPAC WARNINGS IN FORCE AS OF 301420Z DEC 26.\n\n"
+                + "291111Z DEC 26\nHYDROPAC 1/26.\nBAY OF BENGAL.\n" + body + "\n")
+                        .getBytes(StandardCharsets.US_ASCII), NOW);
+        sane(l);
+        assertEquals(1, l.size());
+        return l.get(0);
+    }
+
+    /** Found in the 1.2 audit: half of its times would have hidden the other half. */
+    @Test
+    public void daysAndATimeSpanTogetherAreInForceAllAlong() throws Exception {
+        Notice n = warning("1. HAZARDOUS OPERATIONS 0130Z TO 1430Z DAILY\n"
+                + "   01 THRU 05, 07 THRU 12, AND 131831Z TO 311829Z DEC\n"
+                + "   IN AREA BOUND BY:\n   19-14.60N 084-53.70E, 19-07.39N 085-35.94E,\n"
+                + "   18-52.00N 085-29.95E.\n2. CANCEL THIS MSG 311929Z DEC 26.");
+        assertTrue(n.windows.isEmpty());
+        assertEquals("0130\u20131430Z and other times: see the text", n.hours);
+        assertEquals(Fixtures.utc("2026-12-01T01:30"), n.fromMs);
+        assertEquals(Fixtures.utc("2026-12-31T19:29"), n.toMs);
+        assertEquals(Schedule.State.ACTIVE, n.stateAt(Fixtures.utc("2026-12-03T03:00")));
+        assertEquals("at some times: see the text", warning("1. HAZARDOUS OPERATIONS SUNRISE TO "
+                + "SUNSET\n   DAILY UNTIL 14 JUN IN AREA BOUND BY\n   19-14N 084-53E, 19-07N "
+                + "085-35E,\n   18-52N 085-29E.").hours);
+    }
+
+    /** Found in the 1.2 audit: off Guam. */
+    @Test
+    public void aDistanceFromEachOfAListIsDrawnAroundEach() throws Exception {
+        String s = "1. HAZARDOUS OPERATIONS 0100Z TO 1300Z\n   DAILY 05 THRU 07 JAN 27 IN AREAS "
+                + "WITHIN\n   THREE MILES OF:\n   A. 13-25.58N 145-09.86E.\n"
+                + "   B. 13-42.00N 144-36.00E.\n   C. 14-00.00N 144-36.00E.\n"
+                + "2. CANCEL THIS MSG 071400Z JAN 27.";
+        Notice n = warning(s);
+        assertEquals(3, n.areas.size());
+        assertTrue(n.warnings.toString(), n.warnings.isEmpty());
+        assertTrue(covers(n, 13 + 28 / 60.0, 145 + 9.86 / 60));
+        assertTrue(covers(n, 13 + 44.5 / 60, 144.6));
+        assertFalse(covers(n, 13 + 46 / 60.0, 144.6));
+        assertTrue(covers(n, 14.02, 144.6));
+        n = warning(s.replace("OF:\n   A. 13-25.58N 145-09.86E.\n   B. ",
+                "OF POSITIONS\n   13-25.58N 145-09.86E AND "));
+        assertEquals(2, n.areas.size());
+        assertEquals("the last one has no distance", 1, n.warnings.size());
+        // a distance from a line is not a distance from its ends
+        n = warning(s.replace("OF:\n   A. ", "OF TRACKLINE JOINING\n   "));
+        assertFalse(n.hasOutline());
+    }
+
     @Test
     public void refusesWhatIsNotAMemorandum() {
         for (String s : new String[] { "", "<html>Down for maintenance</html>", "NAVAREA" })
@@ -208,6 +257,23 @@ public class FeedReadTest {
         assertTrue("Damascus", covers(find(l, "EGGN V9006/26"), 33.51, 36.29));
         assertEquals(1, find(l, "EGGN H9009/26").warnings.size());
         assertEquals(Fixtures.utc("2026-12-31T00:00"), UkNotams.madeMs(xml));
+    }
+
+    /** An emergency transponder zone is published as "other"; one switched off is no news. */
+    @Test
+    public void aNewMandatoryZoneIsShown() throws Exception {
+        String s = "<Pib x=\"1\"><Notam a=\"b\"><NOF>EGGN</NOF><Series>B</Series><Number>9020</Number>"
+                + "<Year>26</Year><Code23>AF</Code23><Code45>XX</Code45><StartValidity>2612300000"
+                + "</StartValidity><EndValidity>2701122359</EndValidity><ItemE>EMERG TRANSPONDER "
+                + "MANDATORY\nZONE INSTALLED WI AREA BOUNDED BY: 551100N 0040200W - 550600N 0040800W"
+                + " - 550300N 0040000W - 551100N 0040200W.</ItemE></Notam></Pib>";
+        List<Notice> l = UkNotams.parse(s.getBytes(StandardCharsets.UTF_8), NoticeFixtures.areas());
+        assertEquals(1, l.size());
+        assertEquals("Transponder or radio mandatory zone", l.get(0).place);
+        assertTrue(covers(l.get(0), 55.11, -4.05));
+        s = s.replace("INSTALLED", "DEACTIVATED");
+        assertTrue(UkNotams.parse(s.getBytes(StandardCharsets.UTF_8), NoticeFixtures.areas())
+                .isEmpty());
     }
 
     @Test
@@ -300,6 +366,50 @@ public class FeedReadTest {
         } catch (IOException expected) {
             // the old copy is kept
         }
+    }
+
+    /** Typed by hand: one row in another form must not take the others with it. */
+    @Test
+    public void aGpsTestInAnotherFormIsListedAnyway() throws Exception {
+        String one = "GPS 27-04 Honolulu, HI 5 Jan 7 Jan 200 NM 60 NM 21-28-46N 158-01-47W ";
+        String odd = "GPS 27-05 Reno, NV (dates to follow) 39-30-00N 119-46-00W ";
+        String two = "GPS 27-08 Lampasas, TX 11 Jan 13 Jan 149 NM 50 NM 31-10-34N 97-43-34W ";
+        List<Notice> l = GpsTests.parse("GPS TESTING " + one + odd + two + two);
+        sane(l);
+        assertEquals(4, l.size());
+        assertTrue(l.get(0).hasOutline());
+        Notice n = find(l, "GPS 27-05");
+        assertFalse(n.hasOutline());
+        assertEquals(1, n.warnings.size());
+        assertTrue(n.text, n.text.contains("Reno, NV (dates to follow)"));
+        assertEquals("not the next row's place", "Lampasas, TX", find(l, "GPS 27-08").place);
+        assertEquals("GPS 27-08", find(l, "GPS 27-08 #2").ref);
+        try {
+            GpsTests.parse("GPS TESTING " + odd);
+            fail();
+        } catch (IOException expected) {
+            // the old copy is kept
+        }
+    }
+
+    /** As the service sends it: the outlines for 15Z from 13:30Z on. */
+    @Test
+    public void anAirmetIsInForceAsSoonAsTheServiceGivesIt() throws Exception {
+        Notice n = weather(3).get(0);
+        long at = n.toMs - 3 * 3600_000L;
+        assertEquals(Schedule.State.ACTIVE, n.stateAt(at - 89 * 60_000L));
+        assertEquals(Schedule.State.ACTIVE, n.stateAt(at + 179 * 60_000L));
+        assertEquals(Schedule.State.EXPIRED, n.stateAt(at + 180 * 60_000L));
+    }
+
+    @Test
+    public void aWarningWithoutAUsableAreaDoesNotClaimOne() throws Exception {
+        List<Notice> l = WeatherWarnings.parse(0, ("{\"features\":[{\"properties\":{\"icaoId\":"
+                + "\"SEGU\",\"seriesId\":\"8\",\"hazard\":\"TS\",\"rawSigmet\":\"X\"},\"geometry\":"
+                + "{\"type\":\"Polygon\",\"coordinates\":[[[-80,-2],[-80,-2],[-80,-2]]]}}]}")
+                        .getBytes(StandardCharsets.UTF_8));
+        assertEquals("[It comes without an area that can be drawn: read the text.]",
+                l.get(0).warnings.toString());
     }
 
     // ---- bad input ----

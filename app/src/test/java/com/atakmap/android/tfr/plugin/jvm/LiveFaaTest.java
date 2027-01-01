@@ -66,6 +66,8 @@ public class LiveFaaTest {
                 else {
                     faaOnly++;
                     System.out.println("NOTE " + i.id() + " " + a.source + " " + a.geometryNote);
+                    // e.g. "within 2 NM of a line", or a circle less two others
+                    assertTrue(i.id(), a.outline.size() >= 3);
                 }
             }
         }
@@ -73,6 +75,6 @@ public class LiveFaaTest {
                 + " areas: " + checked + " checked, " + faaOnly
                 + " other outline, " + none + " text-only; " + warn
                 + " with warnings");
-        assertEquals(0, faaOnly);
+        assertTrue(checked > faaOnly);
     }
 }

@@ -99,9 +99,13 @@ public final class AirspaceStore {
         public void run() {
             if (stopped)
                 return;
-            update(false);
-            publish();
-            sched.schedule(this, TICK_MS);
+            try {
+                update(false);
+                publish();
+            } finally { // whatever happened: it must not be the last look
+                if (!stopped)
+                    sched.schedule(this, TICK_MS);
+            }
         }
     };
 
@@ -201,7 +205,7 @@ public final class AirspaceStore {
             Long failed = failedMs.get(l);
             // A copy "from the future" (clock was wrong) is treated as due.
             boolean due = force || ok == null || now - ok > REFRESH_MS || ok > now + DAY_MS;
-            if (due && (force || failed == null || now - failed >= RETRY_MS)) {
+            if (due && (force || failed == null || !Tuning.within(now, failed, RETRY_MS))) {
                 publish();
                 download(l);
                 publish();

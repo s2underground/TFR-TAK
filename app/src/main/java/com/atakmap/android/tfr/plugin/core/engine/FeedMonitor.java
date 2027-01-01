@@ -97,8 +97,11 @@ public final class FeedMonitor implements NoticeEngine {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                load();
-                poll(++gen);
+                try {
+                    load();
+                } finally {
+                    poll(++gen);
+                }
             }
         });
     }
@@ -108,7 +111,7 @@ public final class FeedMonitor implements NoticeEngine {
         sched.execute(new Runnable() {
             @Override
             public void run() {
-                if (lastPollMs >= 0 && sched.now() - lastPollMs < 30_000L)
+                if (lastPollMs >= 0 && Tuning.within(sched.now(), lastPollMs, 30_000L))
                     return;
                 poll(++gen);
             }
@@ -125,12 +128,28 @@ public final class FeedMonitor implements NoticeEngine {
         if (stopped || g != gen)
             return;
         lastPollMs = sched.now();
+        boolean ok = false;
+        try {
+            ok = look();
+        } finally { // whatever happened: it must not be the last look
+            if (!stopped)
+                sched.schedule(new Runnable() {
+                    @Override
+                    public void run() {
+                        poll(g);
+                    }
+                }, ok ? reader.feed().pollMs : RETRY_MS);
+        }
+    }
+
+    /** Reads every file and tells the listener; false if any failed. */
+    private boolean look() {
         boolean ok = true, any = false;
         for (int i = 0; i < parts.length; i++) {
             if (i > 0)
                 sched.pause(GAP_MS);
             if (stopped)
-                return;
+                return ok;
             Part p = parts[i];
             try {
                 byte[] file = src.part(i);
@@ -145,22 +164,15 @@ public final class FeedMonitor implements NoticeEngine {
                 p.error = null;
                 any = true;
                 save(i, file, now);
-            } catch (IOException | RuntimeException e) {
+            } catch (IOException | RuntimeException | OutOfMemoryError | StackOverflowError e) {
                 p.error = describe(e);
                 ok = false;
             }
         }
-        if (stopped)
-            return;
         if (any)
             fromCache = false;
         publish();
-        sched.schedule(new Runnable() {
-            @Override
-            public void run() {
-                poll(g);
-            }
-        }, ok ? reader.feed().pollMs : RETRY_MS);
+        return ok;
     }
 
     private void publish() {
@@ -234,7 +246,7 @@ public final class FeedMonitor implements NoticeEngine {
                 parts[i].madeMs = reader.madeMs(i, file, at);
                 parts[i].okMs = at;
                 any = true;
-            } catch (IOException | RuntimeException e) {
+            } catch (IOException | RuntimeException | OutOfMemoryError | StackOverflowError e) {
                 AtomicFiles.quarantine(f, sched.now());
             }
         }

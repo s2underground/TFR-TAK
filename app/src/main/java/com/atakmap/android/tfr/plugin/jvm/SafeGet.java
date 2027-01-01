@@ -21,6 +21,11 @@ final class SafeGet {
     }
 
     static final int CONNECT_TIMEOUT_MS = 15000;
+    /**
+     * The longest one answer may take to arrive. The read timeout only limits
+     * each wait, and a few bytes now and then would hold an engine for ever.
+     */
+    static final long MAX_MS = 5 * 60_000L;
 
     static boolean allowed(URL u, String... hosts) {
         if (u == null || !"https".equals(u.getProtocol()))
@@ -33,6 +38,31 @@ final class SafeGet {
                 return true;
         }
         return false;
+    }
+
+    /** The whole answer: within the size and the time, and nothing missing. */
+    static byte[] body(HttpURLConnection c, int maxBytes, long maxMs) throws IOException {
+        long start = System.nanoTime();
+        long len = c.getContentLength(); // -1 if unknown or > 2 GB
+        if (len > maxBytes)
+            throw new IOException("response too large");
+        try (InputStream in = c.getInputStream()) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream(len > 0 ? (int) len : 65536);
+            byte[] buf = new byte[16384];
+            int n;
+            long total = 0;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (total > maxBytes)
+                    throw new IOException("response too large");
+                if (System.nanoTime() - start > maxMs * 1_000_000L)
+                    throw new IOException("response too slow");
+                out.write(buf, 0, n);
+            }
+            if (len > 0 && total != len)
+                throw new IOException("response truncated");
+            return out.toByteArray();
+        }
     }
 
     static byte[] get(URL url, int maxBytes, int readTimeoutMs, String userAgent,
@@ -58,25 +88,7 @@ final class SafeGet {
                 throw new IOException("blocked: response from another host");
             if (code != 200)
                 throw new FaaClient.HttpStatusException(code);
-            long len = c.getContentLength(); // -1 if unknown or > 2 GB
-            if (len > maxBytes)
-                throw new IOException("response too large");
-            try (InputStream in = c.getInputStream()) {
-                ByteArrayOutputStream out = new ByteArrayOutputStream(
-                        len > 0 ? (int) len : 65536);
-                byte[] buf = new byte[16384];
-                int n;
-                long total = 0;
-                while ((n = in.read(buf)) > 0) {
-                    total += n;
-                    if (total > maxBytes)
-                        throw new IOException("response too large");
-                    out.write(buf, 0, n);
-                }
-                if (len > 0 && total != len)
-                    throw new IOException("response truncated");
-                return out.toByteArray();
-            }
+            return body(c, maxBytes, MAX_MS);
         } finally {
             c.disconnect();
         }
