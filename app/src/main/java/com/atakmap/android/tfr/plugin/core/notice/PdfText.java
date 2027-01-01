@@ -41,6 +41,9 @@ public final class PdfText {
     static final int MAX_PAGES = 20;
     static final int MAX_TEXT = 200_000;
     static final int MAX_DEPTH = 40;
+    /** Drawing commands run, and characters a font's map gives: far beyond any notice. */
+    static final int MAX_COMMANDS = 2_000_000;
+    static final int MAX_MAPPED = 300_000;
     static final int MAX_FORM_DEPTH = 4;
 
     // ---- the PDF's own types ---------------------------------------------
@@ -367,6 +370,8 @@ public final class PdfText {
         res.add(r);
     }
 
+    private int commands;
+
     /** Runs a page's (or form's) drawing commands, keeping only the text. */
     private void run(byte[] c, Map<String, Object> res, int depth) throws IOException {
         Lexer lx = new Lexer(c, 0, c.length);
@@ -382,6 +387,8 @@ public final class PdfText {
                     args.add(o);
                 continue;
             }
+            if (++commands > MAX_COMMANDS)
+                throw new IOException("PDF has too many commands");
             String op = ((Op) o).s;
             int n = args.size();
             if (op.equals("Tf") && n >= 2 && args.get(n - 2) instanceof Name)
@@ -567,6 +574,7 @@ public final class PdfText {
         Map<Integer, String> m = new HashMap<>();
         Lexer lx = new Lexer(cm, 0, cm.length);
         List<Object> args = new ArrayList<>();
+        int mapped = 0;
         while (true) {
             Object o = lx.value(0);
             if (o == END)
@@ -587,7 +595,7 @@ public final class PdfText {
                         continue;
                     int lo = code((byte[]) args.get(i)), hi = code((byte[]) args.get(i + 1));
                     Object to = args.get(i + 2);
-                    for (int c = lo; c <= hi && c - lo < 65536; c++) {
+                    for (int c = lo; c <= hi && c - lo < 65536 && mapped < MAX_MAPPED; c++, mapped++) {
                         if (to instanceof byte[])
                             m.put(c, utf16((byte[]) to, c - lo));
                         else if (to instanceof List && c - lo < ((List<?>) to).size()

@@ -19,12 +19,15 @@ import com.atakmap.android.tfr.plugin.core.engine.Snapshot;
 import com.atakmap.android.tfr.plugin.core.port.Clock;
 import com.atakmap.android.tfr.plugin.core.port.PaneHost;
 import com.atakmap.android.tfr.plugin.core.watch.Zones;
+import com.atakmap.coremap.log.Log;
 
 import gov.tak.api.ui.IHostUIService;
 import gov.tak.api.ui.PaneBuilder;
 
 /** The pane as an ATAK side pane: {@link TfrPane} in a {@link gov.tak.api.ui.Pane}. */
 public final class AtakPaneHost implements PaneHost {
+
+    private static final String TAG = "TfrPaneHost";
 
     private final Context pluginContext;
     /** ATAK's own activity: a dialog can only be shown in it. */
@@ -101,7 +104,11 @@ public final class AtakPaneHost implements PaneHost {
                 return true;
             }
         });
-        d.show();
+        try {
+            d.show();
+        } catch (RuntimeException e) { // ATAK's window is closing
+            Log.e(TAG, "could not ask for a name", e);
+        }
     }
 
     private final class Side implements PaneHost.Pane {
