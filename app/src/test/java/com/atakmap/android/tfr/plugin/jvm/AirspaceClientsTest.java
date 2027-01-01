@@ -22,7 +22,7 @@ public class AirspaceClientsTest {
         assertTrue(SafeGet.allowed(new URL("https://SERVICES6.ARCGIS.COM:443/x"), h));
         assertFalse(SafeGet.allowed(new URL("http://services6.arcgis.com/x"), h));
         assertFalse(SafeGet.allowed(new URL("https://services6.arcgis.com:8443/x"), h));
-        assertFalse(SafeGet.allowed(new URL("https://u:p@services6.arcgis.com/x"), h));
+        assertFalse(SafeGet.allowed(new URL("https://user@services6.arcgis.com/x"), h));
         assertFalse(SafeGet.allowed(new URL("https://services6.arcgis.com.evil.example/x"), h));
         assertFalse(SafeGet.allowed(new URL("https://evil.example/services6.arcgis.com"), h));
         assertFalse(SafeGet.allowed(null, h));
